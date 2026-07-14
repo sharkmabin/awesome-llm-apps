@@ -19,7 +19,7 @@ function FallBack() {
 
 const row = exposeComponent(Row, {
   name: "row",
-  description: "Horizontal flex row for laying out children side by side.",
+  description: "用于并排布局子元素的水平弹性行。",
   fallback: () => <FallBack />,
   props: {
     gap: s.string("Tailwind gap size, e.g. '2', '4', '6'") as any,
@@ -33,7 +33,7 @@ const row = exposeComponent(Row, {
 
 const column = exposeComponent(Column, {
   name: "column",
-  description: "Vertical flex column for stacking children.",
+  description: "垂直弹性列用于堆叠子元素。",
   fallback: () => <FallBack />,
   props: {
     gap: s.string("Tailwind gap size, e.g. '2', '4', '6'") as any,
@@ -50,7 +50,7 @@ const column = exposeComponent(Column, {
 const simpleChart = exposeComponent(SimpleChart, {
   name: "chart",
   description:
-    "A chart that visualizes data. Supports bar, line, and area chart types. Provide parallel arrays of labels (x-axis) and values (y-axis).",
+    "一个可视化数据的图表。支持柱状图、折线图和面积图类型。请提供标签数组（x轴）和值数组（y轴）的并行数组。",
   fallback: () => <FallBack />,
   props: {
     type: s.enumeration("Chart type", ["bar", "line", "area"] as const) as any,
@@ -66,35 +66,35 @@ const simpleChart = exposeComponent(SimpleChart, {
 
 const menubarItem = exposeComponent(MenubarItem, {
   name: "menubar_item",
-  description: "A single clickable item inside a menu dropdown.",
+  description: "菜单下拉框中的单个可点击项目。",
   fallback: () => <FallBack />,
   children: "text",
 });
 
 const menubarContent = exposeComponent(MenubarContent, {
   name: "menubar_content",
-  description: "The dropdown content panel of a menu.",
+  description: "菜单的下拉内容面板。",
   fallback: () => <FallBack />,
   children: [menubarItem],
 });
 
 const menubarTrigger = exposeComponent(MenubarTrigger, {
   name: "menubar_trigger",
-  description: "The clickable label that opens a menu dropdown.",
+  description: "打开菜单下拉框的可点击标签。",
   fallback: () => <FallBack />,
   children: "text",
 });
 
 const menubarMenu = exposeComponent(MenubarMenu, {
   name: "menubar_menu",
-  description: "A single menu within the menubar, containing a trigger and dropdown content.",
+  description: "菜单栏中的单个菜单，包含触发器和下拉内容。",
   fallback: () => <FallBack />,
   children: [menubarTrigger, menubarContent],
 });
 
 const menubar = exposeComponent(Menubar, {
   name: "menubar",
-  description: "A horizontal menu bar with dropdown menus. Contains one or more menus.",
+  description: "带有下拉菜单的水平菜单栏。包含一个或多个菜单。",
   fallback: () => <FallBack />,
   children: [menubarMenu],
 });
@@ -108,13 +108,13 @@ export function useChatKit() {
       exposeComponent(Card, {
         name: "card",
         description:
-          "Card to wrap generative UI content. For only Markdown, don't wrap it in this.",
+          "包装生成式 UI 内容的卡片。仅用于 Markdown 时，不要用此卡片包装。",
         fallback: () => <FallBack />,
         children: "any",
       }),
       exposeComponent(Calendar, {
         name: "calendar",
-        description: "Calendar to display events.",
+        description: "用于显示事件的日历。",
         fallback: () => <FallBack />,
       }),
       row,
@@ -127,7 +127,7 @@ export function useChatKit() {
       menubarItem,
       exposeComponent(CodeBlock, {
         name: "code_block",
-        description: "A syntax-highlighted code block for displaying code snippets.",
+        description: "语法高亮的代码块，用于显示代码片段。",
         fallback: () => <FallBack />,
         props: {
           code: s.streaming.string("The code to display"),
@@ -139,7 +139,7 @@ export function useChatKit() {
       }),
       exposeComponent(Input, {
         name: "input",
-        description: "A text input field for forms.",
+        description: "表单的文本输入字段。",
         fallback: () => <FallBack />,
         props: {
           placeholder: s.string("Placeholder text shown when empty") as any,
@@ -149,7 +149,7 @@ export function useChatKit() {
       }),
       exposeComponent(Button, {
         name: "button",
-        description: "A clickable button. Use variant to control style.",
+        description: "一个可点击的按钮。使用 variant 控制样式。",
         fallback: () => <FallBack />,
         props: {
           variant: s.enumeration("Button style", [
@@ -166,7 +166,7 @@ export function useChatKit() {
       }),
       exposeComponent(SimpleSelect, {
         name: "select",
-        description: "A dropdown select with a list of string options.",
+        description: "一个下拉选择框，包含字符串选项列表。",
         fallback: () => <FallBack />,
         props: {
           placeholder: s.string("Placeholder text shown when nothing is selected") as any,
@@ -176,7 +176,7 @@ export function useChatKit() {
       }),
       exposeComponent(Label, {
         name: "label",
-        description: "A text label for form fields.",
+        description: "表单字段的文本标签。",
         fallback: () => <FallBack />,
         children: "text",
       }),

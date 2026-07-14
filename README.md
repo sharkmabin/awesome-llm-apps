@@ -14,14 +14,14 @@
 </p>
 
 <p align="center">
-  <!-- Keep these links. Translations will automatically update with the README. -->
-  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=de">Deutsch</a> | 
-  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=es">Español</a> | 
-  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=fr">français</a> | 
-  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=ja">日本語</a> | 
-  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=ko">한국어</a> | 
-  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=pt">Português</a> | 
-  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=ru">Русский</a> | 
+  <!-- 保留这些链接。翻译将自动根据 README 更新。 -->
+  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=de">Deutsch</a> |
+  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=es">Español</a> |
+  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=fr">français</a> |
+  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=ja">日本語</a> |
+  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=ko">한국어</a> |
+  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=pt">Português</a> |
+  <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=ru">Русский</a> |
   <a href="https://www.readme-i18n.com/Shubhamsaboo/awesome-llm-apps?lang=zh">中文</a>
 </p>
 
@@ -31,12 +31,12 @@
 
 # 🌟 Awesome LLM Apps
 
-<p><strong>100+ AI Agent & RAG apps you can actually run — clone, customize, ship.</strong><br/>
+<p><strong>100+ 个你真正能运行的 AI Agent & RAG 应用：克隆、定制、发布。</strong><br/>
 AI Agents · Always-on Agents · Multi-agent Teams · MCP Agents · RAG · Voice Agents · Agent Skills · Fine-tuning</p>
 
 <p>
-<strong>Free step-by-step tutorials on <a href="https://www.theunwindai.com">Unwind AI</a></strong><br/>
-<strong>Works with Claude · Gemini · OpenAI · xAI · Qwen · Llama</strong>
+<strong><a href="https://www.theunwindai.com">Unwind AI</a> 上的免费分步教程</strong><br/>
+<strong>适用于 Claude · Gemini · OpenAI · xAI · Qwen · Llama</strong>
 </p>
 
 <p>
@@ -48,9 +48,9 @@ AI Agents · Always-on Agents · Multi-agent Teams · MCP Agents · RAG · Voice
 </p>
 
 <p>
-<a href="#-quick-start"><kbd> &nbsp; 🚀 Quick Start &nbsp; </kbd></a>
-<a href="#-featured-ai-projects"><kbd> &nbsp; 📂 Browse Templates &nbsp; </kbd></a>
-<a href="https://www.theunwindai.com"><kbd> &nbsp; 📚 Step-by-Step Tutorials &nbsp; </kbd></a>
+<a href="#-quick-start"><kbd> &nbsp; 🚀 快速开始 &nbsp; </kbd></a>
+<a href="#-featured-ai-projects"><kbd> &nbsp; 📂 浏览模板 &nbsp; </kbd></a>
+<a href="https://www.theunwindai.com"><kbd> &nbsp; 📚 分步教程 &nbsp; </kbd></a>
 </p>
 
 <a href="https://trendshift.io/repositories/9876" target="_blank">
@@ -61,24 +61,24 @@ AI Agents · Always-on Agents · Multi-agent Teams · MCP Agents · RAG · Voice
 
 ---
 
-## 💡 Why this exists
+## 💡 为什么有这个项目
 
-You shouldn't have to rebuild the same RAG pipeline, agent loop, or MCP integration from scratch every time you start a new LLM project.
+每次开始新的 LLM 项目时，你都不应该从零重建同一套 RAG pipeline、智能体循环或 MCP 集成。
 
-**Awesome LLM Apps is a cookbook of ready-to-run templates** - starter code you can fork, customize, and ship as a production LLM app. Every template here is self-contained with full source code, not collected from elsewhere.
+**Awesome LLM Apps 是一本即开即用模板 cookbook**：你可以 fork、定制，并将 starter code 发布为生产级 LLM app。这里的每个模板都自包含完整源代码，不是从别处收集来的。
 
-- 🛠️ **Hand-built, not curated** - every template is original work, tested end-to-end before it ships.
-- 🧪 **Runs in 3 commands** - no broken `requirements.txt`, no "figure it out yourself" scaffolding.
-- 🧠 **Covers the modern AI stack** - AI Agents, Always-on Agents, Multi-agent Teams, MCP Agents, Voice AI Agents, RAG, Agent Skills, Fine-tuning.
-- 🌐 **Provider-agnostic** - switch between Claude, Gemini, GPT, Llama, Qwen, xAI and others with a config change.
-- 📚 **Step-by-step tutorials** - every featured template has a free walkthrough on [Unwind AI](https://www.theunwindai.com).
-- 💸 **Apache-2.0** - fork it, ship it, sell it. No paywall, no signup, no telemetry.
+- 🛠️ **手工构建，而非简单整理** - 每个模板都是原创作品，发布前经过端到端测试。
+- 🧪 **3 条命令即可运行** - 没有坏掉的 `requirements.txt`，也没有“自己研究吧”的脚手架。
+- 🧠 **覆盖现代 AI stack** - AI Agents、Always-on Agents、Multi-agent Teams、MCP Agents、Voice AI Agents、RAG、Agent Skills、Fine-tuning。
+- 🌐 **不绑定提供商** - 通过配置变更即可在 Claude、Gemini、GPT、Llama、Qwen、xAI 等之间切换。
+- 📚 **分步教程** - 每个精选模板都在 [Unwind AI](https://www.theunwindai.com) 上提供免费 walkthrough。
+- 💸 **Apache-2.0** - fork、发布、销售都可以。无 paywall、无注册、无 telemetry。
 
-> ⭐ **If this saves you time, [star the repo](https://github.com/Shubhamsaboo/awesome-llm-apps/stargazers) - that's how the next developer discovers it.**
+> ⭐ **如果它节省了你的时间，请 [star the repo](https://github.com/Shubhamsaboo/awesome-llm-apps/stargazers)：下一个开发者就是这样发现它的。**
 
-## 🚀 Quick Start
+## 🚀 快速开始
 
-Run your first agent in **30 seconds**:
+在 **30 秒**内运行你的第一个智能体：
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
@@ -88,22 +88,22 @@ streamlit run travel_agent.py
 ```
 
 
-## 🔥 Featured This Month
+## 🔥 本月精选
 
-| Template | What it does | Stack |
+| Template | 作用 | Stack |
 |---|---|---|
-| [⚰️ Project Graveyard Skill](awesome_agent_skills/project-graveyard/) | Finds your dead side projects, autopsies why each died from its git history, and resurrects the one with a pulse | Agent Skill + Git Forensics |
-| [📰 Always-on Hacker News Briefing Agent](always_on_agents/always_on_hn_briefing_agent/) | Scheduled Hacker News scout that filters AI agent and LLM app signals into a delivery-ready daily brief | ADK + Agent Runtime |
-| [🛡️ Insurance Claim Live Agent Team](voice_ai_agents/insurance_claim_live_agent_team/) | Real-time voice claim intake with Gemini Live and ADK | Voice + ADK |
-| [🏠 Home Renovation Agent](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent) | Photo → AI redesign with Nano Banana Pro | Vision + Multi-agent |
-| [♾️ Self-Improving Agent Skills](awesome_agent_skills/self-improving-agent-skills/) | Automatically optimize agent skills using Gemini and ADK | Agent Skills + ADK |
+| [⚰️ Project Graveyard Skill](awesome_agent_skills/project-graveyard/) | 找到你已死的 side projects，从 git 历史中剖析每个项目为何死亡，并复活仍有脉搏的那个 | Agent Skill + Git Forensics |
+| [📰 Always-on Hacker News Briefing Agent](always_on_agents/always_on_hn_briefing_agent/) | 定时 Hacker News scout，将 AI agent 和 LLM app 信号筛选成可发送的每日简报 | ADK + Agent Runtime |
+| [🛡️ Insurance Claim Live Agent Team](voice_ai_agents/insurance_claim_live_agent_team/) | 使用 Gemini Live 和 ADK 进行实时语音理赔受理 | Voice + ADK |
+| [🏠 Home Renovation Agent](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent) | 照片 → 使用 Nano Banana Pro 进行 AI 重新设计 | Vision + Multi-agent |
+| [♾️ Self-Improving Agent Skills](awesome_agent_skills/self-improving-agent-skills/) | 使用 Gemini 和 ADK 自动优化 agent skills | Agent Skills + ADK |
 
-> 📬 [Subscribe on Unwind AI](https://www.theunwindai.com) to get new template drops + tutorials in your inbox.
+> 📬 [订阅 Unwind AI](https://www.theunwindai.com)，在收件箱中获取新模板发布和教程。
 
-## 📑 Table of Contents
+## 📑 目录
 
 <details open>
-<summary><strong>15 categories · Click to expand</strong></summary>
+<summary><strong>15 个类别 · 点击展开</strong></summary>
 
 - [🌱 Starter AI Agents](#-starter-ai-agents)
 - [🚀 Advanced AI Agents](#-advanced-ai-agents)
@@ -123,10 +123,10 @@ streamlit run travel_agent.py
 
 </details>
 
-## 📂 Featured AI Projects
+## 📂 精选 AI 项目
 
 ### 🌱 Starter AI Agents
-*Single-file agents that run with just an API key - a great place to start.*
+*只需 API key 即可运行的单文件智能体，是很好的起点。*
 
 *   [🎙️ AI Blog to Podcast Agent](starter_ai_agents/ai_blog_to_podcast_agent/)
 *   [❤️‍🩹 AI Breakup Recovery Agent](starter_ai_agents/ai_breakup_recovery_agent/)
@@ -142,7 +142,7 @@ streamlit run travel_agent.py
 *   [🕸️ Web Scraping AI Agent](starter_ai_agents/web_scraping_ai_agent/)
 
 ### 🚀 Advanced AI Agents
-*Production-style agents with tools, memory, and multi-step reasoning.*
+*带工具、记忆和多步推理的生产风格智能体。*
 
 *   [🏚️ 🍌 AI Home Renovation Agent with Nano Banana Pro](advanced_ai_agents/multi_agent_apps/ai_home_renovation_agent)
 *   [🧠 DevPulse AI - Multi-Agent Signal Intelligence](advanced_ai_agents/multi_agent_apps/devpulse_ai/)
@@ -168,12 +168,12 @@ streamlit run travel_agent.py
 *   [🛡️ Trust-Gated Multi-Agent Research Team](advanced_ai_agents/multi_agent_apps/trust_gated_agent_team/)
 
 ### 🛰️ Always-on Agents
-*Background agents that run on schedules or events, monitor changing context, decide what needs attention, and proactively deliver updates, artifacts, or actions.*
+*按计划或事件运行的后台智能体，会监控变化中的上下文，判断哪些内容需要关注，并主动交付更新、artifacts 或 actions。*
 
 *   [📰 Always-on Hacker News Briefing Agent](always_on_agents/always_on_hn_briefing_agent/)
 
 ### 🤝 Multi-agent Teams
-*Multiple agents collaborating to accomplish complex, cross-domain tasks.*
+*多个智能体协作完成复杂、跨领域任务。*
 
 *   [🧲 AI Competitor Intelligence Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_competitor_intelligence_agent_team/)
 *   [💲 AI Finance Agent Team](advanced_ai_agents/multi_agent_apps/agent_teams/ai_finance_agent_team/)
@@ -190,7 +190,7 @@ streamlit run travel_agent.py
 *   [🌏 AI Travel Planner Agent Team](/advanced_ai_agents/multi_agent_apps/agent_teams/ai_travel_planner_agent_team/)
 
 ### 🗣️ Voice AI Agents
-*Speech-in, speech-out agents using real-time voice APIs.*
+*使用实时语音 APIs 的语音输入、语音输出智能体。*
 
 *   [🗣️ AI Audio Tour Agent](voice_ai_agents/ai_audio_tour_agent/)
 *   [📞 Customer Support Voice Agent](voice_ai_agents/customer_support_voice_agent/)
@@ -199,7 +199,7 @@ streamlit run travel_agent.py
 *   [🎙️ OpenSource Voice Dictation Agent (Wispr Flow clone)](https://github.com/akshayaggarwal99/jarvis-ai-assistant) <sub>↗ external</sub>
 
 ### 🖼️ Generative UI and Agentic Frontends
-*Agents that render interactive UI components — forms, cards, charts, editable plans — not just text.*
+*会渲染交互式 UI 组件的智能体，包括 forms、cards、charts、可编辑计划，而不只是文本。*
 
 *   [🗂️ Generative UI Starter Project](generative_ui_agents/generative-ui-starter-project/)
 *   [🪙 AI Financial Coach Agent](generative_ui_agents/ai-financial-coach-agent/)
@@ -210,14 +210,14 @@ streamlit run travel_agent.py
 *   [🔍 AI Deep Research Agent](generative_ui_agents/ai-deep-research-agent/)
 
 ### 🎮 Autonomous Game-Playing Agents
-*Agents that play games end-to-end - reasoning, strategy, and action.*
+*端到端玩游戏的智能体：推理、策略和行动。*
 
 *   [🎮 AI 3D Pygame Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_3dpygame_r1/)
 *   [♜ AI Chess Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_chess_agent/)
 *   [🎲 AI Tic-Tac-Toe Agent](advanced_ai_agents/autonomous_game_playing_agent_apps/ai_tic_tac_toe_agent/)
 
 ### ♾️ MCP AI Agents
-*Agents that connect to external tools and data via Model Context Protocol.*
+*通过 Model Context Protocol 连接外部工具和数据的智能体。*
 
 *   [♾️ Browser MCP Agent](mcp_ai_agents/browser_mcp_agent/)
 *   [🐙 GitHub MCP Agent](mcp_ai_agents/github_mcp_agent/)
@@ -226,7 +226,7 @@ streamlit run travel_agent.py
 *   [🔀 Multi-MCP Agent Router](mcp_ai_agents/multi_mcp_agent_router/)
 
 ### 📀 RAG (Retrieval Augmented Generation)
-*Retrieval pipelines - from simple chains to agentic and multi-source.*
+*检索 pipelines，从简单 chains 到 agentic 和多源方案。*
 
 *   [🔥 Agentic RAG with Embedding Gemma](rag_tutorials/agentic_rag_embedding_gemma)
 *   [🧐 Agentic RAG with Reasoning](rag_tutorials/agentic_rag_with_reasoning/)
@@ -250,13 +250,13 @@ streamlit run travel_agent.py
 *   [🕸️ Knowledge Graph RAG with Citations](rag_tutorials/knowledge_graph_rag_citations/)
 
 ### 🧩 Awesome Agent Skills
-*Production-grade skills for Claude Code, Codex, Cursor, OpenClaw, Hermes, Antigravity, and any SKILL.md-compatible agent — real scripts and researched playbooks, never text-only prompt dumps. [Read the quality bar →](awesome_agent_skills/)*
+*适用于 Claude Code、Codex、Cursor、OpenClaw、Hermes、Antigravity 以及任何兼容 SKILL.md 智能体的生产级技能：真实 scripts 和经过研究的 playbooks，而不是纯文本 prompt dumps。[阅读质量标准 →](awesome_agent_skills/)*
 
-*   [⚰️ Project Graveyard](awesome_agent_skills/project-graveyard/) - Scans your machine for dead side projects, autopsies why each one died from its git history, and resurrects the one with a pulse
-*   [♾️ Self-Improving Agent Skills](awesome_agent_skills/self-improving-agent-skills/) - Automatically optimize agent skills using Gemini and ADK
+*   [⚰️ Project Graveyard](awesome_agent_skills/project-graveyard/) - 扫描你机器上的已死 side projects，从 git 历史中剖析每个项目为何死亡，并复活仍有脉搏的那个
+*   [♾️ Self-Improving Agent Skills](awesome_agent_skills/self-improving-agent-skills/) - 使用 Gemini 和 ADK 自动优化 agent skills
 
 ### 💾 LLM Apps with Memory Tutorials
-*Agents and chatbots that remember conversations and user state across sessions.*
+*能跨会话记住对话和用户状态的智能体与聊天机器人。*
 
 *   [💾 AI ArXiv Agent with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/ai_arxiv_agent_memory/)
 *   [🛩️ AI Travel Agent with Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/ai_travel_agent_memory/)
@@ -266,7 +266,7 @@ streamlit run travel_agent.py
 *   [🧠 Multi-LLM Application with Shared Memory](advanced_llm_apps/llm_apps_with_memory_tutorials/multi_llm_memory/)
 
 ### 💬 Chat with X Tutorials
-*Turn any data source into a chat interface.*
+*将任意数据源变成聊天界面。*
 
 *   [💬 Chat with GitHub (GPT & Llama3)](advanced_llm_apps/chat_with_X_tutorials/chat_with_github/)
 *   [📨 Chat with Gmail](advanced_llm_apps/chat_with_X_tutorials/chat_with_gmail/)
@@ -276,38 +276,38 @@ streamlit run travel_agent.py
 *   [📽️ Chat with YouTube Videos](advanced_llm_apps/chat_with_X_tutorials/chat_with_youtube_videos/)
 
 ### 🎯 LLM Optimization Tools
-*Reduce token usage, context size, and API cost without losing quality.*
+*在不损失质量的情况下降低 token 使用量、上下文大小和 API 成本。*
 
-*   [🎯 Toonify Token Optimization](advanced_llm_apps/llm_optimization_tools/toonify_token_optimization/) - Reduce LLM API costs by 30–60% using TOON format
-*   [🧠 Headroom Context Optimization](advanced_llm_apps/llm_optimization_tools/headroom_context_optimization/) - Reduce LLM API costs by 50–90%
+*   [🎯 Toonify Token Optimization](advanced_llm_apps/llm_optimization_tools/toonify_token_optimization/) - 使用 TOON format 将 LLM API 成本降低 30–60%
+*   [🧠 Headroom Context Optimization](advanced_llm_apps/llm_optimization_tools/headroom_context_optimization/) - 将 LLM API 成本降低 50–90%
 
 ### 🔧 LLM Fine-tuning Tutorials
-*End-to-end fine-tuning recipes for open-source models.*
+*面向开源模型的端到端 fine-tuning recipes。*
 
 * [Gemma 3 Fine-tuning](advanced_llm_apps/llm_finetuning_tutorials/gemma3_finetuning/)
 * [Llama 3.2 Fine-tuning](advanced_llm_apps/llm_finetuning_tutorials/llama3.2_finetuning/)
 
 ### 🧑‍🏫 AI Agent Framework Crash Course
-*Deep-dive tutorials on the major agent frameworks.*
+*主要 agent frameworks 的深度教程。*
 
 [Google ADK Crash Course](ai_agent_framework_crash_course/google_adk_crash_course/)
-  - Starter agent; model‑agnostic (OpenAI, Claude)
-  - Structured outputs (Pydantic)
-  - Tools: built‑in, function, third‑party, MCP tools
-  - Memory; callbacks; Plugins
-  - Simple multi‑agent; Multi‑agent patterns
+  - Starter agent；model‑agnostic（OpenAI、Claude）
+  - Structured outputs（Pydantic）
+  - Tools：built‑in、function、third‑party、MCP tools
+  - Memory；callbacks；Plugins
+  - Simple multi‑agent；Multi‑agent patterns
 
 [OpenAI Agents SDK Crash Course](ai_agent_framework_crash_course/openai_sdk_crash_course/)
-  - Starter agent; function calling; structured outputs
-  - Tools: built‑in, function, third‑party integrations
-  - Memory; callbacks; evaluation
-  - Multi‑agent patterns; agent handoffs
-  - Swarm orchestration; routing logic
+  - Starter agent；function calling；structured outputs
+  - Tools：built‑in、function、third‑party integrations
+  - Memory；callbacks；evaluation
+  - Multi‑agent patterns；agent handoffs
+  - Swarm orchestration；routing logic
 
 
-## 🙏 Built by
+## 🙏 构建者
 
-<p>Created and maintained by <a href="https://twitter.com/Saboo_Shubham_"><strong>Shubham Saboo</strong></a> with contributions from the amazing community members.</p>
+<p>由 <a href="https://twitter.com/Saboo_Shubham_"><strong>Shubham Saboo</strong></a> 创建并维护，并有优秀社区成员参与贡献。</p>
 
 <a href="https://github.com/Shubhamsaboo/awesome-llm-apps/graphs/contributors">
   <img src="https://contrib.rocks/image?repo=Shubhamsaboo/awesome-llm-apps&max=40&columns=10&anon=0" alt="Top contributors" />
@@ -317,8 +317,8 @@ streamlit run travel_agent.py
 
 [![Star History Chart](https://api.star-history.com/svg?repos=Shubhamsaboo/awesome-llm-apps&type=Date)](https://star-history.com/#Shubhamsaboo/awesome-llm-apps&Date)
 
-> 🌟 **Don't miss future drops - [star the repo](https://github.com/Shubhamsaboo/awesome-llm-apps) to get notified when new templates ship.**
+> 🌟 **不要错过未来发布：[star the repo](https://github.com/Shubhamsaboo/awesome-llm-apps)，在新模板发布时获得通知。**
 
-## 📜 License
+## 📜 许可证
 
-Apache-2.0. See [LICENSE](LICENSE). Fork it, ship it, sell it.
+Apache-2.0。参见 [LICENSE](LICENSE)。Fork 它，发布它，销售它。

@@ -20,7 +20,7 @@ const DynString = z.union([z.string(), z.object({ path: z.string() })]);
 
 export const demonstrationCatalogDefinitions = {
   Title: {
-    description: "A heading. Use for section titles and page headers.",
+    description: "标题。用于章节标题和页面标题。",
     props: z.object({
       text: z.string(),
       level: z.string().optional(),
@@ -32,7 +32,7 @@ export const demonstrationCatalogDefinitions = {
   // Overriding it with z.string() breaks fixed-schema data binding.
 
   Row: {
-    description: "Horizontal layout container.",
+    description: "水平布局容器。",
     props: z.object({
       gap: z.number().optional(),
       align: z.string().optional(),
@@ -47,7 +47,7 @@ export const demonstrationCatalogDefinitions = {
   },
 
   Column: {
-    description: "Vertical layout container.",
+    description: "垂直布局容器。",
     props: z.object({
       gap: z.number().optional(),
       align: z.string().optional(),
@@ -61,7 +61,7 @@ export const demonstrationCatalogDefinitions = {
 
   DashboardCard: {
     description:
-      "A card container with title and optional subtitle. Has a 'child' slot for content (chart, metrics, etc). Use 'child' with a single component ID.",
+      "一个带有标题和可选副标题的卡片容器。有一个 'child' 插槽用于内容（图表、指标等）。使用 'child' 时指定单个组件 ID。",
     props: z.object({
       title: z.string(),
       subtitle: z.string().optional(),
@@ -71,7 +71,7 @@ export const demonstrationCatalogDefinitions = {
 
   Metric: {
     description:
-      "A key metric display with label, value, and optional trend indicator. Great for KPIs and stats.",
+      "关键指标显示，包含标签、数值和可选的趋势指示器。非常适合 KPI 和统计数据。",
     props: z.object({
       label: z.string(),
       value: z.string(),
@@ -82,7 +82,7 @@ export const demonstrationCatalogDefinitions = {
 
   PieChart: {
     description:
-      "A pie/donut chart. Provide data as array of {label, value, color} objects.",
+      "饼图/环形图。提供数据作为 {label, value, color} 对象数组。",
     props: z.object({
       data: z.array(
         z.object({
@@ -97,7 +97,7 @@ export const demonstrationCatalogDefinitions = {
 
   BarChart: {
     description:
-      "A bar chart. Provide data as array of {label, value} objects.",
+      "一个柱状图。请提供 {label, value} 对象组成的数组。",
     props: z.object({
       data: z.array(z.object({ label: z.string(), value: z.number() })),
       color: z.string().optional(),
@@ -106,7 +106,7 @@ export const demonstrationCatalogDefinitions = {
 
   Badge: {
     description:
-      "A small status badge/tag. Use for labels, statuses, categories.",
+      "小型状态徽章/标签。用于标签、状态、分类。",
     props: z.object({
       text: z.string(),
       variant: z
@@ -116,7 +116,7 @@ export const demonstrationCatalogDefinitions = {
   },
 
   DataTable: {
-    description: "A data table with columns and rows.",
+    description: "一个带有列和行的数据表格。",
     props: z.object({
       columns: z.array(z.object({ key: z.string(), label: z.string() })),
       rows: z.array(z.record(z.any())),
@@ -125,7 +125,7 @@ export const demonstrationCatalogDefinitions = {
 
   Button: {
     description:
-      "An interactive button with an action event. Use 'child' with a Text component ID for the label. 'action' is dispatched on click.",
+      "具有操作事件的交互按钮。使用 'child' 和文本组件 ID 作为标签。点击时分派 'action'。",
     props: z.object({
       child: z
         .string()
@@ -150,7 +150,7 @@ export const demonstrationCatalogDefinitions = {
 
   FlightCard: {
     description:
-      "A rich flight result card. Displays airline, flight number, route, times, duration, status, and price. Use inside a Row for side-by-side layout.",
+      "丰富的航班结果卡片。显示航空公司、航班号、航线、时间、时长、状态和价格。在 Row 内使用以实现并排布局。",
     props: z.object({
       airline: DynString,
       airlineLogo: DynString,

@@ -181,12 +181,12 @@ class IdentityRegistry:
     def register(self, identity: AgentIdentity) -> bool:
         """Register a new agent identity"""
         if identity.agent_id in self.identities:
-            logger.warning(f"Agent {identity.agent_id} already registered")
+            logger.warning(f"智能体 {identity.agent_id} 已注册")
             return False
         
         self.identities[identity.agent_id] = identity
         self.sponsor_to_agents[identity.human_sponsor].append(identity.agent_id)
-        logger.info(f"Registered agent: {identity.agent_id} (sponsor: {identity.human_sponsor})")
+        logger.info(f"已注册智能体：{identity.agent_id}（赞助者：{identity.human_sponsor}）")
         return True
     
     def get(self, agent_id: str) -> Optional[AgentIdentity]:
@@ -198,7 +198,7 @@ class IdentityRegistry:
         if agent_id in self.identities:
             identity = self.identities.pop(agent_id)
             self.sponsor_to_agents[identity.human_sponsor].remove(agent_id)
-            logger.warning(f"Revoked agent: {agent_id} - {reason}")
+            logger.warning(f"撤销智能体：{agent_id} - {reason}")
             return True
         return False
 
@@ -250,7 +250,7 @@ class TrustScoringEngine:
         delta = custom_delta if custom_delta is not None else self.SCORE_ADJUSTMENTS.get(event_type, 0)
         self.scores[agent_id].update(delta, event_type)
         
-        logger.info(f"Trust update: {agent_id} {delta:+d} ({event_type}) → {self.scores[agent_id].score}")
+        logger.info(f"信任更新：{agent_id} {delta:+d} ({event_type}) → {self.scores[agent_id].score}")
         return delta
 
 
@@ -280,26 +280,26 @@ class DelegationManager:
         
         # Verify both agents exist
         if not self.identity_registry.get(parent_agent):
-            logger.error(f"Parent agent not found: {parent_agent}")
+            logger.error(f"未找到父智能体：{parent_agent}")
             return None
         if not self.identity_registry.get(child_agent):
-            logger.error(f"Child agent not found: {child_agent}")
+            logger.error(f"未找到子智能体: {child_agent}")
             return None
         
         # Check parent's trust level
         parent_trust = self.trust_engine.get(parent_agent)
         if parent_trust and parent_trust.level == TrustLevel.SUSPENDED:
-            logger.error(f"Suspended agent cannot delegate: {parent_agent}")
+            logger.error(f"被暂停的智能体无法委托：{parent_agent}")
             return None
         
         # If this is a sub-delegation, narrow the scope
         if parent_delegation_id:
             parent_del = self.delegations.get(parent_delegation_id)
             if not parent_del or not parent_del.is_valid():
-                logger.error(f"Invalid parent delegation: {parent_delegation_id}")
+                logger.error(f"无效的父级委托：{parent_delegation_id}")
                 return None
             if parent_del.scope.max_sub_delegations <= 0:
-                logger.error(f"No sub-delegations allowed under: {parent_delegation_id}")
+                logger.error(f"在 {parent_delegation_id} 下不允许子委托")
                 return None
             scope = parent_del.scope.narrow(scope)
         
@@ -322,7 +322,7 @@ class DelegationManager:
         self.delegations[delegation_id] = delegation
         self.agent_delegations[child_agent].append(delegation_id)
         
-        logger.info(f"Created delegation: {parent_agent} → {child_agent} ({delegation_id})")
+        logger.info(f"已创建委托: {parent_agent} → {child_agent} ({delegation_id})")
         return delegation
     
     def _sign_delegation(self, agent_id: str, delegation_id: str) -> str:
@@ -355,7 +355,7 @@ class DelegationManager:
         """Revoke a delegation"""
         if delegation_id in self.delegations:
             self.delegations[delegation_id].is_revoked = True
-            logger.warning(f"Revoked delegation: {delegation_id} - {reason}")
+            logger.warning(f"撤销委托：{delegation_id} - {reason}")
             return True
         return False
     
@@ -643,7 +643,7 @@ class GovernedAgent:
 # ============================================================================
 
 def main():
-    print("🤝 Multi-Agent Trust Layer Demo")
+    print("🤝 多智能体信任层演示")
     print("=" * 40)
     
     # Initialize trust layer
@@ -669,7 +669,7 @@ def main():
     })
     
     # Register agents
-    print("\n📋 Registering agents...")
+    print("\n📋 正在注册智能体...")
     
     trust_layer.register_agent(
         agent_id="orchestrator-001",
@@ -678,7 +678,7 @@ def main():
         roles=["orchestrator"],
         initial_trust=900
     )
-    print("✅ Registered: orchestrator-001 (Sponsor: alice@company.com)")
+    print("✅ 已注册：orchestrator-001（赞助者：alice@company.com）")
     
     trust_layer.register_agent(
         agent_id="researcher-002",
@@ -687,7 +687,7 @@ def main():
         roles=["researcher"],
         initial_trust=750
     )
-    print("✅ Registered: researcher-002 (Sponsor: bob@company.com)")
+    print("✅ 已注册：researcher-002（赞助者：bob@company.com）")
     
     trust_layer.register_agent(
         agent_id="writer-003",
@@ -696,10 +696,10 @@ def main():
         roles=["writer"],
         initial_trust=700
     )
-    print("✅ Registered: writer-003 (Sponsor: carol@company.com)")
+    print("✅ 已注册：writer-003（赞助者：carol@company.com）")
     
     # Create delegation chain
-    print("\n🔐 Creating delegation chain...")
+    print("\n🔐 正在创建委托链...")
     
     delegation_id = trust_layer.create_delegation(
         from_agent="orchestrator-001",
@@ -712,10 +712,10 @@ def main():
         task_description="Research recent papers on AI safety",
         time_limit_minutes=30
     )
-    print(f"✅ Delegation: orchestrator-001 → researcher-002")
+    print(f"✅ 委托：orchestrator-001 → researcher-002")
     print(f"   ID: {delegation_id}")
-    print(f"   Scope: web_search, summarize")
-    print(f"   Time Limit: 30 minutes")
+    print(f"   作用域: web_search, summarize")
+    print(f"   时间限制: 30 分钟")
     
     # Create governed agents
     researcher = GovernedAgent("researcher-002", trust_layer)
@@ -725,40 +725,40 @@ def main():
     
     # Test actions
     print("\n" + "=" * 40)
-    print("🧪 Testing Agent Actions")
+    print("🧪 测试智能体操作")
     print("=" * 40)
     
     # Test 1: Allowed action within delegation
-    print("\n🤖 researcher-002: web_search (within scope)")
+    print("\n🤖 researcher-002: web_search (在范围内)")
     result = researcher.execute("web_search", {"query": "AI safety papers 2024"})
-    print(f"   Result: {'✅ ALLOWED' if result['success'] else '❌ DENIED'}")
-    print(f"   Trust Score: {result['trust_score']}")
+    print(f"   结果: {'✅ ALLOWED' if result['success'] else '❌ DENIED'}")
+    print(f"   信任分数: {result['trust_score']}")
     
     # Test 2: Denied action outside delegation
-    print("\n🤖 researcher-002: send_email (outside scope)")
+    print("\n🤖 researcher-002: send_email (超出范围)")
     result = researcher.execute("send_email", {"to": "test@example.com"})
-    print(f"   Result: {'✅ ALLOWED' if result['success'] else '❌ DENIED'}")
+    print(f"   结果: {'✅ ALLOWED' if result['success'] else '❌ DENIED'}")
     if not result['success']:
-        print(f"   Reason: {result['error']}")
-    print(f"   Trust Score: {result['trust_score']}")
+        print(f"   原因: {result['error']}")
+    print(f"   信任分数: {result['trust_score']}")
     
     # Test 3: Writer tries action not in role
-    print("\n🤖 writer-003: web_search (not in role)")
+    print("\n🤖 writer-003: web_search (角色不符)")
     result = writer.execute("web_search", {"query": "test"})
-    print(f"   Result: {'✅ ALLOWED' if result['success'] else '❌ DENIED'}")
+    print(f"   结果: {'✅ ALLOWED' if result['success'] else '❌ DENIED'}")
     if not result['success']:
-        print(f"   Reason: {result['error']}")
-    print(f"   Trust Score: {result['trust_score']}")
+        print(f"   原因: {result['error']}")
+    print(f"   信任分数: {result['trust_score']}")
     
     # Test 4: Writer does allowed action
-    print("\n🤖 writer-003: write_document (in role)")
+    print("\n🤖 writer-003: write_document (角色相符)")
     result = writer.execute("write_document", {"content": "Report draft"})
-    print(f"   Result: {'✅ ALLOWED' if result['success'] else '❌ DENIED'}")
-    print(f"   Trust Score: {result['trust_score']}")
+    print(f"   结果: {'✅ ALLOWED' if result['success'] else '❌ DENIED'}")
+    print(f"   信任分数: {result['trust_score']}")
     
     # Show final trust scores
     print("\n" + "=" * 40)
-    print("📊 Final Trust Scores")
+    print("📊 最终信任评分")
     print("=" * 40)
     
     for agent_id in ["orchestrator-001", "researcher-002", "writer-003"]:
@@ -768,14 +768,14 @@ def main():
     
     # Show audit log
     print("\n" + "=" * 40)
-    print("📋 Audit Log")
+    print("📋 审计日志")
     print("=" * 40)
     
     for entry in trust_layer.get_audit_log():
         status = "✅" if entry["result"] == "allowed" else "❌"
         print(f"   {status} {entry['agent_id']}: {entry['action']} - {entry['result']}")
     
-    print("\n✅ Demo complete!")
+    print("\n✅ 演示完成！")
 
 
 if __name__ == "__main__":

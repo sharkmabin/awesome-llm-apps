@@ -106,8 +106,8 @@ function TodoList({ todos }: { todos: Todo[] }) {
             marginBottom: "var(--space-3)",
           }}
         />
-        <p style={{ fontSize: "var(--text-sm)" }}>No tasks yet</p>
-        <p className="text-xs mt-1">Research tasks will appear here</p>
+        <p style={{ fontSize: "var(--text-sm)" }}>暂无任务</p>
+        <p className="text-xs mt-1">研究任务将显示在这里</p>
       </div>
     );
   }
@@ -175,8 +175,8 @@ function FileList({
             marginBottom: "var(--space-3)",
           }}
         />
-        <p style={{ fontSize: "var(--text-sm)" }}>No files yet</p>
-        <p className="text-xs mt-1">Research artifacts will appear here</p>
+        <p style={{ fontSize: "var(--text-sm)" }}>暂无文件</p>
+        <p className="text-xs mt-1">研究产物将显示在此处</p>
       </div>
     );
   }
@@ -208,8 +208,8 @@ function FileList({
               downloadFile(file);
             }}
             className="p-2 rounded-lg hover:bg-[var(--color-glass-subtle)] transition-colors"
-            aria-label="Download file"
-            title="Download file"
+            aria-label="下载文件"
+            title="下载文件"
           >
             <Download className="w-4 h-4 text-[var(--color-text-secondary)]" />
           </button>
@@ -239,8 +239,8 @@ function SourceList({ sources }: { sources: Source[] }) {
             marginBottom: "var(--space-3)",
           }}
         />
-        <p style={{ fontSize: "var(--text-sm)" }}>No sources yet</p>
-        <p className="text-xs mt-1">Web sources will appear here</p>
+        <p style={{ fontSize: "var(--text-sm)" }}>暂无源文件</p>
+        <p className="text-xs mt-1">网络资源将显示在此处</p>
       </div>
     );
   }
@@ -324,11 +324,11 @@ export function Workspace({ state }: WorkspaceProps) {
           Workspace
         </h2>
         <p className="text-sm text-[var(--color-text-secondary)]">
-          Research progress and artifacts
+          研究进度和成果
         </p>
       </div>
 
-      <Section title="Research Plan" icon={ListTodo} badge={todoCount}>
+      <Section title="研究计划" icon={ListTodo} badge={todoCount}>
         <TodoList todos={todos} />
       </Section>
 
@@ -336,7 +336,7 @@ export function Workspace({ state }: WorkspaceProps) {
         <FileList files={files} onFileClick={setSelectedFile} />
       </Section>
 
-      <Section title="Sources" icon={Globe} badge={sourceCount}>
+      <Section title="来源" icon={Globe} badge={sourceCount}>
         <SourceList sources={sources} />
       </Section>
 

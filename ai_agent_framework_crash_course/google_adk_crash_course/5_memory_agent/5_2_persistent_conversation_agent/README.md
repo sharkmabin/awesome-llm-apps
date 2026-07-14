@@ -1,39 +1,39 @@
-# 🗄️ Tutorial 5.2: Persistent Conversation Agent
+# 🗄️ Tutorial 5.2: 持久化对话 智能体
 
-Welcome to persistent session management! This tutorial teaches you how to create an AI agent that can remember conversations across multiple sessions using `DatabaseSessionService` with SQLite.
+欢迎学习持久化会话管理！本教程将教你如何使用带 SQLite 的 `DatabaseSessionService` 创建一个能跨多个 会话 记住对话的 AI 智能体。
 
-## 🎯 What You'll Learn
+## 🎯 你将学到什么
 
-- **DatabaseSessionService**: Persistent session storage with SQLite
-- **Cross-Session Memory**: Remembering conversations across program restarts
-- **Database Management**: Setting up and managing session databases
-- **Data Persistence**: Long-term storage of conversation history
-- **Session Recovery**: Retrieving previous conversations
+- **DatabaseSessionService**：使用 SQLite 的持久化 会话 存储
+- **跨 会话 记忆**：在程序重启后仍能记住对话
+- **数据库管理**：设置和管理 会话 数据库
+- **数据持久化**：长期存储对话历史
+- **会话 恢复**：检索之前的对话
 
-## 🧠 Core Concept: Persistent Sessions
+## 🧠 核心概念：持久化 会话
 
-**DatabaseSessionService** stores session data in a SQLite database file. This means:
-- ✅ **Persistent storage** - Data survives program restarts
-- ✅ **Cross-session memory** - Remember conversations across sessions
-- ✅ **Data integrity** - ACID compliance with SQLite
-- ✅ **Scalable** - Can handle multiple users and sessions
-- ❌ **Setup required** - Need to initialize database
-- ❌ **File-based** - Limited to single machine
+**DatabaseSessionService** 将 会话 数据存储在 SQLite 数据库文件中。这意味着：
+- ✅ **持久化存储** - 数据在程序重启后仍然存在
+- ✅ **跨 会话 记忆** - 跨 会话 记住对话
+- ✅ **数据完整性** - SQLite 提供 ACID 合规性
+- ✅ **可扩展** - 可以处理多个用户和 会话
+- ❌ **需要设置** - 需要初始化数据库
+- ❌ **基于文件** - 限于单台机器
 
-Perfect for:
-- Production applications
-- Multi-user systems
-- Long-term conversation history
-- Data analysis and insights
+非常适合：
+- 生产应用
+- 多用户系统
+- 长期对话历史
+- 数据分析和洞察
 
-## 🔧 Key Components
+## 🔧 关键组件
 
 ### 1. **DatabaseSessionService**
 ```python
 from google.adk.sessions import DatabaseSessionService
 ```
 
-### 2. **Database Structure**
+### 2. **数据库结构**
 ```
 ┌─────────────────────────────────────────────────────────────┐
 │                    SQLITE DATABASE                          │
@@ -51,7 +51,7 @@ from google.adk.sessions import DatabaseSessionService
 └─────────────────────────────────────────────────────────────┘
 ```
 
-### 3. **Session Lifecycle with Persistence**
+### 3. **带持久化的 会话 生命周期**
 ```
 ┌─────────────┐    ┌─────────────┐    ┌─────────────┐
 │   CREATE    │───▶│   USE       │───▶│   CLOSE     │
@@ -66,15 +66,15 @@ from google.adk.sessions import DatabaseSessionService
 └─────────────┘    └─────────────┘    └─────────────┘
 ```
 
-## 🚀 Tutorial Overview
+## 🚀 教程概览
 
-In this tutorial, we'll create a **Simple Persistent Agent** that:
-- Remembers conversations across program restarts
-- Uses SQLite database for persistent storage
-- Demonstrates basic cross-session memory
-- Shows the difference from in-memory sessions
+在本教程中，我们将创建一个 **Simple Persistent 智能体**，它能够：
+- 在程序重启后仍记住对话
+- 使用 SQLite 数据库进行持久化存储
+- 演示基础跨 会话 记忆
+- 展示它与内存 会话 的区别
 
-## 📁 Project Structure
+## 📁 项目结构
 
 ```
 5_2_persistent_conversation/
@@ -85,43 +85,43 @@ In this tutorial, we'll create a **Simple Persistent Agent** that:
 └── sessions.db           # SQLite database (created automatically)
 ```
 
-## 🎯 Learning Objectives
+## 🎯 学习目标
 
-By the end of this tutorial, you'll understand:
-- ✅ How to set up DatabaseSessionService with SQLite
-- ✅ How to create persistent sessions
-- ✅ How to retrieve conversation history across sessions
-- ✅ How to manage database connections and transactions
-- ✅ How to build agents that remember long-term
+完成本教程后，你将理解：
+- ✅ 如何使用 SQLite 设置 DatabaseSessionService
+- ✅ 如何创建持久化 会话
+- ✅ 如何跨 会话 检索对话历史
+- ✅ 如何管理数据库连接和事务
+- ✅ 如何构建能长期记忆的 智能体
 
-## 🚀 Getting Started
+## 🚀 开始使用
 
-1. **Install dependencies**:
+1. **安装依赖**：
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Set up your environment**:
+2. **设置你的环境**：
    ```bash
    # Create a .env file with your Google AI API key
    echo "GOOGLE_API_KEY=your_api_key_here" > .env
    ```
 
-3. **Run the agent**:
+3. **运行 智能体**：
    ```bash
    # Start the Streamlit app
    streamlit run app.py
    ```
 
-4. **Test persistence**:
-   - Have a conversation with the agent
-   - Close the browser/app
-   - Restart the app
-   - Continue the conversation - it will remember!
+4. **测试持久化**：
+   - 与 智能体 进行一次对话
+   - 关闭浏览器/app
+   - 重启 app
+   - 继续对话，它会记得！
 
-## 🔍 Code Walkthrough
+## 🔍 代码讲解
 
-### Key Database Session Management Code:
+### 关键数据库 会话 管理代码：
 
 ```python
 # 1. Create database session service
@@ -148,11 +148,11 @@ async for event in runner.run_async(
     # Handle response
 ```
 
-## 🎯 Testing Your Agent
+## 🎯 测试你的 智能体
 
-Try these persistence tests:
+尝试以下持久化测试：
 
-### Test 1: Cross-Session Memory
+### 测试 1：跨 会话 记忆
 ```
 Session 1:
 User: "My name is Bob"
@@ -163,7 +163,7 @@ User: "What's my name?"
 Agent: "Your name is Bob!"
 ```
 
-### Test 2: Interest Memory
+### 测试 2：兴趣记忆
 ```
 Session 1:
 User: "I love coding"
@@ -174,7 +174,7 @@ User: "What do I love?"
 Agent: "You love coding!"
 ```
 
-### Test 3: Database Verification
+### 测试 3：数据库验证
 ```
 1. Have a conversation
 2. Check for sessions.db file in project directory
@@ -182,23 +182,23 @@ Agent: "You love coding!"
 4. Continue conversation - it remembers!
 ```
 
-## 🔗 Next Steps
+## 🔗 下一步
 
-After completing this tutorial, you'll be ready for:
-- **[Tutorial 5.3: Cloud Memory](../README.md)** - Learn cloud-based session storage
-- **Advanced Database Patterns** - Multi-user session management
-- **Data Analytics** - Analyzing conversation patterns
+完成本教程后，你将可以继续：
+- **[Tutorial 5.3: Cloud Memory](../README.md)** - 学习基于云的 会话 存储
+- **高级数据库模式** - 多用户 会话 管理
+- **数据分析** - 分析对话模式
 
-## 💡 Pro Tips
+## 💡 专业提示
 
-- **Database Location**: The SQLite file is created in your project directory
-- **Backup Strategy**: Consider backing up the sessions.db file
-- **Performance**: SQLite is fast for small to medium applications
-- **Scaling**: For large applications, consider PostgreSQL or cloud databases
+- **数据库位置**：SQLite 文件会在你的项目目录中创建
+- **备份策略**：考虑备份 会话.db 文件
+- **性能**：SQLite 对中小型应用速度很快
+- **扩展**：对于大型应用，可考虑 PostgreSQL 或云数据库
 
-## 🚨 Important Notes
+## 🚨 重要说明
 
-- **Database File**: A `sessions.db` file will be created in your project directory
-- **Data Persistence**: Conversations survive program restarts
-- **File Permissions**: Ensure write permissions in the project directory
-- **Backup**: The database file contains all conversation data - back it up! 
+- **数据库文件**：项目目录中会创建一个 `会话.db` 文件
+- **数据持久化**：对话在程序重启后仍会保留
+- **文件权限**：确保项目目录有写入权限
+- **备份**：数据库文件包含所有对话数据，请备份！

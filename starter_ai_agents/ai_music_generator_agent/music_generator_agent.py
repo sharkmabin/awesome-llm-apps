@@ -9,14 +9,14 @@ from agno.utils.log import logger
 import streamlit as st
 
 # Sidebar: User enters the API keys
-st.sidebar.title("API Key Configuration")
+st.sidebar.title("API 密钥配置")
 
-openai_api_key = st.sidebar.text_input("Enter your OpenAI API Key", type="password")
-models_lab_api_key = st.sidebar.text_input("Enter your ModelsLab API Key", type="password")
+openai_api_key = st.sidebar.text_input("输入您的 OpenAI API 密钥", type="password")
+models_lab_api_key = st.sidebar.text_input("输入您的 ModelsLab API 密钥", type="password")
 
 # Streamlit App UI
-st.title("🎶 ModelsLab Music Generator")
-prompt = st.text_area("Enter a music generation prompt:", "Generate a 30 second classical music piece", height=100)
+st.title("🎶 ModelsLab 音乐生成器")
+prompt = st.text_area("输入音乐生成提示：", "Generate a 30 second classical music piece", height=100)
 
 # Initialize agent only if both API keys are provided
 if openai_api_key and models_lab_api_key:
@@ -40,11 +40,11 @@ if openai_api_key and models_lab_api_key:
         debug_mode=True,
     )
 
-    if st.button("Generate Music"):
+    if st.button("生成音乐"):
         if prompt.strip() == "":
-            st.warning("Please enter a prompt first.")
+            st.warning("请先输入提示词。")
         else:
-            with st.spinner("Generating music... 🎵"):
+            with st.spinner("正在生成音乐... 🎵"):
                 try:
                     music: RunOutput = agent.run(prompt)
 
@@ -57,13 +57,13 @@ if openai_api_key and models_lab_api_key:
 
                         # 🛡️ Validate response
                         if not response.ok:
-                            st.error(f"Failed to download audio. Status code: {response.status_code}")
+                            st.error(f"下载音频失败。状态码: {response.status_code}")
                             st.stop()
 
                         content_type = response.headers.get("Content-Type", "")
                         if "audio" not in content_type:
-                            st.error(f"Invalid file type returned: {content_type}")
-                            st.write("🔍 Debug: Downloaded content was not an audio file.")
+                            st.error(f"返回的文件类型无效：{content_type}")
+                            st.write("🔍 调试：下载的内容不是音频文件。")
                             st.write("🔗 URL:", url)
                             st.stop()
 
@@ -73,22 +73,22 @@ if openai_api_key and models_lab_api_key:
                             f.write(response.content)
 
                         # 🎧 Play audio
-                        st.success("Music generated successfully! 🎶")
+                        st.success("音乐生成成功！🎶")
                         audio_bytes = open(filename, "rb").read()
                         st.audio(audio_bytes, format="audio/mp3")
 
                         st.download_button(
-                            label="Download Music",
+                            label="下载音乐",
                             data=audio_bytes,
                             file_name="generated_music.mp3",
                             mime="audio/mp3"
                         )
                     else:
-                        st.error("No audio generated. Please try again.")
+                        st.error("未生成音频。请重试。")
 
                 except Exception as e:
-                    st.error(f"An error occurred: {e}")
-                    logger.error(f"Streamlit app error: {e}")
+                    st.error(f"发生错误: {e}")
+                    logger.error(f"Streamlit 应用错误: {e}")
 
 else:
-    st.sidebar.warning("Please enter both the OpenAI and ModelsLab API keys to use the app.")
+    st.sidebar.warning("请在侧边栏中输入 OpenAI 和 ModelsLab API 密钥以使用此应用。")

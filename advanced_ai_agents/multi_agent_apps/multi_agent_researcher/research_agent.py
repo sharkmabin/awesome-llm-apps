@@ -10,11 +10,11 @@ from agno.tools.newspaper4k import Newspaper4kTools
 import os
 
 # Set up the Streamlit app
-st.title("Multi-Agent AI Researcher 🔍🤖")
-st.caption("This app allows you to research top stories and users on HackerNews and write blogs, reports and social posts.")
+st.title("多智能体AI研究员 🔍🤖")
+st.caption("此应用程序允许您研究 HackerNews 上的热门故事和用户，并撰写博客、报告和社会帖子。")
 
 # Get OpenAI API key from user
-openai_api_key = st.text_input("OpenAI API Key", type="password")
+openai_api_key = st.text_input("OpenAI API 密钥", type="password")
 os.environ["OPENAI_API_KEY"] = openai_api_key
 
 if openai_api_key:
@@ -57,7 +57,7 @@ if openai_api_key:
     )
 
     # Input field for the report query
-    query = st.text_input("Enter your report query")
+    query = st.text_input("输入您的报告查询")
 
     if query:
         # Get the response from the assistant

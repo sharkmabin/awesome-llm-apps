@@ -187,7 +187,7 @@ const Navbar = () => {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`text-lg ${isActive('/') ? 'text-emerald-400' : 'text-gray-200'}`}
                >
-                  Home
+                  主页
                </Link>
                <Link
                   to="/articles"
@@ -241,7 +241,7 @@ const Navbar = () => {
                      isActive('/sources') ? 'text-emerald-400' : 'text-gray-200'
                   }`}
                >
-                  Sources
+                  来源
                </Link>
             </div>
          </div>

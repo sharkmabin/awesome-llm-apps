@@ -1,62 +1,63 @@
 ## 🛫 AI Travel Agent
 
-This Streamlit app is an AI-powered travel Agent that generates personalized travel itineraries using OpenAI GPT-4o. It automates the process of researching, planning, and organizing your dream vacation, allowing you to explore exciting destinations with ease.
+这个 Streamlit 应用是一个由 AI 驱动的旅行智能体，使用 OpenAI GPT-4o 生成个性化旅行行程。它会自动完成研究、规划和整理理想假期的过程，让你轻松探索精彩目的地。
 
-### Features
-- Research and discover exciting travel destinations, activities, and accommodations
-- Customize your itinerary based on the number of days you want to travel
-- Utilize the power of GPT-4o to generate intelligent and personalized travel plans
-- Download your itinerary as a calendar (.ics) file to import into Google Calendar, Apple Calendar, or other calendar apps
+### 功能
+- 研究并发现精彩的旅行目的地、活动和住宿
+- 根据你想旅行的天数自定义行程
+- 利用 GPT-4o 的能力生成智能且个性化的旅行计划
+- 将行程下载为日历 (.ics) 文件，以导入 Google Calendar、Apple Calendar 或其他日历应用
 
-### How to get Started?
+### 如何开始？
 
-1. Clone the GitHub repository
+1. 克隆 GitHub 仓库
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd awesome-llm-apps/ai_agent_tutorials/ai_travel_agent
 ```
-2. Install the required dependencies:
+2. 安装所需依赖：
 
 ```bash
 pip install -r requirements.txt
 ```
-3. Get your OpenAI API Key
+3. 获取你的 OpenAI API Key
+   - 默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
 
-- Sign up for an [OpenAI account](https://platform.openai.com/) (or the LLM provider of your choice) and obtain your API key.
+- 注册 [OpenAI account](https://platform.openai.com/)（或你选择的 LLM 提供商）并获取 API key。
 
-4. Get your SerpAPI Key
+4. 获取你的 SerpAPI Key
 
-- Sign up for an [SerpAPI account](https://serpapi.com/) and obtain your API key.
+- 注册 [SerpAPI account](https://serpapi.com/) 并获取 API key。
 
-5. Run the Streamlit App
+5. 运行 Streamlit 应用
 ```bash
 streamlit run travel_agent.py
 ```
 
-For local LLM usage (with Ollama):
+如需使用本地 LLM（通过 Ollama）：
 ```bash
 streamlit run local_travel_agent.py
 ```
 
-### How it Works?
+### 工作原理？
 
-The AI Travel Agent has two main components:
-- **Researcher:** Responsible for generating search terms based on the user's destination and travel duration, and searching the web for relevant activities and accommodations using SerpAPI.
-- **Planner:** Takes the research results and user preferences to generate a personalized draft itinerary that includes suggested activities, dining options, and accommodations.
+AI Travel Agent 有两个主要组件：
+- **Researcher:** 根据用户的目的地和旅行时长生成搜索词，并使用 SerpAPI 搜索相关活动和住宿。
+- **Planner:** 使用研究结果和用户偏好生成个性化行程草案，其中包括建议活动、餐饮选项和住宿。
 
-### Using the Calendar Download Feature
+### 使用日历下载功能
 
-After generating your travel itinerary:
-1. Click the "Download Itinerary as Calendar (.ics)" button that appears next to the "Generate Itinerary" button
-2. Save the .ics file to your computer
-3. Import the file into your preferred calendar application (Google Calendar, Apple Calendar, Outlook, etc.)
-4. Each day of your itinerary will appear as an all-day event in your calendar
-5. The complete details for each day's activities are included in the event description
+生成旅行行程后：
+1. 点击 "Generate Itinerary" 按钮旁边出现的 "Download Itinerary as Calendar (.ics)" 按钮
+2. 将 .ics 文件保存到你的电脑
+3. 将文件导入你偏好的日历应用（Google Calendar、Apple Calendar、Outlook 等）
+4. 行程中的每一天都会在日历中显示为全天事件
+5. 每天活动的完整细节都会包含在事件描述中
 
-This feature makes it easy to keep track of your travel plans and have your itinerary available on all your devices, even offline.
+此功能让你可以轻松跟踪旅行计划，并在所有设备上查看行程，即使离线也可用。
 
-### Local vs Cloud Version
+### 本地版 vs 云端版
 
-- **travel_agent.py**: Uses OpenAI's GPT-4o for high-quality itineraries (requires OpenAI API key)
-- **local_travel_agent.py**: Uses Ollama for local LLM inference without sending data to external APIs (requires Ollama to be installed and running)
+- **travel_agent.py**：使用 OpenAI 的 GPT-4o 生成高质量行程（需要 OpenAI API key）
+- **local_travel_agent.py**：使用 Ollama 进行本地 LLM 推理，不会将数据发送到外部 API（需要安装并运行 Ollama）

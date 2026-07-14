@@ -6,11 +6,11 @@ import json
 from datetime import datetime, timedelta
 
 # Set up the Streamlit App
-st.title("AI Customer Support Agent with Memory 🛒")
-st.caption("Chat with a customer support assistant who remembers your past interactions.")
+st.title("带记忆功能的 AI 客户支持智能体 🛒")
+st.caption("与记住您过往互动的客服助手聊天")
 
 # Set the OpenAI API key
-openai_api_key = st.text_input("Enter OpenAI API Key", type="password")
+openai_api_key = st.text_input("输入 OpenAI API 密钥", type="password")
 
 if openai_api_key:
     os.environ['OPENAI_API_KEY'] = openai_api_key
@@ -30,7 +30,7 @@ if openai_api_key:
             try:
                 self.memory = Memory.from_config(config)
             except Exception as e:
-                st.error(f"Failed to initialize memory: {e}")
+                st.error(f"内存初始化失败：{e}")
                 st.stop()  # Stop execution if memory initialization fails
 
             self.client = OpenAI()
@@ -65,7 +65,7 @@ if openai_api_key:
 
                 return answer
             except Exception as e:
-                st.error(f"An error occurred while handling the query: {e}")
+                st.error(f"处理查询时发生错误: {e}")
                 return "Sorry, I encountered an error. Please try again later."
 
         def get_memories(self, user_id=None):
@@ -73,7 +73,7 @@ if openai_api_key:
                 # Retrieve all memories for a user
                 return self.memory.get_all(user_id=user_id)
             except Exception as e:
-                st.error(f"Failed to retrieve memories: {e}")
+                st.error(f"获取记忆失败: {e}")
                 return None
 
         def generate_synthetic_data(self, user_id: str) -> dict | None:
@@ -121,16 +121,16 @@ if openai_api_key:
 
                 return customer_data
             except Exception as e:
-                st.error(f"Failed to generate synthetic data: {e}")
+                st.error(f"生成合成数据失败：{e}")
                 return None
 
     # Initialize the CustomerSupportAIAgent
     support_agent = CustomerSupportAIAgent()
 
     # Sidebar for customer ID and memory view
-    st.sidebar.title("Enter your Customer ID:")
+    st.sidebar.title("输入您的客户 ID：")
     previous_customer_id = st.session_state.get("previous_customer_id", None)
-    customer_id = st.sidebar.text_input("Enter your Customer ID")
+    customer_id = st.sidebar.text_input("输入您的客户 ID")
 
     if customer_id != previous_customer_id:
         st.session_state.messages = []
@@ -138,36 +138,36 @@ if openai_api_key:
         st.session_state.customer_data = None
 
     # Add button to generate synthetic data
-    if st.sidebar.button("Generate Synthetic Data"):
+    if st.sidebar.button("生成合成数据"):
         if customer_id:
-            with st.spinner("Generating customer data..."):
+            with st.spinner("正在生成客户数据..."):
                 st.session_state.customer_data = support_agent.generate_synthetic_data(customer_id)
             if st.session_state.customer_data:
-                st.sidebar.success("Synthetic data generated successfully!")
+                st.sidebar.success("合成数据生成成功！")
             else:
-                st.sidebar.error("Failed to generate synthetic data.")
+                st.sidebar.error("生成合成数据失败。")
         else:
-            st.sidebar.error("Please enter a customer ID first.")
+            st.sidebar.error("请先输入客户 ID")
 
-    if st.sidebar.button("View Customer Profile"):
+    if st.sidebar.button("查看客户资料"):
         if st.session_state.customer_data:
             st.sidebar.json(st.session_state.customer_data)
         else:
-            st.sidebar.info("No customer data generated yet. Click 'Generate Synthetic Data' first.")
+            st.sidebar.info("尚未生成客户数据。请先点击“生成合成数据”")
 
-    if st.sidebar.button("View Memory Info"):
+    if st.sidebar.button("查看内存信息"):
         if customer_id:
             memories = support_agent.get_memories(user_id=customer_id)
             if memories:
-                st.sidebar.write(f"Memory for customer **{customer_id}**:")
+                st.sidebar.write(f"客户**{customer_id}**的内存：")
                 if memories and "results" in memories:
                     for memory in memories["results"]:
                         if "memory" in memory:
                             st.write(f"- {memory['memory']}")
             else:
-                st.sidebar.info("No memory found for this customer ID.")
+                st.sidebar.info("未找到此客户ID的内存数据。")
         else:
-            st.sidebar.error("Please enter a customer ID to view memory info.")
+            st.sidebar.error("请输入客户 ID 查看内存信息")
 
     # Initialize the chat history
     if "messages" not in st.session_state:
@@ -179,7 +179,7 @@ if openai_api_key:
             st.markdown(message["content"])
 
     # Accept user input
-    query = st.chat_input("How can I assist you today?")
+    query = st.chat_input("今天我可以帮助您什么？")
 
     if query and customer_id:
         # Add user message to chat history
@@ -188,7 +188,7 @@ if openai_api_key:
             st.markdown(query)
 
         # Generate and display response
-        with st.spinner("Generating response..."):
+        with st.spinner("正在生成响应..."):
             answer = support_agent.handle_query(query, user_id=customer_id)
 
         # Add assistant response to chat history
@@ -197,7 +197,7 @@ if openai_api_key:
             st.markdown(answer)
 
     elif not customer_id:
-        st.error("Please enter a customer ID to start the chat.")
+        st.error("请输客户 ID 开始聊天")
 
 else:
-    st.warning("Please enter your OpenAI API key to use the customer support agent.")
+    st.warning("请在侧边栏中输入您的 OpenAI API 密钥以使用客户支持智能体。")

@@ -13,7 +13,7 @@ def ensure_empty(dir_path):
     """check if directory is empty (or create it). exit if not empty."""
     if os.path.exists(dir_path):
         if os.listdir(dir_path):
-            print(f"✗ '{dir_path}' is not empty. aborting.")
+            print(f"✗ '{dir_path}' 不为空。正在中止。")
             sys.exit(1)
     else:
         os.makedirs(dir_path, exist_ok=True)
@@ -21,7 +21,7 @@ def ensure_empty(dir_path):
 
 def download_file(url, dest_path):
     """stream-download a file from url to dest_path with progress bar."""
-    print("↓ downloading demo content...")
+    print("↓ 正在下载演示内容...")
     
     response = requests.get(url, stream=True)
     response.raise_for_status()
@@ -40,7 +40,7 @@ def download_file(url, dest_path):
 
 def extract_zip(zip_path, extract_to):
     """extract zip file into extract_to (project root) with progress bar."""
-    print("✂ extracting demo content...")
+    print("✂ 正在提取演示内容...")
     
     with zipfile.ZipFile(zip_path, "r") as zip_ref:
         total_files = len(zip_ref.infolist())
@@ -52,7 +52,7 @@ def extract_zip(zip_path, extract_to):
 
 
 def main():
-    print("populating demo folders…")
+    print("正在填充演示文件夹…")
     for d in TARGET_DIRS:
         ensure_empty(d)
     
@@ -61,15 +61,15 @@ def main():
         download_file(DEMO_URL, tmp_zip)
         extract_zip(tmp_zip, os.getcwd())
     
-    print("✓ demo folders populated successfully.")
+    print("✓ 演示文件夹已成功填充。")
 
 
 if __name__ == "__main__":
     try:
         main()
     except KeyboardInterrupt:
-        print("\n✗ Download cancelled by user.")
+        print("\n✗ 下载已被用户取消。")
         sys.exit(1)
     except Exception as e:
-        print(f"\n✗ Error: {e}")
+        print(f"\n✗ 错误：{e}")
         sys.exit(1)

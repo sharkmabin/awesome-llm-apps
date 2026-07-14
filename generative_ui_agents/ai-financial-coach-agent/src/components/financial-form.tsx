@@ -64,17 +64,17 @@ export function FinancialForm({
       <div className="flex items-start justify-between mb-6">
         <div>
           <h2 className="text-2xl font-bold text-gray-900">
-            💼 Your Financial Picture
+            💼 您的财务状况
           </h2>
           <p className="text-sm text-gray-500 mt-1">
-            Fill in your details, then ask the coach to analyze.
+            填写您的详细信息，然后请教练进行分析。
           </p>
         </div>
       </div>
 
       {/* Income & dependants */}
       <section className="grid grid-cols-1 md:grid-cols-3 gap-4 mb-6">
-        <Field label="Monthly Income ($)" emoji="💵" wide>
+        <Field label="月度收入 ($)" emoji="💵" wide>
           <NumberInput
             value={data.monthly_income}
             onChange={(v) => set({ monthly_income: v })}
@@ -92,7 +92,7 @@ export function FinancialForm({
 
       {/* Expenses */}
       <section className="mb-6">
-        <SectionHeader emoji="💳" title="Monthly Expenses" total={totalExpenses} />
+        <SectionHeader emoji="💳" title="月度支出" total={totalExpenses} />
         <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
           {EXPENSE_CATEGORIES.map((c) => (
             <Field key={c.key} label={c.label} emoji={c.emoji}>
@@ -120,7 +120,7 @@ export function FinancialForm({
                 style={{ "--tw-ring-color": "#14b8a6" } as React.CSSProperties}
                 value={debt.name}
                 onChange={(e) => updateDebt(idx, { name: e.target.value })}
-                placeholder="Debt name"
+                placeholder="债务名称"
               />
               <NumberInput
                 className="col-span-3"
@@ -146,7 +146,7 @@ export function FinancialForm({
               <button
                 className="col-span-1 text-gray-400 hover:text-red-500 text-xl"
                 onClick={() => removeDebt(idx)}
-                title="Remove debt"
+                title="移除债务"
               >
                 ×
               </button>
@@ -156,7 +156,7 @@ export function FinancialForm({
             onClick={addDebt}
             className="text-sm font-medium px-4 py-2 rounded-lg border-2 border-dashed border-gray-300 hover:border-gray-400 text-gray-600 w-full"
           >
-            + Add a debt
+            + 添加债务
           </button>
         </div>
       </section>
@@ -187,7 +187,7 @@ function SectionHeader({
         {emoji} {title}
       </h3>
       <span className="text-sm text-gray-500">
-        Total: <span className="font-mono font-medium text-gray-900">${total.toLocaleString()}</span>
+        总计: <span className="font-mono font-medium text-gray-900">${total.toLocaleString()}</span>
       </span>
     </div>
   );

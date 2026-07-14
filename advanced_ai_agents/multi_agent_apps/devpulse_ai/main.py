@@ -51,26 +51,26 @@ def collect_signals(limit: Optional[int] = None) -> List[Dict[str, Any]]:
     This is pure data aggregation — no LLM involved.
     """
     fetch_limit = limit if limit is not None else DEFAULT_SIGNAL_LIMIT
-    print(f"\n📡 [1/4] Collecting Signals (limit: {fetch_limit} per source)...")
+    print(f"\n📡 [1/4] 正在收集信号（每个来源限制：{fetch_limit}）...")
 
     signals = []
 
-    print("  → Fetching GitHub trending repos...")
+    print("  → 正在获取 GitHub 热门仓库...")
     signals.extend(fetch_github_trending(limit=fetch_limit))
 
-    print("  → Fetching ArXiv papers...")
+    print("  → 正在获取 ArXiv 论文...")
     signals.extend(fetch_arxiv_papers(limit=fetch_limit))
 
-    print("  → Fetching HackerNews stories...")
+    print("  → 正在获取 HackerNews 故事...")
     signals.extend(fetch_hackernews_stories(limit=fetch_limit))
 
-    print("  → Fetching Medium blogs...")
+    print("  → 正在获取 Medium 博客...")
     signals.extend(fetch_medium_blogs(limit=min(fetch_limit, 3)))
 
-    print("  → Fetching HuggingFace models...")
+    print("  → 正在获取 HuggingFace 模型...")
     signals.extend(fetch_huggingface_models(limit=fetch_limit))
 
-    print(f"  ✓ Collected {len(signals)} raw signals")
+    print(f"  ✓ 收集了 {len(signals)} 个原始信号")
     return signals
 
 
@@ -86,69 +86,69 @@ def run_pipeline():
     5. Synthesis        — Produce digest (agent, gpt-4.1)
     """
     print("=" * 60)
-    print("🧠 DevPulseAI — Signal Intelligence Pipeline")
+    print("🧠 DevPulseAI — 信号智能管道")
     print("=" * 60)
 
     # Check for API key
     if not os.environ.get("OPENAI_API_KEY"):
-        print("\n⚠️  Warning: OPENAI_API_KEY not set.")
-        print("   Agents will use fallback heuristics.\n")
+        print("\n⚠️ 警告：未设置 OPENAI_API_KEY。")
+        print("   智能体将使用回退启发式方法.\n")
 
     # Stage 1: Collect raw signals from adapters
     raw_signals = collect_signals()
 
     # Stage 2: Normalize and deduplicate (utility — no LLM)
     collector = SignalCollector()
-    print("\n🔄 [2/4] Normalizing Signals...")
+    print("\n🔄 [2/4] 正在规范化信号...")
     normalized = collector.collect(raw_signals)
     print(f"  ✓ {collector.summarize_collection(normalized)}")
 
     # Stage 3: Score for relevance (agent — gpt-4.1-mini)
     relevance = RelevanceAgent()
-    print("\n📊 [3/4] Scoring Relevance...")
+    print("\n📊 [3/4] 评分相关性...")
     scored = relevance.score_batch(normalized)
     high_relevance = sum(
         1 for s in scored if s.get("relevance", {}).get("score", 0) >= 70
     )
-    print(f"  ✓ {high_relevance}/{len(scored)} signals rated high-relevance")
+    print(f"  ✓ {high_relevance}/{len(scored)} 个信号被评为高相关性")
 
     # Stage 4: Assess risks (agent — gpt-4.1-mini)
     risk = RiskAgent()
-    print("\n⚠️  [4/4] Assessing Risks...")
+    print("\n⚠️  [4/4] 正在评估风险...")
     assessed = risk.assess_batch(scored)
     critical = sum(
         1
         for s in assessed
         if s.get("risk", {}).get("risk_level") in ["HIGH", "CRITICAL"]
     )
-    print(f"  ✓ {critical}/{len(assessed)} signals with elevated risk")
+    print(f"  ✓ {critical}/{len(assessed)} 个信号风险等级提升")
 
     # Stage 5: Synthesize digest (agent — gpt-4.1)
     synthesis = SynthesisAgent()
-    print("\n📋 Generating Intelligence Digest...")
+    print("\n📋 正在生成智能摘要...")
     digest = synthesis.synthesize(assessed)
 
     # Output results
     print("\n" + "=" * 60)
-    print("📄 INTELLIGENCE DIGEST")
+    print("📄 智能摘要")
     print("=" * 60)
-    print(f"\n🕐 Generated: {digest['generated_at']}")
-    print(f"📦 Total Signals: {digest['total_signals']}")
-    print(f"\n📝 Summary: {digest['executive_summary']}")
+    print(f"\n🕐 已生成: {digest['generated_at']}")
+    print(f"📦 信号总数: {digest['total_signals']}")
+    print(f"\n📝 摘要: {digest['executive_summary']}")
 
-    print("\n🎯 Top Priority Signals:")
+    print("\n🎯 高优先级信号:")
     for i, signal in enumerate(digest.get("priority_signals", [])[:3], 1):
         score = signal.get("relevance", {}).get("score", "?")
         risk_level = signal.get("risk", {}).get("risk_level", "?")
         print(f"   {i}. [{signal['source']}] {signal['title'][:50]}...")
-        print(f"      Relevance: {score} | Risk: {risk_level}")
+        print(f"      相关性: {score} | 风险: {risk_level}")
 
-    print("\n💡 Recommendations:")
+    print("\n💡 建议：")
     for rec in digest.get("recommendations", []):
         print(f"   • {rec}")
 
     print("\n" + "=" * 60)
-    print("✅ Pipeline completed successfully!")
+    print("✅ 流水线成功完成！")
     print("=" * 60)
 
     return digest

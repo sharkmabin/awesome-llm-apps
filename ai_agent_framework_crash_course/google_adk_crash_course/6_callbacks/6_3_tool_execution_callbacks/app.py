@@ -11,47 +11,47 @@ from agent import run_agent
 
 # Page configuration
 st.set_page_config(
-    page_title="Tool Execution Callbacks",
+    page_title="工具执行回调",
     page_icon="🔧",
     layout="wide"
 )
 
 # Title and description
-st.title("🔧 Tool Execution Callbacks Demo")
+st.title("🔧 工具执行回调演示")
 st.markdown("""
-This demo shows how to monitor tool execution using callbacks.
-Watch the console output to see detailed tool execution tracking!
+此演示展示了如何使用回调监控工具执行。
+查看控制台输出以了解详细的工具执行跟踪！
 """)
 
 # Sidebar with information
 with st.sidebar:
-    st.header("📊 Tool Execution Monitoring")
+    st.header("📊 工具执行监控")
     st.markdown("""
-    **Before Tool Callback**  
-    - Triggered when a tool starts execution  
-    - Logs tool name and input parameters  
-    - Records agent name  
-    - Stores start time for duration tracking
+    **工具回调前**  
+    - 工具开始执行时触发  
+    - 记录工具名称和输入参数  
+    - 记录智能体名称  
+    - 存储开始时间用于时长跟踪
 
-    **After Tool Callback**  
-    - Triggered when a tool finishes execution  
-    - Logs tool result  
-    - Calculates and displays execution duration  
-    - Handles errors (e.g., division by zero)
+    **工具回调后**  
+    - 工具执行完成时触发  
+    - 记录工具结果  
+    - 计算并显示执行时长  
+    - 处理错误（例如除零错误）
     """)
     
     st.markdown("---")
-    st.markdown("### 🧮 Available Tools")
+    st.markdown("### 🧮 可用工具")
     st.markdown("""
-    **Calculator Tool**:
-    - Addition: `add`
-    - Subtraction: `subtract`
-    - Multiplication: `multiply`
-    - Division: `divide`
+    **计算器工具**：
+    - 加法：`add`
+    - 减法：`subtract`
+    - 乘法：`multiply`
+    - 除法：`divide`
     """)
 
 # Main chat interface
-st.header("💬 Chat with Tool Monitor")
+st.header("💬 与工具监控聊天")
 
 # Initialize chat history
 if "messages" not in st.session_state:
@@ -63,7 +63,7 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
 
 # Chat input
-if prompt := st.chat_input("Ask me to calculate something..."):
+if prompt := st.chat_input("让我来帮你计算一些东西..."):
     # Add user message to chat
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
@@ -71,7 +71,7 @@ if prompt := st.chat_input("Ask me to calculate something..."):
     
     # Get agent response
     with st.chat_message("assistant"):
-        with st.spinner("🔧 Tool is executing..."):
+        with st.spinner("🔧 工具正在执行..."):
             response = asyncio.run(run_agent(prompt))
             st.markdown(response)
     
@@ -80,68 +80,68 @@ if prompt := st.chat_input("Ask me to calculate something..."):
 
 # Quick test buttons
 st.markdown("---")
-st.header("⚡ Quick Tests")
+st.header("⚡ 快速测试")
 
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    if st.button("➕ Addition Test"):
+    if st.button("➕ 加法测试"):
         test_message = "Calculate 15 + 27"
         st.session_state.messages.append({"role": "user", "content": test_message})
         with st.chat_message("user"):
             st.markdown(test_message)
         with st.chat_message("assistant"):
-            with st.spinner("🔧 Tool is executing..."):
+            with st.spinner("🔧 工具正在执行..."):
                 response = asyncio.run(run_agent(test_message))
                 st.markdown(response)
         st.session_state.messages.append({"role": "assistant", "content": response})
 
 with col2:
-    if st.button("➗ Division Test"):
+    if st.button("➗ 除法测试"):
         test_message = "What is 100 divided by 4?"
         st.session_state.messages.append({"role": "user", "content": test_message})
         with st.chat_message("user"):
             st.markdown(test_message)
         with st.chat_message("assistant"):
-            with st.spinner("🔧 Tool is executing..."):
+            with st.spinner("🔧 工具正在执行..."):
                 response = asyncio.run(run_agent(test_message))
                 st.markdown(response)
         st.session_state.messages.append({"role": "assistant", "content": response})
 
 with col3:
-    if st.button("❌ Error Test"):
+    if st.button("❌ 错误测试"):
         test_message = "Calculate 10 divided by 0"
         st.session_state.messages.append({"role": "user", "content": test_message})
         with st.chat_message("user"):
             st.markdown(test_message)
         with st.chat_message("assistant"):
-            with st.spinner("🔧 Tool is executing..."):
+            with st.spinner("🔧 工具正在执行..."):
                 response = asyncio.run(run_agent(test_message))
                 st.markdown(response)
         st.session_state.messages.append({"role": "assistant", "content": response})
 
 # Clear chat button
-if st.button("🗑️ Clear Chat History"):
+if st.button("🗑️ 清除聊天记录"):
     st.session_state.messages = []
     st.rerun()
 
 # Information about callbacks
 st.markdown("---")
-st.header("📋 Tool Callback Output")
+st.header("📋 工具回调输出")
 st.markdown("""
-**Check your console/terminal** to see the tool execution output:
+**检查您的控制台/终端** 以查看工具执行输出：
 
 ```
-🔧 Tool calculator_tool started
-📝 Parameters: {'operation': 'add', 'a': 15.0, 'b': 27.0}
-📋 Agent: tool_execution_demo_agent
+🔧 工具 calculator_tool 已启动
+📝 参数: {'operation': 'add', 'a': 15.0, 'b': 27.0}
+📋 智能体: tool_execution_demo_agent
 
-✅ Tool calculator_tool completed
-⏱️ Duration: 0.0012s
-📄 Result: 15 + 27 = 42
+✅ 工具 calculator_tool 执行完成
+⏱️ 耗时: 0.0012s
+📄 结果: 15 + 27 = 42
 ```
 """)
 
 # Footer
 st.markdown("---")
-st.markdown("*Watch the console output to see tool execution callbacks in action!*") 
+st.markdown("*观看控制台输出以查看工具执行回调！*") 

@@ -89,7 +89,7 @@ def create_article_crew(topic):
     return crew
 
 # Streamlit app
-st.set_page_config(page_title="Multi Agent AI Researcher", page_icon="📝")
+st.set_page_config(page_title="多智能体AI研究员", page_icon="📝")
 
 # Custom CSS for better appearance
 st.markdown("""
@@ -113,34 +113,34 @@ st.markdown("""
     </style>
     """, unsafe_allow_html=True)
 
-st.title("📝 Multi Agent AI Researcher")
+st.title("📝 多智能体AI研究员")
 
 # Sidebar for API key input
 with st.sidebar:
     st.header("Configuration")
-    api_key = st.text_input("Enter your OpenAI API Key:", type="password")
+    api_key = st.text_input("输入您的 OpenAI API 密钥：", type="password")
     if api_key:
         os.environ["OPENAI_API_KEY"] = api_key
         gpt4_model = ChatOpenAI(model_name="gpt-4o-mini")
-        st.success("API Key set successfully!")
+        st.success("API 密钥设置成功！")
     else:
-        st.info("Please enter your OpenAI API Key to proceed.")
+        st.info("请在侧边栏中输入您的 OpenAI API 密钥以继续。")
 
 # Main content
-st.markdown("Generate detailed articles on any topic using AI agents!")
+st.markdown("使用 AI 智能体生成任何主题的详细文章！")
 
-topic = st.text_input("Enter the topic for the article:", placeholder="e.g., The Impact of Artificial Intelligence on Healthcare")
+topic = st.text_input("输入文章主题：", placeholder="例如，人工智能对医疗保健的影响")
 
-if st.button("Generate Article"):
+if st.button("生成文章"):
     if not api_key:
-        st.error("Please enter your OpenAI API Key in the sidebar.")
+        st.error("请在侧边栏中输入您的 OpenAI API 密钥。")
     elif not topic:
-        st.warning("Please enter a topic for the article.")
+        st.warning("请输入文章主题。")
     else:
-        with st.spinner("🤖 AI agents are working on your article..."):
+        with st.spinner("🤖 AI智能体正在为您撰写文章..."):
             crew = create_article_crew(topic)
             result = crew.kickoff()
             st.markdown(result)
 
 st.markdown("---")
-st.markdown("Powered by CrewAI and OpenAI :heart:")
+st.markdown("由 CrewAI 和 OpenAI 驱动 :heart:")

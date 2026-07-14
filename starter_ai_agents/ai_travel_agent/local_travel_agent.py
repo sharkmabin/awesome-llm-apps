@@ -60,15 +60,15 @@ def generate_ics_content(plan_text:str, start_date: datetime = None) -> bytes:
 
 
 # Set up the Streamlit app
-st.title("AI Travel Planner using Llama-3.2 ")
-st.caption("Plan your next adventure with AI Travel Planner by researching and planning a personalized itinerary on autopilot using local Llama-3")
+st.title("使用Llama-3.2的AI旅行规划师 ")
+st.caption("使用 AI 旅行规划器规划您的下一次冒险，通过研究和使用本地 Llama-3 自动规划个性化行程")
 
 # Initialize session state to store the generated itinerary
 if 'itinerary' not in st.session_state:
     st.session_state.itinerary = None
 
 # Get SerpAPI key from the user
-serp_api_key = st.text_input("Enter Serp API Key for Search functionality", type="password")
+serp_api_key = st.text_input("输入 Serp API 密钥以启用搜索功能", type="password")
 
 if serp_api_key:
     researcher = Agent(
@@ -113,13 +113,13 @@ if serp_api_key:
     )
 
     # Input fields for the user's destination and the number of days they want to travel for
-    destination = st.text_input("Where do you want to go?")
-    num_days = st.number_input("How many days do you want to travel for?", min_value=1, max_value=30, value=7)
+    destination = st.text_input("您想去哪里？")
+    num_days = st.number_input("您想要旅行多少天？", min_value=1, max_value=30, value=7)
 
     col1, col2 = st.columns(2)
     
     with col1:
-        if st.button("Generate Itinerary"):
+        if st.button("生成行程"):
             with st.spinner("Processing..."):
                 # Get the response from the assistant
                 response: RunOutput = planner.run(f"{destination} for {num_days} days", stream=False)
@@ -135,7 +135,7 @@ if serp_api_key:
             
             # Provide the file for download
             st.download_button(
-                label="Download Itinerary as Calendar (.ics)",
+                label="将行程下载为日历(.ics)",
                 data=ics_content,
                 file_name="travel_itinerary.ics",
                 mime="text/calendar"

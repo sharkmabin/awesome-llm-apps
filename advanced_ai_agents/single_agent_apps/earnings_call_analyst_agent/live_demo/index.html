@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>📡 Earnings Call Analyst Agent</title>
+    <title>📡 盈利电话分析师智能体</title>
     <link rel="icon" href="data:," />
     <link rel="stylesheet" href="/static/styles.css?v=20260506-robust-audit" />
   </head>
@@ -13,8 +13,8 @@
         <div class="brand">
           <span class="mark">EC</span>
           <div>
-            <h1>📡 Earnings Call Analyst Agent</h1>
-            <p id="healthLine">Connecting backend</p>
+            <h1>📡 盈利电话分析师智能体</h1>
+            <p id="healthLine">正在连接后端</p>
           </div>
         </div>
         <form id="urlForm" class="url-form">
@@ -22,7 +22,7 @@
             id="youtubeUrl"
             name="youtubeUrl"
             type="url"
-            placeholder="Paste a YouTube earnings-call URL"
+            placeholder="粘贴 YouTube 收益电话会议链接"
             autocomplete="off"
             required
           />
@@ -32,11 +32,11 @@
 
       <section class="status-strip">
         <div class="progress-track"><span id="progressBar"></span></div>
-        <div id="statusText">Waiting for a YouTube URL</div>
-        <div class="status-steps" aria-label="Analysis pipeline">
+        <div id="statusText">等待 YouTube URL</div>
+        <div class="status-steps" aria-label="分析管道">
           <span data-stage="metadata">Video</span>
           <span data-stage="transcript">Transcript</span>
-          <span data-stage="research">Research</span>
+          <span data-stage="research">研究</span>
           <span data-stage="analysis">Signals</span>
           <span data-stage="ready">Ready</span>
         </div>
@@ -47,20 +47,20 @@
           <div class="video-panel">
             <div id="player" class="player-empty">
               <div class="empty-state">
-                <span>Paste URL</span>
-                <strong>Playback-synced analyst cockpit</strong>
+                <span>粘贴 URL</span>
+                <strong>播放同步的分析师驾驶舱</strong>
               </div>
             </div>
           </div>
           <div class="watch-status">
             <span id="timecode">00:00</span>
-            <strong id="watchState">Waiting for a YouTube URL</strong>
+            <strong id="watchState">等待 YouTube URL</strong>
           </div>
 
           <div class="research-panel">
             <div class="panel-heading">
-              <h2>Research Pack</h2>
-              <span id="companyBadge">No company loaded</span>
+              <h2>研究包</h2>
+              <span id="companyBadge">无公司加载</span>
             </div>
             <div id="researchGrid" class="research-grid"></div>
           </div>
@@ -70,17 +70,17 @@
           <div class="feed-panel timeline-workbench">
             <div class="stream-header">
               <div>
-                <h2>Analyst Stream</h2>
-                <p id="streamSummary">Paste a URL to build a playback-synced analyst overlay.</p>
+                <h2>分析流</h2>
+                <p id="streamSummary">粘贴 URL 以构建播放同步的分析师覆盖层。</p>
               </div>
               <span id="timelineStatus">Waiting</span>
             </div>
             <div class="stream-controls">
-              <button id="revealNextButton" type="button" disabled>Reveal next signal</button>
-              <button id="showAllButton" type="button" disabled>Show all</button>
+              <button id="revealNextButton" type="button" disabled>显示下一个信号</button>
+              <button id="showAllButton" type="button" disabled>显示全部</button>
             </div>
             <div id="timelineFeed" class="analyst-timeline">
-              <div class="empty-feed">Timestamped analyst cards will appear here.</div>
+              <div class="empty-feed">时间戳分析卡片将显示在此处。</div>
             </div>
           </div>
         </aside>

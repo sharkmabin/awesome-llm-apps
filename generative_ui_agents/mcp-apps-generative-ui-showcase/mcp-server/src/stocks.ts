@@ -445,12 +445,12 @@ export function executeTrade(
 ): TradeResult {
   const portfolio = portfolios.get(portfolioId);
   if (!portfolio) {
-    return { success: false, message: "Portfolio not found" };
+    return { success: false, message: "投资组合未找到" };
   }
 
   const stock = getStockBySymbol(symbol);
   if (!stock) {
-    return { success: false, message: `Stock ${symbol} not found` };
+    return { success: false, message: `未找到库存 ${symbol}` };
   }
 
   const totalCost = stock.price * quantity;
@@ -460,7 +460,7 @@ export function executeTrade(
     if (totalCost > portfolio.cash) {
       return {
         success: false,
-        message: `Insufficient funds. Need $${totalCost.toFixed(2)}, have $${portfolio.cash.toFixed(2)}`,
+        message: `资金不足。需要 $${totalCost.toFixed(2)}，拥有 $${portfolio.cash.toFixed(2)}`,
       };
     }
 
@@ -496,13 +496,13 @@ export function executeTrade(
     // Sell
     const holding = portfolio.holdings.find((h) => h.symbol === symbol);
     if (!holding) {
-      return { success: false, message: `You don't own any ${symbol}` };
+      return { success: false, message: `您没有拥有任何 ${symbol}` };
     }
 
     if (quantity > holding.shares) {
       return {
         success: false,
-        message: `Can't sell ${quantity} shares. You only own ${holding.shares}`,
+        message: `无法卖出 ${quantity} 股。你只拥有 ${holding.shares}`,
       };
     }
 
@@ -551,7 +551,7 @@ export function executeTrade(
 
   return {
     success: true,
-    message: `${action === "buy" ? "Bought" : "Sold"} ${quantity} shares of ${symbol} at $${stock.price.toFixed(2)}`,
+    message: `${action === "buy" ? "Bought" : "Sold"} ${quantity} 股 ${symbol}，价格 $${stock.price.toFixed(2)}`,
     portfolio,
     trade: {
       action,

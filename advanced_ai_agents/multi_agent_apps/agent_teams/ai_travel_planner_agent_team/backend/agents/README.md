@@ -1,108 +1,108 @@
-# TripCraft AI - Agent Architecture
+# TripCraft AI - 智能体架构
 
-TripCraft AI uses a sophisticated multi-agent system powered by Agno to create personalized travel experiences. This document explains the different agents and their roles in the system.
+TripCraft AI 使用由 Agno 驱动的高级多智能体系统来创建个性化旅行体验。本文档说明系统中的不同智能体及其角色。
 
-## Team Structure
+## 团队结构
 
-The system is orchestrated by the "TripCraft AI Team", which coordinates multiple specialized agents to create comprehensive travel plans. The team operates in a coordinated mode, ensuring all aspects of travel planning are handled efficiently.
+系统由 "TripCraft AI Team" 编排，它协调多个专业智能体来创建综合旅行计划。团队以协调模式运行，确保旅行规划的所有方面都得到高效处理。
 
-### Core Team Members
+### 核心团队成员
 
 1. **Destination Explorer**
-   - Primary role: Researches and recommends tourist attractions and experiences
-   - Tools: ExaTools for deep web research
-   - Focus areas:
-     - Famous landmarks and monuments
-     - Popular tourist spots
-     - Museums and cultural sites
-     - Shopping areas
-     - Family-friendly activities
-   - Provides structured information about attractions including opening hours, fees, and visit duration
+   - 主要角色：研究并推荐旅游景点和体验
+   - 工具：ExaTools，用于深度 Web 研究
+   - 关注领域：
+     - 著名地标和纪念性建筑
+     - 热门旅游景点
+     - 博物馆和文化场所
+     - 购物区域
+     - 适合家庭的活动
+   - 提供关于景点的结构化信息，包括开放时间、费用和游览时长
 
 2. **Hotel Search Agent**
-   - Primary role: Accommodation research and recommendations
-   - Focuses on finding the perfect stay based on:
-     - Location preferences
-     - Budget constraints
-     - Required amenities
-     - Room types
-     - Property features
+   - 主要角色：住宿研究和推荐
+   - 基于以下因素寻找理想住宿：
+     - 位置偏好
+     - 预算约束
+     - 所需设施
+     - 房型
+     - 物业特征
 
 3. **Dining Agent**
-   - Primary role: Restaurant and culinary experience recommendations
-   - Considers:
-     - Cuisine types
-     - Price ranges
-     - Dietary restrictions
-     - Ambiance and atmosphere
-     - Location and accessibility
-     - Special dining experiences
+   - 主要角色：餐厅和美食体验推荐
+   - 考虑：
+     - 菜系类型
+     - 价格范围
+     - 饮食限制
+     - 环境和氛围
+     - 位置和可达性
+     - 特色用餐体验
 
 4. **Budget Agent**
-   - Primary role: Financial planning and cost optimization
-   - Responsibilities:
-     - Trip cost breakdown
-     - Budget allocation
-     - Cost-saving recommendations
-     - Currency considerations
-     - Emergency fund planning
+   - 主要角色：财务规划和成本优化
+   - 职责：
+     - 旅行成本拆分
+     - 预算分配
+     - 节省成本建议
+     - 货币因素
+     - 应急资金规划
 
 5. **Flight Search Agent**
-   - Primary role: Air travel planning and optimization
-   - Handles:
-     - Flight route research
-     - Airline comparisons
-     - Schedule optimization
-     - Connection planning
-     - Airport transfer coordination
+   - 主要角色：航空旅行规划和优化
+   - 处理：
+     - 航线研究
+     - 航空公司对比
+     - 时刻表优化
+     - 中转规划
+     - 机场接送协调
 
 6. **Itinerary Specialist**
-   - Primary role: Creates detailed day-by-day travel schedules
-   - Expertise:
-     - Hour-by-hour activity planning
-     - Optimized timing for attractions
-     - Transportation scheduling
-     - Realistic travel times
-     - Buffer time management
-     - Weather-adaptive scheduling
-     - Traveler-specific pacing
+   - 主要角色：创建详细的每日旅行日程
+   - 专长：
+     - 按小时规划活动
+     - 优化景点游览时间
+     - 交通安排
+     - 现实可行的通勤时间
+     - 缓冲时间管理
+     - 适应天气的日程安排
+     - 针对旅行者的节奏安排
 
-## Team Coordination
+## 团队协调
 
-The team works together through a sophisticated coordination system that:
-1. Analyzes user preferences and requirements
-2. Delegates tasks to specialized agents
-3. Combines individual agent outputs into a cohesive travel plan
-4. Ensures all aspects of the trip are properly synchronized
-5. Maintains budget alignment across all decisions
+团队通过高级协调系统协作，该系统会：
+1. 分析用户偏好和需求
+2. 将任务委托给专业智能体
+3. 将各智能体输出合并为连贯旅行计划
+4. 确保旅行各方面正确同步
+5. 在所有决策中保持预算一致
 
-## Tools and Technologies
+## 工具和技术
 
-The agents utilize various tools including:
-- **ReasoningTools**: For logical decision-making and plan optimization
-- **ExaTools**: For deep web research and information gathering
-- **FirecrawlTools**: For real-time data and current information
+智能体使用多种工具，包括：
+- **ReasoningTools**：用于逻辑决策和计划优化
+- **ExaTools**：用于深度 Web 研究和信息收集
+- **FirecrawlTools**：用于实时数据和当前信息
 
-## Output Format
+## 输出格式
 
-The team produces detailed travel itineraries that include:
-- Executive summary of the trip
-- Comprehensive travel logistics
-- Day-by-day itineraries
-- Detailed accommodation information
-- Curated experiences and activities
-- Complete budget breakdown
+团队生成详细旅行行程，包括：
+- 旅行执行摘要
+- 综合旅行后勤信息
+- 每日行程
+- 详细住宿信息
+- 精选体验和活动
+- 完整预算拆分
 
-## Best Practices
+## 最佳实践
 
-The agent system follows these key principles:
-1. Thorough analysis of user preferences
-2. Detailed research using multiple data sources
-3. Practical and implementable recommendations
-4. Backup options and contingency plans
-5. Clear communication and structured output
-6. Budget consciousness across all decisions
+该智能体系统遵循以下关键原则：
+1. 全面分析用户偏好
+2. 使用多个数据源进行详细研究
+3. 提供实用且可实施的建议
+4. 准备备选方案和应急计划
+5. 清晰沟通和结构化输出
+6. 所有决策都保持预算意识
 
-## Integration
+## 集成
 
-This agent architecture is designed to work seamlessly with the TripCraft AI backend, providing a robust foundation for creating personalized travel experiences that feel both magical and practical.
+该智能体架构旨在与 TripCraft AI 后端无缝协作，为创建既有惊喜感又实用的个性化旅行体验提供稳固基础。

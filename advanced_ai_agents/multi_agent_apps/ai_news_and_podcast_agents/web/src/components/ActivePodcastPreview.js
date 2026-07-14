@@ -61,7 +61,7 @@ const SourceIcon = ({ url }) => {
    return (
       <img
          src={iconUrl}
-         alt="Source icon"
+         alt="源图标"
          className="w-3 h-3 object-contain transition-transform duration-200 group-hover:scale-110"
       />
    );
@@ -167,7 +167,7 @@ const ActivePodcastPreview = React.memo(
             </div>
          </div>
       );
-      const EmptyContent = ({ message = 'No content yet', icon: Icon }) => (
+      const EmptyContent = ({ message = '暂无内容', icon: Icon }) => (
          <div className="w-full h-24 bg-gradient-to-br from-gray-800/50 to-gray-700/50 rounded-xl border border-gray-700/50 flex flex-col items-center justify-center">
             {Icon && <Icon className="w-6 h-6 text-gray-500 mb-1" />}
             <p className="text-xs text-gray-500">{message}</p>
@@ -186,7 +186,7 @@ const ActivePodcastPreview = React.memo(
                   isActive={activeTab === 'sources'}
                   onClick={() => scrollToSection('sources')}
                   icon={<Globe />}
-                  label="Sources"
+                  label="来源"
                />
             )}
             {recordingUrl && (
@@ -260,7 +260,7 @@ const ActivePodcastPreview = React.memo(
                         <h2 className="text-sm font-semibold text-white truncate">
                            {podcastTitle}
                         </h2>
-                        <p className="text-xs text-gray-400 mt-0.5">Live Preview</p>
+                        <p className="text-xs text-gray-400 mt-0.5">实时预览</p>
                      </div>
                   </div>
 
@@ -269,7 +269,7 @@ const ActivePodcastPreview = React.memo(
                   <div className="overflow-y-auto flex-1 custom-scrollbar px-4 py-4 space-y-6">
                      <div>
                         <SectionHeader
-                           title="Podcast Banner"
+                           title="播客横幅"
                            icon={<Image />}
                            id="banner"
                            subtitle={
@@ -318,14 +318,14 @@ const ActivePodcastPreview = React.memo(
                               )}
                            </div>
                         ) : (
-                           <EmptyContent message="No banner yet" icon={Image} />
+                           <EmptyContent message="暂无横幅" icon={Image} />
                         )}
                      </div>
 
                      {sources && sources.length > 0 && (
                         <div>
                            <SectionHeader
-                              title="Research Sources"
+                              title="研究资料来源"
                               icon={<Globe />}
                               id="sources"
                               subtitle={`${sources.length} sources used for podcast creation`}
@@ -333,7 +333,7 @@ const ActivePodcastPreview = React.memo(
                            <div className="bg-gradient-to-r from-gray-800/50 to-gray-700/50 rounded-xl border border-gray-700/30 overflow-hidden">
                               <div className="p-3 border-b border-gray-700/30 bg-gray-800/30">
                                  <div className="flex items-center justify-between">
-                                    <div className="text-xs text-gray-300">Research materials</div>
+                                    <div className="text-xs text-gray-300">研究资料</div>
                                     <div className="text-xs text-gray-400">
                                        {sources.length} sources
                                     </div>
@@ -394,7 +394,7 @@ const ActivePodcastPreview = React.memo(
                                  <div className="flex items-center gap-2 text-emerald-400">
                                     <Globe className="w-3 h-3" />
                                     <span className="text-xs">
-                                       All research sources used in podcast creation
+                                       播客创作中使用的所有研究资料
                                     </span>
                                  </div>
                               </div>
@@ -405,10 +405,10 @@ const ActivePodcastPreview = React.memo(
                      {recordingUrl && (
                         <div>
                            <SectionHeader
-                              title="Browser Use Recording"
+                              title="浏览器使用记录"
                               icon={<Video />}
                               id="recording"
-                              subtitle="Browser usage process captured"
+                              subtitle="已捕获浏览器使用流程"
                            />
                            <button
                               onClick={handleRecordingButtonClick}
@@ -420,7 +420,7 @@ const ActivePodcastPreview = React.memo(
                                  </div>
                                  <div className="text-left">
                                     <p className="text-xs text-gray-400">
-                                       View Browser Use Recording
+                                       查看浏览器使用记录
                                     </p>
                                  </div>
                               </div>
@@ -431,7 +431,7 @@ const ActivePodcastPreview = React.memo(
 
                      <div>
                         <SectionHeader
-                           title="Podcast Script"
+                           title="播客脚本"
                            icon={<FileText />}
                            id="script"
                            subtitle={
@@ -495,7 +495,7 @@ const ActivePodcastPreview = React.memo(
                                  <div className="flex items-center gap-2 text-emerald-400">
                                     <Sparkles className="w-3 h-3" />
                                     <span className="text-xs">
-                                       Complete structured script with all sections
+                                       包含所有部分的结构化脚本
                                     </span>
                                  </div>
                               </div>
@@ -511,31 +511,31 @@ const ActivePodcastPreview = React.memo(
                                  <div className="flex items-center gap-2 text-emerald-400">
                                     <FileText className="w-3 h-3" />
                                     <span className="text-xs">
-                                       Complete script content • Scroll to view all
+                                       完整脚本内容 • 滚动查看全部
                                     </span>
                                  </div>
                               </div>
                            </div>
                         ) : (
-                           <EmptyContent message="No script yet" icon={FileText} />
+                           <EmptyContent message="暂无脚本" icon={FileText} />
                         )}
                      </div>
 
                      <div>
                         <SectionHeader
-                           title="Podcast Audio"
+                           title="播客音频"
                            icon={<Volume2 />}
                            id="audio"
-                           subtitle="High-quality podcast audio"
+                           subtitle="高质量播客音频"
                         />
                         {audioUrl ? (
                            <div className="bg-gradient-to-r from-gray-800/50 to-gray-700/50 rounded-xl border border-gray-700/30 p-4">
                               <audio controls src={audioUrl} className="w-full h-12">
-                                 Your browser does not support the audio element.
+                                 您的浏览器不支持 audio 元素。
                               </audio>
                            </div>
                         ) : (
-                           <EmptyContent message="No audio yet" icon={Volume2} />
+                           <EmptyContent message="暂无音频" icon={Volume2} />
                         )}
                      </div>
                   </div>
@@ -576,10 +576,10 @@ const ActivePodcastPreview = React.memo(
                            </div>
                            <div>
                               <h3 className="text-xs font-semibold text-white">
-                                 Browser Use Recording
+                                 浏览器使用记录
                               </h3>
                               <p style={{ fontSize: '9px' }} className="text-xs text-gray-400">
-                                 View Browser Use Recording
+                                 查看浏览器使用记录
                               </p>
                            </div>
                         </div>
@@ -597,19 +597,19 @@ const ActivePodcastPreview = React.memo(
                            controls
                            autoPlay
                         >
-                           Your browser does not support the video tag.
+                           您的浏览器不支持视频标签。
                         </video>
                      </div>
                      <div className="p-6 border-t border-gray-700/30 flex-shrink-0">
                         <p className="text-xs text-gray-400 mb-4">
-                           This is one part of the search process agent used.
+                           这是用于搜索过程智能体的一个组成部分。
                         </p>
                         <div className="flex justify-end">
                            <button
                               onClick={() => setShowRecordingPlayer(false)}
                               className="px-4 py-2 bg-gradient-to-r from-emerald-600 to-teal-600 hover:from-emerald-500 hover:to-teal-500 text-white font-medium rounded-lg transition-all duration-200"
                            >
-                              Close
+                              关闭
                            </button>
                         </div>
                      </div>

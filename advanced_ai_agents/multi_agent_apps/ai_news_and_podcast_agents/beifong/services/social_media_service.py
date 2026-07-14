@@ -100,7 +100,7 @@ class SocialMediaService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching social media posts: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取社交媒体帖子列表时出错: {str(e)}")
 
     async def get_post(self, post_id: str) -> Dict[str, Any]:
         """Get a specific post by ID."""
@@ -108,7 +108,7 @@ class SocialMediaService:
             query = "SELECT * FROM posts WHERE post_id = ?"
             post = await social_media_db.execute_query(query, (post_id,), fetch=True, fetch_one=True)
             if not post:
-                raise HTTPException(status_code=404, detail="Post not found")
+                raise HTTPException(status_code=404, detail="未找到帖子")
             post_dict = dict(post)
             if post_dict.get("media"):
                 try:
@@ -136,7 +136,7 @@ class SocialMediaService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching social media post: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取社交媒体帖子时出错: {str(e)}")
 
     async def get_platforms(self) -> List[str]:
         """Get all platforms that have posts."""
@@ -168,7 +168,7 @@ class SocialMediaService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching sentiments: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取情感数据时出错: {str(e)}")
 
     async def get_top_users(
         self, 
@@ -223,7 +223,7 @@ class SocialMediaService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching categories: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取分类时出错: {str(e)}")
 
     async def get_user_sentiment(
         self,
@@ -272,7 +272,7 @@ class SocialMediaService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching user sentiment: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取用户情绪时出错: {str(e)}")
 
     async def get_category_sentiment(self, date_from: Optional[str] = None, date_to: Optional[str] = None) -> List[Dict[str, Any]]:
         """Get sentiment distribution by category."""
@@ -327,7 +327,7 @@ class SocialMediaService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching category sentiment: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取分类情感分析时出错: {str(e)}")
 
     async def get_trending_topics(
         self, 
@@ -391,7 +391,7 @@ class SocialMediaService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching trending topics: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取热门话题时出错: {str(e)}")
 
     async def get_sentiment_over_time(
         self, 
@@ -460,7 +460,7 @@ class SocialMediaService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching sentiment over time: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取情感趋势时出错: {str(e)}")
 
     async def get_influential_posts(
         self, 
@@ -526,7 +526,7 @@ class SocialMediaService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching influential posts: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取热门帖子时出错: {str(e)}")
 
     async def get_engagement_stats(
         self,
@@ -597,7 +597,7 @@ class SocialMediaService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching engagement stats: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取互动统计数据时出错: {str(e)}")
 
 
 social_media_service = SocialMediaService()

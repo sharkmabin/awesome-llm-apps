@@ -1,72 +1,72 @@
 # 🎧 Self-Guided AI Audio Tour Agent
 
-### 🎓 FREE Step-by-Step Tutorial 
-**👉 [Click here to follow our complete step-by-step tutorial](https://www.theunwindai.com/p/build-a-self-guided-ai-audio-tour-agent) and learn how to build this from scratch with detailed code walkthroughs, explanations, and best practices.**
+### 🎓 免费分步教程
+**👉 [点击这里查看完整分步教程](https://www.theunwindai.com/p/build-a-self-guided-ai-audio-tour-agent)，通过详细的代码讲解、说明和最佳实践，学习如何从零构建它。**
 
-A conversational voice agent system that generates immersive, self-guided audio tours based on the user’s **location**, **areas of interest**, and **tour duration**. Built on a multi-agent architecture using OpenAI Agents SDK, real-time information retrieval, and expressive TTS for natural speech output.
-
----
-
-## 🚀 Features
-
-### 🎙️ Multi-Agent Architecture
-
-- **Orchestrator Agent**  
-  Coordinates the overall tour flow, manages transitions, and assembles content from all expert agents.
-
-- **History Agent**  
-  Delivers insightful historical narratives with an authoritative voice.
-
-- **Architecture Agent**  
-  Highlights architectural details, styles, and design elements using a descriptive and technical tone.
-
-- **Culture Agent**  
-  Explores local customs, traditions, and artistic heritage with an enthusiastic voice.
-
-- **Culinary Agent**  
-  Describes iconic dishes and food culture in a passionate and engaging tone.
+这是一个对话式语音智能体系统，可根据用户的**位置**、**兴趣领域**和**游览时长**生成沉浸式自助语音导览。它基于多智能体架构构建，使用 OpenAI Agents SDK、实时信息检索和富有表现力的 TTS 来生成自然语音输出。
 
 ---
 
-### 📍 Location-Aware Content Generation
+## 🚀 功能
 
-- Dynamic content generation based on user-input **location**
-- Real-time **web search integration** to fetch relevant, up-to-date details
-- Personalized content delivery filtered by user **interest categories**
+### 🎙️ 多智能体架构
+
+- **Orchestrator Agent**
+  协调整体导览流程，管理过渡，并汇总所有专家智能体的内容。
+
+- **History Agent**
+  以权威语气提供有洞察力的历史叙述。
+
+- **Architecture Agent**
+  使用描述性和技术性的语气突出建筑细节、风格和设计元素。
+
+- **Culture Agent**
+  以热情语气探索当地习俗、传统和艺术遗产。
+
+- **Culinary Agent**
+  以充满热情且吸引人的语气描述标志性菜肴和饮食文化。
 
 ---
 
-### ⏱️ Customizable Tour Duration
+### 📍 位置感知内容生成
 
-- Selectable tour length: **15, 30, or 60 minutes**
-- Time allocations adapt to user interest weights and location relevance
-- Ensures well-paced and proportioned narratives across sections
+- 基于用户输入的**位置**动态生成内容
+- 集成实时**网页搜索**以获取相关且最新的细节
+- 根据用户**兴趣类别**筛选个性化内容
 
 ---
 
-### 🔊 Expressive Speech Output
+### ⏱️ 可自定义导览时长
 
-- High-quality audio generated using **Gpt-4o Mini Audio**
+- 可选择导览长度：**15、30 或 60 分钟**
+- 时间分配会根据用户兴趣权重和地点相关性调整
+- 确保各部分叙述节奏合理、比例均衡
 
-### How to get Started?
+---
 
-1. Clone the GitHub repository
+### 🔊 富有表现力的语音输出
+
+- 使用 **Gpt-4o Mini Audio** 生成高质量音频
+
+### 如何开始？
+
+1. 克隆 GitHub 仓库
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd voice_ai_agents/ai_audio_tour_agent
 ```
-2. Install the required dependencies:
+2. 安装所需依赖：
 
 ```bash
 pip install -r requirements.txt
 ```
-3. Get your OpenAI API Key
+3. 获取你的 OpenAI API Key
+   - 默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
 
-- Sign up for an [OpenAI account](https://platform.openai.com/) (or the LLM provider of your choice) and obtain your API key.
+- 注册 [OpenAI account](https://platform.openai.com/)（或你选择的 LLM 提供商）并获取 API key。
 
-4. Run the Streamlit App
+4. 运行 Streamlit 应用
 ```bash
 streamlit run ai_audio_tour_agent.py
 ```
-

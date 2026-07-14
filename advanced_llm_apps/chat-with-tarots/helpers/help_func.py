@@ -16,7 +16,7 @@ def generate_random_draw(num_cards, card_names_dataset):
               and an optional "is_reversed" key (True if the card is reversed, otherwise absent).
     """
     if num_cards not in [3, 5, 7]:
-        raise ValueError("The number of cards must be 3, 5, or 7.")
+        raise ValueError("卡片数量必须是 3 张、5 张或 7 张。")
 
     drawn_cards = []
     drawn_cards_sample = random.sample(card_names_dataset, num_cards)
@@ -71,7 +71,7 @@ llm = ChatOllama(
     model = "phi4",
     temperature = 0.8,
 )
-print(f"\nLLM model '{llm.model}' configured.")
+print(f"\nLLM 模型 '{llm.model}' 已配置。")
 
 
-print("\nChain 'analyzer' defined.")
+print("\n已定义链 'analyzer'。")

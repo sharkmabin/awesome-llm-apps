@@ -12,11 +12,11 @@ def embedchain_bot(db_path, api_key):
         }
     )
 
-st.title("Chat with Substack Newsletter 📝")
-st.caption("This app allows you to chat with Substack newsletter using OpenAI API")
+st.title("与 Substack 新闻简报聊天 📝")
+st.caption("该应用程序允许您使用 OpenAI API 与 Substack 通讯进行聊天")
 
 # Get OpenAI API key from user
-openai_access_token = st.text_input("OpenAI API Key", type="password")
+openai_access_token = st.text_input("OpenAI API 密钥", type="password")
 
 if openai_access_token:
     # Create a temporary directory to store the database
@@ -25,15 +25,15 @@ if openai_access_token:
     app = embedchain_bot(db_path, openai_access_token)
 
     # Get the Substack blog URL from the user
-    substack_url = st.text_input("Enter Substack Newsletter URL", type="default")
+    substack_url = st.text_input("输入 Substack 订阅号 URL", type="default")
 
     if substack_url:
         # Add the Substack blog to the knowledge base
         app.add(substack_url, data_type='substack')
-        st.success(f"Added {substack_url} to knowledge base!")
+        st.success(f"已将 {substack_url} 添加到知识库！")
 
         # Ask a question about the Substack blog
-        query = st.text_input("Ask any question about the substack newsletter!")
+        query = st.text_input("询问关于substack简报的任何问题！")
 
         # Query the Substack blog
         if query:

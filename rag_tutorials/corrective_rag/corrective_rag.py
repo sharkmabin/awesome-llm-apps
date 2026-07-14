@@ -43,16 +43,16 @@ def initialize_session_state():
 def setup_sidebar():
     """Setup sidebar for API keys and configuration."""
     with st.sidebar:
-        st.subheader("API Configuration")
-        st.session_state.anthropic_api_key = st.text_input("Anthropic API Key", value=st.session_state.anthropic_api_key, type="password", help="Required for Claude 3 model")
-        st.session_state.openai_api_key = st.text_input("OpenAI API Key", value=st.session_state.openai_api_key, type="password")
-        st.session_state.tavily_api_key = st.text_input("Tavily API Key", value=st.session_state.tavily_api_key, type="password")
+        st.subheader("API 配置")
+        st.session_state.anthropic_api_key = st.text_input("Anthropic API 密钥", value=st.session_state.anthropic_api_key, type="password", help="Claude 3模型所需")
+        st.session_state.openai_api_key = st.text_input("OpenAI API 密钥", value=st.session_state.openai_api_key, type="password")
+        st.session_state.tavily_api_key = st.text_input("Tavily API 密钥", value=st.session_state.tavily_api_key, type="password")
         st.session_state.qdrant_url = st.text_input("Qdrant URL", value=st.session_state.qdrant_url)
-        st.session_state.qdrant_api_key = st.text_input("Qdrant API Key", value=st.session_state.qdrant_api_key, type="password")
-        st.session_state.doc_url = st.text_input("Document URL", value=st.session_state.doc_url)
+        st.session_state.qdrant_api_key = st.text_input("Qdrant API 密钥", value=st.session_state.qdrant_api_key, type="password")
+        st.session_state.doc_url = st.text_input("文档URL", value=st.session_state.doc_url)
         
         if not all([st.session_state.openai_api_key, st.session_state.anthropic_api_key, st.session_state.qdrant_url]):
-            st.warning("Please provide the required API keys and URLs")
+            st.warning("请提供所需的 API 密钥和 URL")
             st.stop()
         
         st.session_state.initialized = True
@@ -83,7 +83,7 @@ def execute_tavily_search(tool, query):
 
 def web_search(state):
     """Web search based on the re-phrased question using Tavily API."""
-    print("~-web search-~")
+    print("~-web 搜索-~")
     state_dict = state["keys"]
     question = state_dict["question"]
     documents = state_dict["documents"]
@@ -164,24 +164,24 @@ def load_documents(file_or_url: str, is_url: bool = True) -> list:
             elif file_extension in ['.txt', '.md']:
                 loader = TextLoader(file_or_url)
             else:
-                raise ValueError(f"Unsupported file type: {file_extension}")
+                raise ValueError(f"不支持的文件类型：{file_extension}")
         
         return loader.load()
     except Exception as e:
-        st.error(f"Error loading document: {str(e)}")
+        st.error(f"加载文档时出错: {str(e)}")
         return []
 
-st.subheader("Document Input")
-input_option = st.radio("Choose input method:", ["URL", "File Upload"])
+st.subheader("文档输入")
+input_option = st.radio("选择输入方法：", ["URL", "File Upload"])
 
 docs = None  
 
 if input_option == "URL":
-    url = st.text_input("Enter document URL:", value=st.session_state.doc_url)
+    url = st.text_input("输入文档网址：", value=st.session_state.doc_url)
     if url:
         docs = load_documents(url, is_url=True)
 else:
-    uploaded_file = st.file_uploader("Upload a document", type=['pdf', 'txt', 'md'])
+    uploaded_file = st.file_uploader("上传文档", type=['pdf', 'txt', 'md'])
     if uploaded_file:
         # Create a temporary file to store the upload
         with tempfile.NamedTemporaryFile(delete=False, suffix=os.path.splitext(uploaded_file.name)[1]) as tmp_file:
@@ -227,7 +227,7 @@ class GraphState(TypedDict):
 
 
 def retrieve(state):
-    print("~-retrieve-~")
+    print("~-检索~-")
     state_dict = state["keys"]
     question = state_dict["question"]
     
@@ -240,7 +240,7 @@ def retrieve(state):
 
 def generate(state):
     """Generate answer using Claude 3 model"""
-    print("~-generate-~")
+    print("~-生成-~")
     state_dict = state["keys"]
     question, documents = state_dict["question"], state_dict["documents"]
     try:
@@ -279,7 +279,7 @@ def generate(state):
 
 def grade_documents(state):
     """Determines whether the retrieved documents are relevant."""
-    print("~-check relevance-~")
+    print("~-检查相关性-~")
     state_dict = state["keys"]
     question = state_dict["question"]
     documents = state_dict["documents"]
@@ -321,14 +321,14 @@ def grade_documents(state):
             score = json.loads(response)
             
             if score.get("score") == "yes":
-                print("~-grade: document relevant-~")
+                print("~-grade: 文档相关-~")
                 filtered_docs.append(d)
             else:
-                print("~-grade: document not relevant-~")
+                print("~-grade: 文档不相关-~")
                 search = "Yes"
                 
         except Exception as e:
-            print(f"Error grading document: {str(e)}")
+            print(f"评分文档时出错: {str(e)}")
             # On error, keep the document to be safe
             filtered_docs.append(d)
             continue
@@ -338,7 +338,7 @@ def grade_documents(state):
 
 def transform_query(state):
     """Transform the query to produce a better question."""
-    print("~-transform query-~")
+    print("~-转换查询-~")
     state_dict = state["keys"]
     question = state_dict["question"]
     documents = state_dict["documents"]
@@ -372,16 +372,16 @@ def transform_query(state):
 
 
 def decide_to_generate(state):
-    print("~-decide to generate-~")
+    print("~-决定生成-~")
     state_dict = state["keys"]
     search = state_dict["run_web_search"]
 
     if search == "Yes":
      
-        print("~-decision: transform query and run web search-~")
+        print("~-decision: 转换查询并运行网页搜索-~")
         return "transform_query"
     else:
-        print("~-decision: generate-~")
+        print("~-decision: 生成-~")
         return "generate"
     
 def format_document(doc: Document) -> str:
@@ -429,12 +429,12 @@ workflow.add_edge("generate", END)
 
 app = workflow.compile()
 
-st.title("🔄 Corrective RAG Agent")
+st.title("🔄 纠正性 RAG 智能体")
 
-st.text("A possible query: What are the experiment results and ablation studies in this research paper?")
+st.text("可能的查询：这篇研究论文中的实验结果和消融研究是什么？")
 
 # User input
-user_question = st.text_input("Please enter your question:")
+user_question = st.text_input("请输入您的问题：")
 
 if user_question:
     inputs = {
@@ -449,5 +449,5 @@ if user_question:
                 st.text(pprint.pformat(format_state(value["keys"]), indent=2, width=80))
 
     final_generation = value['keys'].get('generation', 'No final generation produced.')
-    st.subheader("Final Generation:")
+    st.subheader("最终生成：")
     st.write(final_generation)

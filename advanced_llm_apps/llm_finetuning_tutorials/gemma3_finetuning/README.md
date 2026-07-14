@@ -1,14 +1,14 @@
-## 🦥 Finetune Gemma 3 with Unsloth (simple 4-bit LoRA)
+## 🦥 使用 Unsloth Finetune Gemma 3（简单 4-bit LoRA）
 
-Minimal example to finetune Google's Gemma 3 Instruct models with Unsloth using 4-bit loading + LoRA. Small, readable, and runnable on a CUDA GPU.
+这是一个使用 Unsloth、4-bit loading + LoRA 来 finetune Google 的 Gemma 3 Instruct models 的最小示例。它小巧、易读，并且可以在 CUDA GPU 上运行。
 
 - **Models**: 270M, 1B, 4B, 12B, 27B
-- **Dataset**: FineTome-100k (ShareGPT-style multi-turn chats)
-- **Method**: Parameter-efficient LoRA (not full FT)
+- **Dataset**: FineTome-100k（ShareGPT-style 多轮聊天）
+- **Method**: 参数高效 LoRA（不是 full FT）
 
-Reference: Unsloth’s Gemma 3 notes: [unsloth.ai/blog/gemma3](https://unsloth.ai/blog/gemma3)
+参考：Unsloth 的 Gemma 3 notes：[unsloth.ai/blog/gemma3](https://unsloth.ai/blog/gemma3)
 
-### Install
+### 安装
 
 ```bash
 pip install -r requirements.txt
@@ -16,30 +16,29 @@ pip install -r requirements.txt
 pip install --upgrade --force-reinstall --no-cache-dir unsloth unsloth_zoo
 ```
 
-### Run
+### 运行
 
 ```bash
 python finetune_gemma3.py
 ```
 
-Outputs are saved to `finetuned_model/`.
+输出会保存到 `finetuned_model/`。
 
-### What the script does
+### 脚本会做什么
 
-1. Loads Gemma 3 with 4-bit quantization via Unsloth’s `FastModel`.
-2. Attaches LoRA adapters to attention/MLP projections.
-3. Prepares FineTome-100k by applying the Gemma 3 chat template.
-4. Trains with TRL’s `SFTTrainer` for a few demo steps.
-5. Saves the finetuned weights.
+1. 通过 Unsloth 的 `FastModel` 以 4-bit quantization 加载 Gemma 3。
+2. 将 LoRA adapters 附加到 attention/MLP projections。
+3. 通过应用 Gemma 3 chat template 准备 FineTome-100k。
+4. 使用 TRL 的 `SFTTrainer` 训练几个 demo steps。
+5. 保存 finetuned weights。
 
-### Change model or settings
+### 修改 model 或设置
 
-Edit the top of `finetune_gemma3.py`:
+编辑 `finetune_gemma3.py` 顶部：
 
 - `MODEL_NAME` (e.g., `unsloth/gemma-3-270m-it`, `unsloth/gemma-3-1b-it`)
 - `MAX_SEQ_LEN`, `LOAD_IN_4BIT`, `FULL_FINETUNING`
 
-Note: 4-bit/8-bit loading requires a CUDA GPU. On Mac (M1/M2), run on CPU/MPS without quantization or use a GPU machine.
-
+注意：4-bit/8-bit loading 需要 CUDA GPU。在 Mac (M1/M2) 上，请在 CPU/MPS 上不使用 quantization 运行，或使用 GPU 机器。
 
 

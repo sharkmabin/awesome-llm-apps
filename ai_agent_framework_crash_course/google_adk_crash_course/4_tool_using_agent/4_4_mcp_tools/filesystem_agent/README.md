@@ -1,24 +1,24 @@
-# 📁 Filesystem Agent - MCP Integration
+# 📁 Filesystem 智能体 - MCP 集成
 
-This example demonstrates how to connect an ADK agent to a **filesystem MCP server** using the `MCPToolset`. The agent can perform file operations like reading, writing, and listing files through the Model Context Protocol.
+本示例演示如何使用 `MCPToolset` 将 ADK 智能体 连接到 **filesystem MCP server**。该 智能体 可以通过 Model Context Protocol 执行读取、写入和列出文件等文件操作。
 
-## 🎯 What This Example Shows
+## 🎯 本示例展示什么
 
-- **MCP Server Connection**: Connect to `@modelcontextprotocol/server-filesystem`
-- **File Operations**: Read, write, list files and directories
-- **Stdio Communication**: Use standard input/output for local MCP server communication
-- **Automatic Tool Discovery**: Let ADK discover and use available filesystem tools
+- **MCP 服务器连接**：连接到 `@modelcontextprotocol/server-filesystem`
+- **文件操作**：读取、写入、列出文件和目录
+- **Stdio 通信**：使用标准输入/输出与本地 MCP 服务器通信
+- **自动工具发现**：让 ADK 发现并使用可用的文件系统工具
 
-## 🔧 How It Works
+## 🔧 工作原理
 
-### MCP Server Setup
-The agent connects to a filesystem MCP server that provides these tools:
-- `list_directory`: List files and folders
-- `read_file`: Read file contents
-- `write_file`: Write content to files
-- `create_directory`: Create new directories
+### MCP 服务器设置
+该 智能体 连接到提供以下工具的 filesystem MCP server：
+- `list_directory`：列出文件和文件夹
+- `read_file`：读取文件内容
+- `write_file`：向文件写入内容
+- `create_directory`：创建新目录
 
-### Connection Flow
+### 连接流程
 ```python
 MCPToolset(
     connection_params=StdioServerParameters(
@@ -28,36 +28,36 @@ MCPToolset(
 )
 ```
 
-## 🚀 Getting Started
+## 🚀 开始使用
 
-### Prerequisites
-1. **Node.js and npm**: Required for the filesystem MCP server
-2. **ADK Environment**: Set up with your Google AI API key
-3. **Dependencies**: Install from `requirements.txt`
+### 前置要求
+1. **Node.js 和 npm**：filesystem MCP server 必需
+2. **ADK 环境**：使用你的 Google AI API key 完成设置
+3. **依赖**：从 `requirements.txt` 安装
 
-### Running the Agent
+### 运行 智能体
 
-1. **Navigate to tutorials root**:
+1. **进入 tutorials 根目录**：
    ```bash
    cd ai_agent_framework_crash_course/google_adk_tutorials/
    ```
 
-2. **Start ADK Web**:
+2. **启动 ADK Web**：
    ```bash
    adk web
    ```
 
-3. **Select Agent**: Choose `filesystem_mcp_agent` from the dropdown
+3. **选择 智能体**：从下拉菜单选择 `filesystem_mcp_agent`
 
-4. **Test Commands**:
+4. **测试命令**：
    - "List files in the current directory"
    - "Read the contents of sample.txt"
    - "Create a new file called hello.txt with the content Hello World!"
    - "Show me all text files in the directory"
 
-## 📝 Example Conversations
+## 📝 示例对话
 
-### File Listing
+### 文件列表
 ```
 User: List files in the current directory
 Agent: I'll list the files in the current directory for you.
@@ -67,7 +67,7 @@ Found the following files:
 - hello.txt
 ```
 
-### File Reading
+### 文件读取
 ```
 User: Read the contents of sample.txt
 Agent: I'll read the contents of sample.txt for you.
@@ -77,7 +77,7 @@ This is a sample file for the MCP filesystem agent demonstration.
 You can read, write, and list files using MCP tools.
 ```
 
-### File Writing
+### 文件写入
 ```
 User: Create a new file called notes.txt with the content "Meeting notes for today"
 Agent: I'll create the file notes.txt with your specified content.
@@ -85,9 +85,9 @@ Agent: I'll create the file notes.txt with your specified content.
 Successfully created notes.txt with the content "Meeting notes for today".
 ```
 
-## 🔧 Code Structure
+## 🔧 代码结构
 
-### Agent Definition
+### 智能体 定义
 ```python
 root_agent = LlmAgent(
     model='gemini-3-flash-preview',
@@ -107,26 +107,26 @@ root_agent = LlmAgent(
 )
 ```
 
-### Demo Environment
-The agent uses the parent directory of the agent file for demonstration:
-- **Location**: Parent directory of the filesystem_agent folder
-- **Sample File**: `sample.txt` with demo content
-- **Working Directory**: Accessible to the MCP server for safe operations
+### 演示环境
+该 智能体 使用 智能体 文件的父目录进行演示：
+- **位置**：filesystem_智能体 文件夹的父目录
+- **示例文件**：包含演示内容的 `sample.txt`
+- **工作目录**：MCP 服务器可访问，用于安全操作
 
-## 🛠️ Available Tools
+## 🛠️ 可用工具
 
-The filesystem MCP server provides these tools automatically:
+filesystem MCP server 会自动提供以下工具：
 
-| Tool | Description | Parameters |
+| 工具 | Description | Parameters |
 |------|-------------|------------|
-| `list_directory` | List files and folders | `path` (optional) |
-| `read_file` | Read file contents | `path` (required) |
-| `write_file` | Write content to file | `path`, `content` |
-| `create_directory` | Create new directory | `path` |
+| `list_directory` | 列出文件和文件夹 | `path`（可选） |
+| `read_file` | 读取文件内容 | `path`（必需） |
+| `write_file` | 向文件写入内容 | `path`, `content` |
+| `create_directory` | 创建新目录 | `path` |
 
-## 🔍 Advanced Usage
+## 🔍 高级用法
 
-### Tool Filtering
+### 工具过滤
 ```python
 MCPToolset(
     connection_params=StdioServerParameters(
@@ -137,34 +137,34 @@ MCPToolset(
 )
 ```
 
-## 🚨 Important Notes
+## 🚨 重要说明
 
-- **Security**: The MCP server only has access to the specified directory
-- **Node.js Required**: The filesystem server runs via `npx`
-- **Working Directory**: Uses parent directory for easy access to project files
-- **Error Handling**: Agent handles file not found and permission errors gracefully
+- **安全性**：MCP 服务器只能访问指定目录
+- **需要 Node.js**：filesystem server 通过 `npx` 运行
+- **工作目录**：使用父目录，便于访问项目文件
+- **错误处理**：智能体 会优雅地处理文件不存在和权限错误
 
-## 🔍 Troubleshooting
+## 🔍 故障排查
 
-### Common Issues
+### 常见问题
 
-1. **Node.js Not Found**:
+1. **找不到 Node.js**：
    ```bash
    # Install Node.js
    # macOS: brew install node
    # Ubuntu: sudo apt install nodejs npm
    ```
 
-2. **Permission Errors**:
-   - Ensure the directory is writable
-   - Check file permissions
+2. **权限错误**：
+   - 确保目录可写
+   - 检查文件权限
 
-3. **MCP Server Not Starting**:
-   - Verify Node.js installation
-   - Check if port is available
-   - Review console logs
+3. **MCP 服务器未启动**：
+   - 验证 Node.js 安装
+   - 检查端口是否可用
+   - 查看控制台日志
 
-### Debug Commands
+### 调试命令
 ```bash
 # Test MCP server directly
 npx @modelcontextprotocol/server-filesystem /path/to/folder
@@ -173,16 +173,16 @@ npx @modelcontextprotocol/server-filesystem /path/to/folder
 adk web --debug
 ```
 
-## 🔗 Next Steps
+## 🔗 下一步
 
-After trying this example:
-1. **Customize the Directory**: Change `DEMO_FOLDER` to your preferred location
-2. **Add More Tools**: Explore other MCP servers
-3. **Try Server Agent**: Learn to create custom MCP servers
-4. **Integrate with Workflows**: Combine with other ADK features
+尝试本示例后：
+1. **自定义目录**：将 `DEMO_FOLDER` 改为你偏好的位置
+2. **添加更多工具**：探索其他 MCP 服务器
+3. **尝试 Server 智能体**：学习创建自定义 MCP 服务器
+4. **与工作流集成**：结合其他 ADK 功能
 
-## 📚 Related Documentation
+## 📚 相关文档
 
-- **[ADK MCP Tools](https://google.github.io/adk-docs/tools/mcp-tools/)** - Official documentation
-- **[MCP Filesystem Server](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)** - Server details
-- **[Model Context Protocol](https://modelcontextprotocol.io/)** - Protocol specification
+- **[ADK MCP 工具](https://google.github.io/adk-docs/tools/mcp-tools/)** - 官方文档
+- **[MCP Filesystem Server](https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem)** - 服务器详情
+- **[Model Context Protocol](https://modelcontextprotocol.io/)** - 协议规范

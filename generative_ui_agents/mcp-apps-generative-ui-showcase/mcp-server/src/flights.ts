@@ -551,11 +551,11 @@ export function selectSeats(
 } {
   const search = flightSearches.get(searchId);
   if (!search) {
-    return { success: false, message: "Search session not found" };
+    return { success: false, message: "未找到搜索会话" };
   }
 
   if (search.selectedFlightId !== flightId) {
-    return { success: false, message: "Flight not selected" };
+    return { success: false, message: "未选择航班" };
   }
 
   const seatMap = generateSeatMap(flightId);
@@ -566,10 +566,10 @@ export function selectSeats(
   for (const seatId of seatIds) {
     const seat = flatSeats.find((s) => s.id === seatId);
     if (!seat) {
-      return { success: false, message: `Seat ${seatId} not found` };
+      return { success: false, message: `未找到座位 ${seatId}` };
     }
     if (seat.status === "occupied") {
-      return { success: false, message: `Seat ${seatId} is already taken` };
+      return { success: false, message: `座位 ${seatId} 已被占用` };
     }
     totalFee += seat.price;
   }
@@ -579,7 +579,7 @@ export function selectSeats(
 
   return {
     success: true,
-    message: `Selected ${seatIds.length} seat(s): ${seatIds.join(", ")}`,
+    message: `已选择 ${seatIds.length} 个座位: ${seatIds.join(", ")}`,
     selectedSeats: seatIds,
     totalSeatFee: totalFee,
   };
@@ -594,34 +594,34 @@ export function createBooking(
 ): { success: boolean; message: string; booking?: Booking } {
   const search = flightSearches.get(searchId);
   if (!search) {
-    return { success: false, message: "Search session not found" };
+    return { success: false, message: "未找到搜索会话" };
   }
 
   if (!search.selectedFlightId) {
-    return { success: false, message: "No flight selected" };
+    return { success: false, message: "未选择航班" };
   }
 
   if (!search.selectedSeats || search.selectedSeats.length === 0) {
-    return { success: false, message: "No seats selected" };
+    return { success: false, message: "未选择座位" };
   }
 
   if (passengers.length !== search.searchParams.passengers) {
     return {
       success: false,
-      message: `Expected ${search.searchParams.passengers} passengers, got ${passengers.length}`,
+      message: `预期 ${search.searchParams.passengers} 名乘客，实际 ${passengers.length}`,
     };
   }
 
   if (passengers.length !== search.selectedSeats.length) {
     return {
       success: false,
-      message: `Number of passengers (${passengers.length}) doesn't match selected seats (${search.selectedSeats.length})`,
+      message: `乘客数量 (${passengers.length}) 与选定座位 (${search.selectedSeats.length}) 不匹配`,
     };
   }
 
   const flight = search.flights.find((f) => f.id === search.selectedFlightId);
   if (!flight) {
-    return { success: false, message: "Selected flight not found" };
+    return { success: false, message: "未找到所选航班" };
   }
 
   // Calculate total price
@@ -654,7 +654,7 @@ export function createBooking(
 
   return {
     success: true,
-    message: `Booking confirmed! Your confirmation number is ${confirmationNumber}`,
+    message: `预订已确认！您的确认号码是 ${confirmationNumber}`,
     booking,
   };
 }

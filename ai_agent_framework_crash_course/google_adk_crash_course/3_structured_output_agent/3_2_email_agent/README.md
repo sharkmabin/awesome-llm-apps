@@ -1,38 +1,38 @@
-# 📧 Email Generation Agent with Structured Output
+# 📧 使用结构化输出的邮件生成 智能体
 
-A tutorial demonstrating how to implement structured output using Google's ADK (Agent Development Kit) framework. This example uses an email generator agent to show how to create type-safe, structured responses with Pydantic schemas and Gemini 3 Flash model.
+本教程演示如何使用 Google 的 ADK (Agent Development Kit) 框架实现结构化输出。该示例使用邮件生成 智能体 展示如何通过 Pydantic schemas 和 Gemini 3 Flash 模型创建类型安全的结构化响应。
 
-## Tutorial Features
+## 教程特色
 
-- 📝 **Structured Output Implementation**: 
-  - Learn how to use Pydantic schemas for type-safe output
-  - Understand how to define structured response formats
-  - See how Google ADK handles structured responses
+- 📝 **结构化输出实现**：
+  - 学习如何使用 Pydantic schemas 生成类型安全输出
+  - 理解如何定义结构化响应格式
+  - 了解 Google ADK 如何处理结构化响应
 
-- 🎯 **Email Generator Example**: 
-  - Practical example using email generation as the use case
-  - Shows how to create professional email content with proper structure
-  - Demonstrates real-world application of structured output
+- 🎯 **邮件生成器示例**：
+  - 使用邮件生成作为实际用例
+  - 展示如何创建结构合理的专业邮件内容
+  - 演示结构化输出的真实应用
 
-- 🔧 **Google ADK Best Practices**: 
-  - Simple agent definition with clear instructions
-  - Proper use of output schemas for reliable results
-  - Minimal codebase demonstrating core concepts
+- 🔧 **Google ADK 最佳实践**：
+  - 使用清晰指令进行简单 智能体 定义
+  - 正确使用输出 schema 以获得可靠结果
+  - 用最小代码库演示核心概念
 
-## 🚀 Getting Started
+## 🚀 开始使用
 
-1. **Set up your environment**:
+1. **设置环境**：
    ```bash
    cd 3_2_email_agent
-   
+
    # Copy the environment template
    cp env.example .env
-   
+
    # Edit .env and add your Google AI API key
    # Get your API key from: https://aistudio.google.com/
    ```
 
-2. **Install dependencies**:
+2. **安装依赖**：
    ```bash
    # Navigate back to the directory
    cd ..
@@ -41,43 +41,43 @@ A tutorial demonstrating how to implement structured output using Google's ADK (
    pip install -r requirements.txt
    ```
 
-3. **Run the Agent**
+3. **运行 智能体**
    ```bash
    # Start the ADK web interface
    adk web
    ```
-   Then:
-   1. Open the web interface in your browser
-   2. Select the "email_generator_agent"
-   3. Enter your email request (e.g. "Write a professional email to schedule a meeting with a client")
-   4. The response will be a structured JSON with subject and body fields
+   然后：
+   1. 在浏览器中打开 web interface
+   2. 选择 "email_generator_agent"
+   3. 输入你的邮件请求（例如 "Write a professional email to schedule a meeting with a client"）
+   4. 响应将是包含 subject 和 body 字段的结构化 JSON
 
-## Tutorial Overview
+## 教程概览
 
-This tutorial demonstrates structured output implementation in Google ADK:
+本教程演示 Google ADK 中的结构化输出实现：
 
-1. **Agent Definition**: Learn how to create a `LlmAgent` with Gemini 3 Flash
-2. **Output Schema**: Understand how to use Pydantic models for structured responses
-3. **Instructions**: See how to write clear prompts for structured output
-4. **Structured Response**: Learn how to handle JSON responses with defined schemas
+1. **智能体 定义**：学习如何使用 Gemini 3 Flash 创建 `LlmAgent`
+2. **输出 Schema**：理解如何使用 Pydantic models 生成结构化响应
+3. **指令**：了解如何为结构化输出编写清晰的 prompt
+4. **结构化响应**：学习如何处理符合定义 schema 的 JSON 响应
 
-## Code Structure
+## 代码结构
 
-- `agent.py`: Contains the main agent definition and Pydantic schema
-- `__init__.py`: Module initialization for easy imports
+- `agent.py`：包含主要 智能体 定义和 Pydantic schema
+- `__init__.py`：用于便捷导入的模块初始化
 
-## Dependencies
+## 依赖
 
-- `google-adk`: Google's Agent Development Kit
-- `pydantic`: Data validation and settings management
+- `google-adk`：Google's Agent Development Kit
+- `pydantic`：数据校验和设置管理
 
-## How Structured Output Works
+## 结构化输出如何工作
 
-This tutorial shows how Google ADK handles structured output:
+本教程展示 Google ADK 如何处理结构化输出：
 
-1. **Input Processing**: Takes natural language requests and processes them through the agent
-2. **Content Generation**: Uses Gemini 3 Flash to generate content based on instructions
-3. **Output Structuring**: Automatically formats responses according to the Pydantic schema
-4. **Response Validation**: Ensures the output matches the defined structure and types
+1. **输入处理**：接收自然语言请求并通过 智能体 处理
+2. **内容生成**：使用 Gemini 3 Flash 根据指令生成内容
+3. **输出结构化**：根据 Pydantic schema 自动格式化响应
+4. **响应校验**：确保输出符合定义的结构和类型
 
-This approach demonstrates how to create reliable, type-safe responses in Google ADK applications. 
+这种方法展示了如何在 Google ADK 应用中创建可靠、类型安全的响应。

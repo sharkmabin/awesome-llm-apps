@@ -23,12 +23,12 @@ export function BudgetAnalysisCard({ analysis }: Props) {
   const cats = (analysis.spending_categories ?? []).filter((c) => c.amount > 0);
 
   return (
-    <Card title="💰 Budget Analysis" subtitle="Where your money is going">
+    <Card title="💰 预算分析" subtitle="你的钱去向何方">
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <DonutChart categories={cats} total={expenses} />
         <div className="space-y-3">
-          <Stat label="Monthly Income" value={income} positive />
-          <Stat label="Monthly Expenses" value={expenses} negative />
+          <Stat label="月收入" value={income} positive />
+          <Stat label="月度支出" value={expenses} negative />
           <Stat
             label={surplus >= 0 ? "Monthly Surplus" : "Monthly Deficit"}
             value={Math.abs(surplus)}
@@ -41,7 +41,7 @@ export function BudgetAnalysisCard({ analysis }: Props) {
 
       <Divider />
 
-      <h4 className="font-semibold text-gray-800 mb-3">📋 Category Breakdown</h4>
+      <h4 className="font-semibold text-gray-800 mb-3">📋 类别分解</h4>
       <div className="space-y-2">
         {cats.map((c, i) => {
           const pct = c.percentage ?? (expenses ? (c.amount / expenses) * 100 : 0);
@@ -78,7 +78,7 @@ export function BudgetAnalysisCard({ analysis }: Props) {
         <>
           <Divider />
           <h4 className="font-semibold text-gray-800 mb-3">
-            💡 Recommendations
+            💡 建议
           </h4>
           <div className="space-y-3">
             {analysis.recommendations.map((rec, i) => (
@@ -97,7 +97,7 @@ export function BudgetAnalysisCard({ analysis }: Props) {
                   </div>
                   {rec.potential_savings ? (
                     <div className="text-right shrink-0">
-                      <div className="text-xs text-gray-500">Save / mo</div>
+                      <div className="text-xs text-gray-500">保存 / 月</div>
                       <div className="text-lg font-bold text-emerald-600">
                         ${rec.potential_savings.toLocaleString()}
                       </div>
@@ -123,7 +123,7 @@ function DonutChart({
   if (!categories.length || !total) {
     return (
       <div className="flex items-center justify-center h-48 text-sm text-gray-400">
-        No spending data yet
+        暂无支出数据
       </div>
     );
   }

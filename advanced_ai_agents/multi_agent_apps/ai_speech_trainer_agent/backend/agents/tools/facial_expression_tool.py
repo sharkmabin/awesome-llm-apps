@@ -7,11 +7,11 @@ import json
 
 def log_before_call(fc):
     """Pre-hook function that runs before the tool execution"""
-    print(f"About to call function with arguments: {fc.arguments}")
+    print(f"即将使用参数调用函数：{fc.arguments}")
 
 def log_after_call(fc):
     """Post-hook function that runs after the tool execution"""
-    print(f"Function call completed with result: {fc.result}")
+    print(f"函数调用完成，结果：{fc.result}")
 
 @tool(
     name="analyze_facial_expressions",              # Custom name for the tool (otherwise the function name is used)
@@ -82,7 +82,7 @@ def analyze_facial_expressions(video_path: str) -> dict:
                     timestamp = round(timestamp, 2)
                     emotion_timeline.append({"timestamp": timestamp, "emotion": emotion})
                 except Exception as e:
-                    print(f"Error analyzing frame: {e}")
+                    print(f"分析帧时出错：{e}")
                     continue
 
                 # Engagement Metric: Eye contact estimation

@@ -24,7 +24,7 @@ class AnalyzeProjectRequirements(BaseTool):
     def run(self) -> str:
         """Analyzes project and stores results in shared state"""
         if self.context.get("project_analysis", None) is not None:
-            raise ValueError("Project analysis already exists. Please proceed with technical specification.")
+            raise ValueError("项目分析已存在。请继续进行技术规范。")
         
         analysis = {
             "name": self.project_name,
@@ -63,7 +63,7 @@ class CreateTechnicalSpecification(BaseTool):
         """Creates technical specification based on analysis"""
         project_analysis = self.context.get("project_analysis", None)
         if project_analysis is None:
-            raise ValueError("Please analyze project requirements first using AnalyzeProjectRequirements tool.")
+            raise ValueError("请先使用 AnalyzeProjectRequirements 工具分析项目需求")
         
         spec = {
             "project_name": project_analysis["name"],
@@ -83,26 +83,26 @@ def init_session_state() -> None:
         st.session_state.api_key = None
 
 def main() -> None:
-    st.set_page_config(page_title="AI Services Agency", layout="wide")
+    st.set_page_config(page_title="AI服务代理机构", layout="wide")
     init_session_state()
     
-    st.title("🚀 AI Services Agency")
+    st.title("🚀 AI服务代理机构")
     
     # API Configuration
     with st.sidebar:
-        st.header("🔑 API Configuration")
+        st.header("🔑 API 配置")
         openai_api_key = st.text_input(
-            "OpenAI API Key",
+            "OpenAI API 密钥",
             type="password",
-            help="Enter your OpenAI API key to continue"
+            help="输入您的 OpenAI API 密钥以继续"
         )
 
         if openai_api_key:
             st.session_state.api_key = openai_api_key
-            st.success("API Key accepted!")
+            st.success("API 密钥已接受！")
         else:
-            st.warning("⚠️ Please enter your OpenAI API Key to proceed")
-            st.markdown("[Get your API key here](https://platform.openai.com/api-keys)")
+            st.warning("⚠️ 请输入您的 OpenAI API 密钥以继续")
+            st.markdown("[在此获取您的 API 密钥](https://platform.openai.com/api-keys)")
             return
         
     # Agency Swarm v1 uses standard OPENAI_API_KEY resolution.
@@ -110,44 +110,44 @@ def main() -> None:
     
     # Project Input Form
     with st.form("project_form"):
-        st.subheader("Project Details")
+        st.subheader("项目详情")
         
-        project_name = st.text_input("Project Name")
+        project_name = st.text_input("项目名称")
         project_description = st.text_area(
-            "Project Description",
-            help="Describe the project, its goals, and any specific requirements"
+            "项目描述",
+            help="描述项目、目标和任何特定要求"
         )
         
         col1, col2 = st.columns(2)
         with col1:
             project_type = st.selectbox(
-                "Project Type",
+                "项目类型",
                 ["Web Application", "Mobile App", "API Development", 
                  "Data Analytics", "AI/ML Solution", "Other"]
             )
             timeline = st.selectbox(
-                "Expected Timeline",
+                "预期时间线",
                 ["1-2 months", "3-4 months", "5-6 months", "6+ months"]
             )
         
         with col2:
             budget_range = st.selectbox(
-                "Budget Range",
+                "预算范围",
                 ["$10k-$25k", "$25k-$50k", "$50k-$100k", "$100k+"]
             )
             priority = st.selectbox(
-                "Project Priority",
+                "项目优先级",
                 ["High", "Medium", "Low"]
             )
         
         tech_requirements = st.text_area(
-            "Technical Requirements (optional)",
-            help="Any specific technical requirements or preferences"
+            "技术要求（可选）",
+            help="是否有特定的技术要求或偏好"
         )
         
         special_considerations = st.text_area(
-            "Special Considerations (optional)",
-            help="Any additional information or special requirements"
+            "特殊考虑事项（可选）",
+            help="是否有额外的信息或特殊要求"
         )
         
         submitted = st.form_submit_button("Analyze Project")
@@ -258,7 +258,7 @@ def main() -> None:
 
                 st.session_state.messages.append({"role": "user", "content": str(project_info)})
                 # Create tabs and run analysis
-                with st.spinner("AI Services Agency is analyzing your project..."):
+                with st.spinner("AI服务代理机构正在分析您的项目..."):
                     try:
                         # Get analysis from each agent using get_response_sync.
                         ceo_response = str(
@@ -313,55 +313,55 @@ def main() -> None:
                         
                         # Create tabs for different analyses
                         tabs = st.tabs([
-                            "CEO's Project Analysis",
-                            "CTO's Technical Specification",
-                            "Product Manager's Plan",
-                            "Developer's Implementation",
-                            "Client Success Strategy"
+                            "CEO 项目分析",
+                            "CTO的技术规范",
+                            "产品经理计划",
+                            "开发者实现",
+                            "客户成功策略"
                         ])
                         
                         with tabs[0]:
-                            st.markdown("## CEO's Strategic Analysis")
+                            st.markdown("## CEO 战略分析")
                             st.markdown(ceo_response)
                             st.session_state.messages.append({"role": "assistant", "content": ceo_response})
                         
                         with tabs[1]:
-                            st.markdown("## CTO's Technical Specification")
+                            st.markdown("## CTO 技术规范")
                             st.markdown(cto_response)
                             st.session_state.messages.append({"role": "assistant", "content": cto_response})
                         
                         with tabs[2]:
-                            st.markdown("## Product Manager's Plan")
+                            st.markdown("## 产品经理的计划")
                             st.markdown(pm_response)
                             st.session_state.messages.append({"role": "assistant", "content": pm_response})
                         
                         with tabs[3]:
-                            st.markdown("## Lead Developer's Development Plan")
+                            st.markdown("## 首席开发者的开发计划")
                             st.markdown(developer_response)
                             st.session_state.messages.append({"role": "assistant", "content": developer_response})
                         
                         with tabs[4]:
-                            st.markdown("## Client Success Strategy")
+                            st.markdown("## 客户成功策略")
                             st.markdown(client_response)
                             st.session_state.messages.append({"role": "assistant", "content": client_response})
 
                     except Exception as e:
-                        st.error(f"Error during analysis: {str(e)}")
-                        st.error("Please check your inputs and API key and try again.")
+                        st.error(f"分析过程中出现错误: {str(e)}")
+                        st.error("请检查您的输入和 API 密钥并重试")
 
             except Exception as e:
-                st.error(f"Error during analysis: {str(e)}")
-                st.error("Please check your API key and try again.")
+                st.error(f"分析过程中出现错误: {str(e)}")
+                st.error("请检查您的 API 密钥并重试")
 
     # Add history management in sidebar
     with st.sidebar:
         st.subheader("Options")
-        if st.checkbox("Show Analysis History"):
+        if st.checkbox("显示分析历史"):
             for message in st.session_state.messages:
                 with st.chat_message(message["role"]):
                     st.markdown(message["content"])
         
-        if st.button("Clear History"):
+        if st.button("清除历史记录"):
             st.session_state.messages = []
             st.rerun()
 

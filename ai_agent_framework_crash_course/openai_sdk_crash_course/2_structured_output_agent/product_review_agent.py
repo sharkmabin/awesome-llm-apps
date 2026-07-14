@@ -126,7 +126,7 @@ product_review_agent = Agent(
 
 def demonstrate_review_analysis():
     """Demonstrate the product review agent with various examples"""
-    print("🎯 OpenAI Agents SDK - Tutorial 2: Product Review Agent")
+    print("🎯 OpenAI Agents SDK - 教程 2：产品评论智能体")
     print("=" * 60)
     print()
     
@@ -151,8 +151,8 @@ def demonstrate_review_analysis():
     ]
     
     for i, test_case in enumerate(test_reviews, 1):
-        print(f"=== Review Analysis {i}: {test_case['title']} ===")
-        print("Original Review:")
+        print(f"=== 评论分析 {i}：{test_case['title']} ===")
+        print("原始评论：")
         print(f'"{test_case["review"]}"')
         print()
         
@@ -161,31 +161,31 @@ def demonstrate_review_analysis():
             result = Runner.run_sync(product_review_agent, test_case["review"])
             analysis = result.final_output
             
-            print("📊 STRUCTURED ANALYSIS:")
-            print(f"🏷️  Product: {analysis.product_info.name or 'Not specified'}")
-            print(f"🏢 Brand: {analysis.product_info.brand or 'Not specified'}")
-            print(f"📱 Category: {analysis.product_info.category.value.title()}")
+            print("📊 结构化分析：")
+            print(f"🏷️  产品: {analysis.product_info.name or 'Not specified'}")
+            print(f"🏢 品牌：{analysis.product_info.brand or 'Not specified'}")
+            print(f"📱 分类: {analysis.product_info.category.value.title()}")
             if analysis.product_info.price_mentioned:
-                print(f"💰 Price: {analysis.product_info.price_mentioned}")
+                print(f"💰 价格: {analysis.product_info.price_mentioned}")
             
-            print(f"\n⭐ Rating: {analysis.metrics.rating}/5 stars")
-            print(f"😊 Sentiment: {analysis.metrics.sentiment.value.replace('_', ' ').title()}")
-            print(f"🎯 Confidence: {analysis.metrics.confidence_score:.1%}")
-            print(f"📝 Word Count: ~{analysis.metrics.word_count}")
+            print(f"\n⭐ 评分：{analysis.metrics.rating}/5 颗星")
+            print(f"😊 情感分析: {analysis.metrics.sentiment.value.replace('_', ' ').title()}")
+            print(f"🎯 置信度: {analysis.metrics.confidence_score:.1%}")
+            print(f"📝 字数统计：约 {analysis.metrics.word_count}")
             
             if analysis.main_positives:
-                print(f"\n✅ Positives: {', '.join(analysis.main_positives)}")
+                print(f"\n✅ 正面：{', '.join(analysis.main_positives)}")
             if analysis.main_negatives:
-                print(f"❌ Negatives: {', '.join(analysis.main_negatives)}")
+                print(f"❌ 负样本: {', '.join(analysis.main_negatives)}")
             
             if analysis.would_recommend is not None:
                 recommend_text = "Yes" if analysis.would_recommend else "No"
-                print(f"👍 Would Recommend: {recommend_text}")
+                print(f"👍 值得推荐: {recommend_text}")
             
-            print(f"\n📋 Summary: {analysis.summary}")
+            print(f"\n📋 摘要: {analysis.summary}")
             
             if analysis.key_phrases:
-                print(f"🔑 Key Phrases: {', '.join(analysis.key_phrases)}")
+                print(f"🔑 关键短语: {', '.join(analysis.key_phrases)}")
             
             # Show aspects that were mentioned
             aspects_mentioned = []
@@ -201,10 +201,10 @@ def demonstrate_review_analysis():
                 aspects_mentioned.append(f"Usability: {analysis.aspects.ease_of_use}")
             
             if aspects_mentioned:
-                print(f"\n🔍 Specific Aspects: {' | '.join(aspects_mentioned)}")
+                print(f"\n🔍 特定方面: {' | '.join(aspects_mentioned)}")
             
         except Exception as e:
-            print(f"❌ Error: {e}")
+            print(f"❌ 错误: {e}")
         
         print()
         print("-" * 60)
@@ -212,66 +212,66 @@ def demonstrate_review_analysis():
 
 def interactive_mode():
     """Interactive mode for analyzing product reviews"""
-    print("=== Interactive Product Review Analysis ===")
-    print("Paste a product review and I'll extract structured data from it.")
-    print("Type 'quit' to exit.")
+    print("=== 交互式产品评论分析 ===")
+    print("粘贴产品评论，我将从中提取结构化数据。")
+    print("输入 'quit' 退出。")
     print()
     
     while True:
-        review_text = input("Product Review: ").strip()
+        review_text = input("产品评审: ").strip()
         
         if review_text.lower() in ['quit', 'exit', 'bye']:
-            print("Goodbye!")
+            print("再见！")
             break
         
         if not review_text:
             continue
         
         try:
-            print("\nAnalyzing review...")
+            print("\n正在分析评论...")
             result = Runner.run_sync(product_review_agent, review_text)
             analysis = result.final_output
             
             print("\n" + "="*50)
-            print("📊 REVIEW ANALYSIS COMPLETE")
+            print("📊 审查分析完成")
             print("="*50)
             
             # Product Information
-            print("🏷️  PRODUCT INFO:")
-            print(f"   Name: {analysis.product_info.name or 'Not specified'}")
-            print(f"   Brand: {analysis.product_info.brand or 'Not specified'}")
-            print(f"   Category: {analysis.product_info.category.value.title()}")
+            print("🏷️  产品信息:")
+            print(f"   名称: {analysis.product_info.name or 'Not specified'}")
+            print(f"   品牌: {analysis.product_info.brand or 'Not specified'}")
+            print(f"   类别: {analysis.product_info.category.value.title()}")
             if analysis.product_info.price_mentioned:
-                print(f"   Price: {analysis.product_info.price_mentioned}")
+                print(f"   价格: {analysis.product_info.price_mentioned}")
             
             # Metrics
-            print(f"\n📊 METRICS:")
-            print(f"   Rating: {analysis.metrics.rating}/5 ⭐")
-            print(f"   Sentiment: {analysis.metrics.sentiment.value.replace('_', ' ').title()}")
-            print(f"   Confidence: {analysis.metrics.confidence_score:.1%}")
+            print(f"\n📊 指标：")
+            print(f"   评分: {analysis.metrics.rating}/5 ⭐")
+            print(f"   情感: {analysis.metrics.sentiment.value.replace('_', ' ').title()}")
+            print(f"   置信度: {analysis.metrics.confidence_score:.1%}")
             
             # Key Points
             if analysis.main_positives:
-                print(f"\n✅ POSITIVES: {', '.join(analysis.main_positives)}")
+                print(f"\n✅ 正面：{', '.join(analysis.main_positives)}")
             if analysis.main_negatives:
-                print(f"\n❌ NEGATIVES: {', '.join(analysis.main_negatives)}")
+                print(f"\n❌ 负面：{', '.join(analysis.main_negatives)}")
             
             # Summary
-            print(f"\n📋 SUMMARY: {analysis.summary}")
+            print(f"\n📋 摘要: {analysis.summary}")
             
             print("="*50)
             print()
             
         except Exception as e:
-            print(f"❌ Error: {e}")
+            print(f"❌ 错误: {e}")
             print()
 
 def main():
     """Main function"""
     # Check API key
     if not os.getenv("OPENAI_API_KEY"):
-        print("❌ Error: OPENAI_API_KEY not found in environment variables")
-        print("Please create a .env file with your OpenAI API key")
+        print("❌ 错误: 在环境变量中未找到 OPENAI_API_KEY")
+        print("请创建一个包含OpenAI API密钥的.env文件")
         return
     
     try:
@@ -282,7 +282,7 @@ def main():
         interactive_mode()
         
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"❌ 错误: {e}")
 
 if __name__ == "__main__":
     main()

@@ -41,7 +41,7 @@ Try examples like:
 @function_tool
 def get_weather(city: str) -> str:
     """Get the weather for a given city."""
-    print(f"[debug] get_weather called with city: {city}")
+    print(f"[调试] get_weather 被调用，城市: {city}")
     choices = ["sunny", "cloudy", "rainy", "snowy"]
     return f"The weather in {city} is {random.choice(choices)}."
 
@@ -51,21 +51,21 @@ def get_time() -> str:
     """Get the current time."""
     import datetime
     current_time = datetime.datetime.now().strftime("%I:%M %p")
-    print(f"[debug] get_time called, current time: {current_time}")
+    print(f"[调试] 调用 get_time，当前时间: {current_time}")
     return f"The current time is {current_time}."
 
 
 @function_tool
 def set_reminder(message: str, minutes: int = 5) -> str:
     """Set a simple reminder (demo function)."""
-    print(f"[debug] set_reminder called: '{message}' in {minutes} minutes")
+    print(f"[调试] set_reminder 被调用: '{message}' 在 {minutes} 分钟后")
     return f"Reminder set: '{message}' in {minutes} minutes. (This is a demo - no actual reminder will be triggered)"
 
 
 @function_tool
 def get_news_summary() -> str:
     """Get a brief news summary (demo function)."""
-    print("[debug] get_news_summary called")
+    print("[调试] get_news_summary 被调用")
     # Mock news items
     news_items = [
         "Technology stocks continue to rise amid AI developments",
@@ -135,24 +135,24 @@ class StreamingWorkflowCallbacks(SingleAgentWorkflowCallbacks):
     def on_run(self, workflow: SingleAgentVoiceWorkflow, transcription: str) -> None:
         """Called when the workflow runs with a new transcription."""
         self.turn_count += 1
-        print(f"\n[debug] 🎯 Turn {self.turn_count} - Transcription: '{transcription}'")
+        print(f"\n[调试] 🎯 第 {self.turn_count} 轮 - 转录: '{transcription}'")
     
     def on_tool_call(self, tool_name: str, arguments: dict) -> None:
         """Called when a tool is about to be executed."""
-        print(f"[debug] 🔧 Tool call: {tool_name} with args: {arguments}")
+        print(f"[调试] 🔧 工具调用: {tool_name} 传入参数: {arguments}")
     
     def on_handoff(self, from_agent: str, to_agent: str) -> None:
         """Called when a handoff occurs between agents."""
-        print(f"[debug] 🔄 Handoff from {from_agent} to {to_agent}")
+        print(f"[调试] 🔄 从 {from_agent} 转移至 {to_agent}")
     
     def on_turn_start(self) -> None:
         """Called when a new turn starts."""
         elapsed = time.time() - self.start_time
-        print(f"[debug] ▶️ Turn started (session time: {elapsed:.1f}s)")
+        print(f"[调试] ▶️ 轮次开始 (会话时间: {elapsed:.1f}秒)")
     
     def on_turn_end(self) -> None:
         """Called when a turn ends."""
-        print(f"[debug] ⏹️ Turn ended")
+        print(f"[调试] ⏹️ 通话结束")
 
 
 class VoiceSessionManager:
@@ -175,12 +175,12 @@ class VoiceSessionManager:
             workflow=SingleAgentVoiceWorkflow(agent, callbacks=self.callbacks)
         )
         
-        print("🎙️ Voice session started. Start speaking...")
-        print("💡 Tips:")
-        print("   - Speak clearly and pause between sentences")
-        print("   - Try asking about weather, time, or setting reminders")
-        print("   - Say something in Spanish or French to test language handoffs")
-        print("   - Press Ctrl+C to end the session")
+        print("🎙️ 语音会话已开始。开始说话...")
+        print("💡 提示：")
+        print("   - 说话清晰，并在句子间停顿")
+        print("   - 尝试询问天气、时间或设置提醒")
+        print("   - 说点西班牙语或法语来测试语言切换")
+        print("   - 按 Ctrl+C 结束会话")
         print()
         
         # Start audio recording and processing
@@ -206,7 +206,7 @@ class VoiceSessionManager:
                     # Run both tasks concurrently
                     await asyncio.gather(input_task, output_task)
                 except asyncio.CancelledError:
-                    print("\n🛑 Session cancelled")
+                    print("\n🛑 会话已取消")
                 finally:
                     # Cleanup
                     streamed_input.finish()
@@ -214,7 +214,7 @@ class VoiceSessionManager:
     
     async def _process_audio_input(self, recorder: StreamedAudioRecorder, streamed_input: StreamedAudioInput):
         """Process incoming audio from the microphone."""
-        print("🎤 Listening for audio input...")
+        print("🎤 正在监听音频输入...")
         
         while self.is_running and not self._stop_event.is_set():
             if recorder.has_audio():
@@ -226,11 +226,11 @@ class VoiceSessionManager:
             # Small delay to prevent busy waiting
             await asyncio.sleep(0.01)
         
-        print("⏹️ Audio input processing stopped")
+        print("⏹️ 音频输入处理已停止")
     
     async def _process_audio_output(self, result):
         """Process outgoing audio to the speakers."""
-        print("🔊 Ready to play audio responses...")
+        print("🔊 准备播放音频回复...")
         
         audio_chunks_count = 0
         
@@ -245,32 +245,32 @@ class VoiceSessionManager:
                     
                     # Progress indicator for long responses
                     if audio_chunks_count % 20 == 0:
-                        print(f"🎵 Playing response... ({audio_chunks_count} chunks)")
+                        print(f"🎵 正在播放回应... ({audio_chunks_count} 块)")
             
             elif event.type == "voice_stream_event_lifecycle":
                 if event.event == "turn_started":
-                    print("🔄 AI is processing your speech...")
+                    print("🔄 AI 正在处理您的语音...")
                 elif event.event == "turn_ended":
-                    print("✅ AI response complete. You can speak again.")
+                    print("✅ AI 响应完成。您可以继续说话。")
                     # Add a small silence buffer between turns
                     if self.audio_player:
                         self.audio_player.add_audio(create_silence(0.5))
             
             elif event.type == "voice_stream_event_error":
-                print(f"❌ Voice error: {event.error}")
+                print(f"❌ 语音错误: {event.error}")
         
-        print("⏹️ Audio output processing stopped")
+        print("⏹️ 音频输出处理已停止")
     
     def stop_session(self):
         """Stop the voice session."""
         self.is_running = False
         self._stop_event.set()
-        print("\n🛑 Stopping voice session...")
+        print("\n🛑 正在停止语音会话...")
 
 
 async def main():
     """Main function to run the streamed voice agent example."""
-    print("🎙️ Streaming Voice Agent Demo")
+    print("🎙️ 流式语音智能体演示")
     print("=" * 50)
     print()
     
@@ -279,45 +279,45 @@ async def main():
     try:
         await session_manager.start_session()
     except KeyboardInterrupt:
-        print("\n⏹️ Demo interrupted by user.")
+        print("\n⏹️ 演示被用户中断。")
         session_manager.stop_session()
     except Exception as e:
-        print(f"\n❌ Demo failed: {e}")
+        print(f"\n❌ 演示失败：{e}")
         import traceback
         traceback.print_exc()
     finally:
-        print("\n👋 Voice session ended. Thanks for trying the demo!")
+        print("\n👋 语音会话结束。感谢尝试演示！")
 
 
 def show_streaming_features():
     """Display information about streaming voice features."""
-    print("🌊 Streaming Voice Features:")
+    print("🌊 流式传输语音功能：")
     print("=" * 40)
     print()
-    print("✨ Real-time Features:")
-    print("  • Continuous audio input processing")
-    print("  • Automatic speech activity detection")
-    print("  • Real-time agent response streaming")
-    print("  • Turn-based conversation management")
+    print("✨ 实时功能：")
+    print("  • 连续音频输入处理")
+    print("  • 自动语音活动检测")
+    print("  • 实时智能体响应流式传输")
+    print("  • 基于回合的对话管理")
     print()
-    print("🔧 Advanced Capabilities:")
-    print("  • Multi-language support with agent handoffs")
-    print("  • Tool calling during voice conversation")
-    print("  • Streaming callbacks for monitoring")
-    print("  • Interruption handling (via lifecycle events)")
+    print("🔧 高级功能：")
+    print("  • 多语言支持与智能体交接")
+    print("  • 语音对话中的工具调用")
+    print("  • 流式回调用于监控")
+    print("  • 中断处理（通过生命周期事件）")
     print()
-    print("🎯 Try These Commands:")
-    print("  • 'What's the weather in Paris?'")
-    print("  • 'What time is it?'")
-    print("  • 'Set a reminder to call mom in 10 minutes'")
-    print("  • 'Give me a news summary'")
-    print("  • 'Hola, ¿cómo estás?' (Spanish)")
-    print("  • 'Bonjour, comment ça va?' (French)")
+    print("🎯 尝试这些命令：")
+    print("  • '巴黎的天气怎么样?'")
+    print("  • '现在几点了?'")
+    print("  • '设置提醒，10分钟后给妈妈打电话'")
+    print("  • '给我一个新闻摘要'")
+    print("  • 'Hola, ¿cómo estás?' (西班牙语)")
+    print("  • 'Bonjour, comment ça va?' (法语)")
     print()
 
 
 if __name__ == "__main__":
-    print("🚀 OpenAI Agents SDK - Streaming Voice Demo")
+    print("🚀 OpenAI Agents SDK - 流式语音演示")
     print("=" * 60)
     
     # Show streaming features

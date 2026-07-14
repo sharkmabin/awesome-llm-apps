@@ -10,7 +10,7 @@ def parse_facebook_posts(data):
         for post in data["data"]["viewer"]["news_feed"]["edges"]:
             posts.append(parse_facebook_post(post["node"]))
     except Exception as e:
-        print(f"Error parsing post data: {e}")
+        print(f"解析帖子数据时出错：{e}")
     return posts
 
 
@@ -62,7 +62,7 @@ def parse_facebook_post(story_node: Dict[str, Any]) -> Dict[str, Any]:
         post_info.update(privacy_info)
         return post_info
     except (KeyError, IndexError, TypeError) as e:
-        print(f"Error parsing post data: {e}")
+        print(f"解析帖子数据时出错：{e}")
         return {}
 
 
@@ -401,7 +401,7 @@ def normalize_facebook_posts_batch(fb_posts_data):
             if normalized_post.get("post_id"):
                 normalized_posts.append(normalized_post)
         except Exception as e:
-            print(f"Error normalizing Facebook post: {e}")
+            print(f"标准化 Facebook 帖子错误: {e}")
             continue
     return normalized_posts
 

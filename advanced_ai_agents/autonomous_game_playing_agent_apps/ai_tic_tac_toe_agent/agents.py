@@ -74,7 +74,7 @@ def get_model_for_provider(provider: str, model_name: str):
     elif provider == "groq":
         return Groq(id=model_name)
     else:
-        raise ValueError(f"Unsupported model provider: {provider}")
+        raise ValueError(f"不支持的模型提供商：{provider}")
 
 
 def get_tic_tac_toe_players(

@@ -59,18 +59,18 @@ def generate_ics_content(plan_text:str, start_date: datetime = None) -> bytes:
     return cal.to_ical()
 
 # Set up the Streamlit app
-st.title("AI Travel Planner ")
-st.caption("Plan your next adventure with AI Travel Planner by researching and planning a personalized itinerary on autopilot using GPT-4o")
+st.title("AI旅行规划师 ")
+st.caption("使用 AI 旅行规划器，通过研究和规划个性化行程来开启您的下一次冒险，全程使用 GPT-4o 自动执行")
 
 # Initialize session state to store the generated itinerary
 if 'itinerary' not in st.session_state:
     st.session_state.itinerary = None
 
 # Get OpenAI API key from user
-openai_api_key = st.text_input("Enter OpenAI API Key to access GPT-4o", type="password")
+openai_api_key = st.text_input("输入 OpenAI API 密钥以访问 GPT-4o", type="password")
 
 # Get SerpAPI key from the user
-serp_api_key = st.text_input("Enter Serp API Key for Search functionality", type="password")
+serp_api_key = st.text_input("输入 Serp API 密钥以启用搜索功能", type="password")
 
 if openai_api_key and serp_api_key:
     researcher = Agent(
@@ -115,21 +115,21 @@ if openai_api_key and serp_api_key:
     )
 
     # Input fields for the user's destination and the number of days they want to travel for
-    destination = st.text_input("Where do you want to go?")
-    num_days = st.number_input("How many days do you want to travel for?", min_value=1, max_value=30, value=7)
+    destination = st.text_input("您想去哪里？")
+    num_days = st.number_input("您想要旅行多少天？", min_value=1, max_value=30, value=7)
 
     col1, col2 = st.columns(2)
 
     with col1:
-        if st.button("Generate Itinerary"):
-            with st.spinner("Researching your destination..."):
+        if st.button("生成行程"):
+            with st.spinner("正在研究您的目的地..."):
                 # First get research results
                 research_results: RunOutput = researcher.run(f"Research {destination} for a {num_days} day trip", stream=False)
 
                 # Show research progress
-                st.write(" Research completed")
+                st.write(" 研究完成")
                 
-            with st.spinner("Creating your personalized itinerary..."):
+            with st.spinner("正在为您创建个性化行程..."):
                 # Pass research results to planner
                 prompt = f"""
                 Destination: {destination}
@@ -151,7 +151,7 @@ if openai_api_key and serp_api_key:
             
             # Provide the file for download
             st.download_button(
-                label="Download Itinerary as Calendar (.ics)",
+                label="将行程下载为日历(.ics)",
                 data=ics_content,
                 file_name="travel_itinerary.ics",
                 mime="text/calendar"

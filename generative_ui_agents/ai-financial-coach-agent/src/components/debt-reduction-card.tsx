@@ -15,9 +15,9 @@ export function DebtReductionCard({ plan }: Props) {
   if (!plan.debts?.length) {
     return (
       <div className="bg-white rounded-3xl shadow-2xl p-6 max-w-3xl w-full mx-auto">
-        <h3 className="text-xl font-bold text-gray-900">💳 Debt Reduction</h3>
+        <h3 className="text-xl font-bold text-gray-900">💳 债务减少</h3>
         <p className="text-sm text-gray-500 mt-1">
-          You have no debts to plan around. Keep it that way! 🎉
+          您没有债务需要规划。保持现状！🎉
         </p>
       </div>
     );
@@ -26,14 +26,14 @@ export function DebtReductionCard({ plan }: Props) {
   return (
     <div className="bg-white rounded-3xl shadow-2xl p-6 max-w-3xl w-full mx-auto">
       <div className="mb-4">
-        <h3 className="text-xl font-bold text-gray-900">💳 Debt Reduction</h3>
+        <h3 className="text-xl font-bold text-gray-900">💳 债务减少</h3>
         <p className="text-sm text-gray-500">
-          Two strategies to get to debt-free.
+          两种策略实现无债状态。
         </p>
       </div>
 
       <div className="rounded-2xl bg-gradient-to-r from-rose-500 to-pink-600 p-5 text-white mb-5">
-        <div className="text-sm opacity-90">Total Debt</div>
+        <div className="text-sm opacity-90">总债务</div>
         <div className="text-3xl font-bold font-mono">
           ${plan.total_debt.toLocaleString()}
         </div>
@@ -41,7 +41,7 @@ export function DebtReductionCard({ plan }: Props) {
 
       {/* Debt list */}
       <div className="mb-5">
-        <h4 className="font-semibold text-gray-800 mb-3">📋 Your Debts</h4>
+        <h4 className="font-semibold text-gray-800 mb-3">📋 您的债务</h4>
         <div className="space-y-2">
           {plan.debts.map((d, i) => (
             <div
@@ -89,16 +89,16 @@ export function DebtReductionCard({ plan }: Props) {
       {tab === "avalanche" && a && (
         <PayoffPanel
           plan={a}
-          title="Avalanche — highest interest first"
-          subtitle="Mathematically minimizes total interest."
+          title="雪崩法——优先处理利率最高的"
+          subtitle="在数学上最小化总利息。"
           accent="from-orange-500 to-red-600"
         />
       )}
       {tab === "snowball" && s && (
         <PayoffPanel
           plan={s}
-          title="Snowball — smallest balance first"
-          subtitle="Builds momentum with quick wins."
+          title="雪球法——最小余额优先"
+          subtitle="通过快速胜利建立势头。"
           accent="from-cyan-500 to-blue-600"
         />
       )}
@@ -108,7 +108,7 @@ export function DebtReductionCard({ plan }: Props) {
         <>
           <div className="h-px bg-gray-100 my-5" />
           <h4 className="font-semibold text-gray-800 mb-3">
-            💡 Recommendations
+            💡 建议
           </h4>
           <div className="space-y-3">
             {plan.recommendations.map((rec, i) => (
@@ -155,11 +155,11 @@ function PayoffPanel({
       <div className="text-xs opacity-80 mb-4">{subtitle}</div>
       <div className="grid grid-cols-3 gap-3">
         <Stat
-          label="Total interest"
+          label="总利息"
           value={`$${plan.total_interest.toLocaleString(undefined, { maximumFractionDigits: 0 })}`}
         />
         <Stat
-          label="Time to debt-free"
+          label="还清债务所需时间"
           value={
             years > 0
               ? `${years}y ${months}m`
@@ -167,7 +167,7 @@ function PayoffPanel({
           }
         />
         <Stat
-          label="Suggested / mo"
+          label="建议 / 月"
           value={
             plan.monthly_payment
               ? `$${plan.monthly_payment.toLocaleString(undefined, { maximumFractionDigits: 0 })}`
@@ -196,12 +196,12 @@ function CompareView({ a, s }: { a: PayoffPlan; s: PayoffPlan }) {
   return (
     <div className="space-y-4">
       <div className="rounded-xl bg-gray-50 p-4">
-        <div className="text-xs text-gray-500 mb-2">Total interest paid</div>
+        <div className="text-xs text-gray-500 mb-2">已付总利息</div>
         <Bar label="Avalanche" value={a.total_interest} max={max} color="#f97316" />
         <Bar label="Snowball" value={s.total_interest} max={max} color="#06b6d4" />
       </div>
       <div className="rounded-xl bg-gray-50 p-4">
-        <div className="text-xs text-gray-500 mb-2">Months to debt-free</div>
+        <div className="text-xs text-gray-500 mb-2">还清债务月数</div>
         <Bar
           label="Avalanche"
           value={a.months_to_payoff}
@@ -221,8 +221,7 @@ function CompareView({ a, s }: { a: PayoffPlan; s: PayoffPlan }) {
       </div>
       <div className="text-sm text-gray-700 px-1">
         On these numbers,{" "}
-        <span className="font-semibold capitalize">{better}</span> wins on total
-        interest.
+        <span className="font-semibold capitalize">{better}</span> 在总利息方面获胜
       </div>
     </div>
   );

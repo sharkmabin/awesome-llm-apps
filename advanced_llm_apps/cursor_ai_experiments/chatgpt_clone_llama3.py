@@ -5,8 +5,8 @@ from ollama import Client
 client = Client()
 
 # Set up Streamlit page
-st.set_page_config(page_title="Local ChatGPT Clone", page_icon="🤖", layout="wide")
-st.title("🤖 Local ChatGPT Clone")
+st.set_page_config(page_title="本地ChatGPT克隆", page_icon="🤖", layout="wide")
+st.title("🤖 本地ChatGPT克隆")
 
 # Initialize chat history
 if "messages" not in st.session_state:
@@ -18,7 +18,7 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
 
 # User input
-if prompt := st.chat_input("What's on your mind?"):
+if prompt := st.chat_input("你在想什么？"):
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
         st.markdown(prompt)
@@ -35,6 +35,6 @@ if prompt := st.chat_input("What's on your mind?"):
 
 # Add a sidebar with information
 st.sidebar.title("About")
-st.sidebar.info("This is a local ChatGPT clone using Ollama's llama3.1:latest model and Streamlit.")
+st.sidebar.info("这是一个使用 Ollama 的 llama3.1:latest 模型和 Streamlit 构建的本地 ChatGPT 克隆。")
 st.sidebar.markdown("---")
-st.sidebar.markdown("Made with ❤️ by Your Name")
+st.sidebar.markdown("使用 ❤️ 由 Your Name 制作")

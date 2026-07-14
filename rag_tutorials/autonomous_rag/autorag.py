@@ -74,9 +74,9 @@ def add_document(agent: Agent, file: BytesIO):
     docs = reader.read(file)
     if docs:
         agent.knowledge_base.load_documents(docs, upsert=True)
-        st.success("Document added to the knowledge base.")
+        st.success("文档已添加到知识库")
     else:
-        st.error("Failed to read the document.")
+        st.error("读取文档失败。")
 
 # Function to query the Assistant and return a response
 def query_assistant(agent: Agent, question: str) -> str:
@@ -110,34 +110,34 @@ def main():
     Raises:
         StreamlitWarning: If the OpenAI API key is not provided."""
     st.set_page_config(page_title="AutoRAG", layout="wide")
-    st.title("🤖 Auto-RAG: Autonomous RAG with GPT-4o")
+    st.title("🤖 自主RAG：带有GPT-4o的自主RAG")
 
-    api_key = st.sidebar.text_input("Enter your OpenAI API Key 🔑", type="password")
+    api_key = st.sidebar.text_input("输入您的 OpenAI API 密钥 🔑", type="password")
     
     if not api_key:
-        st.sidebar.warning("Enter your OpenAI API Key to proceed.")
+        st.sidebar.warning("输入您的 OpenAI API 密钥以继续")
         st.stop()
 
     assistant = setup_assistant(api_key)
     
-    uploaded_file = st.sidebar.file_uploader("📄 Upload PDF", type=["pdf"])
+    uploaded_file = st.sidebar.file_uploader("📄 上传 PDF", type=["pdf"])
     
-    if uploaded_file and st.sidebar.button("🛠️ Add to Knowledge Base"):
+    if uploaded_file and st.sidebar.button("🛠️ 添加到知识库"):
         add_document(assistant, BytesIO(uploaded_file.read()))
 
-    question = st.text_input("💬 Ask Your Question:")
+    question = st.text_input("💬 询问你的问题：")
     
     # When the user submits a question, query the assistant for an answer
-    if st.button("🔍 Get Answer"):
+    if st.button("🔍 获取答案"):
         # Ensure the question is not empty
         if question.strip():
-            with st.spinner("🤔 Thinking..."):
+            with st.spinner("🤔 正在思考..."):
                 # Query the assistant and display the response
                 answer = query_assistant(assistant, question)
-                st.write("📝 **Response:**", answer.content)
+                st.write("📝 **回复：**", answer.content)
         else:
             # Show an error if the question input is empty
-            st.error("Please enter a question.")
+            st.error("请输入问题。")
 
 # Entry point of the application
 if __name__ == "__main__":

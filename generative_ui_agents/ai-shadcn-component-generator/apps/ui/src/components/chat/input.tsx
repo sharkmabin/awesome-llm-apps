@@ -17,7 +17,7 @@ export function ChatInput(_props: CopilotChatInputProps) {
   return (
     <div>
       <Textarea onChange={(e) => setInput(e.target.value)} value={input} />
-      <Button onClick={handleSend}>Send</Button>
+      <Button onClick={handleSend}>发送</Button>
     </div>
   );
 }

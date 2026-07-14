@@ -498,9 +498,9 @@ if __name__ == "__main__":
     import uvicorn
 
     if not os.getenv("GOOGLE_API_KEY"):
-        print("⚠️  Warning: GOOGLE_API_KEY environment variable not set!")
-        print("   Set it with: export GOOGLE_API_KEY='your-key-here'")
-        print("   Get a key from: https://makersuite.google.com/app/apikey")
+        print("⚠️ 警告：未设置 GOOGLE_API_KEY 环境变量！")
+        print("   使用以下命令设置：export GOOGLE_API_KEY='your-key-here'")
+        print("   从以下位置获取密钥: https://makersuite.google.com/app/apikey")
         print()
 
     port = int(os.getenv("PORT", 8000))

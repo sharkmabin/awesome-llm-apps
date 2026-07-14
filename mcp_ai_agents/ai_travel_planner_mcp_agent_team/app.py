@@ -184,7 +184,7 @@ def run_travel_planner(destination: str, num_days: int, preferences: str, budget
     
 # Configure the page
 st.set_page_config(
-    page_title="MCP AI Travel Planner",
+    page_title="MCP AI 旅行规划器",
     page_icon="✈️",
     layout="wide"
 )
@@ -194,56 +194,56 @@ if 'itinerary' not in st.session_state:
     st.session_state.itinerary = None
 
 # Title and description
-st.title("✈️ MCP AI Travel Planner")
-st.caption("Plan your next adventure with AI Travel Planner using MCP servers for real-time data access")
+st.title("✈️ MCP AI行程规划器")
+st.caption("使用 AI 旅行规划器通过 MCP 服务器实时访问数据")
 
 # Sidebar for API keys
 with st.sidebar:
-    st.header("🔑 API Keys Configuration")
-    st.warning("⚠️ These services require API keys:")
+    st.header("🔑 API 密钥配置")
+    st.warning("⚠️ 这些服务需要 API 密钥：")
 
-    openai_api_key = st.text_input("OpenAI API Key", type="password", help="Required for AI planning")
-    google_maps_key = st.text_input("Google Maps API Key", type="password", help="Required for location services")
+    openai_api_key = st.text_input("OpenAI API 密钥", type="password", help="AI规划所需")
+    google_maps_key = st.text_input("Google Maps API 密钥", type="password", help="位置服务所需")
 
     # Check if API keys are provided (both OpenAI and Google Maps are required)
     api_keys_provided = openai_api_key and google_maps_key
 
     if api_keys_provided:
-        st.success("✅ All API keys configured!")
+        st.success("✅ 所有 API 密钥已配置！")
     else:
-        st.warning("⚠️ Please enter both API keys to use the travel planner.")
+        st.warning("⚠️ 请输入两个 API 密钥以使用旅行规划器。")
         st.info("""
-        **Required API Keys:**
-        - **OpenAI API Key**: https://platform.openai.com/api-keys
-        - **Google Maps API Key**: https://console.cloud.google.com/apis/credentials (for location services)
+        **需要的 API 密钥：**
+        - **OpenAI API 密钥**：https://platform.openai.com/api-keys
+        - **Google Maps API 密钥**：https://console.cloud.google.com/apis/credentials (用于位置服务)
         """)
 
 # Main content (only shown if API keys are provided)
 if api_keys_provided:
     # Main input section
-    st.header("🌍 Trip Details")
+    st.header("🌍 行程详情")
 
     col1, col2 = st.columns(2)
 
     with col1:
-        destination = st.text_input("Destination", placeholder="e.g., Paris, Tokyo, New York")
-        num_days = st.number_input("Number of Days", min_value=1, max_value=30, value=7)
+        destination = st.text_input("目标", placeholder="例如，巴黎、东京、纽约")
+        num_days = st.number_input("天数", min_value=1, max_value=30, value=7)
 
     with col2:
-        budget = st.number_input("Budget (USD)", min_value=100, max_value=10000, step=100, value=2000)
-        start_date = st.date_input("Start Date", min_value=date.today(), value=date.today())
+        budget = st.number_input("预算（美元）", min_value=100, max_value=10000, step=100, value=2000)
+        start_date = st.date_input("开始日期", min_value=date.today(), value=date.today())
 
     # Preferences section
-    st.subheader("🎯 Travel Preferences")
+    st.subheader("🎯 旅行偏好")
     preferences_input = st.text_area(
-        "Describe your travel preferences",
-        placeholder="e.g., adventure activities, cultural sites, food, relaxation, nightlife...",
+        "描述您的旅行偏好",
+        placeholder="例如，冒险活动、文化景点、食物、放松、夜生活...",
         height=100
     )
 
     # Quick preference buttons
     quick_prefs = st.multiselect(
-        "Quick Preferences (optional)",
+        "快速偏好设置（可选）",
         ["Adventure", "Relaxation", "Sightseeing", "Cultural Experiences",
          "Beach", "Mountain", "Luxury", "Budget-Friendly", "Food & Dining",
          "Shopping", "Nightlife", "Family-Friendly"],
@@ -263,11 +263,11 @@ if api_keys_provided:
     col1, col2 = st.columns([1, 1])
 
     with col1:
-        if st.button("🎯 Generate Itinerary", type="primary"):
+        if st.button("🎯 生成行程", type="primary"):
             if not destination:
-                st.error("Please enter a destination.")
+                st.error("请输入目的地")
             elif not preferences:
-                st.warning("Please describe your preferences or select quick preferences.")
+                st.warning("请描述您的偏好或选择快速偏好")
             else:
                 tools_message = "🏨 Connecting to Airbnb MCP"
                 if google_maps_key:
@@ -291,15 +291,15 @@ if api_keys_provided:
 
                         # Show MCP connection status
                         if "Airbnb" in response and ("listing" in response.lower() or "accommodation" in response.lower()):
-                            st.success("✅ Your travel itinerary is ready with Airbnb data!")
-                            st.info("🏨 Used real Airbnb listings for accommodation recommendations")
+                            st.success("✅ 您的行程单已根据Airbnb数据准备就绪！")
+                            st.info("🏨 使用真实的Airbnb房源进行住宿推荐")
                         else:
-                            st.success("✅ Your travel itinerary is ready!")
-                            st.info("📝 Used general knowledge for accommodation suggestions (Airbnb MCP may have failed to connect)")
+                            st.success("✅ 您的行程单已准备就绪！")
+                            st.info("📝 使用通用知识提供住宿建议（Airbnb MCP 可能连接失败）")
 
                     except Exception as e:
-                        st.error(f"Error: {str(e)}")
-                        st.info("Please try again or check your internet connection.")
+                        st.error(f"错误: {str(e)}")
+                        st.info("请重试或检查您的网络连接")
 
     with col2:
         if st.session_state.itinerary:
@@ -308,7 +308,7 @@ if api_keys_provided:
 
             # Provide the file for download
             st.download_button(
-                label="📅 Download as Calendar",
+                label="📅 下载为日历",
                 data=ics_content,
                 file_name="travel_itinerary.ics",
                 mime="text/calendar"
@@ -316,5 +316,5 @@ if api_keys_provided:
 
     # Display itinerary
     if st.session_state.itinerary:
-        st.header("📋 Your Travel Itinerary")
+        st.header("📋 您的旅行行程")
         st.markdown(st.session_state.itinerary)

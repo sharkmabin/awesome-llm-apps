@@ -120,7 +120,7 @@ function AnswerContent({ answer }: { answer: string }) {
   const cleaned = cleanAnswerText(answer);
 
   if (!cleaned) {
-    return <p>The answer will appear here after the ADK coordinator retrieves evidence from your sources.</p>;
+    return <p>答案将在 ADK 协调员从您的来源检索证据后显示在这里。</p>;
   }
 
   const blocks = cleaned.split(/\n\s*\n/).filter(Boolean);
@@ -501,14 +501,14 @@ export default function App() {
       setSpace(data.space);
       setSourceStatus(`${data.source?.title || "Source"} embedded into the map.`);
     } catch (error) {
-      setSourceError(error instanceof Error ? error.message : "Source ingestion failed.");
+      setSourceError(error instanceof Error ? error.message : "来源导入失败。");
     } finally {
       setIsAddingSource(false);
     }
   }
 
   async function removeSource(source: RackSource) {
-    const confirmed = window.confirm(`Remove "${source.title}" from this local vector space?`);
+    const confirmed = window.confirm(`从这个本地向量空间中移除 "${source.title}"？`);
     if (!confirmed) return;
 
     setRemovingSourceId(source.id);
@@ -550,7 +550,7 @@ export default function App() {
       setSpace(data.space);
       setQaStatus(`Retrieved ${data.matches.length} citation${data.matches.length === 1 ? "" : "s"}.`);
     } catch (error) {
-      setQaError(error instanceof Error ? error.message : "Something went wrong.");
+      setQaError(error instanceof Error ? error.message : "出了些问题。");
     } finally {
       setIsAsking(false);
     }
@@ -564,8 +564,8 @@ export default function App() {
             <BrainCircuit size={22} />
           </div>
           <div>
-            <h1>Multi-modal Agentic RAG</h1>
-            <p>Gemini Embedding 2 · Google ADK</p>
+            <h1>多模态代理RAG</h1>
+            <p>Gemini 嵌入 2 · Google ADK</p>
           </div>
         </div>
         <div className="status-strip">
@@ -580,8 +580,8 @@ export default function App() {
           <section className="panel source-list">
             <div className="panel-heading source-list-heading">
               <div>
-                <h2>Indexed sources</h2>
-                <p>Remove sources when they should leave the vector space.</p>
+                <h2>已索引的来源</h2>
+                <p>当源离开向量空间时移除它们。</p>
               </div>
             </div>
             {space?.sources.map((source) => (
@@ -597,10 +597,10 @@ export default function App() {
           <section className="panel source-panel">
             <div className="panel-heading">
               <div>
-                <h2>Add source</h2>
-                <p>Embed new evidence into the shared vector space.</p>
+                <h2>添加源</h2>
+                <p>将新的证据嵌入到共享向量空间中。</p>
               </div>
-              <button className="icon-button" onClick={refreshSpace} aria-label="Refresh embedding space">
+              <button className="icon-button" onClick={refreshSpace} aria-label="刷新嵌入空间">
                 <Activity size={16} />
               </button>
             </div>
@@ -612,19 +612,19 @@ export default function App() {
             </div>
 
             <label className="field-label">Title</label>
-            <input value={title} onChange={(event) => setTitle(event.target.value)} aria-label="Source title" />
+            <input value={title} onChange={(event) => setTitle(event.target.value)} aria-label="源标题" />
 
             {tab === "text" && (
               <>
-                <label className="field-label">Source text</label>
-                <textarea value={text} onChange={(event) => setText(event.target.value)} aria-label="Source text" />
+                <label className="field-label">源文本</label>
+                <textarea value={text} onChange={(event) => setText(event.target.value)} aria-label="源文本" />
               </>
             )}
 
             {tab === "url" && (
               <>
                 <label className="field-label">URL</label>
-                <input value={url} onChange={(event) => setUrl(event.target.value)} aria-label="URL source" />
+                <input value={url} onChange={(event) => setUrl(event.target.value)} aria-label="URL 来源" />
               </>
             )}
 
@@ -649,7 +649,7 @@ export default function App() {
                   </div>
                 )}
                 <label className="field-label">Notes</label>
-                <textarea value={notes} onChange={(event) => setNotes(event.target.value)} aria-label="File notes" />
+                <textarea value={notes} onChange={(event) => setNotes(event.target.value)} aria-label="文件备注" />
               </>
             )}
 
@@ -667,16 +667,16 @@ export default function App() {
         <section className="space-stage">
           <div className="stage-header">
             <div>
-              <h2>Embedding Space</h2>
+              <h2>嵌入空间</h2>
               <p>{space?.dimensions ?? 768}D embeddings · {projection} · one point per source</p>
             </div>
             <div className="stage-tools">
-              <div className="modality-key" aria-label="Modality legend">
+              <div className="modality-key" aria-label="模式图例">
                 {(["Text", "Image", "Audio", "Video", "PDF", "Query"] as const).map((item) => (
                   <span key={item} className={`modality-key-item key-${item.toLowerCase()}`}>{item}</span>
                 ))}
               </div>
-              <div className="space-readout" aria-label="Embedding space status">
+              <div className="space-readout" aria-label="嵌入空间状态">
                 <span>{sourceCount} sources</span>
                 <span>{matches.length ? `${matches.length} matched` : "ready"}</span>
               </div>
@@ -704,12 +704,12 @@ export default function App() {
             <div className="panel-heading">
               <div>
                 <h2>Q&A</h2>
-                <p>Ask a question and read the grounded answer here.</p>
+                <p>提出问题并在此阅读基于事实的答案。</p>
               </div>
               <Bot size={18} />
             </div>
-            <label className="field-label">Question</label>
-            <textarea className="question-box" value={question} onChange={(event) => setQuestion(event.target.value)} aria-label="Question" />
+            <label className="field-label">问题</label>
+            <textarea className="question-box" value={question} onChange={(event) => setQuestion(event.target.value)} aria-label="问题" />
             <button className="primary-button" onClick={askQuestion} disabled={isAsking}>
               {isAsking ? <Loader2 className="spin" size={16} /> : <Send size={16} />} Ask question
             </button>
@@ -727,8 +727,8 @@ export default function App() {
           <section className="panel trace-panel">
             <div className="panel-heading">
               <div>
-                <h2>Agent Trace</h2>
-                <p>Google ADK tool path</p>
+                <h2>智能体追踪</h2>
+                <p>Google ADK 工具路径</p>
               </div>
               <Sparkles size={18} />
             </div>
@@ -750,11 +750,11 @@ export default function App() {
             <div className="panel-heading">
               <div>
                 <h2>Citations</h2>
-                <p>Sources used for this answer</p>
+                <p>用于此答案的源文件</p>
               </div>
             </div>
             <div className="citation-list">
-              {matches.length === 0 && <div className="empty-state">No query yet. Add a source, then ask a question.</div>}
+              {matches.length === 0 && <div className="empty-state">尚未查询。添加来源，然后提出问题。</div>}
               {matches.map((match) => {
                 const Icon = modalityIcon[match.modality] || FileText;
                 return (

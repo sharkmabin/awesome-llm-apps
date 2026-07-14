@@ -14,8 +14,8 @@ def embedchain_bot(db_path):
         }
     )
 
-st.title("Chat with PDF")
-st.caption("This app allows you to chat with a PDF using Llama3 running locally wiht Ollama!")
+st.title("与 PDF 聊天")
+st.caption("此应用允许您使用本地运行的Llama3与PDF进行聊天！")
 
 # Create a temporary directory to store the PDF file
 db_path = tempfile.mkdtemp()
@@ -23,7 +23,7 @@ db_path = tempfile.mkdtemp()
 app = embedchain_bot(db_path)
 
 # Upload a PDF file
-pdf_file = st.file_uploader("Upload a PDF file", type="pdf")
+pdf_file = st.file_uploader("上传 PDF 文件", type="pdf")
 
 # If a PDF file is uploaded, add it to the knowledge base
 if pdf_file:
@@ -31,10 +31,10 @@ if pdf_file:
         f.write(pdf_file.getvalue())
         app.add(f.name, data_type="pdf_file")
     os.remove(f.name)
-    st.success(f"Added {pdf_file.name} to knowledge base!")
+    st.success(f"已将 {pdf_file.name} 添加到知识库！")
 
 # Ask a question about the PDF
-prompt = st.text_input("Ask a question about the PDF")
+prompt = st.text_input("询问关于 PDF 的问题")
 # Display the answer
 if prompt:
     answer = app.chat(prompt)

@@ -117,7 +117,7 @@ def critique_improvement_loop(prompt: str, max_iterations: int = 2, groq_api_key
     }
     
     # Generate initial answer
-    with st.spinner("Generating initial answer..."):
+    with st.spinner("正在生成初始答案..."):
         initial_answer = generate_initial_answer(client, prompt)
         results["iterations"].append({
             "type": "initial",
@@ -129,10 +129,10 @@ def critique_improvement_loop(prompt: str, max_iterations: int = 2, groq_api_key
     
     # Improvement loop
     for iteration in range(max_iterations):
-        with st.spinner(f"Critiquing iteration {iteration + 1}..."):
+        with st.spinner(f"正在批评迭代{iteration + 1}..."):
             critiques = critique_answer(client, prompt, current_answer)
         
-        with st.spinner(f"Revising iteration {iteration + 1}..."):
+        with st.spinner(f"修订迭代 {iteration + 1}..."):
             revised_answer = revise_answer(client, prompt, current_answer, critiques)
             
             results["iterations"].append({
@@ -151,19 +151,19 @@ def critique_improvement_loop(prompt: str, max_iterations: int = 2, groq_api_key
 
 # --- Streamlit UI ------------------------------------------------------------
 
-st.set_page_config(page_title="Critique & Improvement Loop", page_icon="🔄", layout="wide")
-st.title("🔄 Critique & Improvement Loop")
+st.set_page_config(page_title="批评与改进循环", page_icon="🔄", layout="wide")
+st.title("🔄 批评与改进循环")
 
 st.markdown(
-    "Generate high-quality answers through iterative critique and improvement using GPT-OSS."
+    "通过迭代批评和改进使用 GPT-OSS 生成高质量答案"
 )
 
 with st.sidebar:
-    st.header("Settings")
-    api_key = st.text_input("Groq API Key", value=os.getenv("GROQ_API_KEY", ""), type="password")
-    max_iterations = st.slider("Max Improvement Iterations", 1, 3, 2)
+    st.header("设置")
+    api_key = st.text_input("Groq API 密钥", value=os.getenv("GROQ_API_KEY", ""), type="password")
+    max_iterations = st.slider("最大改进迭代次数", 1, 3, 2)
     st.markdown("---")
-    st.caption("Each iteration adds critique + revision steps for higher quality.")
+    st.caption("每次迭代都添加批评 + 修订步骤以提高质量。")
 
 # Initialize prompt in session state if not present
 if "prompt" not in st.session_state:
@@ -173,17 +173,17 @@ def random_prompt_callback():
     import random
     st.session_state["prompt"] = random.choice(SAMPLE_PROMPTS)
 
-prompt = st.text_area("Your prompt", height=150, placeholder="Ask me anything…", key="prompt")
+prompt = st.text_area("您的提示", height=150, placeholder="随意提问…", key="prompt")
 
 col1, col2 = st.columns([1, 1])
 with col1:
-    st.button("🔄 Random Sample Prompt", on_click=random_prompt_callback)
+    st.button("🔄 随机样本提示", on_click=random_prompt_callback)
 with col2:
-    generate_clicked = st.button("🚀 Start Critique Loop")
+    generate_clicked = st.button("🚀 开始批评循环")
 
 if generate_clicked:
     if not prompt.strip():
-        st.error("Please enter a prompt.")
+        st.error("请输入提示词。")
         st.stop()
 
     try:
@@ -193,25 +193,25 @@ if generate_clicked:
         st.stop()
 
     # Display results
-    st.subheader("🎯 Final Answer")
+    st.subheader("🎯 最终答案")
     st.write(results["final_answer"])
     
     # Show improvement history
-    with st.expander(f"📋 Show Improvement History ({results['total_iterations']} iterations)"):
+    with st.expander(f"📋 显示改进历史（{results['total_iterations']} 次迭代）"):
         for i, iteration in enumerate(results["iterations"]):
             if iteration["type"] == "initial":
-                st.markdown(f"### 🚀 Initial Answer")
+                st.markdown(f"### 🚀 初始回答")
                 st.write(iteration["answer"])
             else:
-                st.markdown(f"### 🔍 Iteration {i}")
+                st.markdown(f"### 🔍 迭代 {i}")
                 
                 # Show critiques
                 if iteration["critiques"]:
-                    st.markdown("**Critiques:**")
+                    st.markdown("**批评意见:**")
                     st.write(iteration["critiques"])
                 
                 # Show improved answer
-                st.markdown("**Improved Answer:**")
+                st.markdown("**优化答案:**")
                 st.write(iteration["answer"])
             
             if i < len(results["iterations"]) - 1:
@@ -221,8 +221,8 @@ if generate_clicked:
     st.markdown("---")
     col1, col2, col3 = st.columns(3)
     with col1:
-        st.metric("Total Iterations", results["total_iterations"])
+        st.metric("总迭代次数", results["total_iterations"])
     with col2:
-        st.metric("Improvement Rounds", max_iterations)
+        st.metric("改进轮次", max_iterations)
     with col3:
-        st.metric("Final Answer Length", len(results["final_answer"])) 
+        st.metric("最终答案长度", len(results["final_answer"])) 

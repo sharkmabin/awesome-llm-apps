@@ -8,24 +8,24 @@ from elevenlabs import ElevenLabs
 import streamlit as st
 
 # Streamlit Setup
-st.set_page_config(page_title="📰 ➡️ 🎙️ Blog to Podcast", page_icon="🎙️")
-st.title("📰 ➡️ 🎙️ Blog to Podcast Agent")
+st.set_page_config(page_title="📰 ➡️ 🎙️ 博客转播客", page_icon="🎙️")
+st.title("📰 ➡️ 🎙️ 博客转播客智能体")
 
 # API Keys (Runtime Input)
-st.sidebar.header("🔑 API Keys")
-openai_key = st.sidebar.text_input("OpenAI API Key", type="password")
-elevenlabs_key = st.sidebar.text_input("ElevenLabs API Key", type="password")
-firecrawl_key = st.sidebar.text_input("Firecrawl API Key", type="password")
+st.sidebar.header("🔑 API 密钥")
+openai_key = st.sidebar.text_input("OpenAI API 密钥", type="password")
+elevenlabs_key = st.sidebar.text_input("ElevenLabs API 密钥", type="password")
+firecrawl_key = st.sidebar.text_input("Firecrawl API 密钥", type="password")
 
 # Blog URL Input
-url = st.text_input("Enter Blog URL:", "")
+url = st.text_input("输入博客网址：", "")
 
 # Generate Button
-if st.button("🎙️ Generate Podcast", disabled=not all([openai_key, elevenlabs_key, firecrawl_key])):
+if st.button("🎙️ 生成播客", disabled=not all([openai_key, elevenlabs_key, firecrawl_key])):
     if not url.strip():
-        st.warning("Please enter a blog URL")
+        st.warning("请输入博客 URL")
     else:
-        with st.spinner("Scraping blog and generating podcast..."):
+        with st.spinner("正在刮取博客并生成播客..."):
             try:
                 # Set API keys
                 os.environ["OPENAI_API_KEY"] = openai_key
@@ -65,22 +65,22 @@ if st.button("🎙️ Generate Podcast", disabled=not all([openai_key, elevenlab
                     audio_bytes = b"".join(audio_chunks)
                     
                     # Display audio
-                    st.success("Podcast generated! 🎧")
+                    st.success("播客已生成！ 🎧")
                     st.audio(audio_bytes, format="audio/mp3")
                     
                     # Download button
                     st.download_button(
-                        "Download Podcast",
+                        "下载播客",
                         audio_bytes,
                         "podcast.mp3",
                         "audio/mp3"
                     )
                     
                     # Show summary
-                    with st.expander("📄 Podcast Summary"):
+                    with st.expander("📄 播客摘要"):
                         st.write(summary)
                 else:
-                    st.error("Failed to generate summary")
+                    st.error("生成摘要失败")
                     
             except Exception as e:
-                st.error(f"Error: {e}")
+                st.error(f"错误: {e}")

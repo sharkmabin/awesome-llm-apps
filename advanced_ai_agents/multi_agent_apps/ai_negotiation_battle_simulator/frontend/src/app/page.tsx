@@ -121,7 +121,7 @@ function OfferCard({ round, isLatest }: { round: NegotiationRound; isLatest: boo
             <span className="block text-xs font-bold text-text-tertiary uppercase tracking-widest mb-1">Response</span>
             {round.action === "accept" && (
               <span className="text-lg font-serif font-medium text-emerald-700 flex items-center gap-2">
-                <Handshake className="w-4 h-4" /> Deal Accepted
+                <Handshake className="w-4 h-4" /> 交易已接受
               </span>
             )}
             {round.action === "counter" && (
@@ -131,12 +131,12 @@ function OfferCard({ round, isLatest }: { round: NegotiationRound; isLatest: boo
             )}
             {round.action === "reject" && (
               <span className="text-lg font-serif font-medium text-red-700 flex items-center gap-2">
-                <XCircle className="w-4 h-4" /> Offer Rejected
+                <XCircle className="w-4 h-4" /> 报价被拒绝
               </span>
             )}
             {round.action === "walk" && (
               <span className="text-lg font-serif font-medium text-text-tertiary flex items-center gap-2">
-                <XCircle className="w-4 h-4" /> Ended Negotiation
+                <XCircle className="w-4 h-4" /> 谈判已结束
               </span>
             )}
           </div>
@@ -165,7 +165,7 @@ function DealBanner({ finalPrice, askingPrice }: { finalPrice: number; askingPri
       <div className="mb-6 flex justify-center">
         <Trophy className="w-12 h-12 text-text-primary" strokeWidth={1} />
       </div>
-      <h2 className="text-sm font-bold tracking-widest text-text-tertiary uppercase mb-4">Agreement Reached</h2>
+      <h2 className="text-sm font-bold tracking-widest text-text-tertiary uppercase mb-4">达成协议</h2>
       <p className="text-6xl font-serif text-text-primary mb-8 font-medium">
         ${finalPrice.toLocaleString()}
       </p>
@@ -244,7 +244,7 @@ const PriceTracker = ({
   return (
     <div className="price-tracker">
       <h4 style={{ fontSize: '14px', fontWeight: 600, marginBottom: '12px', color: 'var(--text-dark)' }}>
-        💰 Price Convergence
+        💰 价格收敛
       </h4>
       <div className="track">
         <div className="sweet-spot" style={{ left: `${Math.max(10, Math.min(90, position))}%` }} />
@@ -415,12 +415,12 @@ export default function NegotiationBattle() {
             className="flex flex-col items-center justify-center gap-2"
           >
             <h1 className="text-4xl md:text-5xl font-serif tracking-tight text-text-primary">
-              The Negotiation
+              谈判
             </h1>
             <p
               className="text-center text-sm font-sans tracking-wide uppercase text-text-tertiary"
             >
-              Autonomous Agent Simulation
+              自主智能体模拟
             </p>
           </motion.div>
         </div>
@@ -437,7 +437,7 @@ export default function NegotiationBattle() {
             {/* Scenario Selection */}
             <section>
               <div className="text-center mb-10">
-                <span className="text-xs font-bold tracking-widest text-text-tertiary uppercase mb-2 block">Step 1</span>
+                <span className="text-xs font-bold tracking-widest text-text-tertiary uppercase mb-2 block">步骤 1</span>
                 <h2 className="text-3xl font-serif text-text-primary">
                   Select Context
                 </h2>
@@ -479,9 +479,9 @@ export default function NegotiationBattle() {
                   {/* Buyer Selection */}
                   <section>
                     <div className="text-center mb-8">
-                      <span className="text-xs font-bold tracking-widest text-text-tertiary uppercase mb-2 block">Step 2</span>
+                      <span className="text-xs font-bold tracking-widest text-text-tertiary uppercase mb-2 block">步骤 2</span>
                       <h2 className="text-2xl font-serif text-text-primary">
-                        Choose Buyer
+                        选择买家
                       </h2>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
@@ -509,9 +509,9 @@ export default function NegotiationBattle() {
                   {/* Seller Selection */}
                   <section>
                     <div className="text-center mb-8">
-                      <span className="text-xs font-bold tracking-widest text-text-tertiary uppercase mb-2 block">Step 3</span>
+                      <span className="text-xs font-bold tracking-widest text-text-tertiary uppercase mb-2 block">第3步</span>
                       <h2 className="text-2xl font-serif text-text-primary">
-                        Choose Seller
+                        选择卖家
                       </h2>
                     </div>
                     <div className="grid grid-cols-2 gap-4">
@@ -551,7 +551,7 @@ export default function NegotiationBattle() {
                       className="px-10 py-4 bg-text-primary text-bg-app rounded-full font-serif font-medium text-xl shadow-lg hover:shadow-xl transition-all flex items-center gap-3 tracking-wide"
                     >
                       <Play className="w-5 h-5 fill-current" />
-                      Begin Negotiation
+                      开始协商
                     </motion.button>
                   </motion.div>
                 )}
@@ -571,14 +571,14 @@ export default function NegotiationBattle() {
                 className="text-center mb-16 bg-bg-card border border-border-light rounded-2xl p-8 shadow-sm"
               >
                 <div className="inline-block px-3 py-1 mb-4 border border-border-medium rounded-full text-xs font-semibold tracking-wider text-text-tertiary uppercase">
-                  Negotiation Item
+                  谈判项目
                 </div>
                 <h2 className="text-4xl font-serif text-text-primary mb-2">
                   {state.scenario.title}
                 </h2>
                 <p className="text-xl text-text-secondary mb-6 font-light">{state.scenario.item}</p>
                 <div className="inline-flex items-center gap-2 text-lg border-t border-b border-border-light py-2 px-6">
-                  <span className="text-text-tertiary uppercase text-xs font-bold tracking-widest">Asking Price</span>
+                  <span className="text-text-tertiary uppercase text-xs font-bold tracking-widest">询问价格</span>
                   <span className="text-text-primary font-serif font-bold text-xl">
                     ${state.scenario.asking_price?.toLocaleString()}
                   </span>
@@ -599,7 +599,7 @@ export default function NegotiationBattle() {
                   <span className="text-xs font-bold tracking-widest text-text-tertiary uppercase mb-4 block">Buyer</span>
                   <div className="text-5xl mb-6 grayscale hover:grayscale-0 transition-all duration-500 opacity-90 hover:opacity-100">{state.buyer.emoji}</div>
                   <h3 className="text-3xl font-serif text-text-primary mb-2">{state.buyer.name}</h3>
-                  <p className="font-sans text-text-secondary mb-1">Budget: <span className="font-semibold text-text-primary">${state.buyer.budget?.toLocaleString()}</span></p>
+                  <p className="font-sans text-text-secondary mb-1">预算： <span className="font-semibold text-text-primary">${state.buyer.budget?.toLocaleString()}</span></p>
                 </motion.div>
 
                 {/* Seller Column */}
@@ -611,7 +611,7 @@ export default function NegotiationBattle() {
                   <span className="text-xs font-bold tracking-widest text-text-tertiary uppercase mb-4 block">Seller</span>
                   <div className="text-5xl mb-6 grayscale hover:grayscale-0 transition-all duration-500 opacity-90 hover:opacity-100">{state.seller.emoji}</div>
                   <h3 className="text-3xl font-serif text-text-primary mb-2">{state.seller.name}</h3>
-                  <p className="font-sans text-text-secondary mb-1">Minimum: <span className="font-semibold text-text-primary">${state.seller.minimum?.toLocaleString()}</span></p>
+                  <p className="font-sans text-text-secondary mb-1">最小值： <span className="font-semibold text-text-primary">${state.seller.minimum?.toLocaleString()}</span></p>
                 </motion.div>
 
               </div>
@@ -622,7 +622,7 @@ export default function NegotiationBattle() {
               <div className="max-w-3xl mx-auto mb-12">
                 <div className="flex items-center justify-center gap-2 mb-8">
                   <span className="h-px w-8 bg-border-medium"></span>
-                  <span className="text-xs font-bold tracking-widest text-text-tertiary uppercase">Live Transcript</span>
+                  <span className="text-xs font-bold tracking-widest text-text-tertiary uppercase">实时转录</span>
                   <span className="h-px w-8 bg-border-medium"></span>
                 </div>
 
@@ -688,8 +688,8 @@ export default function NegotiationBattle() {
                     <XCircle className="w-8 h-8 text-text-tertiary" />
                   </div>
                 </div>
-                <h2 className="text-3xl font-serif text-text-primary mb-3">Negotiation Ended</h2>
-                <p className="text-text-secondary font-sans leading-relaxed">No agreement could be reached between the parties.</p>
+                <h2 className="text-3xl font-serif text-text-primary mb-3">谈判结束</h2>
+                <p className="text-text-secondary font-sans leading-relaxed">各方无法达成协议。</p>
               </motion.div>
             )}
 
@@ -707,7 +707,7 @@ export default function NegotiationBattle() {
                   className="px-8 py-3 bg-text-primary text-bg-app rounded-full font-serif font-medium text-lg shadow-lg hover:shadow-xl transition-all flex items-center gap-3 tracking-wide"
                 >
                   <RotateCcw className="w-5 h-5" />
-                  Start New Negotiation
+                  开始新谈判
                 </motion.button>
               </motion.div>
             )}

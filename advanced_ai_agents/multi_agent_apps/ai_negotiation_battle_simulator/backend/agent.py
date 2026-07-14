@@ -432,12 +432,12 @@ if __name__ == "__main__":
     import uvicorn
     
     if not os.getenv("GOOGLE_API_KEY"):
-        print("⚠️  Warning: GOOGLE_API_KEY not set!")
-        print("   Get your key from: https://aistudio.google.com/")
+        print("⚠️  警告：未设置 GOOGLE_API_KEY！")
+        print("   从以下位置获取密钥: https://aistudio.google.com/")
         print()
     
     port = int(os.getenv("PORT", 8000))
-    print(f"🎮 AI Negotiation Battle Simulator starting on port {port}")
-    print(f"   AG-UI endpoint: http://localhost:{port}/")
+    print(f"🎮 AI 谈判战斗模拟器正在端口 {port} 启动")
+    print(f"   AG-UI 端点: http://localhost:{port}/")
     
     uvicorn.run(app, host="0.0.0.0", port=port)

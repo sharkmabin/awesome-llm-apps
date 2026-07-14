@@ -48,7 +48,7 @@ def build_vector_index():
     index = VectorStoreIndex(nodes=nodes, embed_model=embed_model, storage_context=storage_context)
     index.storage_context.persist()
 
-    print("✅ Qdrant vector index built and saved successfully.")
+    print("✅ Qdrant 向量索引已成功构建并保存。")
 
 if __name__ == "__main__":
     build_vector_index()

@@ -341,11 +341,11 @@ def run_agent_step(
         content = response.choices[0].message.content
         return content if content else ""
     except AuthenticationError:
-        raise ValueError("Invalid OpenAI API key. Check your key in the sidebar.")
+        raise ValueError("OpenAI API 密钥无效。请在侧边栏中检查您的密钥。")
     except RateLimitError:
-        raise ValueError("OpenAI rate limit hit. Wait a moment and try again.")
+        raise ValueError("达到 OpenAI 调用限制。请稍等片刻后重试。")
     except OpenAIError as exc:
-        raise ValueError(f"OpenAI API error: {exc}") from exc
+        raise ValueError(f"OpenAI API 错误：{exc}") from exc
 
 
 # ── Helpers ──────────────────────────────────────────────────
@@ -402,23 +402,23 @@ def _init_registry() -> TrustRegistry:
 
 def _render_sidebar(registry: TrustRegistry) -> tuple[str, int, list[str]]:
     """Render the sidebar and return (api_key, threshold, selected_agent_ids)."""
-    st.header("⚙️ Configuration")
+    st.header("⚙️ 配置")
     openai_key = st.text_input(
-        "OpenAI API Key",
+        "OpenAI API 密钥",
         type="password",
         value=os.environ.get("OPENAI_API_KEY", ""),
     )
 
     st.divider()
-    st.header("🔐 Trust Gate")
+    st.header("🔐 信任门")
     threshold = st.slider(
-        "Minimum Trust Score",
+        "最低信任分数",
         min_value=0, max_value=100, value=30, step=5,
-        help="Gold: 60+, Silver: 40-59, Bronze: 20-39",
+        help="金牌：60+，银牌：40-59，铜牌：20-39",
     )
 
     st.divider()
-    st.header("🤖 Pipeline Agents")
+    st.header("🤖 流水线智能体")
 
     all_agents = registry.list_agents()
     agent_options = {
@@ -429,23 +429,23 @@ def _render_sidebar(registry: TrustRegistry) -> tuple[str, int, list[str]]:
     id_to_index = {a.agent_id: i for i, a in enumerate(all_agents)}
 
     researcher_pick = st.selectbox(
-        "🔍 Researcher", options=option_keys,
+        "🔍 研究员", options=option_keys,
         index=id_to_index.get("researcher-001", 0),
     )
     analyst_pick = st.selectbox(
-        "📊 Analyst", options=option_keys,
+        "📊 分析师", options=option_keys,
         index=id_to_index.get("analyst-001", 0),
     )
     writer_pick = st.selectbox(
-        "✍️ Writer", options=option_keys,
+        "✍️ 写作员", options=option_keys,
         index=id_to_index.get("rogue-bot-99", 0),
-        help="Default: untrusted bot (score 5) — blocked at threshold 30",
+        help="默认：不受信任的机器人（分数 5）— 在阈值 30 处被阻止",
     )
 
     st.divider()
     st.caption(
-        "💡 Swap the Writer to **Report Writer** (score 45) to see all 3 pass. "
-        "Or lower the threshold to 0 to let everyone through."
+        "💡 将 Writer 切换到 **报告撰写者** (得分 45) 以查看所有 3 个通过项。"
+        "或降低阈值到 0 以允许所有人通过。"
     )
 
     selected_ids = [
@@ -463,8 +463,8 @@ def _run_trust_verification(
     threshold: int,
 ) -> tuple[list[TrustVerdict], list[TrustVerdict]]:
     """Phase 1: Verify each agent and render trust badges."""
-    st.header("Phase 1: Trust Verification 🔐")
-    st.caption(f"Minimum score: **{threshold}**/100")
+    st.header("阶段 1：信任验证 🔐")
+    st.caption(f"最低分数: **{threshold}**/100")
 
     verdicts: list[TrustVerdict] = []
     for agent_id in selected_ids:
@@ -475,13 +475,13 @@ def _run_trust_verification(
         if verdict.trusted:
             st.success(
                 f"{icon} **{verdict.agent.name}** ({verdict.agent.role}) — "
-                f"Score: {verdict.agent.trust_score}/100 | "
-                f"Tier: {verdict.agent.tier.title()}"
+                f"评分: {verdict.agent.trust_score}/100 | "
+                f"等级: {verdict.agent.tier.title()}"
             )
         else:
             st.error(
-                f"🚫 **{verdict.agent.name}** ({verdict.agent.role}) — BLOCKED | "
-                f"Score: {verdict.agent.trust_score}/100 | {verdict.reason}"
+                f"🚫 **{verdict.agent.name}** ({verdict.agent.role}) — 已阻止 | "
+                f"得分: {verdict.agent.trust_score}/100 | {verdict.reason}"
             )
 
         audit.record(
@@ -504,14 +504,14 @@ def _run_research_pipeline(
     query: str,
 ) -> None:
     """Phase 2: Execute the pipeline with verified agents."""
-    st.header("Phase 2: Research Pipeline 🔬")
+    st.header("阶段 2：研究流程 🔬")
 
     previous_output = ""
     for step_num, verdict in enumerate(verified, start=1):
         agent = verdict.agent
         system_prompt = ROLE_PROMPTS.get(agent.agent_id, "You are a helpful assistant.")
 
-        with st.spinner(f"Step {step_num}: {agent.name} ({agent.role}) working..."):
+        with st.spinner(f"第{step_num}步：{agent.name} ({agent.role}) 运行中..."):
             enriched_prompt = (
                 f"{system_prompt}\n\n"
                 f"Your trust score is {agent.trust_score}/100 "
@@ -521,7 +521,7 @@ def _run_research_pipeline(
             try:
                 output = run_agent_step(client, enriched_prompt, query, previous_output)
             except ValueError as exc:
-                st.error(f"Agent {agent.name} failed: {exc}")
+                st.error(f"智能体 {agent.name} 失败: {exc}")
                 _render_audit(audit)
                 return
 
@@ -533,7 +533,7 @@ def _run_research_pipeline(
                 trust_score=agent.trust_score,
             )
 
-        with st.expander(f"Step {step_num}: {agent.name} ({agent.role})", expanded=True):
+        with st.expander(f"第{step_num}步：{agent.name} ({agent.role})", expanded=True):
             st.markdown(_sanitize_markdown(output), unsafe_allow_html=False)
 
         previous_output = output
@@ -542,19 +542,19 @@ def _run_research_pipeline(
 def _render_audit(audit: AuditTrail) -> None:
     """Render the audit trail with chain integrity verification."""
     st.divider()
-    st.header("Audit Trail 🔗")
+    st.header("审计追踪 🔗")
 
     valid, error = audit.verify_chain()
     if valid:
         st.success(
-            f"✅ Chain integrity verified — "
-            f"{len(audit.entries)} entries, no tampering detected"
+            f"✅ 链条完整性已验证 — "
+            f"{len(audit.entries)} 条目，未检测到篡改"
         )
     else:
-        st.error(f"❌ Chain integrity BROKEN: {error}")
+        st.error(f"❌ 链接完整性已破坏：{error}")
 
     if audit.entries:
-        with st.expander("View Audit Chain", expanded=False):
+        with st.expander("查看审计链", expanded=False):
             for entry in audit.entries:
                 st.markdown(
                     f"**#{entry.sequence}** | `{entry.agent_id}` | "
@@ -564,23 +564,23 @@ def _render_audit(audit: AuditTrail) -> None:
                 )
                 st.markdown("---")
 
-        with st.expander("Export Audit Trail (JSON)", expanded=False):
+        with st.expander("导出审计跟踪（JSON）", expanded=False):
             st.code(audit.to_json(), language="json")
             st.caption(
-                "This JSON is independently verifiable — recompute each "
-                "entry's SHA-256 hash from its fields + previous hash "
-                "to confirm integrity."
+                "此 JSON 是独立可验证的 —— 从其字段 + 前一个哈希值重新计算每个 "
+                "条目的 SHA-256 哈希值 "
+                "以确认完整性。"
             )
 
     st.divider()
 
 
 def main() -> None:
-    st.set_page_config(page_title="Trust-Gated Agent Team", page_icon="🛡️", layout="wide")
-    st.title("🛡️ Trust-Gated Multi-Agent Research Team")
+    st.set_page_config(page_title="信任准入智能体团队", page_icon="🛡️", layout="wide")
+    st.title("🛡️ 信任门控多智能体研究团队")
     st.caption(
-        "Every agent must pass a trust check before participating. "
-        "Every action is recorded in a hash-chained audit trail."
+        "每个智能体在参与前都必须通过信任检查。"
+        "每个操作都会被记录在哈希链接审计轨迹中。"
     )
 
     # Registry and audit trail are rebuilt each run (Streamlit re-executes
@@ -593,30 +593,30 @@ def main() -> None:
         openai_key, threshold, selected_ids = _render_sidebar(registry)
 
     query = st.text_input(
-        "🔎 Research topic",
-        placeholder="e.g., How are AI agents being used in supply chain optimization?",
+        "🔎 研究主题",
+        placeholder="例如，AI智能体如何被用于供应链优化？",
     )
 
-    if not st.button("🚀 Run Trust-Gated Pipeline", type="primary"):
+    if not st.button("🚀 运行信任门控管道", type="primary"):
         st.markdown("---")
         st.markdown(
-            "### How It Works\n\n"
-            "1. Each agent is checked against the trust threshold\n"
-            "2. Agents below the threshold are blocked from the pipeline\n"
-            "3. Verified agents run in sequence (Researcher → Analyst → Writer)\n"
-            "4. Every action is recorded in a SHA-256 hash chain\n"
-            "5. The audit trail is exportable and independently verifiable"
+            "### 工作原理\n\n"
+            "1. 每个智能体都会与信任阈值进行对比\n"
+            "2. 低于阈值的智能体将被阻止进入流水线\n"
+            "3. 已验证的智能体按顺序运行（研究员→分析师→作家）\n"
+            "4. 每个操作都会记录在SHA-256哈希链中\n"
+            "5. 审计轨迹可导出且可独立验证"
         )
         return
 
     if not openai_key:
-        st.warning("Enter your OpenAI API key in the sidebar.")
+        st.warning("在侧边栏中输入您的 OpenAI API 密钥。")
         return
     if not query or not query.strip():
-        st.warning("Enter a research topic.")
+        st.warning("输入研究主题。")
         return
     if len(query) > 2000:
-        st.warning("Topic too long (max 2000 chars).")
+        st.warning("主题过长（最大2000个字符）。")
         return
 
     client = OpenAI(api_key=openai_key)
@@ -625,19 +625,19 @@ def main() -> None:
     st.divider()
     if blocked:
         st.warning(
-            f"⚠️ {len(blocked)} agent(s) blocked: "
+            f"⚠️ {len(blocked)} 个智能体被阻止： "
             + ", ".join(f"{v.agent.name} (score {v.agent.trust_score})" for v in blocked)
         )
     if not verified:
-        st.error("❌ No agents passed. Lower the threshold or change agent selection.")
+        st.error("❌ 没有传递智能体。降低阈值或更改智能体选择。")
         _render_audit(audit)
         return
 
-    st.info(f"✅ {len(verified)}/{len(verified) + len(blocked)} agents verified. Running pipeline.")
+    st.info(f"✅ {len(verified)}/{len(verified) + len(blocked)} 个智能体已验证。正在运行管道。")
     _run_research_pipeline(client, audit, verified, query)
 
     st.divider()
-    st.header("Pipeline Summary 📋")
+    st.header("流程摘要 📋")
     cols = st.columns(4)
     cols[0].metric("Verified", f"{len(verified)}/{len(verified) + len(blocked)}")
     cols[1].metric("Blocked", len(blocked))

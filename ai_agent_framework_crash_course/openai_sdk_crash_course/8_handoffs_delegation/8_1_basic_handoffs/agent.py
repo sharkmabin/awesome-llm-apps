@@ -52,26 +52,26 @@ root_agent = Agent(
 
 # Example usage
 async def main():
-    print("🤝 OpenAI Agents SDK - Basic Handoffs")
+    print("🤝 OpenAI Agents SDK - 基本交接")
     print("=" * 50)
     
     # Test billing handoff
-    print("=== Billing Handoff Example ===")
+    print("=== 计费转接示例 ===")
     result = await Runner.run(
         root_agent,
         "Hi, I was charged twice for my subscription this month. Can you help me get a refund?"
     )
-    print(f"Response: {result.final_output}")
+    print(f"响应: {result.final_output}")
     
     # Test technical handoff
-    print("\n=== Technical Support Handoff Example ===")
+    print("\n=== 技术支持转接示例 ===")
     result = await Runner.run(
         root_agent,
         "My app keeps crashing when I try to upload photos. This has been happening for 3 days."
     )
-    print(f"Response: {result.final_output}")
+    print(f"响应: {result.final_output}")
     
-    print("\n✅ Basic handoffs tutorial complete!")
+    print("\n✅ 基础交接教程完成！")
 
 if __name__ == "__main__":
     asyncio.run(main())

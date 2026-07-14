@@ -44,13 +44,13 @@ async def load_landing_page_image(tool_context: ToolContext, filename: str):
     try:
         loaded_part = await tool_context.load_artifact(filename)
         if loaded_part:
-            logger.info(f"Successfully loaded landing page image: {filename}")
+            logger.info(f"成功加载落地页图像：{filename}")
             return loaded_part
         else:
-            logger.warning(f"Landing page image not found: {filename}")
+            logger.warning(f"登录页面图片未找到：{filename}")
             return None
     except Exception as e:
-        logger.error(f"Error loading landing page image {filename}: {e}")
+        logger.error(f"加载落地页图片 {filename} 时出错: {e}")
         return None
 
 
@@ -90,22 +90,22 @@ async def edit_landing_page_image(tool_context: ToolContext, inputs: EditLanding
     an improved version of the landing page based on feedback.
     """
     if "GEMINI_API_KEY" not in os.environ and "GOOGLE_API_KEY" not in os.environ:
-        raise ValueError("GEMINI_API_KEY or GOOGLE_API_KEY environment variable not set.")
+        raise ValueError("GEMINI_API_KEY 或 GOOGLE_API_KEY 环境变量未设置。")
 
-    logger.info("Starting landing page image editing")
+    logger.info("正在启动着陆页图像编辑")
 
     try:
         client = genai.Client()
         inputs = EditLandingPageInput(**inputs)
         
         # Load the existing landing page image
-        logger.info(f"Loading artifact: {inputs.artifact_filename}")
+        logger.info(f"正在加载工件: {inputs.artifact_filename}")
         try:
             loaded_image_part = await tool_context.load_artifact(inputs.artifact_filename)
             if not loaded_image_part:
                 return f"❌ Could not find landing page artifact: {inputs.artifact_filename}"
         except Exception as e:
-            logger.error(f"Error loading artifact: {e}")
+            logger.error(f"加载工件时出错：{e}")
             return f"Error loading landing page artifact: {e}"
 
         model = "gemini-2.5-flash-image"
@@ -156,7 +156,7 @@ Make the improvements look natural and professional.
         
         version = get_next_version_number(tool_context, asset_name)
         edited_artifact_filename = create_versioned_filename(asset_name, version)
-        logger.info(f"Editing landing page with artifact filename: {edited_artifact_filename} (version {version})")
+        logger.info(f"正在使用构件文件名 {edited_artifact_filename} 编辑登录页面（版本 {version}）")
 
         # Edit the image
         for chunk in client.models.generate_content_stream(
@@ -191,21 +191,21 @@ Make the improvements look natural and professional.
                     tool_context.state["last_edited_landing_page"] = edited_artifact_filename
                     tool_context.state["current_asset_name"] = asset_name
                     
-                    logger.info(f"Saved edited landing page as artifact '{edited_artifact_filename}' (version {version})")
+                    logger.info(f"已将编辑后的登录页面保存为工件 '{edited_artifact_filename}'（版本 {version}）")
                     
                     return f"✅ **Landing page edited successfully!**\n\nSaved as: **{edited_artifact_filename}** (version {version} of {asset_name})\n\nThe landing page has been improved with the UI/UX enhancements."
                     
                 except Exception as e:
-                    logger.error(f"Error saving edited artifact: {e}")
+                    logger.error(f"保存编辑后的工件时出错: {e}")
                     return f"Error saving edited landing page as artifact: {e}"
             else:
                 if hasattr(chunk, 'text') and chunk.text:
-                    logger.info(f"Model response: {chunk.text}")
+                    logger.info(f"模型回复：{chunk.text}")
                 
         return "No edited landing page was generated. Please try again."
         
     except Exception as e:
-        logger.error(f"Error in edit_landing_page_image: {e}")
+        logger.error(f"编辑落地页图片时出错: {e}")
         return f"An error occurred while editing the landing page: {e}"
 
 
@@ -221,9 +221,9 @@ async def generate_improved_landing_page(tool_context: ToolContext, inputs: Gene
     UI/UX improvements. Can work with or without a reference image.
     """
     if "GEMINI_API_KEY" not in os.environ and "GOOGLE_API_KEY" not in os.environ:
-        raise ValueError("GEMINI_API_KEY or GOOGLE_API_KEY environment variable not set.")
+        raise ValueError("GEMINI_API_KEY 或 GOOGLE_API_KEY 环境变量未设置。")
 
-    logger.info("Starting improved landing page generation")
+    logger.info("正在启动改进的着陆页生成")
     
     try:
         client = genai.Client()
@@ -236,9 +236,9 @@ async def generate_improved_landing_page(tool_context: ToolContext, inputs: Gene
             try:
                 reference_part = await load_landing_page_image(tool_context, inputs.reference_image)
                 if reference_part:
-                    logger.info(f"Using reference image artifact: {inputs.reference_image}")
+                    logger.info(f"使用参考图像工件: {inputs.reference_image}")
             except Exception as e:
-                logger.warning(f"Could not load reference image, proceeding without it: {e}")
+                logger.warning(f"无法加载参考图像，将不使用它：{e}")
         
         # Get the analysis from state to incorporate feedback
         latest_analysis = tool_context.state.get("latest_analysis", "")
@@ -279,7 +279,7 @@ Create a professional UI/UX design that would be magazine-quality.
             contents=enhancement_prompt
         )
         rewritten_prompt = rewritten_prompt_response.text
-        logger.info(f"Enhanced prompt: {rewritten_prompt}")
+        logger.info(f"增强提示：{rewritten_prompt}")
 
         model = "gemini-2.5-flash-image"
         
@@ -300,7 +300,7 @@ Create a professional UI/UX design that would be magazine-quality.
         # Generate versioned filename
         version = get_next_version_number(tool_context, inputs.asset_name)
         artifact_filename = create_versioned_filename(inputs.asset_name, version)
-        logger.info(f"Generating improved landing page with filename: {artifact_filename} (version {version})")
+        logger.info(f"正在生成改进的登录页面，文件名为：{artifact_filename}（版本 {version}）")
 
         # Generate the image
         for chunk in client.models.generate_content_stream(
@@ -331,21 +331,21 @@ Create a professional UI/UX design that would be magazine-quality.
                     tool_context.state["last_generated_landing_page"] = artifact_filename
                     tool_context.state["current_asset_name"] = inputs.asset_name
                     
-                    logger.info(f"Saved improved landing page as artifact '{artifact_filename}' (version {version})")
+                    logger.info(f"已将改进后的登录页面保存为工件 '{artifact_filename}'（版本 {version}）")
                     
                     return f"✅ **Improved landing page generated successfully!**\n\nSaved as: **{artifact_filename}** (version {version} of {inputs.asset_name})\n\nThis design incorporates all the recommended UI/UX improvements."
                     
                 except Exception as e:
-                    logger.error(f"Error saving artifact: {e}")
+                    logger.error(f"保存工件时出错: {e}")
                     return f"Error saving improved landing page as artifact: {e}"
             else:
                 if hasattr(chunk, 'text') and chunk.text:
-                    logger.info(f"Model response: {chunk.text}")
+                    logger.info(f"模型回复：{chunk.text}")
                 
         return "No improved landing page was generated. Please try again with a more detailed prompt."
         
     except Exception as e:
-        logger.error(f"Error in generate_improved_landing_page: {e}")
+        logger.error(f"生成改进的落地页时出错: {e}")
         return f"An error occurred while generating the improved landing page: {e}"
 
 

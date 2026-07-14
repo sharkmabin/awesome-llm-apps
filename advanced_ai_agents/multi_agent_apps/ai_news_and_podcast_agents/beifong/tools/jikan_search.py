@@ -21,7 +21,7 @@ def jikan_search(agent: Agent, query: str) -> str:
     Returns:
         Search results
     """
-    print("Jikan Search:", query)
+    print("Jikan 搜索:", query)
 
     try:
         formatted_query = query.replace(" ", "%20")

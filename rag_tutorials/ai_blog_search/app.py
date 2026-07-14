@@ -24,8 +24,8 @@ from langgraph.prebuilt import ToolNode, tools_condition
 
 import streamlit as st
 
-st.set_page_config(page_title="AI Blog Search", page_icon=":mag_right:")
-st.header(":blue[Agentic RAG with LangGraph:] :green[AI Blog Search]")
+st.set_page_config(page_title="AI 博客搜索", page_icon=":mag_right:")
+st.header(":blue[使用 LangGraph 的代理 RAG:] :green[AI 博客搜索]")
 
 # Initialize session state variables if they don't exist
 if 'qdrant_host' not in st.session_state:
@@ -38,20 +38,20 @@ if 'gemini_api_key' not in st.session_state:
 def set_sidebar():
     """Setup sidebar for API keys and configuration."""
     with st.sidebar:
-        st.subheader("API Configuration")
+        st.subheader("API 配置")
         
-        qdrant_host = st.text_input("Enter your Qdrant Host URL:", type="password")
-        qdrant_api_key = st.text_input("Enter your Qdrant API key:", type="password")
-        gemini_api_key = st.text_input("Enter your Gemini API key:", type="password")
+        qdrant_host = st.text_input("输入您的 Qdrant 主机 URL：", type="password")
+        qdrant_api_key = st.text_input("输入您的 Qdrant API 密钥：", type="password")
+        gemini_api_key = st.text_input("输入您的 Gemini API 密钥：", type="password")
 
         if st.button("Done"):
             if qdrant_host and qdrant_api_key and gemini_api_key:
                 st.session_state.qdrant_host = qdrant_host
                 st.session_state.qdrant_api_key = qdrant_api_key
                 st.session_state.gemini_api_key = gemini_api_key
-                st.success("API keys saved!")
+                st.success("API 密钥已保存！")
             else:
-                st.warning("Please fill all API fields")
+                st.warning("请填写所有 API 字段")
 
 def initialize_components():
     """Initialize components that require API keys"""
@@ -83,7 +83,7 @@ def initialize_components():
         return embedding_model, client, db
         
     except Exception as e:
-        st.error(f"Initialization error: {str(e)}")
+        st.error(f"初始化错误: {str(e)}")
         return None, None, None
 
 class AgentState(TypedDict):
@@ -102,7 +102,7 @@ def grade_documents(state) -> Literal["generate", "rewrite"]:
         str: A decision for whether the documents are relevant or not
     """
 
-    print("---CHECK RELEVANCE---")
+    print("---检查相关性---")
 
     # Data model
     class grade(BaseModel):
@@ -140,11 +140,11 @@ def grade_documents(state) -> Literal["generate", "rewrite"]:
     score = scored_result.binary_score
 
     if score == "yes":
-        print("---DECISION: DOCS RELEVANT---")
+        print("---决策：文档相关---")
         return "generate"
 
     else:
-        print("---DECISION: DOCS NOT RELEVANT---")
+        print("---决策：文档不相关---")
         print(score)
         return "rewrite"
     
@@ -182,7 +182,7 @@ def rewrite(state):
         dict: The updated state with re-phrased question
     """
 
-    print("---TRANSFORM QUERY---")
+    print("---转换查询---")
     messages = state["messages"]
     question = messages[0].content
 
@@ -304,7 +304,7 @@ def add_documents_to_qdrant(url, db):
         db.add_documents(documents=doc_chunks, ids=uuids)
         return True
     except Exception as e:
-        st.error(f"Error adding documents: {str(e)}")
+        st.error(f"添加文档时出错：{str(e)}")
         return False
 
 def main():
@@ -314,7 +314,7 @@ def main():
     if not all([st.session_state.qdrant_host, 
                 st.session_state.qdrant_api_key, 
                 st.session_state.gemini_api_key]):
-        st.warning("Please configure your API keys in the sidebar first")
+        st.warning("请先在侧边栏中配置您的 API 密钥")
         return
 
     # Initialize components
@@ -333,41 +333,41 @@ def main():
 
     # URL input section
     url = st.text_input(
-        ":link: Paste the blog link:",
+        ":link: 粘贴博客链接：",
         placeholder="e.g., https://lilianweng.github.io/posts/2023-06-23-agent/"
     )
-    if st.button("Enter URL"):
+    if st.button("输入 URL"):
         if url:
-            with st.spinner("Processing documents..."):
+            with st.spinner("正在处理文档..."):
                 if add_documents_to_qdrant(url, db):
-                    st.success("Documents added successfully!")
+                    st.success("文档添加成功！")
                 else:
-                    st.error("Failed to add documents")
+                    st.error("添加文档失败")
         else:
-            st.warning("Please enter a URL")
+            st.warning("请输入URL")
 
     # Query section
     graph = get_graph(retriever_tool)
     query = st.text_area(
-        ":bulb: Enter your query about the blog post:",
-        placeholder="e.g., What does Lilian Weng say about the types of agent memory?"
+        ":bulb: 输入关于博客文章的查询:",
+        placeholder="例如，Lilian Weng 对智能体记忆类型有何看法？"
     )
 
-    if st.button("Submit Query"):
+    if st.button("提交查询"):
         if not query:
-            st.warning("Please enter a query")
+            st.warning("请输入查询")
             return
 
         inputs = {"messages": [HumanMessage(content=query)]}
-        with st.spinner("Generating response..."):
+        with st.spinner("正在生成响应..."):
             try:
                 response = generate_message(graph, inputs)
                 st.write(response)
             except Exception as e:
-                st.error(f"Error generating response: {str(e)}")
+                st.error(f"生成响应时出错：{str(e)}")
 
     st.markdown("---")
-    st.write("Built with :blue-background[LangChain] | :blue-background[LangGraph] by [Charan](https://www.linkedin.com/in/codewithcharan/)")
+    st.write("使用 :blue-background[LangChain] | :blue-background[LangGraph] 由 [Charan](https://www.linkedin.com/in/codewithcharan/) 构建")
 
 if __name__ == "__main__":
     main()

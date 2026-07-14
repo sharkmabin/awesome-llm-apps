@@ -4,7 +4,7 @@ from agno.run.agent import RunOutput
 from agno.models.google import Gemini
 
 st.set_page_config(
-    page_title="AI Health & Fitness Planner",
+    page_title="AI 健康与健身计划器",
     page_icon="🏋️‍♂️",
     layout="wide",
     initial_sidebar_state="expanded"
@@ -40,34 +40,34 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 def display_dietary_plan(plan_content):
-    with st.expander("📋 Your Personalized Dietary Plan", expanded=True):
+    with st.expander("📋 您的个性化饮食计划", expanded=True):
         col1, col2 = st.columns([2, 1])
         
         with col1:
-            st.markdown("### 🎯 Why this plan works")
+            st.markdown("### 🎯 为什么这个计划有效")
             st.info(plan_content.get("why_this_plan_works", "Information not available"))
-            st.markdown("### 🍽️ Meal Plan")
+            st.markdown("### 🍽️ 饮食计划")
             st.write(plan_content.get("meal_plan", "Plan not available"))
         
         with col2:
-            st.markdown("### ⚠️ Important Considerations")
+            st.markdown("### ⚠️ 重要注意事项")
             considerations = plan_content.get("important_considerations", "").split('\n')
             for consideration in considerations:
                 if consideration.strip():
                     st.warning(consideration)
 
 def display_fitness_plan(plan_content):
-    with st.expander("💪 Your Personalized Fitness Plan", expanded=True):
+    with st.expander("💪 你的个性化健身计划", expanded=True):
         col1, col2 = st.columns([2, 1])
         
         with col1:
-            st.markdown("### 🎯 Goals")
+            st.markdown("### 🎯 目标")
             st.success(plan_content.get("goals", "Goals not specified"))
-            st.markdown("### 🏋️‍♂️ Exercise Routine")
+            st.markdown("### 🏋️‍♂️ 运动常规")
             st.write(plan_content.get("routine", "Routine not available"))
         
         with col2:
-            st.markdown("### 💡 Pro Tips")
+            st.markdown("### 💡 专业技巧")
             tips = plan_content.get("tips", "").split('\n')
             for tip in tips:
                 if tip.strip():
@@ -80,65 +80,65 @@ def main():
         st.session_state.qa_pairs = []
         st.session_state.plans_generated = False
 
-    st.title("🏋️‍♂️ AI Health & Fitness Planner")
+    st.title("🏋️‍♂️ AI 健康与健身计划器")
     st.markdown("""
         <div style='background-color: #00008B; padding: 1rem; border-radius: 0.5rem; margin-bottom: 2rem;'>
-        Get personalized dietary and fitness plans tailored to your goals and preferences.
-        Our AI-powered system considers your unique profile to create the perfect plan for you.
+        获取针对您的目标和偏好的个性化饮食和健身计划。
+        我们的AI驱动系统会考虑您的独特档案，为您创建完美的计划。
         </div>
     """, unsafe_allow_html=True)
 
     with st.sidebar:
-        st.header("🔑 API Configuration")
+        st.header("🔑 API 配置")
         gemini_api_key = st.text_input(
-            "Gemini API Key",
+            "Gemini API 密钥",
             type="password",
-            help="Enter your Gemini API key to access the service"
+            help="输入您的 Gemini API 密钥以访问服务"
         )
         
         if not gemini_api_key:
-            st.warning("⚠️ Please enter your Gemini API Key to proceed")
-            st.markdown("[Get your API key here](https://aistudio.google.com/apikey)")
+            st.warning("⚠️ 请输入您的 Gemini API 密钥以继续")
+            st.markdown("[在此获取您的 API 密钥](https://aistudio.google.com/apikey)")
             return
         
-        st.success("API Key accepted!")
+        st.success("API 密钥已接受！")
 
     if gemini_api_key:
         try:
             gemini_model = Gemini(id="gemini-2.5-flash-preview-05-20", api_key=gemini_api_key)
         except Exception as e:
-            st.error(f"❌ Error initializing Gemini model: {e}")
+            st.error(f"❌ 初始化 Gemini 模型时出错: {e}")
             return
 
-        st.header("👤 Your Profile")
+        st.header("👤 您的资料")
         
         col1, col2 = st.columns(2)
         
         with col1:
-            age = st.number_input("Age", min_value=10, max_value=100, step=1, help="Enter your age")
-            height = st.number_input("Height (cm)", min_value=100.0, max_value=250.0, step=0.1)
+            age = st.number_input("Age", min_value=10, max_value=100, step=1, help="输入您的年龄")
+            height = st.number_input("高度（厘米）", min_value=100.0, max_value=250.0, step=0.1)
             activity_level = st.selectbox(
-                "Activity Level",
+                "活动级别",
                 options=["Sedentary", "Lightly Active", "Moderately Active", "Very Active", "Extremely Active"],
-                help="Choose your typical activity level"
+                help="选择您的典型活动水平"
             )
             dietary_preferences = st.selectbox(
-                "Dietary Preferences",
+                "饮食偏好",
                 options=["Vegetarian", "Keto", "Gluten Free", "Low Carb", "Dairy Free"],
                 help="Select your dietary preference"
             )
 
         with col2:
-            weight = st.number_input("Weight (kg)", min_value=20.0, max_value=300.0, step=0.1)
+            weight = st.number_input("重量（kg）", min_value=20.0, max_value=300.0, step=0.1)
             sex = st.selectbox("Sex", options=["Male", "Female", "Other"])
             fitness_goals = st.selectbox(
-                "Fitness Goals",
+                "健身目标",
                 options=["Lose Weight", "Gain Muscle", "Endurance", "Stay Fit", "Strength Training"],
-                help="What do you want to achieve?"
+                help="您想要实现什么目标？"
             )
 
-        if st.button("🎯 Generate My Personalized Plan", use_container_width=True):
-            with st.spinner("Creating your perfect health and fitness routine..."):
+        if st.button("🎯 生成我的个性化计划", use_container_width=True):
+            with st.spinner("正在为您创建完美的健康和健身计划..."):
                 try:
                     dietary_agent = Agent(
                         name="Dietary Expert",
@@ -207,15 +207,15 @@ def main():
                     display_fitness_plan(fitness_plan)
 
                 except Exception as e:
-                    st.error(f"❌ An error occurred: {e}")
+                    st.error(f"❌ 发生错误：{e}")
 
         if st.session_state.plans_generated:
-            st.header("❓ Questions about your plan?")
-            question_input = st.text_input("What would you like to know?")
+            st.header("❓ 关于您的计划有什么问题？")
+            question_input = st.text_input("您想了解什么？")
 
-            if st.button("Get Answer"):
+            if st.button("获取答案"):
                 if question_input:
-                    with st.spinner("Finding the best answer for you..."):
+                    with st.spinner("正在为您找出最佳答案..."):
                         dietary_plan = st.session_state.dietary_plan
                         fitness_plan = st.session_state.fitness_plan
 
@@ -233,10 +233,10 @@ def main():
 
                             st.session_state.qa_pairs.append((question_input, answer))
                         except Exception as e:
-                            st.error(f"❌ An error occurred while getting the answer: {e}")
+                            st.error(f"❌ 获取答案时发生错误：{e}")
 
             if st.session_state.qa_pairs:
-                st.header("💬 Q&A History")
+                st.header("💬 问答记录")
                 for question, answer in st.session_state.qa_pairs:
                     st.markdown(f"**Q:** {question}")
                     st.markdown(f"**A:** {answer}")

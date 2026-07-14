@@ -70,11 +70,11 @@ def fetch_arxiv_papers(limit: int = 5) -> List[Dict[str, Any]]:
             signals.append(signal)
             
     except httpx.HTTPError as e:
-        print(f"[ArXiv Adapter] HTTP error: {e}")
+        print(f"[ArXiv 适配器] HTTP 错误: {e}")
     except ET.ParseError as e:
-        print(f"[ArXiv Adapter] XML parse error: {e}")
+        print(f"[ArXiv 适配器] XML 解析错误: {e}")
     except Exception as e:
-        print(f"[ArXiv Adapter] Error: {e}")
+        print(f"[ArXiv 适配器] 错误: {e}")
     
     return signals
 

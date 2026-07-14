@@ -1,16 +1,16 @@
-# 6.2 LLM Interaction Callbacks
+# 6.2 LLM 交互回调
 
-This tutorial demonstrates how to use `before_model_callback` and `after_model_callback` to monitor LLM requests and responses.
+本教程演示如何使用 `before_model_callback` 和 `after_model_callback` 来监控 LLM 请求和响应。
 
-## 🎯 Learning Objectives
+## 🎯 学习目标
 
-- Understand LLM interaction callbacks
-- Learn how to monitor LLM requests and responses
-- Track token usage and response times
-- Estimate API costs
-- Monitor LLM performance metrics
+- 理解 LLM 交互回调
+- 学习如何监控 LLM 请求和响应
+- 跟踪 token 使用量和响应时间
+- 估算 API 成本
+- 监控 LLM 性能指标
 
-## 📁 Project Structure
+## 📁 项目结构
 
 ```
 6_2_llm_interaction_callbacks/
@@ -20,36 +20,36 @@ This tutorial demonstrates how to use `before_model_callback` and `after_model_c
 └── README.md         # This file
 ```
 
-## 🔧 Setup
+## 🔧 设置
 
-1. **Install dependencies:**
+1. **安装依赖：**
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Set up API key:**
+2. **设置 API key：**
    ```bash
    # Create .env file
    echo "GOOGLE_API_KEY=your_api_key_here" > .env
    ```
 
-## 🚀 Running the Demo
+## 🚀 运行演示
 
-### Command Line Demo
+### 命令行演示
 ```bash
 python agent.py
 ```
 
-### Web Interface
+### Web 界面
 ```bash
 streamlit run app.py
 ```
 
-## 🧠 Core Concept: LLM Interaction Monitoring
+## 🧠 核心概念：LLM 交互监控
 
-LLM interaction callbacks allow you to monitor the communication between your agent and the underlying language model, providing insights into requests, responses, and performance metrics.
+LLM 交互回调允许你监控 智能体 与底层语言模型之间的通信，让你了解请求、响应和性能指标。
 
-### **LLM Interaction Flow**
+### **LLM 交互流程**
 
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
@@ -64,7 +64,7 @@ LLM interaction callbacks allow you to monitor the communication between your ag
                        └─────────────────┘    └─────────────────┘
 ```
 
-### **Callback Execution Timeline**
+### **回调执行时间线**
 
 ```
 Timeline: ──────────────────────────────────────────────────────────▶
@@ -93,26 +93,26 @@ User Message
 Response to User
 ```
 
-## 📖 Code Walkthrough
+## 📖 代码讲解
 
-### **1. Callback Functions**
+### **1. 回调函数**
 
-The callbacks work in pairs to monitor the complete LLM interaction:
+这些回调成对工作，用于监控完整的 LLM 交互：
 
-**Before Callback (`before_model_callback`):**
-- Extracts model information from `llm_request`
-- Records request timestamp
-- Stores data in session state for after callback
-- Logs request details (model, time, agent)
+**Before 回调 (`before_model_callback`)：**
+- 从 `llm_request` 提取模型信息
+- 记录请求时间戳
+- 将数据存入 会话 state，供 after 回调 使用
+- 记录请求详情（模型、时间、agent）
 
-**After Callback (`after_model_callback`):**
-- Retrieves stored request data from session state
-- Calculates response duration
-- Extracts token usage from `llm_response.usage_metadata`
-- Estimates API costs based on token count
-- Logs performance metrics
+**After 回调 (`after_model_callback`)：**
+- 从 会话 state 取回已存储的请求数据
+- 计算响应时长
+- 从 `llm_response.usage_metadata` 提取 token 使用量
+- 根据 token 数量估算 API 成本
+- 记录性能指标
 
-### **2. State Management Between Callbacks**
+### **2. 回调之间的 State 管理**
 
 ```
 Session State Flow:
@@ -125,16 +125,16 @@ Session State Flow:
 └─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
 
-### **3. Agent Setup**
+### **3. 智能体 设置**
 
-The agent is configured with both callbacks:
-- `before_model_callback`: Monitors request initiation
-- `after_model_callback`: Monitors response completion
-- Uses `InMemoryRunner` for proper callback triggering
+该 智能体 配置了两个回调：
+- `before_model_callback`：监控请求发起
+- `after_model_callback`：监控响应完成
+- 使用 `InMemoryRunner` 以正确触发回调
 
-## 🧪 Testing Examples
+## 🧪 测试示例
 
-### **Example Output Format**
+### **示例输出格式**
 
 ```
 🤖 LLM Request to gemini-3-flash-preview
@@ -148,71 +148,71 @@ The agent is configured with both callbacks:
 
 ```
 
-### **What Each Metric Tells You**
+### **每个指标说明什么**
 
-- **⏰ Request time**: When the LLM request was initiated
-- **⏱️ Duration**: Total time from request to response
-- **🔢 Tokens**: Total tokens consumed (input + output)
-- **💰 Estimated cost**: Approximate API cost based on token usage
+- **⏰ 请求时间**：LLM 请求发起的时间
+- **⏱️ 时长**：从请求到响应的总时间
+- **🔢 Tokens**：消耗的总 token 数量（输入 + 输出）
+- **💰 估算成本**：基于 token 使用量的近似 API 成本
 
-## 🔍 Key Concepts
+## 🔍 关键概念
 
-### **LLM Request Monitoring**
-- **Model Information**: Track which model is being used
-- **Timing**: Record request timestamps
-- **State Management**: Store request data for response analysis
+### **LLM 请求监控**
+- **模型信息**：跟踪正在使用的模型
+- **计时**：记录请求时间戳
+- **State 管理**：存储请求数据以便响应分析
 
-### **LLM Response Monitoring**
-- **Response Time**: Calculate duration from request to response
-- **Token Usage**: Track total tokens consumed
-- **Cost Estimation**: Approximate API costs
+### **LLM 响应监控**
+- **响应时间**：计算从请求到响应的时长
+- **Token 使用量**：跟踪消耗的总 token 数
+- **成本估算**：近似计算 API 成本
 
-### **Usage Metadata**
-- **Token Count**: `llm_response.usage_metadata.total_token_count`
-- **Model Information**: Available in request and response
-- **Timing Data**: Stored in session state between callbacks
+### **使用量元数据**
+- **Token 计数**：`llm_response.usage_metadata.total_token_count`
+- **模型信息**：可在请求和响应中获取
+- **计时数据**：存储在回调之间的 会话 state 中
 
-## 🎯 Use Cases
+## 🎯 用例
 
-- **Performance Monitoring**: Track LLM response times
-- **Cost Management**: Monitor API usage and costs
-- **Quality Assurance**: Analyze prompt and response patterns
-- **Debugging**: Troubleshoot LLM interaction issues
-- **Analytics**: Collect usage statistics and metrics
+- **性能监控**：跟踪 LLM 响应时间
+- **成本管理**：监控 API 使用量和成本
+- **质量保证**：分析 prompt 和响应模式
+- **调试**：排查 LLM 交互问题
+- **分析**：收集使用统计和指标
 
-## 🚨 Common Mistakes
+## 🚨 常见错误
 
-1. **Incorrect callback signatures:**
+1. **回调签名不正确：**
    ```python
    # ❌ Wrong
    def before_model_callback(context, model, prompt):
-   
+
    # ✅ Correct
    def before_model_callback(callback_context: CallbackContext, llm_request):
    ```
 
-2. **Wrong token extraction:**
+2. **token 提取方式错误：**
    ```python
    # ❌ Wrong
    tokens = llm_response.usage_metadata.get('total_token_count')
-   
+
    # ✅ Correct
    tokens = getattr(llm_response.usage_metadata, 'total_token_count', 0)
    ```
 
-3. **Not using InMemoryRunner:**
+3. **没有使用 InMemoryRunner：**
    ```python
    # ❌ Wrong - callbacks won't trigger
    agent.run(message)
-   
+
    # ✅ Correct
    runner.run_async(...)
    ```
 
-## 🔗 Next Steps
+## 🔗 下一步
 
-- Try Tutorial 6.3: Tool Execution Callbacks
-- Experiment with different cost estimation models
-- Add response quality metrics
-- Implement rate limiting and quota management
-- Create custom analytics dashboards 
+- 尝试 Tutorial 6.3: 工具 Execution 回调
+- 试验不同的成本估算模型
+- 添加响应质量指标
+- 实现速率限制和配额管理
+- 创建自定义分析 dashboard

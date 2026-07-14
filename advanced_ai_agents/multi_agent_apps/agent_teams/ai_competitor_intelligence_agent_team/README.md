@@ -1,37 +1,37 @@
-# 🧲 AI Competitor Intelligence Agent Team
+# 🧲 AI 竞品情报智能体团队
 
-### 🎓 FREE Step-by-Step Tutorial 
-**👉 [Click here to follow our complete step-by-step tutorial](https://www.theunwindai.com/p/build-an-ai-competitor-intelligence-agent-team) and learn how to build this from scratch with detailed code walkthroughs, explanations, and best practices.**
+### 🎓 免费分步教程
+**👉 [点击这里查看完整分步教程](https://www.theunwindai.com/p/build-an-ai-competitor-intelligence-agent-team)，通过详细代码讲解、说明和最佳实践，学习如何从零构建这个项目。**
 
 
-The AI Competitor Intelligence Agent Team is a powerful competitor analysis tool powered by Firecrawl and Agno's AI Agent framework. This app helps businesses analyze their competitors by extracting structured data from competitor websites and generating actionable insights using AI.
+AI Competitor Intelligence Agent Team 是一个强大的竞品分析工具，由 Firecrawl 和 Agno 的 AI Agent framework 驱动。该应用通过从竞品网站提取结构化数据，并使用 AI 生成可执行洞察，帮助企业分析竞争对手。
 
-## Features
+## 功能
 
-- **Multi-Agent System**
-    - **Firecrawl Agent**: Specializes in crawling and summarizing competitor websites
-    - **Analysis Agent**: Generates detailed competitive analysis reports
-    - **Comparison Agent**: Creates structured comparisons between competitors
+- **多智能体系统**
+    - **Firecrawl Agent**：专注于抓取并总结竞品网站
+    - **Analysis Agent**：生成详细竞品分析报告
+    - **Comparison Agent**：创建竞品之间的结构化对比
 
-- **Competitor Discovery**:
-  - Finds similar companies using URL matching with Exa AI 
-  - Discovers competitors based on business descriptions
-  - Automatically extracts relevant competitor URLs
+- **竞品发现**：
+  - 使用 Exa AI 通过 URL 匹配查找相似公司
+  - 基于业务描述发现竞争对手
+  - 自动提取相关竞品 URL
 
-- **Comprehensive Analysis**:
-  - Provides structured analysis reports with:
-    - Market gaps and opportunities
-    - Competitor weaknesses
-    - Recommended features
-    - Pricing strategies
-    - Growth opportunities
-    - Actionable recommendations
+- **综合分析**：
+  - 提供结构化分析报告，包括：
+    - 市场缺口和机会
+    - 竞争对手弱点
+    - 推荐功能
+    - 定价策略
+    - 增长机会
+    - 可执行建议
 
-- **Interactive Analysis**: Users can input either their company URL or description for analysis
+- **交互式分析**：用户可以输入公司 URL 或描述进行分析
 
-## Requirements
+## 要求
 
-The application requires the following Python libraries:
+该应用需要以下 Python 库：
 
 - `agno`
 - `exa-py`
@@ -39,43 +39,44 @@ The application requires the following Python libraries:
 - `pandas`
 - `firecrawl-py`
 
-You'll also need API keys for:
+你还需要以下 API keys：
 - OpenAI
 - Firecrawl
 - Exa
 
-## How to Run
+## 如何运行
 
-Follow these steps to set up and run the application:
+按以下步骤设置并运行应用：
 
-1. **Clone the Repository**:
+1. **克隆仓库**：
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd advanced_ai_agents/multi_agent_apps/agent_teams/ai_competitor_intelligence_agent_team
    ```
 
-2. **Install the dependencies**:
+2. **安装依赖**：
     ```bash
     pip install -r requirements.txt
     ```
 
-3. **Set up your API keys**:
-    - Get an OpenAI API key from: https://platform.openai.com/api-keys
-    - Get a Firecrawl API key from: [Firecrawl website](https://www.firecrawl.dev/app/api-keys)
-    - Get an Exa API key from: [Exa website](https://dashboard.exa.ai/api-keys)
+3. **设置你的 API keys**：
+    - 从这里获取 OpenAI API key：https://platform.openai.com/api-keys
+    - 默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
+    - 从 [Firecrawl website](https://www.firecrawl.dev/app/api-keys) 获取 Firecrawl API key
+    - 从 [Exa website](https://dashboard.exa.ai/api-keys) 获取 Exa API key
 
-4. **Run the Streamlit app**:
+4. **运行 Streamlit 应用**：
     ```bash
     streamlit run ai_competitor_analyser.py
     ```
 
-## Usage
+## 使用方法
 
-1. Enter your API keys in the sidebar
-2. Input either:
-   - Your company's website URL
-   - A description of your company
-3. Click "Analyze Competitors" to generate:
-   - Competitor comparison table
-   - Detailed analysis report
-   - Strategic recommendations
+1. 在侧边栏输入你的 API keys
+2. 输入以下任一内容：
+   - 你的公司网站 URL
+   - 你的公司描述
+3. 点击 "Analyze Competitors" 生成：
+   - 竞品对比表
+   - 详细分析报告
+   - 战略建议

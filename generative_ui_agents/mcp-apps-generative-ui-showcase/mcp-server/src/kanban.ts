@@ -61,16 +61,16 @@ const TEMPLATES: Record<BoardTemplate, () => Column[]> = {
       cards: [
         {
           id: generateId("card"),
-          title: "Set up CI/CD pipeline",
-          description: "Configure GitHub Actions",
+          title: "设置 CI/CD 流水线",
+          description: "配置 GitHub Actions",
           priority: "medium",
           tags: ["devops"],
           createdAt: now(),
         },
         {
           id: generateId("card"),
-          title: "Add user authentication",
-          description: "Implement OAuth2 login",
+          title: "添加用户认证",
+          description: "实现OAuth2登录",
           priority: "high",
           tags: ["feature", "security"],
           createdAt: now(),
@@ -84,7 +84,7 @@ const TEMPLATES: Record<BoardTemplate, () => Column[]> = {
       cards: [
         {
           id: generateId("card"),
-          title: "Design database schema",
+          title: "设计数据库模式",
           description: "Create ERD for user data",
           priority: "high",
           tags: ["database"],
@@ -99,8 +99,8 @@ const TEMPLATES: Record<BoardTemplate, () => Column[]> = {
       cards: [
         {
           id: generateId("card"),
-          title: "Refactor API endpoints",
-          description: "Apply REST best practices",
+          title: "重构 API 端点",
+          description: "应用 REST 最佳实践",
           priority: "low",
           tags: ["refactor"],
           createdAt: now(),
@@ -114,8 +114,8 @@ const TEMPLATES: Record<BoardTemplate, () => Column[]> = {
       cards: [
         {
           id: generateId("card"),
-          title: "Project setup",
-          description: "Init Next.js + TypeScript",
+          title: "项目设置",
+          description: "初始化 Next.js + TypeScript",
           priority: "high",
           tags: ["setup"],
           createdAt: now(),
@@ -132,16 +132,16 @@ const TEMPLATES: Record<BoardTemplate, () => Column[]> = {
       cards: [
         {
           id: generateId("card"),
-          title: "Influencer partnerships",
-          description: "Reach out to tech influencers",
+          title: "影响者合作",
+          description: "联系技术影响者",
           priority: "medium",
           tags: ["social"],
           createdAt: now(),
         },
         {
           id: generateId("card"),
-          title: "Customer testimonials",
-          description: "Compile video testimonials",
+          title: "客户评价",
+          description: "制作视频见证",
           priority: "low",
           tags: ["content"],
           createdAt: now(),
@@ -155,8 +155,8 @@ const TEMPLATES: Record<BoardTemplate, () => Column[]> = {
       cards: [
         {
           id: generateId("card"),
-          title: "Q2 campaign strategy",
-          description: "Define goals and budget",
+          title: "Q2 营销策略",
+          description: "定义目标和预算",
           priority: "high",
           tags: ["strategy"],
           dueDate: "2026-04-01",
@@ -171,8 +171,8 @@ const TEMPLATES: Record<BoardTemplate, () => Column[]> = {
       cards: [
         {
           id: generateId("card"),
-          title: "Blog: Industry trends",
-          description: "Write 2000 word article",
+          title: "博客：行业趋势",
+          description: "撰写 2000 字文章",
           priority: "medium",
           tags: ["blog"],
           dueDate: "2026-01-20",
@@ -187,8 +187,8 @@ const TEMPLATES: Record<BoardTemplate, () => Column[]> = {
       cards: [
         {
           id: generateId("card"),
-          title: "Social media calendar",
-          description: "Plan January posts",
+          title: "社交媒体日历",
+          description: "规划一月帖子",
           priority: "high",
           tags: ["social"],
           createdAt: now(),
@@ -205,24 +205,24 @@ const TEMPLATES: Record<BoardTemplate, () => Column[]> = {
       cards: [
         {
           id: generateId("card"),
-          title: "Grocery shopping",
-          description: "Vegetables, milk, bread",
+          title: "杂货购物",
+          description: "蔬菜、牛奶、面包",
           priority: "medium",
           tags: ["errands"],
           createdAt: now(),
         },
         {
           id: generateId("card"),
-          title: "Call dentist",
-          description: "Schedule checkup",
+          title: "打电话给牙医",
+          description: "安排检查",
           priority: "low",
           tags: ["health"],
           createdAt: now(),
         },
         {
           id: generateId("card"),
-          title: "Read 'Atomic Habits'",
-          description: "Finish remaining chapters",
+          title: "阅读《原子习惯》",
+          description: "完成剩余章节",
           priority: "low",
           tags: ["reading"],
           createdAt: now(),
@@ -236,8 +236,8 @@ const TEMPLATES: Record<BoardTemplate, () => Column[]> = {
       cards: [
         {
           id: generateId("card"),
-          title: "Learn Spanish",
-          description: "Duolingo lesson 15",
+          title: "学习西班牙语",
+          description: "杜伦戈第15课",
           priority: "medium",
           tags: ["learning"],
           createdAt: now(),
@@ -251,8 +251,8 @@ const TEMPLATES: Record<BoardTemplate, () => Column[]> = {
       cards: [
         {
           id: generateId("card"),
-          title: "Morning workout",
-          description: "30 min cardio",
+          title: "晨间锻炼",
+          description: "30 分钟有氧运动",
           priority: "high",
           tags: ["fitness"],
           createdAt: now(),
@@ -282,14 +282,14 @@ export function addCard(
   card: Omit<Card, "id" | "createdAt">,
 ): CardOperationResult {
   const board = boards.get(boardId);
-  if (!board) return { success: false, message: "Board not found" };
+  if (!board) return { success: false, message: "未找到面板" };
   const column = board.columns.find((c) => c.id === columnId);
-  if (!column) return { success: false, message: "Column not found" };
+  if (!column) return { success: false, message: "未找到列" };
   const newCard: Card = { ...card, id: generateId("card"), createdAt: now() };
   column.cards.push(newCard);
   return {
     success: true,
-    message: `Added "${card.title}" to ${column.name}`,
+    message: `已将"${card.title}"添加到${column.name}`,
     board,
     card: newCard,
   };
@@ -301,20 +301,20 @@ export function updateCard(
   updates: Partial<Omit<Card, "id" | "createdAt">>,
 ): CardOperationResult {
   const board = boards.get(boardId);
-  if (!board) return { success: false, message: "Board not found" };
+  if (!board) return { success: false, message: "未找到面板" };
   for (const column of board.columns) {
     const idx = column.cards.findIndex((c) => c.id === cardId);
     if (idx !== -1) {
       column.cards[idx] = { ...column.cards[idx], ...updates };
       return {
         success: true,
-        message: `Updated "${column.cards[idx].title}"`,
+        message: `已更新 "${column.cards[idx].title}"`,
         board,
         card: column.cards[idx],
       };
     }
   }
-  return { success: false, message: "Card not found" };
+  return { success: false, message: "未找到卡片" };
 }
 
 export function deleteCard(
@@ -322,20 +322,20 @@ export function deleteCard(
   cardId: string,
 ): CardOperationResult {
   const board = boards.get(boardId);
-  if (!board) return { success: false, message: "Board not found" };
+  if (!board) return { success: false, message: "未找到面板" };
   for (const column of board.columns) {
     const idx = column.cards.findIndex((c) => c.id === cardId);
     if (idx !== -1) {
       const [deleted] = column.cards.splice(idx, 1);
       return {
         success: true,
-        message: `Deleted "${deleted.title}"`,
+        message: `已删除 "${deleted.title}"`,
         board,
         card: deleted,
       };
     }
   }
-  return { success: false, message: "Card not found" };
+  return { success: false, message: "未找到卡片" };
 }
 
 export function moveCard(
@@ -345,10 +345,10 @@ export function moveCard(
   position?: number,
 ): CardOperationResult {
   const board = boards.get(boardId);
-  if (!board) return { success: false, message: "Board not found" };
+  if (!board) return { success: false, message: "未找到面板" };
   const targetColumn = board.columns.find((c) => c.id === targetColumnId);
   if (!targetColumn)
-    return { success: false, message: "Target column not found" };
+    return { success: false, message: "未找到目标列" };
 
   let card: Card | undefined;
   for (const column of board.columns) {
@@ -358,7 +358,7 @@ export function moveCard(
       break;
     }
   }
-  if (!card) return { success: false, message: "Card not found" };
+  if (!card) return { success: false, message: "未找到卡片" };
 
   const pos =
     position !== undefined
@@ -367,7 +367,7 @@ export function moveCard(
   targetColumn.cards.splice(pos, 0, card);
   return {
     success: true,
-    message: `Moved "${card.title}" to ${targetColumn.name}`,
+    message: `已将 "${card.title}" 移动到 ${targetColumn.name}`,
     board,
     card,
   };

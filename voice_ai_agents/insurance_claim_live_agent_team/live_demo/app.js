@@ -145,33 +145,33 @@ function renderTimeline() {
   const guidance = buildOperatorGuidance();
   timelineEl.innerHTML = `
     <section class="decision-card ${escapeHtml(guidance.routeTone)}">
-      <div class="decision-label">Current disposition</div>
+      <div class="decision-label">当前状态</div>
       <strong>${escapeHtml(guidance.routeLabel)}</strong>
       <p>${escapeHtml(guidance.priority)}</p>
     </section>
 
     <section class="operator-card ask-card">
-      <div class="operator-card-label">Ask or confirm next</div>
+      <div class="operator-card-label">询问或确认下一步</div>
       <p>${escapeHtml(guidance.nextAction)}</p>
     </section>
 
     <section class="operator-card">
-      <div class="operator-card-label">Blocking items</div>
+      <div class="operator-card-label">屏蔽项目</div>
       <div class="missing-chips">
         ${guidance.missingItems.map((item) => `<span>${escapeHtml(item)}</span>`).join("")}
       </div>
     </section>
 
     <section class="operator-card">
-      <div class="operator-card-label">Handoff readiness</div>
-      <div class="readiness-meter" aria-label="Packet completion ${escapeHtml(String(state.progress || 0))}%">
+      <div class="operator-card-label">交接准备就绪</div>
+      <div class="readiness-meter" aria-label="数据包完成 ${escapeHtml(String(state.progress || 0))}%">
         <div style="width: ${Math.max(0, Math.min(100, Number(state.progress || 0)))}%"></div>
       </div>
       <p class="readiness-copy">${escapeHtml(guidance.readinessCopy)}</p>
     </section>
 
     <details class="audit-details">
-      <summary>Audit trail</summary>
+      <summary>审计追踪</summary>
       <div class="audit-list">
         ${guidance.auditEvents
           .map(
@@ -244,7 +244,7 @@ function appendLocalError(message) {
   setState({
     ...state,
     transcript: [...state.transcript, { speaker: "Agent", text: message, time: now() }],
-    events: [...state.events, { tone: "danger", title: "Backend API error", detail: message, rule: "API-ERR", time: now() }],
+    events: [...state.events, { tone: "danger", title: "后端API错误", detail: message, rule: "API-ERR", time: now() }],
   });
 }
 

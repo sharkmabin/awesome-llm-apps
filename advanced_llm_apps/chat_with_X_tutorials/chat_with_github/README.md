@@ -1,49 +1,50 @@
-## 💬 Chat with GitHub Repo
+## 💬 与 GitHub Repo 聊天
 
-LLM app with RAG to chat with GitHub Repo in just 30 lines of Python Code. The app uses Retrieval Augmented Generation (RAG) to provide accurate answers to questions based on the content of the specified GitHub repository.
+这是一个使用 RAG 与 GitHub Repo 聊天的 LLM 应用，只需 30 行 Python 代码。该应用使用 Retrieval Augmented Generation (RAG)，根据指定 GitHub repository 的内容为问题提供准确答案。
 
-### Features
+### 功能
 
-- Provide the name of GitHub Repository as input
-- Ask questions about the content of the GitHub repository
-- Get accurate answers using OpenAI's API and Embedchain
+- 输入 GitHub Repository 名称
+- 围绕 GitHub repository 的内容提问
+- 使用 OpenAI API 和 Embedchain 获取准确答案
 
-### How to get Started?
+### 如何开始？
 
-1. Clone the GitHub repository
+1. 克隆 GitHub 仓库
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd advanced_llm_apps/chat_with_X_tutorials/chat_with_github
 ```
-2. Install the required dependencies:
+2. 安装所需依赖：
 
 ```bash
 pip install -r requirements.txt
 ```
-3. Get your OpenAI API Key
+3. 获取你的 OpenAI API Key
+   - 默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
 
-- Sign up for an [OpenAI account](https://platform.openai.com/) (or the LLM provider of your choice) and obtain your API key.
+- 注册 [OpenAI account](https://platform.openai.com/)（或你选择的 LLM 提供商账号）并获取 API key。
 
-4. Get your GitHub Access Token
+4. 获取你的 GitHub Access Token
 
-- Create a [personal access token](https://docs.github.com/en/enterprise-server@3.6/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token) with the necessary permissions to access the desired GitHub repository.
+- 创建一个具备所需权限的 [personal access token](https://docs.github.com/en/enterprise-server@3.6/authentication/keeping-your-account-and-data-secure/managing-your-personal-access-tokens#creating-a-personal-access-token)，用于访问目标 GitHub repository。
 
-4. Run the Streamlit App
+4. 运行 Streamlit App
 ```bash
 streamlit run chat_github.py
 ```
 
-### How it Works?
+### 工作原理
 
-- The app prompts the user to enter their OpenAI API key, which is used to authenticate requests to the OpenAI API.
+- 应用会提示用户输入 OpenAI API key，用于对 OpenAI API 请求进行身份验证。
 
-- It initializes an instance of the Embedchain App class and a GithubLoader with the provided GitHub Access Token.
+- 它会使用提供的 GitHub Access Token 初始化 Embedchain App 类实例和 GithubLoader。
 
-- The user is prompted to enter a GitHub repository URL, which is then added to the Embedchain app's knowledge base using the GithubLoader.
+- 用户会被提示输入 GitHub repository URL，然后应用会通过 GithubLoader 将其加入 Embedchain app 的知识库。
 
-- The user can ask questions about the GitHub repository using the text input.
+- 用户可以通过文本输入围绕该 GitHub repository 提问。
 
-- When a question is asked, the app uses the chat method of the Embedchain app to generate an answer based on the content of the GitHub repository.
+- 当用户提出问题时，应用会调用 Embedchain app 的 chat 方法，根据 GitHub repository 的内容生成答案。
 
-- The app displays the generated answer to the user.
+- 应用会向用户显示生成的答案。

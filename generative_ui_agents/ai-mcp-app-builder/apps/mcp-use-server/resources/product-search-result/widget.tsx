@@ -23,7 +23,7 @@ import {
 } from "@openai/apps-sdk-ui/components/Icon";
 export const widgetMetadata: WidgetMetadata = {
   description:
-    "Display product search results with filtering, state management, and tool interactions",
+    "显示带过滤、状态管理和工具交互的产品搜索结果",
   props: propSchema,
   exposeAsTool: false,
   metadata: {
@@ -85,8 +85,8 @@ const ProductSearchResult: React.FC = () => {
       <McpUseProvider>
         <div className="relative bg-surface-elevated border border-default rounded-3xl">
           <div className="p-8 pb-4">
-            <h5 className="text-secondary mb-1">MCP-Apps Template</h5>
-            <h2 className="heading-xl mb-3">Lovely Little Fruit Shop</h2>
+            <h5 className="text-secondary mb-1">MCP-Apps 模板</h5>
+            <h2 className="heading-xl mb-3">可爱的小水果店</h2>
             <div className="h-5 w-48 rounded-md bg-default/10 animate-pulse" />
           </div>
           <CarouselSkeleton />
@@ -183,8 +183,8 @@ const ProductSearchResult: React.FC = () => {
 
           {/* Header */}
           <div className="p-8 pb-4">
-            <h5 className="text-secondary mb-1">MCP-Apps Template</h5>
-            <h2 className="heading-xl mb-1">Lovely Little Fruit Shop</h2>
+            <h5 className="text-secondary mb-1">MCP-Apps 模板</h5>
+            <h2 className="heading-xl mb-1">可爱的小水果店</h2>
             <p className="text-md text-secondary">
               {query
                 ? `Showing results for "${query}"`

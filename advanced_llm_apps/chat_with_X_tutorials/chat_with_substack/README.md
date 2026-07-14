@@ -1,29 +1,30 @@
-## 📝 Chat with Substack Newsletter
-Streamlit app that allows you to chat with a Substack newsletter using OpenAI's API and the Embedchain library. This app leverages GPT-4 to provide accurate answers to questions based on the content of the specified Substack newsletter.
+## 📝 与 Substack Newsletter 聊天
+这是一个 Streamlit 应用，允许你使用 OpenAI API 和 Embedchain 库与 Substack newsletter 聊天。该应用利用 GPT-4，根据指定 Substack newsletter 的内容为问题提供准确答案。
 
-## Features
-- Input a Substack blog URL
-- Ask questions about the content of the Substack newsletter
-- Get accurate answers using OpenAI's API and Embedchain
+## 功能
+- 输入 Substack 博客 URL
+- 围绕 Substack newsletter 的内容提问
+- 使用 OpenAI API 和 Embedchain 获取准确答案
 
-### How to get Started?
+### 如何开始？
 
-1. Clone the GitHub repository
+1. 克隆 GitHub 仓库
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd awesome-llm-apps/chat_with_X_tutorials/chat_with_substack
 ```
-2. Install the required dependencies:
+2. 安装所需依赖：
 
 ```bash
 pip install -r requirements.txt
 ```
-3. Get your OpenAI API Key
+3. 获取你的 OpenAI API Key
+   - 默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
 
-- Sign up for an [OpenAI account](https://platform.openai.com/) (or the LLM provider of your choice) and obtain your API key.
+- 注册 [OpenAI account](https://platform.openai.com/)（或你选择的 LLM 提供商账号）并获取 API key。
 
-4. Run the Streamlit App
+4. 运行 Streamlit App
 ```bash
 streamlit run chat_substack.py
 ```

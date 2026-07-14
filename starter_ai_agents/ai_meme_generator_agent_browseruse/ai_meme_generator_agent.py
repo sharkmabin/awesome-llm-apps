@@ -64,67 +64,67 @@ def main():
     # Custom CSS styling
 
 
-    st.title("🥸 AI Meme Generator Agent - Browser Use")
-    st.info("This AI browser agent does browser automation to generate memes based on your input with browser use. Please enter your API key and describe the meme you want to generate.")
+    st.title("🥸 AI 表情包生成器智能体 - 浏览器使用")
+    st.info("此AI浏览器智能体使用浏览器自动化功能，根据您的输入生成表情包。请输入您的API密钥并描述想要生成的表情包。")
     
     # Sidebar configuration
     with st.sidebar:
-        st.markdown('<p class="sidebar-header">⚙️ Model Configuration</p>', unsafe_allow_html=True)
+        st.markdown('<p class="sidebar-header">⚙️ 模型配置</p>', unsafe_allow_html=True)
         
         # Model selection
         model_choice = st.selectbox(
             "Select AI Model",
             ["Claude", "Deepseek", "OpenAI"],
             index=0,
-            help="Choose which LLM to use for meme generation"
+            help="选择用于生成表情包的LLM"
         )
         
         # API key input based on model selection
         api_key = ""
         if model_choice == "Claude":
-            api_key = st.text_input("Claude API Key", type="password", 
-                                  help="Get your API key from https://console.anthropic.com")
+            api_key = st.text_input("Claude API密钥", type="password", 
+                                  help="从 https://console.anthropic.com 获取您的 API 密钥")
         elif model_choice == "Deepseek":
-            api_key = st.text_input("Deepseek API Key", type="password",
-                                  help="Get your API key from https://platform.deepseek.com")
+            api_key = st.text_input("Deepseek API 密钥", type="password",
+                                  help="从 https://platform.deepseek.com 获取您的 API 密钥")
         else:
-            api_key = st.text_input("OpenAI API Key", type="password",
-                                  help="Get your API key from https://platform.openai.com")
+            api_key = st.text_input("OpenAI API 密钥", type="password",
+                                  help="从 https://platform.openai.com 获取您的 API 密钥")
 
     # Main content area
-    st.markdown('<p class="header-text">🎨 Describe Your Meme Concept</p>', unsafe_allow_html=True)
+    st.markdown('<p class="header-text">🎨 描述你的表情包概念</p>', unsafe_allow_html=True)
     
     query = st.text_input(
-        "Meme Idea Input",
-        placeholder="Example: 'Ilya's SSI quietly looking at the OpenAI vs Deepseek debate while diligently working on ASI'",
+        "表情想法输入",
+        placeholder="示例：'伊利亚在安静地观看 OpenAI 与 Deepseek 的辩论，同时认真地致力于 ASI 的工作'",
         label_visibility="collapsed"
     )
 
-    if st.button("Generate Meme 🚀"):
+    if st.button("生成表情包 🚀"):
         if not api_key:
-            st.warning(f"Please provide the {model_choice} API key")
+            st.warning(f"请提供 {model_choice} API 密钥")
             st.stop()
         if not query:
-            st.warning("Please enter a meme idea")
+            st.warning("请输入表情包想法")
             st.stop()
 
-        with st.spinner(f"🧠 {model_choice} is generating your meme..."):
+        with st.spinner(f"🧠 {model_choice} 正在为您生成表情包..."):
             try:
                 meme_url = asyncio.run(generate_meme(query, model_choice, api_key))
                 
                 if meme_url:
-                    st.success("✅ Meme Generated Successfully!")
+                    st.success("✅ 表情包生成成功！")
                     st.image(meme_url, caption="Generated Meme Preview", use_container_width=True)
                     st.markdown(f"""
-                        **Direct Link:** [Open in ImgFlip]({meme_url})  
-                        **Embed URL:** `{meme_url}`
+                        **直接链接：** [在 ImgFlip 中打开]({meme_url})  
+                        **嵌入 URL：** `{meme_url}`
                     """)
                 else:
-                    st.error("❌ Failed to generate meme. Please try again with a different prompt.")
+                    st.error("❌ 生成表情包失败。请使用不同的提示词重试。")
                     
             except Exception as e:
-                st.error(f"Error: {str(e)}")
-                st.info("💡 If using OpenAI, ensure your account has GPT-4o access")
+                st.error(f"错误: {str(e)}")
+                st.info("💡 如果使用 OpenAI，请确保您的账户具有 GPT-4o 访问权限")
 
 if __name__ == '__main__':
     main()

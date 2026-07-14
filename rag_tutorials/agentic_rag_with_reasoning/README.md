@@ -1,109 +1,110 @@
 # 🧐 Agentic RAG with Reasoning
 
-### 🎓 FREE Step-by-Step Tutorial 
-**👉 [Click here to follow our complete step-by-step tutorial](https://www.theunwindai.com/p/build-an-agentic-rag-app-with-reasoning) and learn how to build this from scratch with detailed code walkthroughs, explanations, and best practices.**
+### 🎓 免费分步教程
+**👉 [点击这里查看完整分步教程](https://www.theunwindai.com/p/build-an-agentic-rag-app-with-reasoning)，通过详细的代码讲解、说明和最佳实践，学习如何从零构建该应用。**
 
-A sophisticated RAG system that demonstrates an AI agent's step-by-step reasoning process using Agno, Gemini and OpenAI. This implementation allows users to add web sources, ask questions, and observe the agent's thought process in real-time with reasoning capabilities.
-
-
-## Features
-
-1. Interactive Knowledge Base Management
-- Add URLs dynamically for web content
-- Default knowledge source: MCP vs A2A Protocol article
-- Persistent vector database storage using LanceDB
-- Session state tracking prevents duplicate URL loading
+这是一个复杂的 RAG 系统，使用 Agno、Gemini 和 OpenAI 展示 AI 智能体的分步推理过程。该实现允许用户添加 Web 来源、提出问题，并实时观察具备推理能力的智能体思考过程。
 
 
-2. Transparent Reasoning Process
-- Real-time display of the agent's thinking steps
-- Side-by-side view of reasoning and final answer
-- Clear visibility into the RAG process
+## 功能
+
+1. 交互式知识库管理
+- 为 Web 内容动态添加 URL
+- 默认知识来源：MCP vs A2A Protocol article
+- 使用 LanceDB 进行持久化向量数据库存储
+- 通过 session state 跟踪，防止重复加载 URL
 
 
-3. Advanced RAG Capabilities
-- Vector search using OpenAI embeddings for semantic matching
-- Source attribution with citations
+2. 透明的推理过程
+- 实时显示智能体的思考步骤
+- 并排查看推理过程和最终答案
+- 清晰呈现 RAG 流程
 
 
-## Agent Configuration
+3. 高级 RAG 能力
+- 使用 OpenAI embeddings 进行向量搜索，实现语义匹配
+- 带引用的来源归因
 
-- Gemini 2.5 Flash for language processing
-- OpenAI embedding model for vector search
-- ReasoningTools for step-by-step analysis
-- Customizable agent instructions
-- Default knowledge source: MCP vs A2A Protocol article
 
-## Prerequisites
+## 智能体配置
 
-You'll need the following API keys:
+- Gemini 2.5 Flash 用于语言处理
+- OpenAI embedding model 用于向量搜索
+- ReasoningTools 用于分步分析
+- 可自定义智能体指令
+- 默认知识来源：MCP vs A2A Protocol article
+
+## 前置条件
+
+你需要以下 API keys：
 
 1. Google API Key
 
-- Sign up at [aistudio.google.com](https://aistudio.google.com/apikey)
-- Navigate to API Keys section
-- Create a new API key
+- 在 [aistudio.google.com](https://aistudio.google.com/apikey) 注册
+- 前往 API Keys 区域
+- 创建新的 API key
 
 2. OpenAI API Key
+   - 默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
 
-- Sign up at [platform.openai.com](https://platform.openai.com/)
-- Navigate to API Keys section
-- Generate a new API key
+- 在 [platform.openai.com](https://platform.openai.com/) 注册
+- 前往 API Keys 区域
+- 生成新的 API key
 
-## How to Run
+## 如何运行
 
-1. **Clone the Repository**:
+1. **克隆仓库**：
     ```bash
     git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
     cd rag_tutorials/agentic_rag_with_reasoning
     ```
 
-2. **Install the dependencies**:
+2. **安装依赖**：
     ```bash
     pip install -r requirements.txt
     ```
 
-3. **Run the Application:**
+3. **运行应用：**
     ```bash
     streamlit run rag_reasoning_agent.py
     ```
 
-4. **Configure API Keys:**
+4. **配置 API Keys：**
 
-- Enter your Google API key in the first field
-- Enter your OpenAI API key in the second field
-- Both keys are required for the app to function
+- 在第一个字段中输入 Google API key
+- 在第二个字段中输入 OpenAI API key
+- 该 app 需要两个 key 才能运行
 
 
-5. **Use the Application:**
+5. **使用应用：**
 
-- Default Knowledge Source: The app comes pre-loaded with the MCP vs A2A Protocol article
-- Add Knowledge Sources: Use the sidebar to add URLs to your knowledge base
-- Suggested Prompts: Click the prompt buttons (What is MCP?, MCP vs A2A, Agent Communication) for quick questions
-- Ask Questions: Enter queries in the main input field
-- View Reasoning: Watch the agent's thought process unfold in real-time in the left panel
-- Get Answers: Receive comprehensive responses with source citations in the right panel
+- Default Knowledge Source：app 预加载了 MCP vs A2A Protocol article
+- Add Knowledge Sources：使用侧边栏向知识库添加 URL
+- Suggested Prompts：点击提示词按钮（What is MCP?、MCP vs A2A、Agent Communication）快速提问
+- Ask Questions：在主输入字段中输入查询
+- View Reasoning：在左侧面板实时查看智能体的思考过程展开
+- Get Answers：在右侧面板获取带来源引用的完整响应
 
-## How It Works
+## 工作原理
 
-The application uses a sophisticated RAG pipeline with Agno v2.0:
+该应用使用基于 Agno v2.0 的复杂 RAG pipeline：
 
-### Knowledge Base Setup
-- Documents are loaded from URLs using Agno's Knowledge class
-- Text is automatically chunked and embedded using OpenAI's embedding model 
-- Vectors are stored in LanceDB for efficient retrieval
-- Vector search enables semantic matching for relevant information
-- URLs are tracked in session state to prevent duplicate loading
+### 知识库设置
+- 使用 Agno 的 Knowledge class 从 URL 加载文档
+- 使用 OpenAI 的 embedding model 自动对文本进行分块和嵌入
+- 向量存储在 LanceDB 中，以便高效检索
+- 向量搜索可对相关信息进行语义匹配
+- URL 会在 session state 中跟踪，以防重复加载
 
-### Agent Processing
-- User queries trigger the agent's reasoning process
-- ReasoningTools help the agent think step-by-step
-- The agent searches the knowledge base for relevant information
-- Gemini 2.5 Flash generates comprehensive answers with citations
-- Streaming events provide real-time updates on reasoning and content
+### 智能体处理
+- 用户查询会触发智能体的推理过程
+- ReasoningTools 帮助智能体逐步思考
+- 智能体在知识库中搜索相关信息
+- Gemini 2.5 Flash 生成带引用的完整答案
+- 流式事件会实时更新推理和内容
 
-### UI Flow
-- Enter API keys → Knowledge base loads with default MCP vs A2A article → Use suggested prompts or ask custom questions
-- Reasoning process displayed in left panel, answer generation in right panel
-- Sources cited for transparency and verification
-- All events streamed in real-time for better user experience
+### UI 流程
+- 输入 API keys → 知识库加载默认 MCP vs A2A article → 使用建议提示词或自定义提问
+- 推理过程显示在左侧面板，答案生成显示在右侧面板
+- 引用来源以提高透明度并便于验证
+- 所有事件实时流式输出，以改善用户体验

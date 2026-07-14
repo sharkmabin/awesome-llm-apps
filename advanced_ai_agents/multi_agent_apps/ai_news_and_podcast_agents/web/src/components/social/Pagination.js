@@ -80,7 +80,7 @@ const Pagination = ({
                         : 'bg-gradient-to-b from-gray-800 to-gray-900 text-gray-600 border border-gray-700 cursor-not-allowed opacity-70'
                   } transition-colors duration-200`}
                >
-                  <span className="sr-only">Next</span>
+                  <span className="sr-only">下一步</span>
                   <svg
                      className="h-5 w-5"
                      xmlns="http://www.w3.org/2000/svg"
@@ -148,7 +148,7 @@ const Pagination = ({
                      : 'bg-gradient-to-b from-gray-800 to-gray-900 text-gray-500 border border-gray-700 cursor-not-allowed'
                } transition-colors duration-200`}
             >
-               Next
+               下一步
             </button>
          </div>
       </div>

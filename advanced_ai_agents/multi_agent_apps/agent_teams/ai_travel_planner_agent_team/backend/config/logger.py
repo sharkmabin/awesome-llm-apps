@@ -102,12 +102,12 @@ def setup_logging(console_level: str = "INFO", intercept_stdlib: bool = True) ->
     # Add extra context to logger
     logger.configure(extra={"app_name": "decipher-research-agent"})
 
-    logger.info("Logging configured successfully")
+    logger.info("日志配置成功")
 
 
 def logger_hook(function_name: str, function_call: Callable, arguments: Dict[str, Any]):
     """Hook function that wraps the tool execution"""
-    logger.info(f"About to call {function_name} with arguments: {arguments}")
+    logger.info(f"即将调用 {function_name}，参数：{arguments}")
     result = function_call(**arguments)
-    logger.info(f"Function call completed with result: {result}")
+    logger.info(f"函数调用完成，结果：{result}")
     return result

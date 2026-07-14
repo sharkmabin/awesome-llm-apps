@@ -24,7 +24,7 @@ export default function CopilotKitPage() {
         clickOutsideToClose={false}
         defaultOpen={true}
         labels={{
-          title: "🪙 Financial Coach",
+          title: "🪙 财务教练",
           initial:
             "👋 I'm your financial coach. Tell me about your finances in chat (\"my income is $8k\", \"add a $500 student loan at 5%\") or fill in the **Profile** tab — then ask for an analysis.",
         }}
@@ -32,15 +32,15 @@ export default function CopilotKitPage() {
           {
             title: "Update profile",
             message:
-              "My monthly income is $8,000, I have 2 dependants, my rent is $2,400 and groceries are $700.",
+              "我的月收入为8000美元，有2个依赖人，房租为2400美元，杂货费为700美元。",
           },
           {
-            title: "Run a full review",
-            message: "Run a full financial review using my current profile.",
+            title: "运行全面审查",
+            message: "使用我的当前配置运行全面财务审查。",
           },
           {
-            title: "Plan my debt payoff",
-            message: "Just plan my debt payoff strategy.",
+            title: "规划我的债务偿还",
+            message: "只需制定我的债务偿还策略。",
           },
         ]}
       >
@@ -165,11 +165,10 @@ function MainContent() {
       <div className="max-w-6xl mx-auto py-10 px-6 space-y-8">
         <header className="text-white">
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight">
-            🪙 AI Financial Coach
+            🪙 AI 财务教练
           </h1>
           <p className="mt-2 text-white/80 max-w-2xl">
-            Powered by Google ADK + CopilotKit + AG-UI. Chat with your coach to
-            update your profile, then run a Budget → Savings → Debt review.
+            由 Google ADK + CopilotKit + AG-UI 驱动。与您的教练聊天以更新个人资料，然后运行预算 → 储蓄 → 债务审查。
           </p>
         </header>
 
@@ -201,9 +200,9 @@ function MainContent() {
             {!hasReport && (
               <div className="bg-white/10 backdrop-blur rounded-3xl p-10 text-white/80 text-center max-w-3xl mx-auto">
                 <div className="text-5xl mb-3">📊</div>
-                <p className="text-lg">No analysis yet.</p>
+                <p className="text-lg">暂无分析结果。</p>
                 <p className="text-sm text-white/60 mt-1">
-                  Fill in your profile and ask the coach for a review.
+                  填写您的个人资料并请教练进行评审。
                 </p>
               </div>
             )}
@@ -224,10 +223,10 @@ function Tabs({
   hasReport: boolean;
 }) {
   const items: { id: Tab; label: string; badge?: string }[] = [
-    { id: "profile", label: "👤 Profile" },
+    { id: "profile", label: "👤 用户资料" },
     {
       id: "report",
-      label: "📊 Report",
+      label: "📊 报告",
       badge: hasReport ? "ready" : undefined,
     },
   ];

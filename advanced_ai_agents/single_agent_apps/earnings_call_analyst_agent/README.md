@@ -1,53 +1,53 @@
-# 📡 Earnings Call Analyst Agent
+# 📡 财报电话会议分析智能体
 
-An investor-grade earnings call companion that turns any YouTube earnings call into a playback-synced analyst workspace. Paste a call URL, watch the video, and let ADK agents surface the numbers, tone shifts, filing context, and market-moving surprises that are easy to miss in a live call.
+这是一个投资者级别的财报电话会议助手，可将任意 YouTube earnings call 转化为与播放同步的分析师工作区。粘贴会议 URL、观看视频，并让 ADK 智能体提取实时电话会议中容易错过的数字、语气变化、申报文件上下文和可能影响市场的意外信息。
 
-This is built for the real earnings workflow: instead of reading a transcript after the fact, you can follow management commentary with an agentic research layer that keeps every insight tied to the quote that triggered it.
+它面向真实财报工作流构建：你不必事后阅读转录稿，而是可以在跟随管理层评论的同时使用智能体研究层，并让每条洞察都绑定到触发它的原文引用。
 
 ![📡 Earnings Call Analyst Agent architecture](assets/earnings-call-analyst-agent-architecture.png)
 
-## Features
+## 功能
 
-### Agentic Call Research
+### 智能体电话会议研究
 
-- Identifies the company, ticker, fiscal period, and peer set from the YouTube metadata and transcript opening
-- Builds a research pack with SEC filings and current market context
-- Uses an ADK news agent with Google Search grounding for current market context
-- Hides unresolved context instead of showing empty research panels
+- 从 YouTube metadata 和转录开头识别公司、ticker、财务周期和同行集合
+- 使用 SEC filings 和当前市场上下文构建研究包
+- 使用带 Google Search grounding 的 ADK news agent 获取当前市场上下文
+- 隐藏未解析上下文，而不是显示空研究面板
 
-### Quote-Anchored Signal Detection
+### 基于引用锚定的信号检测
 
-- Creates analyst cards only when the transcript contains a real investor signal
-- Anchors every card to the exact quote and timestamp that triggered it
-- Filters out greetings, safe-harbor boilerplate, and generic upbeat commentary
-- Reveals cards as playback reaches the relevant moment in the call
+- 仅在转录稿包含真实投资者信号时创建分析师卡片
+- 将每张卡片锚定到触发它的精确引用和时间戳
+- 过滤问候语、安全港样板文字和泛泛的积极评论
+- 当播放到电话会议中的相关时刻时展示卡片
 
-### Earnings Intelligence Cards
+### 财报情报卡片
 
-- Flags financial metrics, margin pressure, guidance language, demand commentary, pricing, cash flow, and capex signals
-- Separates company-specific statements from peer or sector context when evidence is available
-- Calls out CFO hedging, confidence shifts, defensiveness, and unusually specific language
-- Adds compact tables or chart summaries only when they clarify the finding
+- 标记财务指标、利润率压力、guidance 措辞、需求评论、定价、现金流和 capex 信号
+- 在有证据时，将公司特定表述与同行或行业上下文分开
+- 指出 CFO 的避险措辞、信心变化、防御性表达和异常具体的语言
+- 仅在有助于澄清发现时添加紧凑表格或图表摘要
 
-### Caption + Audio Resilience
+### 字幕和音频韧性
 
-- Uses YouTube captions when available for precise timestamps
-- Falls back to ADK-powered audio transcription for captionless videos
-- Realigns generated cards to the closest caption segment so the video and quote stay in sync
-- Keeps the transcript, research pack, and analyst cards tied to the same source timeline
+- 可用时使用 YouTube captions 获取精确时间戳
+- 对无字幕视频回退到 ADK 驱动的音频转写
+- 将生成的卡片重新对齐到最近的字幕片段，使视频和引用保持同步
+- 让转录稿、研究包和分析师卡片绑定到同一来源时间线
 
-## How to get Started?
+## 如何开始？
 
-This agent lives in `advanced_ai_agents/single_agent_apps/earnings_call_analyst_agent`.
+该智能体位于 `advanced_ai_agents/single_agent_apps/earnings_call_analyst_agent`。
 
-1. Clone the GitHub repository
+1. 克隆 GitHub 仓库
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd advanced_ai_agents/single_agent_apps/earnings_call_analyst_agent
 ```
 
-2. Install the required dependencies:
+2. 安装所需依赖：
 
 ```bash
 python3 -m venv .venv
@@ -55,13 +55,13 @@ source .venv/bin/activate
 pip install -r requirements.txt
 ```
 
-3. Configure Vertex AI or Gemini API key:
+3. 配置 Vertex AI 或 Gemini API key：
 
 ```bash
 cp .env.example .env
 ```
 
-For Vertex AI / Google Cloud auth:
+对于 Vertex AI / Google Cloud auth：
 
 ```bash
 GOOGLE_GENAI_USE_VERTEXAI=True
@@ -69,23 +69,23 @@ GOOGLE_CLOUD_PROJECT=your-google-cloud-project-id
 GOOGLE_CLOUD_LOCATION=global
 ```
 
-For Gemini API key auth:
+对于 Gemini API key auth：
 
 ```bash
 GOOGLE_GENAI_USE_VERTEXAI=False
 GOOGLE_API_KEY=your-google-api-key
 ```
 
-4. Run the FastAPI app:
+4. 运行 FastAPI 应用：
 
 ```bash
 PYTHONPATH=.. python -m uvicorn earnings_call_analyst_agent.live_demo.server:app --host 127.0.0.1 --port 4188
 ```
 
-5. Open the app:
+5. 打开应用：
 
 ```text
 http://127.0.0.1:4188
 ```
 
-Paste a YouTube earnings call URL. The app builds the research pack first, then reveals analyst cards as the video reaches each quote.
+粘贴 YouTube earnings call URL。应用会先构建研究包，然后随着视频播放到每条引用时展示分析师卡片。

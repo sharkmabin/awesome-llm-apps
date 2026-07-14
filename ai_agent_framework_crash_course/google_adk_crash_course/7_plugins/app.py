@@ -6,10 +6,10 @@ from pathlib import Path
 sys.path.append(str(Path(__file__).parent))
 from agent import run_agent
 
-st.set_page_config(page_title="Google ADK Plugins Tutorial", page_icon="🔌")
+st.set_page_config(page_title="Google ADK 插件教程", page_icon="🔌")
 
-st.title("🔌 Google ADK Plugins Tutorial")
-st.markdown("Demonstrates plugins for cross-cutting concerns like logging and monitoring.")
+st.title("🔌 Google ADK 插件教程")
+st.markdown("演示用于横切关注点的插件，如日志记录和监控。")
 
 test_scenarios = {
     "Normal Conversation": "Hello! How are you?",
@@ -17,48 +17,48 @@ test_scenarios = {
     "Error Handling": "What is 10 divided by 0?"
 }
 
-selected_scenario = st.selectbox("Choose a test scenario:", list(test_scenarios.keys()))
+selected_scenario = st.selectbox("选择测试场景：", list(test_scenarios.keys()))
 
-if st.button("🚀 Run Test"):
+if st.button("🚀 运行测试"):
     with st.spinner("Running..."):
         try:
             response = asyncio.run(run_agent(test_scenarios[selected_scenario]))
-            st.success("**Agent Response:**")
+            st.success("**智能体响应：**")
             st.write(response)
         except Exception as e:
-            st.error(f"Error: {str(e)}")
+            st.error(f"错误: {str(e)}")
 
 st.markdown("---")
-custom_message = st.text_area("Or enter your own message:", placeholder="Type here...")
+custom_message = st.text_area("或输入您自己的消息：", placeholder="在此输入...")
 
-if st.button("🚀 Run Custom Message"):
+if st.button("🚀 运行自定义消息"):
     if custom_message.strip():
         with st.spinner("Processing..."):
             try:
                 response = asyncio.run(run_agent(custom_message))
-                st.success("**Agent Response:**")
+                st.success("**智能体响应：**")
                 st.write(response)
             except Exception as e:
-                st.error(f"Error: {str(e)}")
+                st.error(f"错误: {str(e)}")
     else:
-        st.warning("Please enter a message.")
+        st.warning("请输入消息。")
 
-with st.expander("📚 About Plugins"):
+with st.expander("📚 关于插件"):
     st.markdown("""
-    **Plugins** are custom code modules that execute at various stages of agent workflow lifecycle.
+    **插件**是在智能体工作流生命周期各个阶段执行的自定义代码模块。
     
-    **Key Features:**
-    - 🔍 Request logging and modification
-    - 🤖 Agent execution tracking  
-    - 🔧 Tool usage monitoring
-    - 📊 Final reporting and analytics
+    **主要功能：**
+    - 🔍 请求日志记录和修改
+    - 🤖 智能体执行跟踪  
+    - 🔧 工具使用监控
+    - 📊 最终报告和分析
     
-    **Plugin Callbacks:**
-    - `on_user_message_callback()` - Modify user input
-    - `before_agent_callback()` - Track agent starts
-    - `before_tool_callback()` - Track tool usage
-    - `after_run_callback()` - Generate reports
+    **插件回调：**
+    - `on_user_message_callback()` - 修改用户输入
+    - `before_agent_callback()` - 跟踪智能体启动
+    - `before_tool_callback()` - 跟踪工具使用
+    - `after_run_callback()` - 生成报告
     """)
 
 st.markdown("---")
-st.markdown("*Part of the Google ADK Crash Course*")
+st.markdown("*谷歌 ADK 速成课程的一部分*")

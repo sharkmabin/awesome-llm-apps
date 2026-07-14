@@ -22,8 +22,8 @@ def display_pdf(file):
     pdf_display = f'<iframe src="data:application/pdf;base64,{base64_pdf}" width="100%" height="400" type="application/pdf"></iframe>'
     st.markdown(pdf_display, unsafe_allow_html=True)
 
-st.title("Chat with PDF using Llama 3.2")
-st.caption("This app allows you to chat with a PDF using Llama 3.2 running locally with Ollama!")
+st.title("使用 Llama 3.2 聊天 PDF")
+st.caption("此应用允许您使用本地运行的Llama 3.2与PDF进行聊天！")
 
 # Define the database path
 db_path = tempfile.mkdtemp()
@@ -36,26 +36,26 @@ if 'messages' not in st.session_state:
 
 # Sidebar for PDF upload and preview
 with st.sidebar:
-    st.header("PDF Upload")
-    pdf_file = st.file_uploader("Upload a PDF file", type="pdf")
+    st.header("PDF 上传")
+    pdf_file = st.file_uploader("上传 PDF 文件", type="pdf")
 
     if pdf_file:
-        st.subheader("PDF Preview")
+        st.subheader("PDF 预览")
         display_pdf(pdf_file)
         
-        if st.button("Add to Knowledge Base"):
-            with st.spinner("Adding PDF to knowledge base..."):
+        if st.button("添加到知识库"):
+            with st.spinner("正在添加PDF到知识库..."):
                 with tempfile.NamedTemporaryFile(delete=False, suffix=".pdf") as f:
                     f.write(pdf_file.getvalue())
                     st.session_state.app.add(f.name, data_type="pdf_file")
                 os.remove(f.name)
-            st.success(f"Added {pdf_file.name} to knowledge base!")
+            st.success(f"已将 {pdf_file.name} 添加到知识库！")
 
 # Chat interface
 for i, msg in enumerate(st.session_state.messages):
     message(msg["content"], is_user=msg["role"] == "user", key=str(i))
 
-if prompt := st.chat_input("Ask a question about the PDF"):
+if prompt := st.chat_input("询问关于 PDF 的问题"):
     st.session_state.messages.append({"role": "user", "content": prompt})
     message(prompt, is_user=True)
 
@@ -65,5 +65,5 @@ if prompt := st.chat_input("Ask a question about the PDF"):
         message(response)
 
 # Clear chat history button
-if st.button("Clear Chat History"):
+if st.button("清空聊天记录"):
     st.session_state.messages = []

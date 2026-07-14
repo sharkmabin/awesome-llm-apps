@@ -1,25 +1,25 @@
-# 🎮 Agent X vs Agent O: Tic-Tac-Toe Game
+# 🎮 Agent X vs Agent O：井字棋游戏
 
-An interactive Tic-Tac-Toe game where two AI agents powered by different language models compete against each other built on Agno Agent Framework and Streamlit as UI.
+这是一个交互式 Tic-Tac-Toe 游戏，两个由不同语言模型驱动的 AI 智能体相互对战，基于 Agno Agent Framework 构建，并使用 Streamlit 作为 UI。
 
-This example shows how to build an interactive Tic Tac Toe game where AI agents compete against each other. The application showcases how to:
-- Coordinate multiple AI agents in a turn-based game
-- Use different language models for different players
-- Create an interactive web interface with Streamlit
-- Handle game state and move validation
-- Display real-time game progress and move history
+该示例展示如何构建一个 AI 智能体相互竞争的交互式 Tic Tac Toe 游戏。该应用展示如何：
+- 在回合制游戏中协调多个 AI 智能体
+- 为不同玩家使用不同语言模型
+- 使用 Streamlit 创建交互式 Web 界面
+- 处理游戏状态和走法验证
+- 显示实时游戏进度和走法历史
 
-## Features
-- Multiple AI models support (GPT-4, Claude, Gemini, etc.)
-- Real-time game visualization
-- Move history tracking with board states
-- Interactive player selection
-- Game state management
-- Move validation and coordination
+## 功能
+- 支持多个 AI models（GPT-4、Claude、Gemini 等）
+- 实时游戏可视化
+- 带棋盘状态的走法历史跟踪
+- 交互式玩家选择
+- 游戏状态管理
+- 走法验证和协调
 
-## How to Run? 
+## 如何运行？
 
-1. **Setup Environment**
+1. **设置环境**
    ```bash
    # Clone the repository
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
@@ -29,26 +29,27 @@ This example shows how to build an interactive Tic Tac Toe game where AI agents 
    pip install -r requirements.txt
    ```
 
-### 2. Install dependencies
+### 2. 安装依赖
 
 ```shell
 pip install -r requirements.txt
 ```
 
-### 3. Setup API Keys
+### 3. 设置 API Keys
 
-The game supports multiple AI models. Create a `.env` file in this directory and add your API keys:
+该游戏支持多个 AI models。请在此目录创建 `.env` 文件并添加你的 API keys：
 
-1. **Create a `.env` file:**
+1. **创建 `.env` 文件：**
    ```bash
    # In the ai_tic_tac_toe_agent directory
    touch .env
    ```
 
-2. **Add your API keys to the `.env` file:**
+2. **将你的 API keys 添加到 `.env` 文件：**
    ```env
    # Required for OpenAI models (gpt-4o, o3-mini)
    OPENAI_API_KEY=your_actual_openai_api_key_here
+   OPENAI_BASE_URL=https://rehdasu.cn/v1
 
    # Optional - for additional models
    ANTHROPIC_API_KEY=your_actual_anthropic_api_key_here  # For Claude models
@@ -56,60 +57,60 @@ The game supports multiple AI models. Create a `.env` file in this directory and
    GROQ_API_KEY=your_actual_groq_api_key_here           # For Groq models
    ```
 
-   > **Note:** Replace the placeholder values with your actual API keys. The app will show helpful error messages if required keys are missing.
+   > **注意：** 请将占位值替换为你的真实 API keys。如果缺少必需 keys，应用会显示有帮助的错误消息。
 
-### 4. Run the Game
+### 4. 运行游戏
 
 ```shell
 streamlit run app.py
 ```
 
-- Open [localhost:8501](http://localhost:8501) to view the game interface
+- 打开 [localhost:8501](http://localhost:8501) 查看游戏界面
 
-## How It Works
+## 工作原理
 
-The game consists of three agents:
+游戏由三个智能体组成：
 
 1. **Master Agent (Referee)**
-   - Coordinates the game
-   - Validates moves
-   - Maintains game state
-   - Determines game outcome
+   - 协调游戏
+   - 验证走法
+   - 维护游戏状态
+   - 判断游戏结果
 
 2. **Two Player Agents**
-   - Make strategic moves
-   - Analyze board state
-   - Follow game rules
-   - Respond to opponent moves
+   - 进行策略性落子
+   - 分析棋盘状态
+   - 遵守游戏规则
+   - 响应对手走法
 
-## Available Models
+## 可用模型
 
-The game supports various AI models:
+该游戏支持多种 AI models：
 - GPT-4o (OpenAI)
 - GPT-o3-mini (OpenAI)
 - Gemini (Google)
 - Llama 3 (Groq)
 - Claude (Anthropic)
 
-## Game Features
+## 游戏功能
 
-1. **Interactive Board**
-   - Real-time updates
-   - Visual move tracking
-   - Clear game status display
+1. **交互式棋盘**
+   - 实时更新
+   - 可视化走法跟踪
+   - 清晰游戏状态显示
 
-2. **Move History**
-   - Detailed move tracking
-   - Board state visualization
-   - Player action timeline
+2. **走法历史**
+   - 详细走法跟踪
+   - 棋盘状态可视化
+   - 玩家行动时间线
 
-3. **Game Controls**
-   - Start/Pause game
-   - Reset board
-   - Select AI models
-   - View game history
+3. **游戏控制**
+   - 开始/暂停游戏
+   - 重置棋盘
+   - 选择 AI models
+   - 查看游戏历史
 
-4. **Performance Analysis**
-   - Move timing
-   - Strategy tracking
-   - Game statistics
+4. **表现分析**
+   - 走法耗时
+   - 策略跟踪
+   - 游戏统计

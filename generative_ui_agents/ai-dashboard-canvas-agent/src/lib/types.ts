@@ -39,7 +39,7 @@ export const initialState: AgentState = {
   charts: [
     {
       type: "line",
-      title: "Sales by day",
+      title: "按天销售",
       x: "x",
       y: "y",
       data: [
@@ -50,7 +50,7 @@ export const initialState: AgentState = {
     },
     {
       type: "bar",
-      title: "Sales by product",
+      title: "按产品统计的销售情况",
       x: "x",
       y: "y",
       data: [
@@ -63,14 +63,14 @@ export const initialState: AgentState = {
   pinnedMetrics: [
     {
       id: "1",
-      title: "Total sales",
+      title: "销售总额",
       value: "1000",
       hint: "Total sales for the last 30 days",
       icon: "mrr",
     },
     {
       id: "2",
-      title: "Best selling product",
+      title: "畅销产品",
       value: "Laptop",
       hint: "Total sales for the last 30 days",
       icon: "conversion",

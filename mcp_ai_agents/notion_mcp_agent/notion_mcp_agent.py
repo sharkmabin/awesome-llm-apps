@@ -19,7 +19,7 @@ OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
 
 async def main():
     print("\n========================================")
-    print("      Notion MCP Terminal Agent")
+    print("      Notion MCP 终端智能体")
     print("========================================\n")
     
     # Get configuration from environment or use defaults
@@ -31,30 +31,30 @@ async def main():
     if len(sys.argv) > 1:
         # Use command-line argument if provided
         page_id = sys.argv[1]
-        print(f"Using provided page ID from command line: {page_id}")
+        print(f"使用命令行提供的页面ID: {page_id}")
     else:
         # Ask the user for the page ID
-        print("Please enter your Notion page ID:")
-        print("(You can find this in your page URL, e.g., https://www.notion.so/workspace/Your-Page-1f5b8a8ba283...)")
-        print("The ID is the part after the last dash and before any query parameters")
+        print("请输您的 Notion 页面 ID：")
+        print("（您可以在页面 URL 中找到此信息，例如 https://www.notion.so/workspace/Your-Page-1f5b8a8ba283...）")
+        print("ID 是最后一个连字符之后、任何查询参数之前的那部分")
         
         user_input = input("> ")
         
         # If user input is empty, prompt again
         if user_input.strip():
             page_id = user_input.strip()
-            print(f"Using provided page ID: {page_id}")
+            print(f"使用提供的页面ID: {page_id}")
         else:
-            print("❌ Error: Page ID is required. Please provide a Notion page ID.")
+            print("❌ 错误：需要页面 ID。请提供 Notion 页面 ID。")
             return
     
     # Generate unique user and session IDs for this terminal session
     user_id = f"user_{uuid.uuid4().hex[:8]}"
     session_id = f"session_{uuid.uuid4().hex[:8]}"
-    print(f"User ID: {user_id}")
-    print(f"Session ID: {session_id}")
+    print(f"用户ID: {user_id}")
+    print(f"会话ID: {session_id}")
     
-    print("\nConnecting to Notion MCP server...\n")
+    print("\n正在连接到 Notion MCP 服务器...\n")
     
     # Configure the MCP Tools
     server_params = StdioServerParameters(
@@ -69,7 +69,7 @@ async def main():
     
     # Start the MCP Tools session
     async with MCPTools(server_params=server_params) as mcp_tools:
-        print("Connected to Notion MCP server successfully!")
+        print("已成功连接到 Notion MCP 服务器！")
         db = SqliteDb(db_file="agno.db") # SQLite DB for memory
         # Create the agent
         agent = Agent(
@@ -106,8 +106,8 @@ async def main():
             num_history_runs=5,  # Keep track of the last 5 interactions
         )
         
-        print("\n\nNotion MCP Agent is ready! Start chatting with your Notion pages.\n")
-        print("Type 'exit' or 'quit' to end the conversation.\n")
+        print("\n\nNotion MCP 智能体已就绪！开始与你的 Notion 页面聊天吧.\n")
+        print("输入 'exit' 或 'quit' 结束对话.\n")
         
         # Start interactive CLI session with memory and proper session management
         await agent.acli_app(

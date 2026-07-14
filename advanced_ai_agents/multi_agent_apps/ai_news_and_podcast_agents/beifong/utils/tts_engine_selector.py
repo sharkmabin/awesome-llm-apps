@@ -17,7 +17,7 @@ def generate_podcast_audio(
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
     engine_name = tts_engine.lower()
     if engine_name not in _TTS_ENGINES:
-        print(f"Unsupported TTS engine: {tts_engine}")
+        print(f"不支持的TTS引擎：{tts_engine}")
         return None
     try:
         return _TTS_ENGINES[engine_name](
@@ -26,7 +26,7 @@ def generate_podcast_audio(
     except Exception as e:
         import traceback
 
-        print(f"Error generating audio with {tts_engine}: {e}")
+        print(f"使用 {tts_engine} 生成音频时出错: {e}")
         traceback.print_exc()
         return None
 

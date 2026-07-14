@@ -128,7 +128,7 @@ class MultimodalRagStore:
 
     def _require_client(self) -> genai.Client:
         if not self.client:
-            raise RuntimeError("GOOGLE_API_KEY is required for Gemini Embedding 2.")
+            raise RuntimeError("需要 GOOGLE_API_KEY 来使用 Gemini Embedding 2。")
         return self.client
 
     def _emit(self, event_type: str, payload: dict[str, Any]) -> None:
@@ -162,14 +162,14 @@ class MultimodalRagStore:
             waited = 0
             while getattr(getattr(uploaded, "state", None), "name", "") == "PROCESSING":
                 if waited >= FILE_API_MAX_WAIT_SECONDS:
-                    raise ValueError("Gemini is still processing this media file. Try a shorter clip or upload it again in a moment.")
+                    raise ValueError("Gemini 正在处理此媒体文件。请尝试使用更短的片段，或稍后重新上传。")
                 time.sleep(FILE_API_POLL_SECONDS)
                 waited += FILE_API_POLL_SECONDS
                 uploaded = client.files.get(name=uploaded.name)
 
             state_name = getattr(getattr(uploaded, "state", None), "name", "")
             if state_name and state_name not in {"ACTIVE", "SUCCEEDED"}:
-                raise ValueError(f"Gemini could not process this media file. File state: {state_name}.")
+                raise ValueError(f"Gemini 无法处理此媒体文件。文件状态：{state_name}。")
 
             part = types.Part.from_uri(file_uri=uploaded.uri, mime_type=mime_type)
             result = client.models.embed_content(
@@ -299,7 +299,7 @@ class MultimodalRagStore:
             source_id = uuid.uuid4().hex[:10]
             chunks = _chunk_text(text)
             if not chunks:
-                raise ValueError("Source text is empty.")
+                raise ValueError("源文本为空。")
 
             source = RackSource(
                 id=source_id,

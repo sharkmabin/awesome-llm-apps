@@ -82,13 +82,13 @@ async def load_reference_image(tool_context: ToolContext, filename: str):
     try:
         loaded_part = await tool_context.load_artifact(filename)
         if loaded_part:
-            logger.info(f"Successfully loaded reference image: {filename}")
+            logger.info(f"成功加载参考图像：{filename}")
             return loaded_part
         else:
-            logger.warning(f"Reference image not found: {filename}")
+            logger.warning(f"参考图像未找到：{filename}")
             return None
     except Exception as e:
-        logger.error(f"Error loading reference image {filename}: {e}")
+        logger.error(f"加载参考图像 {filename} 错误: {e}")
         return None
 
 
@@ -129,9 +129,9 @@ async def generate_renovation_rendering(tool_context: ToolContext, inputs: Gener
     and inspiration images as references.
     """
     if "GEMINI_API_KEY" not in os.environ and "GOOGLE_API_KEY" not in os.environ:
-        raise ValueError("GEMINI_API_KEY or GOOGLE_API_KEY environment variable not set.")
+        raise ValueError("GEMINI_API_KEY 或 GOOGLE_API_KEY 环境变量未设置。")
 
-    logger.info("Starting renovation rendering generation")
+    logger.info("开始装修渲染生成")
     try:
         client = genai.Client()
         
@@ -146,7 +146,7 @@ async def generate_renovation_rendering(tool_context: ToolContext, inputs: Gener
             current_photo_part = await load_reference_image(tool_context, inputs.current_room_photo)
             if current_photo_part:
                 reference_images.append(current_photo_part)
-                logger.info(f"Using current room photo: {inputs.current_room_photo}")
+                logger.info(f"使用当前房间照片：{inputs.current_room_photo}")
         
         if inputs.inspiration_image:
             if inputs.inspiration_image == "latest":
@@ -158,7 +158,7 @@ async def generate_renovation_rendering(tool_context: ToolContext, inputs: Gener
                 inspiration_part = await load_reference_image(tool_context, insp_filename)
                 if inspiration_part:
                     reference_images.append(inspiration_part)
-                    logger.info(f"Using inspiration image: {insp_filename}")
+                    logger.info(f"使用灵感图像: {insp_filename}")
         
         # Build the enhanced prompt using SLC formula (Subject, Lighting, Camera)
         base_rewrite_prompt = f"""
@@ -216,7 +216,7 @@ async def generate_renovation_rendering(tool_context: ToolContext, inputs: Gener
             contents=base_rewrite_prompt
         )
         rewritten_prompt = rewritten_prompt_response.text
-        logger.info(f"Enhanced prompt: {rewritten_prompt}")
+        logger.info(f"增强提示：{rewritten_prompt}")
 
         model = "gemini-3-pro-image-preview"
         
@@ -241,7 +241,7 @@ async def generate_renovation_rendering(tool_context: ToolContext, inputs: Gener
         # Generate versioned filename
         version = get_next_version_number(tool_context, inputs.asset_name)
         artifact_filename = create_versioned_filename(inputs.asset_name, version)
-        logger.info(f"Generating rendering with artifact filename: {artifact_filename} (version {version})")
+        logger.info(f"正在生成渲染文件，文件名为: {artifact_filename} (版本 {version})")
 
         # Generate the image
         for chunk in client.models.generate_content_stream(
@@ -277,22 +277,22 @@ async def generate_renovation_rendering(tool_context: ToolContext, inputs: Gener
                     tool_context.state["last_generated_rendering"] = artifact_filename
                     tool_context.state["current_asset_name"] = inputs.asset_name
                     
-                    logger.info(f"Saved rendering as artifact '{artifact_filename}' (version {version})")
+                    logger.info(f"已将渲染结果保存为工件 '{artifact_filename}'（版本 {version}）")
                     
                     return f"✅ Renovation rendering generated successfully!\n\nThe rendering has been saved and is available in the artifacts panel. Artifact name: {inputs.asset_name} (version {version}).\n\nNote: The image is stored as an artifact and can be accessed through the session artifacts, not as a direct image link."
                     
                 except Exception as e:
-                    logger.error(f"Error saving artifact: {e}")
+                    logger.error(f"保存工件时出错: {e}")
                     return f"Error saving rendering as artifact: {e}"
             else:
                 # Log any text responses
                 if hasattr(chunk, 'text') and chunk.text:
-                    logger.info(f"Model response: {chunk.text}")
+                    logger.info(f"模型回复：{chunk.text}")
                 
         return "No rendering was generated. Please try again with a more detailed prompt."
         
     except Exception as e:
-        logger.error(f"Error in generate_renovation_rendering: {e}")
+        logger.error(f"生成翻新渲染时出错: {e}")
         return f"An error occurred while generating the rendering: {e}"
 
 
@@ -308,9 +308,9 @@ async def edit_renovation_rendering(tool_context: ToolContext, inputs: EditRenov
     changing colors, materials, lighting, or layout elements.
     """
     if "GEMINI_API_KEY" not in os.environ and "GOOGLE_API_KEY" not in os.environ:
-        raise ValueError("GEMINI_API_KEY or GOOGLE_API_KEY environment variable not set.")
+        raise ValueError("GEMINI_API_KEY 或 GOOGLE_API_KEY 环境变量未设置。")
 
-    logger.info("Starting renovation rendering edit")
+    logger.info("开始装修渲染编辑")
 
     try:
         client = genai.Client()
@@ -325,23 +325,23 @@ async def edit_renovation_rendering(tool_context: ToolContext, inputs: EditRenov
             artifact_filename = tool_context.state.get("last_generated_rendering")
             if not artifact_filename:
                 return "❌ No artifact_filename provided and no previous rendering found in session. Please generate a rendering first using generate_renovation_rendering."
-            logger.info(f"Using last generated rendering from session: {artifact_filename}")
+            logger.info(f"使用会话中最后生成的渲染结果: {artifact_filename}")
         
         # Validate filename format - check for common hallucination patterns
         if "_v0." in artifact_filename:
             # Version 0 doesn't exist - the first version is always v1
-            logger.warning(f"Invalid version v0 detected in filename: {artifact_filename}")
+            logger.warning(f"文件名中检测到无效版本 v0：{artifact_filename}")
             corrected_filename = artifact_filename.replace("_v0.", "_v1.")
-            logger.info(f"Attempting corrected filename: {corrected_filename}")
+            logger.info(f"正在尝试修正文件名: {corrected_filename}")
             artifact_filename = corrected_filename
         
         # Load the existing rendering
-        logger.info(f"Loading artifact: {artifact_filename}")
+        logger.info(f"正在加载工件: {artifact_filename}")
         loaded_image_part = None
         try:
             loaded_image_part = await tool_context.load_artifact(artifact_filename)
         except Exception as e:
-            logger.error(f"Error loading artifact: {e}")
+            logger.error(f"加载工件时出错：{e}")
         
         # If loading failed, try to find the most recent version of this asset
         if not loaded_image_part:
@@ -352,27 +352,27 @@ async def edit_renovation_rendering(tool_context: ToolContext, inputs: EditRenov
             # Check if we have any version of this asset
             if base_name in asset_filenames:
                 fallback_filename = asset_filenames[base_name]
-                logger.info(f"Attempting fallback to known artifact: {fallback_filename}")
+                logger.info(f"正在尝试回退到已知工件: {fallback_filename}")
                 try:
                     loaded_image_part = await tool_context.load_artifact(fallback_filename)
                     if loaded_image_part:
                         artifact_filename = fallback_filename
-                        logger.info(f"Successfully loaded fallback artifact: {fallback_filename}")
+                        logger.info(f"成功加载回退工件：{fallback_filename}")
                 except Exception as e:
-                    logger.error(f"Fallback load also failed: {e}")
+                    logger.error(f"回退加载也失败: {e}")
             
             # Last resort: try the last generated rendering
             if not loaded_image_part:
                 last_rendering = tool_context.state.get("last_generated_rendering")
                 if last_rendering and last_rendering != artifact_filename:
-                    logger.info(f"Attempting last resort fallback to: {last_rendering}")
+                    logger.info(f"正在尝试最后的回退到: {last_rendering}")
                     try:
                         loaded_image_part = await tool_context.load_artifact(last_rendering)
                         if loaded_image_part:
                             artifact_filename = last_rendering
-                            logger.info(f"Successfully loaded last resort artifact: {last_rendering}")
+                            logger.info(f"成功加载最后手段工件：{last_rendering}")
                     except Exception as e:
-                        logger.error(f"Last resort load also failed: {e}")
+                        logger.error(f"最后加载失败：{e}")
         
         if not loaded_image_part:
             available_renderings = get_asset_versions_info(tool_context)
@@ -389,7 +389,7 @@ async def edit_renovation_rendering(tool_context: ToolContext, inputs: EditRenov
             if ref_filename:
                 reference_image_part = await load_reference_image(tool_context, ref_filename)
                 if reference_image_part:
-                    logger.info(f"Using reference image for editing: {ref_filename}")
+                    logger.info(f"使用参考图像进行编辑: {ref_filename}")
 
         model = "gemini-3-pro-image-preview"
 
@@ -426,7 +426,7 @@ async def edit_renovation_rendering(tool_context: ToolContext, inputs: EditRenov
         
         version = get_next_version_number(tool_context, asset_name)
         edited_artifact_filename = create_versioned_filename(asset_name, version)
-        logger.info(f"Editing rendering with artifact filename: {edited_artifact_filename} (version {version})")
+        logger.info(f"正在使用构件文件名 {edited_artifact_filename} 编辑渲染（版本 {version}）")
 
         # Edit the image
         for chunk in client.models.generate_content_stream(
@@ -462,22 +462,22 @@ async def edit_renovation_rendering(tool_context: ToolContext, inputs: EditRenov
                     tool_context.state["last_generated_rendering"] = edited_artifact_filename
                     tool_context.state["current_asset_name"] = asset_name
                     
-                    logger.info(f"Saved edited rendering as artifact '{edited_artifact_filename}' (version {version})")
+                    logger.info(f"已将编辑后的渲染结果保存为工件 '{edited_artifact_filename}'（版本 {version}）")
                     
                     return f"✅ Rendering edited successfully!\n\nThe updated rendering has been saved and is available in the artifacts panel. Artifact name: {asset_name} (version {version}).\n\nNote: The image is stored as an artifact and can be accessed through the session artifacts, not as a direct image link."
                     
                 except Exception as e:
-                    logger.error(f"Error saving edited artifact: {e}")
+                    logger.error(f"保存编辑后的工件时出错: {e}")
                     return f"Error saving edited rendering as artifact: {e}"
             else:
                 # Log any text responses
                 if hasattr(chunk, 'text') and chunk.text:
-                    logger.info(f"Model response: {chunk.text}")
+                    logger.info(f"模型回复：{chunk.text}")
                 
         return "No edited rendering was generated. Please try again."
         
     except Exception as e:
-        logger.error(f"Error in edit_renovation_rendering: {e}")
+        logger.error(f"编辑翻新渲染时出错: {e}")
         return f"An error occurred while editing the rendering: {e}"
 
 
@@ -541,11 +541,11 @@ async def save_uploaded_image_as_artifact(
         elif image_type == "inspiration":
             tool_context.state["inspiration_artifact"] = artifact_name
         
-        logger.info(f"Saved uploaded image as artifact: {artifact_name}")
+        logger.info(f"已将上传的图像保存为工件：{artifact_name}")
         
         return f"✅ Image saved as artifact: {artifact_name} (type: {image_type}). This can now be used for editing."
         
     except Exception as e:
-        logger.error(f"Error saving uploaded image: {e}")
+        logger.error(f"保存上传的图像时出错: {e}")
         return f"❌ Error saving uploaded image: {e}"
 

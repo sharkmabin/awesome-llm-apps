@@ -115,7 +115,7 @@ export default function Plans() {
       }
     } catch (err) {
       console.error("Error fetching trip plans:", err);
-      setError("Failed to fetch trip plans");
+      setError("获取行程计划失败");
     } finally {
       setLoading(false);
     }
@@ -147,7 +147,7 @@ export default function Plans() {
   const handleDeletePlan = (planId: string) => {
     if (
       window.confirm(
-        "Are you sure you want to delete this trip plan? This action cannot be undone."
+        "确定要删除此行程计划吗？此操作无法撤销。"
       )
     ) {
       deleteTripPlan(planId);
@@ -164,7 +164,7 @@ export default function Plans() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center">
             <RefreshCw className="w-8 h-8 animate-spin text-primary mx-auto mb-4" />
-            <p className="text-muted-foreground">Loading your trip plans...</p>
+            <p className="text-muted-foreground">正在加载您的行程计划...</p>
           </div>
         </div>
       </div>
@@ -177,11 +177,11 @@ export default function Plans() {
         <div className="max-w-6xl mx-auto">
           <div className="text-center">
             <AlertCircle className="w-8 h-8 text-destructive mx-auto mb-4" />
-            <h2 className="text-xl font-semibold mb-2">Error Loading Plans</h2>
+            <h2 className="text-xl font-semibold mb-2">加载计划错误</h2>
             <p className="text-muted-foreground mb-4">{error}</p>
             <Button onClick={fetchTripPlans} variant="outline">
               <RefreshCw className="w-4 h-4 mr-2" />
-              Try Again
+              重新尝试
             </Button>
           </div>
         </div>
@@ -196,10 +196,10 @@ export default function Plans() {
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-foreground mb-4 flex items-center justify-center gap-3">
             <Luggage className="w-8 h-8 text-primary" />
-            Your Trip Plans
+            您的行程计划
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
-            Manage and review all your planned adventures
+            管理并审查您所有的计划冒险
           </p>
         </div>
 
@@ -211,12 +211,12 @@ export default function Plans() {
           <div className="flex gap-3">
             <Button onClick={fetchTripPlans} variant="outline" size="sm">
               <RefreshCw className="w-4 h-4 mr-2" />
-              Refresh
+              刷新
             </Button>
             <Link href="/plan">
               <Button>
                 <Plus className="w-4 h-4 mr-2" />
-                New Trip Plan
+                新行程计划
               </Button>
             </Link>
           </div>
@@ -226,9 +226,9 @@ export default function Plans() {
         {tripPlans.length === 0 ? (
           <div className="text-center py-16">
             <Globe className="w-16 h-16 text-muted-foreground/50 mx-auto mb-4" />
-            <h3 className="text-xl font-semibold mb-2">No trip plans yet</h3>
+            <h3 className="text-xl font-semibold mb-2">暂无行程计划</h3>
             <p className="text-muted-foreground mb-6">
-              Start planning your next adventure!
+              开始规划你的下一次冒险！
             </p>
             <Link href="/plan">
               <Button>
@@ -319,7 +319,7 @@ export default function Plans() {
                     <div>
                       <h4 className="text-sm font-medium mb-2 flex items-center gap-2">
                         <Heart className="w-4 h-4" />
-                        Trip Vibes
+                        行程氛围
                       </h4>
                       <div className="flex flex-wrap gap-1">
                         {plan.vibes.slice(0, 3).map((vibe) => (
@@ -342,7 +342,7 @@ export default function Plans() {
 
                   {/* Pace */}
                   <div className="text-sm text-muted-foreground">
-                    <span className="font-medium">Pace:</span>{" "}
+                    <span className="font-medium">节奏:</span>{" "}
                     {getPaceDescription(plan.pace)}
                   </div>
 
@@ -360,7 +360,7 @@ export default function Plans() {
                     <Link href={`/plan/${plan.id}`} className="flex-1">
                       <Button variant="outline" size="sm" className="w-full">
                         <Eye className="w-4 h-4 mr-2" />
-                        View Details
+                        查看详情
                       </Button>
                     </Link>
                     <Button

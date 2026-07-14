@@ -13,7 +13,7 @@ from agno.tools.exa import ExaTools
 
 def require_env(var_name: str) -> None:
     if not os.getenv(var_name):
-        print(f"Error: {var_name} not set. export {var_name}=...")
+        print(f"错误: {var_name} 未设置。export {var_name}=...")
         sys.exit(1)
 
 
@@ -125,7 +125,7 @@ def extract_json_or_raise(text: str) -> Dict[str, Any]:
         if start != -1 and end != -1 and end > start:
             candidate = text[start : end + 1]
             return json.loads(candidate)
-        raise ValueError(f"Failed to parse JSON: {e}\nResponse was:\n{text}")
+        raise ValueError(f"解析 JSON 失败： {e}\n响应内容：\n{text}")
 
 
 def run_company_finder(agent: Agent, target_desc: str, offering_desc: str, max_companies: int) -> List[Dict[str, str]]:
@@ -197,49 +197,49 @@ def run_pipeline(target_desc: str, offering_desc: str, sender_name: str, sender_
 
 
 def main() -> None:
-    st.set_page_config(page_title="GTM B2B Outreach", layout="wide")
+    st.set_page_config(page_title="GTM B2B 营销", layout="wide")
 
     # Sidebar: API keys
-    st.sidebar.header("API Configuration")
-    openai_key = st.sidebar.text_input("OpenAI API Key", type="password", value=os.getenv("OPENAI_API_KEY", ""))
-    exa_key = st.sidebar.text_input("Exa API Key", type="password", value=os.getenv("EXA_API_KEY", ""))
+    st.sidebar.header("API 配置")
+    openai_key = st.sidebar.text_input("OpenAI API 密钥", type="password", value=os.getenv("OPENAI_API_KEY", ""))
+    exa_key = st.sidebar.text_input("Exa API 密钥", type="password", value=os.getenv("EXA_API_KEY", ""))
     if openai_key:
         os.environ["OPENAI_API_KEY"] = openai_key
     if exa_key:
         os.environ["EXA_API_KEY"] = exa_key
 
     if not openai_key or not exa_key:
-        st.sidebar.warning("Enter both API keys to enable the app")
+        st.sidebar.warning("输入两个 API 密钥以启用应用程序")
 
     # Inputs
-    st.title("GTM B2B Outreach Multi Agent Team")
+    st.title("GTM B2B 营销多智能体团队")
     st.info(
-        "GTM teams often need to reach out for demos and discovery calls, but manual research and personalization is slow. "
-        "This app uses GPT-5 with a multi-agent workflow to find target companies, identify contacts, research genuine insights (website + Reddit), "
-        "and generate tailored outreach emails in your chosen style."
+        "GTM 团队经常需要联系客户进行产品演示和需求调研，但手动研究和个性化定制效率很低。"
+        "此应用使用 GPT-5 和多智能体工作流来寻找目标公司，识别联系人，研究真实见解（网站 + Reddit），"
+        "并以您选择的风格生成定制化的营销邮件。"
     )
     col1, col2 = st.columns(2)
     with col1:
-        target_desc = st.text_area("Target companies (industry, size, region, tech, etc.)", height=100)
-        offering_desc = st.text_area("Your product/service offering (1-3 sentences)", height=100)
+        target_desc = st.text_area("目标公司（行业、规模、地区、技术等）", height=100)
+        offering_desc = st.text_area("您的产品/服务介绍（1-3句话）", height=100)
     with col2:
-        sender_name = st.text_input("Your name", value="Sales Team")
-        sender_company = st.text_input("Your company", value="Our Company")
-        calendar_link = st.text_input("Calendar link (optional)", value="")
-        num_companies = st.number_input("Number of companies", min_value=1, max_value=10, value=5)
+        sender_name = st.text_input("您的姓名", value="Sales Team")
+        sender_company = st.text_input("您的公司", value="Our Company")
+        calendar_link = st.text_input("日历链接（可选）", value="")
+        num_companies = st.number_input("公司数量", min_value=1, max_value=10, value=5)
         email_style = st.selectbox(
-            "Email style",
+            "邮件样式",
             options=["Professional", "Casual", "Cold", "Consultative"],
             index=0,
-            help="Choose the tone/format for the generated emails",
+            help="为生成的邮件选择语气/格式",
         )
 
-    if st.button("Start Outreach", type="primary"):
+    if st.button("开始联络", type="primary"):
         # Validate
         if not openai_key or not exa_key:
-            st.error("Please provide API keys in the sidebar")
+            st.error("请在侧边栏提供 API 密钥")
         elif not target_desc or not offering_desc:
-            st.error("Please fill in target companies and offering")
+            st.error("请填写目标公司和报价")
         else:
             # Stage-by-stage progress UI
             progress = st.progress(0)
@@ -313,17 +313,17 @@ def main() -> None:
         research = results.get("research", [])
         emails = results.get("emails", [])
 
-        st.subheader("Top target companies")
+        st.subheader("顶级目标公司")
         if companies:
             for idx, c in enumerate(companies, 1):
                 st.markdown(f"**{idx}. {c.get('name','')}**  ")
                 st.write(c.get("website", ""))
                 st.write(c.get("why_fit", ""))
         else:
-            st.info("No companies found")
+            st.info("未找到公司")
         st.divider()
 
-        st.subheader("Contacts found")
+        st.subheader("找到联系人")
         if contacts:
             for c in contacts:
                 st.markdown(f"**{c.get('name','')}**")
@@ -331,27 +331,27 @@ def main() -> None:
                     inferred = " (inferred)" if p.get("inferred") else ""
                     st.write(f"- {p.get('full_name','')} | {p.get('title','')} | {p.get('email','')}{inferred}")
         else:
-            st.info("No contacts found")
+            st.info("未找到联系人")
         st.divider()
 
-        st.subheader("Research insights")
+        st.subheader("研究见解")
         if research:
             for r in research:
                 st.markdown(f"**{r.get('name','')}**")
                 for insight in r.get("insights", [])[:4]:
                     st.write(f"- {insight}")
         else:
-            st.info("No research insights")
+            st.info("无研究见解")
         st.divider()
 
-        st.subheader("Suggested Outreach Emails")
+        st.subheader("推荐的推广邮件")
         if emails:
             for i, e in enumerate(emails, 1):
                 with st.expander(f"{i}. {e.get('company','')} → {e.get('contact','')}"):
-                    st.write(f"Subject: {e.get('subject','')}")
+                    st.write(f"主题: {e.get('subject','')}")
                     st.text(e.get("body", ""))
         else:
-            st.info("No emails generated")
+            st.info("未生成邮件")
 
 
 if __name__ == "__main__":

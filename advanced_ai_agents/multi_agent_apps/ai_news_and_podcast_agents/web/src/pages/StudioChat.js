@@ -202,7 +202,7 @@ const PodcastSession = () => {
          }
       } catch (error) {
          console.error('Error initializing session:', error);
-         setError('Failed to load session. Please try again.');
+         setError('加载会话失败。请重试。');
          setMessages([
             {
                role: 'assistant',
@@ -257,7 +257,7 @@ const PodcastSession = () => {
          }
       } catch (error) {
          console.error('Error creating new session:', error);
-         setError('Failed to create new session. Please try again.');
+         setError('创建新会话失败。请重试。');
       } finally {
          setLoading(false);
       }
@@ -296,9 +296,9 @@ const PodcastSession = () => {
          // Start polling for the final result using task ID if available
          startPollingForCompletion(response.data.task_id);
       } catch (error) {
-         console.error('Error sending message:', error);
+         console.error('Error sending message:', 错误);
          setMessages(prev => [...prev, { role: 'assistant', content: `Error: ${error.message}` }]);
-         setError(`Failed to send message: ${error.message}`);
+         setError(`发送消息失败: ${error.message}`);
          setIsProcessing(false);
          setProcessingType(null);
          setCurrentTaskId(null);
@@ -461,7 +461,7 @@ const PodcastSession = () => {
 
    const handleSourceSelectionConfirm = async () => {
       if (isProcessing || selectedSourceIndices.length === 0) {
-         setError('Please select at least one source.');
+         setError('请至少选择一个来源。');
          return;
       }
       const selectedLang = availableLanguages.find(lang => lang.code === selectedLanguageCode);
@@ -496,7 +496,7 @@ const PodcastSession = () => {
       } catch (error) {
          console.error('Error confirming sources:', error);
          setMessages(prev => [...prev, { role: 'assistant', content: `Error: ${error.message}` }]);
-         setError(`Failed to confirm sources: ${error.message}`);
+         setError(`确认源失败： ${error.message}`);
          setIsProcessing(false);
          setProcessingType(null);
          setCurrentTaskId(null);
@@ -514,7 +514,7 @@ const PodcastSession = () => {
          ...prevState,
          show_script_for_confirmation: false,
       }));
-      const message = 'I approve this script. It looks good!';
+      const message = '我批准这个脚本。看起来不错！';
       sendDirectMessage(message);
    }, []);
 
@@ -523,7 +523,7 @@ const PodcastSession = () => {
          ...prevState,
          show_banner_for_confirmation: false,
       }));
-      const message = 'I approve this banner. It looks good!';
+      const message = '我批准这个横幅。看起来不错！';
       sendDirectMessage(message);
    }, []);
 
@@ -532,7 +532,7 @@ const PodcastSession = () => {
          ...prevState,
          show_audio_for_confirmation: false,
       }));
-      const message = "The audio sounds great! I'm happy with the final podcast.";
+      const message = "音频效果很棒！我对最终播客感到满意。";
       sendDirectMessage(message);
    }, []);
 
@@ -567,9 +567,9 @@ const PodcastSession = () => {
          // Start polling for the final result
          startPollingForCompletion(response.data.task_id);
       } catch (error) {
-         console.error('Error sending message:', error);
+         console.error('Error sending message:', 错误);
          setMessages(prev => [...prev, { role: 'assistant', content: `Error: ${error.message}` }]);
-         setError(`Failed to send message: ${error.message}`);
+         setError(`发送消息失败: ${error.message}`);
          setIsProcessing(false);
          setProcessingType(null);
          setCurrentTaskId(null);
@@ -579,7 +579,7 @@ const PodcastSession = () => {
    };
 
    const podcastInfo = useMemo(() => {
-      let title = 'AI Podcast Studio';
+      let title = 'AI 播客工作室';
       let scriptText = '';
       let bannerUrl = '';
       let audioUrl = '';
@@ -946,7 +946,7 @@ const PodcastSession = () => {
                                           ? 'from-gray-700 to-gray-800 opacity-50 cursor-not-allowed'
                                           : 'from-emerald-700 to-emerald-800 hover:from-emerald-600 hover:to-emerald-700 hover:shadow-md'
                                     } text-white rounded-md transition-all`}
-                                    aria-label="Send message"
+                                    aria-label="发送消息"
                                  >
                                     {isProcessing || loading ? (
                                        <svg
@@ -999,7 +999,7 @@ const PodcastSession = () => {
                                           : 'text-emerald-400 hover:text-emerald-300 hover:bg-gray-800'
                                     } transition-colors px-2 py-1 rounded`}
                                  >
-                                    New Podcast
+                                    新播客
                                  </button>
                               </div>
                            </div>
@@ -1014,7 +1014,7 @@ const PodcastSession = () => {
                <div className="flex items-center justify-between p-4 border-b border-gray-700">
                   <div className="flex items-center">
                      <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse mr-2"></div>
-                     <h3 className="text-sm font-semibold text-white">Active Assets</h3>
+                     <h3 className="text-sm font-semibold text-white">活跃资产</h3>
                   </div>
                   <button
                      onClick={handleClosePreview}
@@ -1062,9 +1062,9 @@ const PodcastSession = () => {
                      </svg>
                      <div className="absolute inset-0 rounded-full bg-emerald-500 opacity-10 animate-ping"></div>
                   </div>
-                  <h2 className="text-xl font-bold text-white mb-2">Podcast Creation Complete!</h2>
+                  <h2 className="text-xl font-bold text-white mb-2">播客创建完成！</h2>
                   <p className="text-gray-400 mb-6">
-                     Your podcast is ready! You can now view and download all components.
+                     您的播客已准备就绪！现在您可以查看和下载所有组件。
                   </p>
                   <button
                      onClick={() => setShowCompletionModal(false)}
@@ -1078,7 +1078,7 @@ const PodcastSession = () => {
                            clipRule="evenodd"
                         />
                      </svg>
-                     View My Podcast
+                     查看我的播客
                   </button>
                </div>
             </div>

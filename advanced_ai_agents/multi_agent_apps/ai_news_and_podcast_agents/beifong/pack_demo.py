@@ -11,14 +11,14 @@ def create_zip(source_dirs, output_zip):
     with zipfile.ZipFile(output_zip, "w", zipfile.ZIP_DEFLATED) as z:
         for src in source_dirs:
             if not os.path.isdir(src):
-                print(f"✗ source '{src}' not found, skipping.")
+                print(f"✗ 未找到源 '{src}'，正在跳过。")
                 continue
             for root, _, files in os.walk(src):
                 for file in files:
                     full_path = os.path.join(root, file)
                     arcname = os.path.relpath(full_path, os.getcwd())
                     z.write(full_path, arcname)
-    print(f"✓ created '{output_zip}' containing: {', '.join(source_dirs)}")
+    print(f"✓ 已创建包含以下内容的 '{output_zip}'：{', '.join(source_dirs)}")
 
 
 if __name__ == "__main__":

@@ -1,36 +1,36 @@
-# 🔍 AI Domain Deep Research Agent
+# 🔍 AI 领域深度研究智能体
 
-### 🎓 FREE Step-by-Step Tutorial 
-**👉 [Click here to follow our complete step-by-step tutorial](https://www.theunwindai.com/p/build-an-ai-domain-deep-research-agent) and learn how to build this from scratch with detailed code walkthroughs, explanations, and best practices.**
+### 🎓 免费分步教程
+**👉 [点击这里查看完整分步教程](https://www.theunwindai.com/p/build-an-ai-domain-deep-research-agent)，通过详细代码讲解、说明和最佳实践，学习如何从零构建这个项目。**
 
-An advanced AI research agent built using the Agno Agent framework, Together AI's Qwen model, and Composio tools. This agent helps users conduct comprehensive research on any topic by generating research questions, finding answers through multiple search engines, and compiling professional reports with Google Docs integration.
+这是一个使用 Agno Agent framework、Together AI 的 Qwen model 和 Composio tools 构建的高级 AI 研究智能体。该智能体通过生成研究问题、经由多个搜索引擎寻找答案，并结合 Google Docs 集成编写专业报告，帮助用户对任意主题开展全面研究。
 
-## Features
+## 功能
 
-- 🧠 **Intelligent Question Generation**:
+- 🧠 **智能问题生成**：
 
-  - Automatically generates 5 specific research questions about your topic
-  - Tailors questions to your specified domain
-  - Focuses on creating yes/no questions for clear research outcomes
-- 🔎 **Multi-Source Research**:
+  - 自动生成 5 个关于你主题的具体研究问题
+  - 根据你指定的领域定制问题
+  - 专注生成 yes/no 问题，以获得清晰研究结果
+- 🔎 **多源研究**：
 
-  - Uses Tavily Search for comprehensive web results
-  - Leverages Perplexity AI for deeper analysis
-  - Combines multiple sources for thorough research
-- 📊 **Professional Report Generation**:
+  - 使用 Tavily Search 获取全面 Web 结果
+  - 利用 Perplexity AI 进行更深入分析
+  - 结合多个来源进行彻底研究
+- 📊 **专业报告生成**：
 
-  - Compiles research findings into a McKinsey-style report
-  - Structures content with executive summary, analysis, and conclusion
-  - Creates a Google Doc with the complete report
-- 🖥️ **User-Friendly Interface**:
+  - 将研究发现编写成 McKinsey 风格报告
+  - 使用执行摘要、分析和结论组织内容
+  - 创建包含完整报告的 Google Doc
+- 🖥️ **用户友好界面**：
 
-  - Clean Streamlit UI with intuitive workflow
-  - Real-time progress tracking
-  - Expandable sections to view detailed results
+  - 清晰的 Streamlit UI 和直观工作流
+  - 实时进度跟踪
+  - 可展开区域用于查看详细结果
 
-## How to Run
+## 如何运行
 
-1. **Setup Environment**
+1. **设置环境**
 
    ```bash
    # Clone the repository
@@ -43,48 +43,48 @@ An advanced AI research agent built using the Agno Agent framework, Together AI'
    composio add googledocs
    composio add perplexityai
    ```
-2. **Configure API Keys**
+2. **配置 API Keys**
 
-   - Get Together AI API key from [Together AI](https://together.ai)
-   - Get Composio API key from [Composio](https://composio.ai)
-   - Add these to a `.env` file or enter them in the app sidebar
-3. **Run the Application**
+   - 从 [Together AI](https://together.ai) 获取 Together AI API key
+   - 从 [Composio](https://composio.ai) 获取 Composio API key
+   - 将它们添加到 `.env` 文件，或在应用侧边栏中输入
+3. **运行应用**
 
    ```bash
    streamlit run ai_domain_deep_research_agent.py
    ```
 
-## Usage
+## 使用方法
 
-1. Launch the application using the command above
-2. Enter your Together AI and Composio API keys in the sidebar
-3. Input your research topic and domain in the main interface
-4. Click "Generate Research Questions" to create specific questions
-5. Review the questions and click "Start Research" to begin the research process
-6. Once research is complete, click "Compile Final Report" to generate a professional report
-7. View the report in the app and access it in Google Docs
+1. 使用上面的命令启动应用
+2. 在侧边栏输入你的 Together AI 和 Composio API keys
+3. 在主界面输入你的研究主题和领域
+4. 点击 "Generate Research Questions" 创建具体问题
+5. 审查问题并点击 "Start Research" 开始研究流程
+6. 研究完成后，点击 "Compile Final Report" 生成专业报告
+7. 在应用中查看报告，并在 Google Docs 中访问
 
-## Technical Details
+## 技术细节
 
-- **Agno Framework**: Used for creating and orchestrating AI agents
-- **Together AI**: Provides the Qwen 3 235B model for advanced language processing
-- **Composio Tools**: Integrates search engines and Google Docs functionality
-- **Streamlit**: Powers the user interface with interactive elements
+- **Agno Framework**：用于创建和编排 AI 智能体
+- **Together AI**：提供 Qwen 3 235B model，用于高级语言处理
+- **Composio Tools**：集成搜索引擎和 Google Docs 功能
+- **Streamlit**：为用户界面提供交互元素
 
-## Example Use Cases
+## 示例使用场景
 
-- **Academic Research**: Quickly gather information on academic topics across various disciplines
-- **Market Analysis**: Research market trends, competitors, and industry developments
-- **Policy Research**: Analyze policy implications and historical context
-- **Technology Evaluation**: Research emerging technologies and their potential impact
+- **学术研究**：快速收集跨不同学科的学术主题信息
+- **市场分析**：研究市场趋势、竞争对手和行业发展
+- **政策研究**：分析政策影响和历史背景
+- **技术评估**：研究新兴技术及其潜在影响
 
-## Dependencies
+## 依赖
 
 - agno
 - composio_agno
 - streamlit
 - python-dotenv
 
-## License
+## 许可证
 
-This project is part of the awesome-llm-apps collection and is available under the MIT License.
+本项目是 awesome-llm-apps collection 的一部分，并基于 MIT License 提供。

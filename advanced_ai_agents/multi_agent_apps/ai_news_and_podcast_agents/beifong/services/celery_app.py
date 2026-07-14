@@ -45,7 +45,7 @@ class SessionLockedTask(Task):
                     redis_client.delete(lock_key)
                     redis_client.delete(f"lock_info:{session_id}")
             except (ValueError, TypeError) as e:
-                print(f"Error checking lock time: {e}")
+                print(f"检查锁定时间时出错：{e}")
 
         acquired = redis_client.set(lock_key, "1", nx=True, ex=REDIS_LOCK_EXP_TIME_SEC)
         if acquired:

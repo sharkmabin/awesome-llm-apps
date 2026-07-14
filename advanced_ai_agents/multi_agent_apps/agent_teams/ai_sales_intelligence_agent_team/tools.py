@@ -93,7 +93,7 @@ Generate complete, valid HTML with embedded CSS and JavaScript for collapsible s
         )
         
         version = await tool_context.save_artifact(filename=artifact_name, artifact=html_artifact)
-        logger.info(f"Saved battle card artifact: {artifact_name} (version {version})")
+        logger.info(f"已保存战斗卡片工件：{artifact_name}（版本 {version}）")
 
         # Also save to outputs folder
         filepath = OUTPUTS_DIR / artifact_name
@@ -107,7 +107,7 @@ Generate complete, valid HTML with embedded CSS and JavaScript for collapsible s
         }
 
     except Exception as e:
-        logger.error(f"Error generating battle card: {e}")
+        logger.error(f"生成对战卡片时出错: {e}")
         return {"status": "error", "message": str(e)}
 
 
@@ -183,7 +183,7 @@ Generate a visually compelling infographic that sales reps can share with prospe
                 
                 image_artifact = types.Part.from_bytes(data=image_bytes, mime_type=mime_type)
                 version = await tool_context.save_artifact(filename=artifact_name, artifact=image_artifact)
-                logger.info(f"Saved comparison infographic: {artifact_name} (version {version})")
+                logger.info(f"已保存的对比信息图：{artifact_name}（版本 {version}）")
                 
                 # Also save to outputs folder
                 filepath = OUTPUTS_DIR / artifact_name
@@ -204,6 +204,6 @@ Generate a visually compelling infographic that sales reps can share with prospe
         }
 
     except Exception as e:
-        logger.error(f"Error generating comparison infographic: {e}")
+        logger.error(f"生成对比信息图时出错: {e}")
         return {"status": "error", "message": str(e)}
 

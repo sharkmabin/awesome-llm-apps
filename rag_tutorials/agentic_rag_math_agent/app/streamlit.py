@@ -10,15 +10,15 @@ from app.benchmark import benchmark_math_agent  # Add this import
 from data.load_gsm8k_data import load_jeebench_dataset
 from rag.query_router import answer_math_question
 
-st.set_page_config(page_title="Math Agent 🧮", layout="wide")
-st.title("🧠 Math Tutor Agent Dashboard")
+st.set_page_config(page_title="数学智能体 🧮", layout="wide")
+st.title("🧠 数学导师智能体仪表板")
 
-tab1, tab2, tab3 = st.tabs(["📘 Ask a Question", "📁 View Feedback", "📊 Benchmark Results"])
+tab1, tab2, tab3 = st.tabs(["📘 提一个问题", "📁 查看反馈", "📊 基准结果"])
 
 # ---------------- TAB 1: Ask a Question ---------------- #
 with tab1:
-    st.subheader("📘 Ask a Math Question")
-    st.markdown("Enter any math question below. The agent will try to explain it step-by-step.")
+    st.subheader("📘 提一个数学问题")
+    st.markdown("在下方输入任何数学问题。智能体将尝试逐步解释。")
 
     if "last_question" not in st.session_state:
         st.session_state["last_question"] = ""
@@ -27,9 +27,9 @@ with tab1:
     if "feedback_given" not in st.session_state:
         st.session_state["feedback_given"] = False
 
-    user_question = st.text_input("Your Question:")
+    user_question = st.text_input("您的问题：")
 
-    if st.button("Get Answer"):
+    if st.button("获取答案"):
         if user_question:
             with st.spinner("Thinking..."):
                 answer = answer_math_question(user_question)
@@ -38,19 +38,19 @@ with tab1:
             st.session_state["feedback_given"] = False
 
     if st.session_state["last_answer"]:
-        st.markdown("### ✅ Answer:")
+        st.markdown("### ✅ 答案：")
         st.success(st.session_state["last_answer"])
 
         if not st.session_state["feedback_given"]:
-            st.markdown("### 🙋 Was this helpful?")
+            st.markdown("### 🙋 这有帮助吗？")
             col1, col2 = st.columns(2)
 
             with col1:
-                if st.button("👍 Yes"):
+                if st.button("👍 是"):
                     feedback = "positive"
                     st.session_state["feedback_given"] = True
             with col2:
-                if st.button("👎 No"):
+                if st.button("👎 否"):
                     feedback = "negative"
                     st.session_state["feedback_given"] = True
 
@@ -76,36 +76,36 @@ with tab1:
                     with open(log_file, "w") as f:
                         json.dump(existing_logs, f, indent=2)
 
-                    st.success(f"✅ Feedback recorded as '{feedback}'")
-                    st.write("📝 Log entry:", log_entry)
+                    st.success(f"✅ 反馈已记录为 '{feedback}'")
+                    st.write("📝 日志条目:", log_entry)
                 except Exception as e:
-                    st.error(f"⚠️ Error saving feedback: {e}")
+                    st.error(f"⚠️ 保存反馈时出错：{e}")
 
 # ---------------- TAB 2: View Feedback ---------------- #
 with tab2:
-    st.subheader("📁 View Collected Feedback")
+    st.subheader("📁 查看收集的反馈")
     try:
         with open("logs/feedback_log.json", "r") as f:
             feedback_logs = json.load(f)
-        st.success("Loaded feedback log.")
+        st.success("已加载反馈日志。")
         st.dataframe(pd.DataFrame(feedback_logs))
     except Exception as e:
-        st.warning("No feedback log found or error loading.")
+        st.warning("未找到反馈日志或加载错误")
         st.text(str(e))
 
 # ---------------- TAB 3: Benchmark Results ---------------- #
 
 with tab3:
-    st.subheader("📊 Benchmark Accuracy Report")
+    st.subheader("📊 基准准确率报告")
 
     total_math = len(load_jeebench_dataset())
 
-    st.caption(f"📘 Benchmarking from {total_math} math questions")
+    st.caption(f"📘 来自 {total_math} 个数学问题的基准测试")
 
     num_questions = st.slider("Select number of math questions to benchmark", min_value=3, max_value=total_math, value=10)
 
-    if st.button("▶️ Run Benchmark Now"):
-        with st.spinner(f"Benchmarking {num_questions} math questions..."):
+    if st.button("▶️ 立即运行基准测试"):
+        with st.spinner(f"基准测试{num_questions}道数学题..."):
             df_result, accuracy = benchmark_math_agent(limit=num_questions)
 
             # Save the result
@@ -114,7 +114,7 @@ with tab3:
             df_result.to_csv(result_path, index=False)
 
             # Show result
-            st.success(f"✅ Done! Accuracy: {accuracy:.2f}%")
+            st.success(f"✅ 完成！准确率：{accuracy:.2f}%")
             st.metric("Accuracy", f"{accuracy:.2f}%")
             st.dataframe(df_result)
-            st.download_button("Download Results", data=df_result.to_csv(index=False), file_name=result_path, mime="text/csv")
+            st.download_button("下载结果", data=df_result.to_csv(index=False), file_name=result_path, mime="text/csv")

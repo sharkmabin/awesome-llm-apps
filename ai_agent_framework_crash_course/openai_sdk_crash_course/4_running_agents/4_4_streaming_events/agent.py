@@ -17,8 +17,8 @@ root_agent = Agent(
 async def basic_streaming_example():
     """Demonstrates basic streaming event handling"""
     
-    print("=== Basic Streaming Events ===")
-    print("Requesting a detailed explanation...")
+    print("=== 基本流式事件 ===")
+    print("正在请求详细解释...")
     
     full_response = ""
     start_time = time.time()
@@ -37,13 +37,13 @@ async def basic_streaming_example():
         if hasattr(event, 'type'):
             # Handle different event types
             if event.type == "response_start":
-                print(f"\n[EVENT] Response started")
+                print(f"\n[事件] 响应已开始")
             elif event.type == "response_complete":
-                print(f"\n[EVENT] Response completed")
+                print(f"\n[事件] 响应已完成")
                 
     elapsed_time = time.time() - start_time
-    print(f"\n\nStreaming completed in {elapsed_time:.2f} seconds")
-    print(f"Total response length: {len(full_response)} characters")
+    print(f"\n\n流式传输在 {elapsed_time:.2f} 秒内完成")
+    print(f"响应总长度: {len(full_response)} 个字符")
     
     return full_response
 
@@ -51,8 +51,8 @@ async def basic_streaming_example():
 async def advanced_streaming_example():
     """Shows how to work with RunResultStreaming object"""
     
-    print("\n=== Advanced Streaming with RunResultStreaming ===")
-    print("Generating a long story with progress tracking...")
+    print("\n=== 使用 RunResultStreaming 的高级流式处理 ===")
+    print("正在生成长故事并跟踪进度...")
     
     # Track streaming progress
     events_count = 0
@@ -64,7 +64,7 @@ async def advanced_streaming_example():
         "Write a creative short story about a robot who discovers emotions. Make it at least 500 words."
     )
     
-    print("Processing streaming events:")
+    print("正在处理流式事件:")
     
     async for event in streaming_result:
         events_count += 1
@@ -74,20 +74,20 @@ async def advanced_streaming_example():
             chunks_received.append(event.content)
             # Show progress every 10 chunks
             if len(chunks_received) % 10 == 0:
-                print(f"\n[PROGRESS] Received {len(chunks_received)} chunks...")
+                print(f"\n[进度] 已接收 {len(chunks_received)} 个数据块...")
             print(event.content, end='', flush=True)
         
         # Handle specific event types
         if hasattr(event, 'type'):
             if event.type == "tool_call_start":
-                print(f"\n[EVENT] Tool call started")
+                print(f"\n[事件] 工具调用已开始")
             elif event.type == "tool_call_complete":
-                print(f"\n[EVENT] Tool call completed")
+                print(f"\n[事件] 工具调用已完成")
     
-    print(f"\n\nStreaming summary:")
-    print(f"- Total events processed: {events_count}")
-    print(f"- Content chunks received: {len(chunks_received)}")
-    print(f"- Final story length: {sum(len(chunk) for chunk in chunks_received)} characters")
+    print(f"\n\n流式传输摘要：")
+    print(f"- 总处理事件数: {events_count}")
+    print(f"- 收到的内容块: {len(chunks_received)}")
+    print(f"- 最终故事长度：{sum(len(chunk) for chunk in chunks_received)} 个字符")
     
     # Access the final result
     final_result = "".join(chunks_received)
@@ -97,8 +97,8 @@ async def advanced_streaming_example():
 async def custom_streaming_processing():
     """Demonstrates custom streaming event processing"""
     
-    print("\n=== Custom Streaming Processing ===")
-    print("Analyzing streaming patterns...")
+    print("\n=== 自定义流处理 ===")
+    print("正在分析流模式...")
     
     # Custom streaming analytics
     analytics = {
@@ -141,14 +141,14 @@ async def custom_streaming_processing():
     analytics["response_time"] = time.time() - start_time
     analytics["total_words"] = len(current_content.split())
     
-    print(f"\n\nStreaming Analytics:")
-    print(f"- Total response time: {analytics['response_time']:.2f} seconds")
-    print(f"- Total words: {analytics['total_words']}")
-    print(f"- Average chunk size: {sum(analytics['chunk_sizes'])/len(analytics['chunk_sizes']):.1f} chars")
+    print(f"\n\n流式分析：")
+    print(f"- 总响应时间: {analytics['response_time']:.2f} 秒")
+    print(f"- 总字数: {analytics['total_words']}")
+    print(f"- 平均块大小: {sum(analytics['chunk_sizes'])/len(analytics['chunk_sizes']):.1f} 个字符")
     
     if analytics["words_per_second"]:
         avg_wps = sum(analytics["words_per_second"]) / len(analytics["words_per_second"])
-        print(f"- Average words per second: {avg_wps:.1f}")
+        print(f"- 每秒平均词数: {avg_wps:.1f}")
     
     return analytics
 
@@ -156,7 +156,7 @@ async def custom_streaming_processing():
 async def streaming_with_error_handling():
     """Shows proper error handling for streaming operations"""
     
-    print("\n=== Streaming with Error Handling ===")
+    print("\n=== 带错误处理的流式传输 ===")
     
     try:
         response_parts = []
@@ -171,21 +171,21 @@ async def streaming_with_error_handling():
                     print(event.content, end='', flush=True)
                     
             except Exception as chunk_error:
-                print(f"\n[ERROR] Error processing chunk: {chunk_error}")
+                print(f"\n[错误] 处理数据块时出错: {chunk_error}")
                 continue  # Continue with next chunk
                 
-        print(f"\n\nStreaming completed successfully!")
-        print(f"Collected {len(response_parts)} response parts")
+        print(f"\n\n流式传输成功完成！")
+        print(f"已收集{len(response_parts)}个响应部分")
         
         return "".join(response_parts)
         
     except Exception as streaming_error:
-        print(f"\n[ERROR] Streaming failed: {streaming_error}")
+        print(f"\n[错误] 流式传输失败: {streaming_error}")
         return None
 
 # Main execution
 async def main():
-    print("🚀 OpenAI Agents SDK - Streaming Events")
+    print("🚀 OpenAI Agents SDK - 流式事件")
     print("=" * 60)
     
     await basic_streaming_example()
@@ -193,8 +193,8 @@ async def main():
     await custom_streaming_processing()
     await streaming_with_error_handling()
     
-    print("\n✅ Streaming events tutorial complete!")
-    print("Streaming enables real-time response processing for better user experience")
+    print("\n✅ 流式事件教程完成！")
+    print("流式处理功能可实现实时响应处理，提升用户体验")
 
 if __name__ == "__main__":
     asyncio.run(main())

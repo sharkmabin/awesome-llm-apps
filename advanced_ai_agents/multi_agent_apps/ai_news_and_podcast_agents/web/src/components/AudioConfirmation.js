@@ -60,7 +60,7 @@ const AudioConfirmation = ({ audioUrl, topic, onApprove, isProcessing }) => {
                      />
                   </div>
                   <div>
-                     <h3 className="text-sm font-semibold text-white">Audio Preview</h3>
+                     <h3 className="text-sm font-semibold text-white">音频预览</h3>
                      <p className="text-xs text-gray-400 flex items-center gap-1.5">
                         "{topic}"
                         {isPlaying && (
@@ -109,7 +109,7 @@ const AudioConfirmation = ({ audioUrl, topic, onApprove, isProcessing }) => {
                         }}
                      >
                         <source src={audioUrl} type="audio/mpeg" />
-                        Your browser does not support the audio element.
+                        您的浏览器不支持 audio 元素。
                      </audio>
                   </div>
                   <div className="absolute inset-0 rounded-lg bg-gradient-to-r from-emerald-500/5 to-teal-500/5 pointer-events-none" />
@@ -140,7 +140,7 @@ const AudioConfirmation = ({ audioUrl, topic, onApprove, isProcessing }) => {
                      Audio ready
                      {isPlaying && (
                         <span className="ml-1 px-1.5 py-0.5 bg-emerald-500/20 text-emerald-400 text-[10px] rounded-full">
-                           ♪ Playing
+                           ♪ 播放中
                         </span>
                      )}
                   </p>
@@ -155,7 +155,7 @@ const AudioConfirmation = ({ audioUrl, topic, onApprove, isProcessing }) => {
                      aria-disabled={isProcessing}
                   >
                      <Download className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                     Download
+                     下载
                   </button>
                   <button
                      onClick={onApprove}
@@ -173,7 +173,7 @@ const AudioConfirmation = ({ audioUrl, topic, onApprove, isProcessing }) => {
                      ) : (
                         <>
                            <Check className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                           <span>Sounds Great!</span>
+                           <span>听起来很棒！</span>
                         </>
                      )}
                   </button>

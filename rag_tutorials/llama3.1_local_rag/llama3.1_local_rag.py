@@ -5,11 +5,11 @@ from langchain_community.vectorstores import Chroma
 from langchain_ollama import OllamaEmbeddings
 from langchain_ollama import ChatOllama
 
-st.title("Chat with Webpage 🌐")
-st.caption("This app allows you to chat with a webpage using local llama3 and RAG")
+st.title("与网页聊天 🌐")
+st.caption("此应用允许您使用本地llama3和RAG与网页进行聊天")
 
 # Get the webpage URL from the user
-webpage_url = st.text_input("Enter Webpage URL", type="default")
+webpage_url = st.text_input("输入网页 URL", type="default")
 # Connect to Ollama
 ollama_endpoint = "http://127.0.0.1:11434"
 ollama_model = "llama3.1"
@@ -69,10 +69,10 @@ if webpage_url:
         formatted_context = combine_docs(retrieved_docs)
         return ollama_llm(question, formatted_context)
 
-    st.success(f"Loaded {webpage_url} successfully!")
+    st.success(f"已成功加载 {webpage_url}！")
 
     # Ask a question about the webpage
-    prompt = st.text_input("Ask any question about the webpage")
+    prompt = st.text_input("询问关于网页的任何问题")
 
     # Chat with the webpage
     if prompt:

@@ -1,101 +1,102 @@
-# 💼 AI Recruitment Agent Team
+# 💼 AI 招聘智能体团队
 
-A Streamlit application that simulates a full-service recruitment team using multiple AI agents to automate and streamline the hiring process. Each agent represents a different recruitment specialist role - from resume analysis and candidate evaluation to interview scheduling and communication - working together to provide comprehensive hiring solutions. The system combines the expertise of technical recruiters, HR coordinators, and scheduling specialists into a cohesive automated workflow.
+这是一个 Streamlit 应用，使用多个 AI 智能体模拟全服务招聘团队，自动化并简化招聘流程。每个智能体代表不同的招聘专家角色，从简历分析、候选人评估，到面试安排和沟通协作，共同提供全面招聘解决方案。该系统把技术招聘人员、HR 协调员和日程安排专家的能力整合到一个连贯的自动化工作流中。
 
-## Features
+## 功能
 
-#### Specialized AI Agents
+#### 专业 AI 智能体
 
-- Technical Recruiter Agent: Analyzes resumes and evaluates technical skills
-- Communication Agent: Handles professional email correspondence
-- Scheduling Coordinator Agent: Manages interview scheduling and coordination
-- Each agent has specific expertise and collaborates for comprehensive recruitment
+- Technical Recruiter Agent：分析简历并评估技术技能
+- Communication Agent：处理专业邮件沟通
+- Scheduling Coordinator Agent：管理面试安排和协调
+- 每个智能体都有特定专长，并协作完成全面招聘
 
 
-#### End-to-End Recruitment Process
-- Automated resume screening and analysis
-- Role-specific technical evaluation
-- Professional candidate communication
-- Automated interview scheduling
-- Integrated feedback system
+#### 端到端招聘流程
+- 自动简历筛选和分析
+- 针对岗位的技术评估
+- 专业候选人沟通
+- 自动面试安排
+- 集成反馈系统
 
-## Important Things to do before running the application
+## 运行应用前的重要事项
 
-- Create/Use a new Gmail account for the recruiter
-- Enable 2-Step Verification and generate an App Password for the Gmail account
-- The App Password is a 16 digit code (use without spaces) that should be generated here - [Google App Password](https://support.google.com/accounts/answer/185833?hl=en) Please go through the steps to generate the password - it will of the format - 'afec wejf awoj fwrv' (remove the spaces and enter it in the streamlit app) 
-- Create/ Use a Zoom account and go to the Zoom App Marketplace to get the API credentials :
+- 为招聘人员创建/使用一个新的 Gmail account
+- 为该 Gmail account 启用 2-Step Verification，并生成 App Password
+- App Password 是一个 16 位代码（使用时不要带空格），应在这里生成 - [Google App Password](https://support.google.com/accounts/answer/185833?hl=en)。请按步骤生成密码，格式类似 'afec wejf awoj fwrv'（去掉空格后输入到 streamlit app）
+- 创建/使用一个 Zoom account，并前往 Zoom App Marketplace 获取 API 凭据：
 [Zoom Marketplace](https://marketplace.zoom.us)
-- Go to Developer Dashboard and create a new app - Select Server to Server OAuth and get the credentials, You see 3 credentials - Client ID, Client Secret and Account ID
-- After that, you need to add a few scopes to the app - so that the zoom link of the candidate is sent and created through the mail. 
-- The Scopes are meeting:write:invite_links:admin, meeting:write:meeting:admin, meeting:write:meeting:master, meeting:write:invite_links:master, meeting:write:open_app:admin, user:read:email:admin, user:read:list_users:admin, billing:read:user_entitlement:admin, dashboard:read:list_meeting_participants:admin [last 3 are optional]
+- 前往 Developer Dashboard 并创建新 app，选择 Server to Server OAuth 并获取凭据。你会看到 3 个凭据：Client ID、Client Secret 和 Account ID
+- 之后，你需要给 app 添加一些 scopes，以便通过邮件创建并发送候选人的 Zoom 链接。
+- Scopes 包括 meeting:write:invite_links:admin, meeting:write:meeting:admin, meeting:write:meeting:master, meeting:write:invite_links:master, meeting:write:open_app:admin, user:read:email:admin, user:read:list_users:admin, billing:read:user_entitlement:admin, dashboard:read:list_meeting_participants:admin [最后 3 个是可选的]
 
-## How to Run
+## 如何运行
 
-1. **Setup Environment**
+1. **设置环境**
    ```bash
    # Clone the repository
     git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
     cd advanced_ai_agents/multi_agent_apps/agent_teams/ai_recruitment_agent_team
-    
+
    # Install dependencies
    pip install -r requirements.txt
    ```
 
-2. **Configure API Keys**
-   - OpenAI API key for GPT-4o access
-   - Zoom API credentials (Account ID, Client ID, Client Secret)
-   - Email App Password of Recruiter's Email
+2. **配置 API Keys**
+   - 用于访问 GPT-4o 的 OpenAI API key
+   - 默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
+   - Zoom API 凭据（Account ID、Client ID、Client Secret）
+   - 招聘人员邮箱的 Email App Password
 
-3. **Run the Application**
+3. **运行应用**
    ```bash
    streamlit run ai_recruitment_agent_team.py
    ```
 
-## System Components
+## 系统组件
 
 - **Resume Analyzer Agent**
-  - Skills matching algorithm
-  - Experience verification
-  - Technical assessment
-  - Selection decision making
+  - 技能匹配算法
+  - 经验验证
+  - 技术评估
+  - 筛选决策
 
 - **Email Communication Agent**
-  - Professional email drafting
-  - Automated notifications
-  - Feedback communication
-  - Follow-up management
+  - 专业邮件起草
+  - 自动通知
+  - 反馈沟通
+  - 跟进管理
 
 - **Interview Scheduler Agent**
-  - Zoom meeting coordination
-  - Calendar management
-  - Timezone handling
-  - Reminder system
+  - Zoom 会议协调
+  - 日历管理
+  - 时区处理
+  - 提醒系统
 
 - **Candidate Experience**
-  - Simple upload interface
-  - Real-time feedback
-  - Clear communication
-  - Streamlined process
+  - 简单上传界面
+  - 实时反馈
+  - 清晰沟通
+  - 精简流程
 
-## Technical Stack
+## 技术栈
 
-- **Framework**: Phidata
-- **Model**: OpenAI GPT-4o
-- **Integration**: Zoom API, EmailTools Tool from Phidata
-- **PDF Processing**: PyPDF2
-- **Time Management**: pytz
-- **State Management**: Streamlit Session State
+- **Framework**：Phidata
+- **Model**：OpenAI GPT-4o
+- **Integration**：Zoom API、来自 Phidata 的 EmailTools Tool
+- **PDF Processing**：PyPDF2
+- **Time Management**：pytz
+- **State Management**：Streamlit Session State
 
 
-## Disclaimer
+## 免责声明
 
-This tool is designed to assist in the recruitment process but should not completely replace human judgment in hiring decisions. All automated decisions should be reviewed by human recruiters for final approval.
+该工具旨在辅助招聘流程，但不应完全取代招聘决策中的人工判断。所有自动化决策都应由人工招聘人员审查并最终批准。
 
-## Future Enhancements
+## 未来增强
 
-- Integration with ATS systems
-- Advanced candidate scoring
-- Video interview capabilities
-- Skills assessment integration
-- Multi-language support
+- 与 ATS 系统集成
+- 高级候选人评分
+- 视频面试能力
+- 技能评估集成
+- 多语言支持

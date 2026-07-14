@@ -85,22 +85,22 @@ const travelStyles = [
   {
     value: "backpacker",
     label: "Backpacker",
-    description: "Budget-conscious, authentic experiences",
+    description: "注重预算的，真实的体验",
   },
   {
     value: "comfort",
     label: "Comfort",
-    description: "Balance of comfort and value",
+    description: "舒适与价值的平衡",
   },
   {
     value: "luxury",
     label: "Luxury",
-    description: "Premium experiences and stays",
+    description: "高级体验和住宿",
   },
   {
     value: "eco-conscious",
     label: "Eco-conscious",
-    description: "Sustainable and responsible travel",
+    description: "可持续和负责任的旅行",
   },
 ];
 
@@ -267,7 +267,7 @@ export default function Plan() {
       <div className="min-h-screen bg-background flex items-center justify-center">
         <div className="text-center">
           <div className="w-8 h-8 mx-auto mb-4 animate-spin rounded-full border-2 border-primary border-t-transparent" />
-          <p className="text-muted-foreground">Loading your session...</p>
+          <p className="text-muted-foreground">正在加载您的会话...</p>
         </div>
       </div>
     );
@@ -329,45 +329,45 @@ export default function Plan() {
   const steps = [
     {
       id: "basics",
-      title: "Trip Basics",
+      title: "行程基本信息",
       icon: Plane,
-      description: "Where and when are you going?",
+      description: "你要去哪，什么时候去？",
     },
     {
       id: "group",
-      title: "Group Details",
+      title: "群组详情",
       icon: Users,
-      description: "Who's joining the adventure?",
+      description: "谁要加入这次冒险？",
     },
     {
       id: "budget",
-      title: "Budget & Style",
+      title: "预算与风格",
       icon: DollarSign,
-      description: "What's your travel style?",
+      description: "你的旅行风格是什么？",
     },
     {
       id: "vibe",
-      title: "Trip Vibe",
+      title: "行程氛围",
       icon: Heart,
-      description: "What experience are you after?",
+      description: "您想要什么样的体验？",
     },
     {
       id: "accommodation",
-      title: "Stay Preferences",
+      title: "停留偏好",
       icon: Home,
-      description: "Where will you rest?",
+      description: "你将在哪里休息？",
     },
     {
       id: "pace",
-      title: "Pace & Style",
+      title: "节奏与风格",
       icon: Clock,
-      description: "How do you like to travel?",
+      description: "您喜欢如何出行？",
     },
     {
       id: "personal",
-      title: "Personal Touch",
+      title: "个人定制",
       icon: Globe,
-      description: "Tell us more about you",
+      description: "告诉我们更多关于你的信息",
     },
   ];
 
@@ -490,7 +490,7 @@ export default function Plan() {
         <div className="text-center mb-8">
           <h1 className="text-4xl font-bold text-foreground mb-4 flex items-center justify-center gap-3">
             <Luggage className="w-8 h-8 text-primary" />
-            Plan Your Perfect Trip
+            规划您的完美行程
           </h1>
           <p className="text-lg text-muted-foreground max-w-2xl mx-auto">
             Tell us about your dream destination and we&apos;ll craft the
@@ -574,13 +574,13 @@ export default function Plan() {
                             What&apos;s your name?
                             {session?.user?.name && (
                               <Badge variant="secondary" className="text-xs">
-                                Prefilled from account
+                                从账户预填充
                               </Badge>
                             )}
                           </FormLabel>
                           <FormControl>
                             <Input
-                              placeholder="Your name"
+                              placeholder="您的姓名"
                               {...field}
                               className="h-12 text-base"
                             />
@@ -609,11 +609,11 @@ export default function Plan() {
                           <FormItem>
                             <FormLabel className="text-base font-semibold flex items-center gap-2">
                               <MapPin className="w-4 h-4" />
-                              Where are you going?
+                              你要去哪里？
                             </FormLabel>
                             <FormControl>
                               <Input
-                                placeholder="e.g., Paris, Bali, Tokyo"
+                                placeholder="例如，巴黎、巴厘岛、东京"
                                 {...field}
                                 className="h-12 text-base"
                               />
@@ -630,11 +630,11 @@ export default function Plan() {
                           <FormItem>
                             <FormLabel className="text-base font-semibold flex items-center gap-2">
                               <Plane className="w-4 h-4" />
-                              Where are you starting from?
+                              你从哪里出发？
                             </FormLabel>
                             <FormControl>
                               <Input
-                                placeholder="e.g., New York City, Delhi"
+                                placeholder="例如，纽约市、德里"
                                 {...field}
                                 className="h-12 text-base"
                               />
@@ -650,7 +650,7 @@ export default function Plan() {
                       <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
                         <FormLabel className="text-base font-semibold flex items-center gap-2">
                           <CalendarIcon className="w-4 h-4 text-primary" />
-                          When are you traveling?
+                          你什么时候出发？
                         </FormLabel>
                         <div className="inline-flex items-center bg-muted rounded-lg p-1 w-fit">
                           <button
@@ -670,7 +670,7 @@ export default function Plan() {
                             }}
                           >
                             <CalendarIcon className="w-3 h-3 mr-1.5" />
-                            Date Picker
+                            日期选择器
                           </button>
                           <button
                             type="button"
@@ -702,7 +702,7 @@ export default function Plan() {
                             render={({ field }) => (
                               <FormItem>
                                 <FormLabel className="text-sm font-medium">
-                                  Start Date
+                                  开始日期
                                 </FormLabel>
                                 <FormControl>
                                   <Popover>
@@ -719,7 +719,7 @@ export default function Plan() {
                                         {field.value ? (
                                           format(new Date(field.value), "PPP")
                                         ) : (
-                                          <span>Pick start date</span>
+                                          <span>选择开始日期</span>
                                         )}
                                       </Button>
                                     </PopoverTrigger>
@@ -756,7 +756,7 @@ export default function Plan() {
                             render={({ field }) => (
                               <FormItem>
                                 <FormLabel className="text-sm font-medium">
-                                  End Date
+                                  结束日期
                                 </FormLabel>
                                 <FormControl>
                                   <Popover>
@@ -773,7 +773,7 @@ export default function Plan() {
                                         {field.value ? (
                                           format(new Date(field.value), "PPP")
                                         ) : (
-                                          <span>Pick end date</span>
+                                          <span>选择结束日期</span>
                                         )}
                                       </Button>
                                     </PopoverTrigger>
@@ -820,11 +820,11 @@ export default function Plan() {
                             render={({ field }) => (
                               <FormItem>
                                 <FormLabel className="text-sm font-medium">
-                                  Travel Dates
+                                  旅行日期
                                 </FormLabel>
                                 <FormControl>
                                   <Input
-                                    placeholder="e.g., July 10 – July 17, August 2025 (flexible), Summer 2025"
+                                    placeholder="例如，2025年7月10日 – 7月17日，2025年8月（灵活），2025年夏季"
                                     {...field}
                                     className="h-12 text-base"
                                   />
@@ -865,7 +865,7 @@ export default function Plan() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-base font-semibold">
-                            How many days?
+                            多少天？
                           </FormLabel>
                           <FormControl>
                             <Input
@@ -880,7 +880,7 @@ export default function Plan() {
                           </FormControl>
                           <FormDescription className="text-sm text-muted-foreground">
                             <Lightbulb className="w-3 h-3 inline mr-1" />
-                            Approximate number of days (leave empty if flexible)
+                            大约的天数（如可灵活调整则留空）
                           </FormDescription>
                           <FormMessage />
                         </FormItem>
@@ -898,7 +898,7 @@ export default function Plan() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-base font-semibold">
-                            Who are you traveling with?
+                            你和谁一起旅行？
                           </FormLabel>
                           <RadioGroup
                             onValueChange={field.onChange}
@@ -932,7 +932,7 @@ export default function Plan() {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel className="text-base font-semibold">
-                              Number of adults
+                              成人数量
                             </FormLabel>
                             <FormControl>
                               <NumberInput
@@ -952,7 +952,7 @@ export default function Plan() {
                         render={({ field }) => (
                           <FormItem>
                             <FormLabel className="text-base font-semibold">
-                              Number of children
+                              儿童数量
                             </FormLabel>
                             <FormControl>
                               <NumberInput
@@ -973,7 +973,7 @@ export default function Plan() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-base font-semibold">
-                            Age groups of travelers
+                            旅行者的年龄组
                           </FormLabel>
                           <div className="flex flex-wrap gap-2 mt-2">
                             {ageGroupOptions.map((ageGroup) => (
@@ -1020,7 +1020,7 @@ export default function Plan() {
                           render={({ field }) => (
                             <FormItem>
                               <FormLabel className="text-base font-semibold">
-                                Budget per person
+                                人均预算
                               </FormLabel>
                               <FormControl>
                                 <div className="px-4 py-6">
@@ -1154,11 +1154,11 @@ export default function Plan() {
                                 </SelectTrigger>
                               </FormControl>
                               <SelectContent>
-                                <SelectItem value="USD">USD ($)</SelectItem>
-                                <SelectItem value="EUR">EUR (€)</SelectItem>
-                                <SelectItem value="GBP">GBP (£)</SelectItem>
-                                <SelectItem value="INR">INR (₹)</SelectItem>
-                                <SelectItem value="JPY">JPY (¥)</SelectItem>
+                                <SelectItem value="USD">美元 ($)</SelectItem>
+                                <SelectItem value="EUR">欧元（€）</SelectItem>
+                                <SelectItem value="GBP">英镑 (£)</SelectItem>
+                                <SelectItem value="INR">印度卢比 (₹)</SelectItem>
+                                <SelectItem value="JPY">日元 (¥)</SelectItem>
                               </SelectContent>
                             </Select>
                             <FormMessage />
@@ -1173,7 +1173,7 @@ export default function Plan() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-base font-semibold">
-                            Preferred travel style
+                            首选旅行方式
                           </FormLabel>
                           <RadioGroup
                             onValueChange={field.onChange}
@@ -1215,11 +1215,11 @@ export default function Plan() {
                         <FormItem className="flex flex-row items-center justify-between rounded-lg border p-4">
                           <div className="space-y-0.5">
                             <FormLabel className="text-base font-semibold">
-                              Budget flexibility
+                              预算灵活性
                             </FormLabel>
                             <FormDescription>
-                              Can you go a bit over budget for amazing
-                              experiences?
+                              你能稍微超出预算来获得令人惊叹的
+                              经验吗？
                             </FormDescription>
                           </div>
                           <FormControl>
@@ -1243,7 +1243,7 @@ export default function Plan() {
                       render={() => (
                         <FormItem>
                           <FormLabel className="text-base font-semibold">
-                            What kind of vibe are you looking for?
+                            您想要什么样的氛围？
                           </FormLabel>
                           <div className="grid grid-cols-2 md:grid-cols-3 gap-4 mt-4">
                             {travelVibes.map((vibe) => {
@@ -1294,7 +1294,7 @@ export default function Plan() {
                       render={() => (
                         <FormItem>
                           <FormLabel className="text-base font-semibold">
-                            Trip priorities (optional)
+                            行程优先级（可选）
                           </FormLabel>
                           <div className="flex flex-wrap gap-2 mt-2">
                             {[
@@ -1329,17 +1329,17 @@ export default function Plan() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-base font-semibold">
-                            Any specific interests or things to avoid?
+                            是否有特定的兴趣爱好或需要避免的事物？
                           </FormLabel>
                           <FormControl>
                             <Textarea
-                              placeholder="e.g., Love street food, avoid crowded places, interested in local art..."
+                              placeholder="例如，喜欢街头美食，避免人多的地方，对当地艺术感兴趣..."
                               {...field}
                               className="min-h-[100px] text-base"
                             />
                           </FormControl>
                           <FormDescription>
-                            Help us personalize your trip
+                            帮助我们个性化您的行程
                           </FormDescription>
                         </FormItem>
                       )}
@@ -1356,7 +1356,7 @@ export default function Plan() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-base font-semibold">
-                            How many rooms do you need?
+                            您需要多少间房间？
                           </FormLabel>
                           <FormControl>
                             <NumberInput
@@ -1366,7 +1366,7 @@ export default function Plan() {
                             />
                           </FormControl>
                           <FormDescription>
-                            This helps us suggest the right accommodations
+                            这有助于我们推荐合适的住宿
                           </FormDescription>
                           <FormMessage />
                         </FormItem>
@@ -1384,7 +1384,7 @@ export default function Plan() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-base font-semibold">
-                            How packed should your days be?
+                            您的日子应该多紧凑？
                           </FormLabel>
                           <FormControl>
                             <div className="px-4 py-6">
@@ -1397,7 +1397,7 @@ export default function Plan() {
                                 className="w-full"
                               />
                               <div className="flex justify-between text-sm text-muted-foreground mt-2">
-                                <span>Very relaxed</span>
+                                <span>非常放松</span>
                                 <span>Balanced</span>
                                 <span>Action-packed</span>
                               </div>
@@ -1430,7 +1430,7 @@ export default function Plan() {
                       render={({ field }) => (
                         <FormItem>
                           <FormLabel className="text-base font-semibold">
-                            Have you been to this destination before?
+                            您以前来过这个目的地吗？
                           </FormLabel>
                           <RadioGroup
                             onValueChange={field.onChange}
@@ -1439,11 +1439,11 @@ export default function Plan() {
                           >
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="no" id="no" />
-                              <Label htmlFor="no">No, first time!</Label>
+                              <Label htmlFor="no">不是，首次使用！</Label>
                             </div>
                             <div className="flex items-center space-x-2">
                               <RadioGroupItem value="yes" id="yes" />
-                              <Label htmlFor="yes">Yes, been before</Label>
+                              <Label htmlFor="yes">是的，之前有过</Label>
                             </div>
                           </RadioGroup>
                         </FormItem>
@@ -1460,13 +1460,13 @@ export default function Plan() {
                           </FormLabel>
                           <FormControl>
                             <Textarea
-                              placeholder="e.g., Loved the temples in Kyoto, enjoyed the beaches in Goa..."
+                              placeholder="例如，喜欢京都的寺庙，享受果阿的海滩..."
                               {...field}
                               className="min-h-[80px] text-base"
                             />
                           </FormControl>
                           <FormDescription>
-                            This helps us understand your travel style
+                            这有助于我们了解您的旅行风格
                           </FormDescription>
                         </FormItem>
                       )}
@@ -1482,14 +1482,14 @@ export default function Plan() {
                           </FormLabel>
                           <FormControl>
                             <Textarea
-                              placeholder="e.g., This is our honeymoon, we're vegetarian, love hidden gems..."
+                              placeholder="例如，这是我们蜜月旅行，我们是素食主义者，喜欢隐藏的宝藏..."
                               {...field}
                               className="min-h-[100px] text-base"
                             />
                           </FormControl>
                           <FormDescription>
-                            Share any special requirements, dietary
-                            restrictions, or preferences
+                            分享任何特殊需求、饮食
+                            限制或偏好
                           </FormDescription>
                         </FormItem>
                       )}
@@ -1538,7 +1538,7 @@ export default function Plan() {
                   {isSubmitting ? (
                     <>
                       <div className="w-4 h-4 mr-2 animate-spin rounded-full border-2 border-background border-t-transparent" />
-                      Creating Trip...
+                      正在创建行程...
                     </>
                   ) : (
                     <>
@@ -1557,7 +1557,7 @@ export default function Plan() {
                   disabled={isSubmitting}
                   className="h-12 px-6"
                 >
-                  Next
+                  下一步
                   <ChevronRight className="w-4 h-4 ml-2" />
                 </Button>
               )}

@@ -78,7 +78,7 @@ export function CreateToolForm({
         type="text"
         value={name}
         onChange={(e) => setName(e.target.value)}
-        placeholder="Tool name (e.g. show_chart)"
+        placeholder="工具名称（例如 show_chart）"
         className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none"
         required
       />
@@ -86,7 +86,7 @@ export function CreateToolForm({
         type="text"
         value={desc}
         onChange={(e) => setDesc(e.target.value)}
-        placeholder="Description (optional)"
+        placeholder="描述（可选）"
         className="w-full rounded-lg border border-slate-300 bg-white px-3 py-1.5 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none"
       />
       <div className="flex gap-2">
@@ -101,7 +101,7 @@ export function CreateToolForm({
           onClick={onCancel}
           className="rounded-lg border border-slate-300 px-3 py-1.5 text-xs font-medium text-slate-600 hover:bg-slate-100"
         >
-          Cancel
+          取消
         </button>
       </div>
     </form>

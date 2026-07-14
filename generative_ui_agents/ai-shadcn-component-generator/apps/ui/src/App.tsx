@@ -24,7 +24,7 @@ export function App() {
 
 export function Page() {
   const chatKit = useChatKit();
-  useAgentContext({ description: "output_schema", value: s.toJsonSchema(chatKit.schema) });
+  useAgentContext({ description: "输出模式", value: s.toJsonSchema(chatKit.schema) });
   useInitialSuggestions();
 
   return <Chat />;

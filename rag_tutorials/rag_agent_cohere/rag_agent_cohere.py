@@ -33,21 +33,21 @@ def init_session_state():
 
 def sidebar_api_form():
     with st.sidebar:
-        st.header("API Credentials")
+        st.header("API 凭据")
         
         if st.session_state.api_keys_submitted:
-            st.success("API credentials verified")
-            if st.button("Reset Credentials"):
+            st.success("API 凭据验证通过")
+            if st.button("重置凭据"):
                 st.session_state.clear()
                 st.rerun()
             return True
         
         with st.form("api_credentials"):
-            cohere_key = st.text_input("Cohere API Key", type="password")
-            qdrant_key = st.text_input("Qdrant API Key", type="password", help="Enter your Qdrant API key")
+            cohere_key = st.text_input("Cohere API 密钥", type="password")
+            qdrant_key = st.text_input("Qdrant API 密钥", type="password", help="输入您的 Qdrant API 密钥")
             qdrant_url = st.text_input("Qdrant URL", 
                                      placeholder="https://xyz-example.eu-central.aws.cloud.qdrant.io:6333",
-                                     help="Enter your Qdrant instance URL")
+                                     help="输入您的 Qdrant 实例 URL")
             
             if st.form_submit_button("Submit Credentials"):
                 try:
@@ -59,17 +59,17 @@ def sidebar_api_form():
                     st.session_state.qdrant_url = qdrant_url
                     st.session_state.api_keys_submitted = True
                     
-                    st.success("Credentials verified!")
+                    st.success("凭证验证成功！")
                     st.rerun()
                 except Exception as e:
-                    st.error(f"Qdrant connection failed: {str(e)}")
+                    st.error(f"Qdrant 连接失败: {str(e)}")
         return False
 
 def init_qdrant() -> QdrantClient:
     if not st.session_state.get("qdrant_api_key"):
-        raise ValueError("Qdrant API key not provided")
+        raise ValueError("未提供 Qdrant API 密钥")
     if not st.session_state.get("qdrant_url"):
-        raise ValueError("Qdrant URL not provided")
+        raise ValueError("未提供 Qdrant URL")
     
     return QdrantClient(url=st.session_state.qdrant_url,
                        api_key=st.session_state.qdrant_api_key,
@@ -78,7 +78,7 @@ def init_qdrant() -> QdrantClient:
 init_session_state()
 
 if not sidebar_api_form():
-    st.info("Please enter your API credentials in the sidebar to continue.")
+    st.info("请在侧边栏中输入您的 API 凭据以继续。")
     st.stop()
 
 embedding = CohereEmbeddings(model="embed-english-v3.0",
@@ -107,7 +107,7 @@ def process_document(file):
         
         return texts
     except Exception as e:
-        st.error(f"Error processing document: {e}")
+        st.error(f"处理文档时出错: {e}")
         return []
 
 COLLECTION_NAME = "cohere_rag"
@@ -119,7 +119,7 @@ def create_vector_stores(texts):
             client.create_collection(collection_name=COLLECTION_NAME,
                                    vectors_config=VectorParams(size=1024,
                                                             distance=Distance.COSINE))
-            st.success(f"Created new collection: {COLLECTION_NAME}")
+            st.success(f"已创建新集合: {COLLECTION_NAME}")
         except Exception as e:
             if "already exists" not in str(e).lower():
                 raise e
@@ -128,14 +128,14 @@ def create_vector_stores(texts):
                                        collection_name=COLLECTION_NAME,
                                        embedding=embedding)
         
-        with st.spinner('Storing documents in Qdrant...'):
+        with st.spinner('正在将文档存储到 Qdrant...'):
             vector_store.add_documents(texts)
-            st.success("Documents successfully stored in Qdrant!")
+            st.success("文档已成功存储到Qdrant！")
         
         return vector_store
         
     except Exception as e:
-        st.error(f"Error in vector store creation: {str(e)}")
+        st.error(f"向量存储创建出错: {str(e)}")
         return None
 
 # Define the state schema using TypedDict
@@ -199,7 +199,7 @@ def process_query(vectorstore, query) -> tuple[str, list]:
             return response['answer'], relevant_docs
             
         else:
-            st.info("No relevant documents found. Searching web...")
+            st.info("未找到相关文档。正在搜索网络...")
             fallback_agent = create_fallback_agent(chat_model)
             
             with st.spinner('Researching...'):
@@ -228,7 +228,7 @@ def process_query(vectorstore, query) -> tuple[str, list]:
                     return f"Web search unavailable. General response: {fallback_response}", []
 
     except Exception as e:
-        st.error(f"Error: {str(e)}")
+        st.error(f"错误: {str(e)}")
         return "I encountered an error. Please try rephrasing your question.", []
 
 def post_process(answer, sources):
@@ -247,26 +247,26 @@ def post_process(answer, sources):
         formatted_sources.append(formatted_source)
     return answer, formatted_sources
 
-st.title("RAG Agent with Cohere ⌘R")
+st.title("使用 Cohere 的 RAG Agent ⌘R")
 
-uploaded_file = st.file_uploader("Choose a PDF or Image File", type=["pdf", "jpg", "jpeg"])
+uploaded_file = st.file_uploader("选择PDF或图像文件", type=["pdf", "jpg", "jpeg"])
 
 if uploaded_file is not None and 'processed_file' not in st.session_state:
-    with st.spinner('Processing file... This may take a while for images.'):
+    with st.spinner('正在处理文件... 图像可能需要较长时间。'):
         texts = process_document(uploaded_file)
         vectorstore = create_vector_stores(texts)
         if vectorstore:
             st.session_state.vectorstore = vectorstore
             st.session_state.processed_file = True
-            st.success('File uploaded and processed successfully!')
+            st.success('文件上传并处理成功！')
         else:
-            st.error('Failed to process file. Please try again.')
+            st.error('处理文件失败。请重试。')
 
 for message in st.session_state.chat_history:
     with st.chat_message(message["role"]):
         st.markdown(message["content"])
 
-if query := st.chat_input("Ask a question about the document:"):
+if query := st.chat_input("询问关于文档的问题："):
     st.session_state.chat_history.append({"role": "user", "content": query})
     with st.chat_message("user"):
         st.markdown(query)
@@ -278,7 +278,7 @@ if query := st.chat_input("Ask a question about the document:"):
                 st.markdown(answer)
                 
                 if sources:
-                    with st.expander("Sources"):
+                    with st.expander("来源"):
                         for source in sources:
                             st.markdown(f"- {source.page_content[:200]}...")
                 
@@ -288,20 +288,20 @@ if query := st.chat_input("Ask a question about the document:"):
                 })
                 
             except Exception as e:
-                st.error(f"Error: {str(e)}")
-                st.info("Please try asking your question again.")
+                st.error(f"错误: {str(e)}")
+                st.info("请重新提问")
     else:
-        st.error("Please upload a document first.")
+        st.error("请先上传文档")
 
 with st.sidebar:
     st.divider()
     col1, col2 = st.columns(2)
     with col1:
-        if st.button('Clear Chat History'):
+        if st.button('清空聊天记录'):
             st.session_state.chat_history = []
             st.rerun()
     with col2:
-        if st.button('Clear All Data'):
+        if st.button('清除所有数据'):
             try:
                 collections = client.get_collections().collections
                 collection_names = [col.name for col in collections]
@@ -313,7 +313,7 @@ with st.sidebar:
                 
                 st.session_state.vectorstore = None
                 st.session_state.chat_history = []
-                st.success("All data cleared successfully!")
+                st.success("所有数据清除成功！")
                 st.rerun()
             except Exception as e:
-                st.error(f"Error clearing data: {str(e)}")
+                st.error(f"清除数据时出错: {str(e)}")

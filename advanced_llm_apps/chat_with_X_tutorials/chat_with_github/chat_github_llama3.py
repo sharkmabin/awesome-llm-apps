@@ -33,19 +33,19 @@ def embedchain_bot(db_path):
 def load_repo(git_repo):
     global app
     # Add the repo to the knowledge base
-    print(f"Adding {git_repo} to knowledge base!")
+    print(f"正在将{git_repo}添加到知识库！")
     app.add("repo:" + git_repo + " " + "type:repo", data_type="github", loader=loader)
-    st.success(f"Added {git_repo} to knowledge base!")
+    st.success(f"已将 {git_repo} 添加到知识库！")
 
 
 def make_db_path():
     ret = tempfile.mkdtemp(suffix="chroma")
-    print(f"Created Chroma DB at {ret}")    
+    print(f"已在 {ret} 创建 Chroma 数据库")    
     return ret
 
 # Create Streamlit app
-st.title("Chat with GitHub Repository 💬")
-st.caption("This app allows you to chat with a GitHub Repo using Llama-3 running with Ollama")
+st.title("与 GitHub 代码库聊天 💬")
+st.caption("此应用允许您使用在Ollama上运行的Llama-3与GitHub仓库进行聊天")
 
 # Initialize the Embedchain App
 if "app" not in st.session_state:
@@ -54,7 +54,7 @@ if "app" not in st.session_state:
 app = st.session_state.app
 
 # Get the GitHub repo from the user
-git_repo = st.text_input("Enter the GitHub Repo", type="default")
+git_repo = st.text_input("输入 GitHub 仓库", type="default")
 
 if git_repo and ("repos" not in st.session_state or git_repo not in st.session_state.repos):
     if "repos" not in st.session_state:
@@ -65,7 +65,7 @@ if git_repo and ("repos" not in st.session_state or git_repo not in st.session_s
 
 
 # Ask a question about the Github Repo
-prompt = st.text_input("Ask any question about the GitHub Repo")
+prompt = st.text_input("询问关于 GitHub 仓库的任何问题")
 # Chat with the GitHub Repo
 if prompt:
     answer = st.session_state.app.chat(prompt)

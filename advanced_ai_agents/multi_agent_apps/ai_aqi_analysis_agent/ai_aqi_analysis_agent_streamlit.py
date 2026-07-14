@@ -50,7 +50,7 @@ class AQIAnalyzer:
         """Fetch AQI data using Firecrawl"""
         try:
             url = self._format_url(country, state, city)
-            st.info(f"Accessing URL: {url}")  # Display URL being accessed
+            st.info(f"正在访问 URL：{url}")  # Display URL being accessed
             
             response = self.firecrawl.extract(
                 urls=[f"{url}/*"],
@@ -62,9 +62,9 @@ class AQIAnalyzer:
             
             aqi_response = AQIResponse(**response)
             if not aqi_response.success:
-                raise ValueError(f"Failed to fetch AQI data: {aqi_response.status}")
+                raise ValueError(f"获取 AQI 数据失败: {aqi_response.status}")
             
-            with st.expander("📦 Raw AQI Data", expanded=True):
+            with st.expander("📦 原始 AQI 数据", expanded=True):
                 st.json({
                     "url_accessed": url,
                     "timestamp": aqi_response.expiresAt,
@@ -72,19 +72,19 @@ class AQIAnalyzer:
                 })
                 
                 st.warning("""
-                    ⚠️ Note: The data shown may not match real-time values on the website. 
-                    This could be due to:
-                    - Cached data in Firecrawl
-                    - Rate limiting
-                    - Website updates not being captured
+                    ⚠️ 注意：显示的数据可能与网站上的实时值不匹配。
+                    可能的原因包括：
+                    - Firecrawl 中的缓存数据
+                    - 速率限制
+                    - 网站更新未被捕捉
                     
-                    Consider refreshing or checking the website directly for real-time values.
+                    建议刷新页面或直接查看网站以获取实时值。
                 """)
                 
             return aqi_response.data
             
         except Exception as e:
-            st.error(f"Error fetching AQI data: {str(e)}")
+            st.error(f"获取 AQI 数据时出错: {str(e)}")
             return {
                 'aqi': 0,
                 'temperature': 0,
@@ -162,30 +162,30 @@ def initialize_session_state():
 
 def setup_page():
     st.set_page_config(
-        page_title="AQI Analysis Agent",
+        page_title="空气质量分析智能体",
         page_icon="🌍",
         layout="wide"
     )
     
-    st.title("🌍 AQI Analysis Agent")
-    st.info("Get personalized health recommendations based on air quality conditions.")
+    st.title("🌍 空气质量指数分析智能体")
+    st.info("根据空气质量条件获取个性化的健康建议。")
 
 def render_sidebar():
     """Render sidebar with API configuration"""
     with st.sidebar:
-        st.header("🔑 API Configuration")
+        st.header("🔑 API 配置")
         
         new_firecrawl_key = st.text_input(
-            "Firecrawl API Key",
+            "Firecrawl API 密钥",
             type="password",
             value=st.session_state.api_keys['firecrawl'],
-            help="Enter your Firecrawl API key"
+            help="输入您的 Firecrawl API 密钥"
         )
         new_openai_key = st.text_input(
-            "OpenAI API Key",
+            "OpenAI API 密钥",
             type="password",
             value=st.session_state.api_keys['openai'],
-            help="Enter your OpenAI API key"
+            help="输入您的 OpenAI API 密钥"
         )
         
         if (new_firecrawl_key and new_openai_key and
@@ -195,26 +195,26 @@ def render_sidebar():
                 'firecrawl': new_firecrawl_key,
                 'openai': new_openai_key
             })
-            st.success("✅ API keys updated!")
+            st.success("✅ API 密钥已更新！")
 
 def render_main_content():
-    st.header("📍 Location Details")
+    st.header("📍 位置详情")
     col1, col2 = st.columns(2)
     
     with col1:
-        city = st.text_input("City", placeholder="e.g., Mumbai")
-        state = st.text_input("State", placeholder="If it's a Union Territory or a city in the US, leave it blank")
-        country = st.text_input("Country", value="India", placeholder="United States")
+        city = st.text_input("City", placeholder="例如：孟买")
+        state = st.text_input("State", placeholder="如果是联邦属地或美国的城市，请留空")
+        country = st.text_input("Country", value="India", placeholder="美国")
     
     with col2:
-        st.header("👤 Personal Details")
+        st.header("👤 个人详情")
         medical_conditions = st.text_area(
-            "Medical Conditions (optional)",
-            placeholder="e.g., asthma, allergies"
+            "医疗状况（可选）",
+            placeholder="例如，哮喘，过敏"
         )
         planned_activity = st.text_area(
-            "Planned Activity",
-            placeholder="e.g., morning jog for 2 hours"
+            "计划活动",
+            placeholder="例如：早上慢跑2小时"
         )
     
     return UserInput(
@@ -234,29 +234,29 @@ def main():
     
     result = None
     
-    if st.button("🔍 Analyze & Get Recommendations"):
+    if st.button("🔍 分析并获取推荐"):
         if not all([user_input.city, user_input.planned_activity]):
-            st.error("Please fill in all required fields (state and medical conditions are optional)")
+            st.error("请填写所有必填字段（状态和医疗状况为可选）")
         elif not all(st.session_state.api_keys.values()):
-            st.error("Please provide both API keys in the sidebar")
+            st.error("请在侧边栏中提供两个API密钥")
         else:
             try:
-                with st.spinner("🔄 Analyzing conditions..."):
+                with st.spinner("🔄 正在分析条件..."):
                     result = analyze_conditions(
                         user_input=user_input,
                         api_keys=st.session_state.api_keys
                     )
-                    st.success("✅ Analysis completed!")
+                    st.success("✅ 分析完成！")
             
             except Exception as e:
-                st.error(f"❌ Error: {str(e)}")
+                st.error(f"❌ 错误: {str(e)}")
 
     if result:
-        st.markdown("### 📦 Recommendations")
+        st.markdown("### 📦 推荐结果")
         st.markdown(result)
         
         st.download_button(
-            "💾 Download Recommendations",
+            "💾 下载推荐结果",
             data=result,
             file_name=f"aqi_recommendations_{user_input.city}_{user_input.state}.txt",
             mime="text/plain"

@@ -355,7 +355,7 @@ const LoadingSpinner = () => (
          <div className="absolute inset-0 flex items-center justify-center">
             <Activity className="h-5 w-5 text-emerald-400" />
          </div>
-         <p className="mt-4 text-emerald-400 text-sm animate-pulse">Loading analytics data...</p>
+         <p className="mt-4 text-emerald-400 text-sm animate-pulse">正在加载分析数据...</p>
       </div>
    </div>
 );
@@ -366,7 +366,7 @@ const ChartSkeleton = ({ height = 'h-64' }) => (
       <div className="flex items-center justify-center h-full">
          <div className="text-gray-400 flex items-center gap-2">
             <div className="w-8 h-8 border-2 border-gray-600 border-t-emerald-500 rounded-full animate-spin"></div>
-            <span className="text-sm">Loading chart...</span>
+            <span className="text-sm">正在加载图表...</span>
          </div>
       </div>
    </div>
@@ -400,7 +400,7 @@ const ErrorBoundary = ({ errors, onRetry, children }) => {
          <div className="bg-red-900/20 border border-red-500/30 rounded-lg p-4 my-4">
             <div className="flex items-center gap-2 mb-2">
                <AlertCircle className="w-5 h-5 text-red-400" />
-               <h3 className="text-red-400 font-medium">Data Loading Issues</h3>
+               <h3 className="text-red-400 font-medium">数据加载问题</h3>
             </div>
             <div className="space-y-2 text-sm text-red-300">
                {Object.entries(errors).map(([key, error]) => (
@@ -413,10 +413,10 @@ const ErrorBoundary = ({ errors, onRetry, children }) => {
             <button
                onClick={onRetry}
                className="mt-3 px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-md transition-colors duration-200"
-               aria-label="Retry loading analytics data"
+               aria-label="重试加载分析数据"
             >
                <RefreshCw className="w-4 h-4 inline mr-2" />
-               Retry
+               重试
             </button>
          </div>
       );
@@ -528,7 +528,7 @@ const SentimentPieChart = React.memo(({ data, colorMap }) => {
    return (
       <div role="img" aria-labelledby={`${chartId}-title`} aria-describedby={`${chartId}-desc`}>
          <div id={`${chartId}-title`} className="sr-only">
-            Sentiment Distribution Pie Chart
+            情感分布饼图
          </div>
          <div id={`${chartId}-desc`} className="sr-only">
             A pie chart showing the distribution of sentiments:{' '}
@@ -977,7 +977,7 @@ const InfluentialPostCard = React.memo(({ post, onPostClick, index }) => {
                      } transition-colors duration-300 text-xs`}
                   >
                      <ExternalLink className="w-3 h-3" />
-                     <span>View details</span>
+                     <span>查看详情</span>
                   </div>
                </div>
             </div>
@@ -1033,7 +1033,7 @@ const StatsTab = ({ platforms, onPostClick }) => {
          <ErrorBoundary errors={errors} onRetry={refetch}>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
                <AnalyticsCard
-                  title="Sentiment Distribution"
+                  title="情感分布"
                   icon={<PieChartIcon size={16} className="text-emerald-400" />}
                   className="md:col-span-1"
                >
@@ -1044,7 +1044,7 @@ const StatsTab = ({ platforms, onPostClick }) => {
                   )}
                </AnalyticsCard>
                <AnalyticsCard
-                  title="Categories by Sentiment"
+                  title="按情感分类"
                   icon={<BarChart2 size={16} className="text-emerald-400" />}
                   className="md:col-span-2"
                >
@@ -1056,7 +1056,7 @@ const StatsTab = ({ platforms, onPostClick }) => {
                </AnalyticsCard>
             </div>
             <AnalyticsCard
-               title="Sentiment Trends Over Time"
+               title="情感趋势随时间变化"
                icon={<Calendar size={16} className="text-emerald-400" />}
             >
                {data.sentimentOverTime.length > 0 ? (
@@ -1071,7 +1071,7 @@ const StatsTab = ({ platforms, onPostClick }) => {
                loading={loading}
             />
             <AnalyticsCard
-               title="Most Influential Posts"
+               title="最具影响力帖子"
                icon={<TrendingUp size={16} className="text-emerald-400" />}
             >
                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 max-h-[32rem] overflow-y-auto p-2 scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-gray-800">

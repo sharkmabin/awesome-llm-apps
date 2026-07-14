@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Guided LLM Chat</title>
+    <title>引导式 LLM 聊天</title>
     <style>
         * {
             margin: 0;
@@ -405,35 +405,35 @@
 <body>
     <div class="title-bar">
         <div class="window-controls">
-            <button class="window-btn btn-close" onclick="closeWindow()" title="Close"></button>
+            <button class="window-btn btn-close" onclick="closeWindow()" title="关闭"></button>
             <button class="window-btn btn-minimize" onclick="minimizeWindow()" title="Minimize"></button>
             <button class="window-btn btn-maximize" onclick="toggleMaximize()" title="Maximize"></button>
         </div>
         <div class="title-text">
-            Guided LLM Chat - Strategic Thinking Assistant
+            引导式 LLM 聊天 - 战略思维助手
         </div>
         <div style="width: 70px;"></div> <!-- Spacer for centering -->
     </div>
     
     <div class="status-indicator" id="status">
-        <span class="status-disconnected">● Connecting...</span>
+        <span class="status-disconnected">● 正在连接...</span>
     </div>
 
     <div class="chat-container">
         <div class="chat-messages" id="chatMessages">
             <div class="message bot-message">
-                🧠 Hello! I'm your strategic thinking assistant. Ask me any question and I'll generate different thinking approaches for you to explore step-by-step. Each approach offers a unique way to tackle your problem.
+                🧠 你好！我是你的战略思维助手。提出任何问题，我将为你生成不同的思维方法，逐步探索。每种方法都提供了独特的解决问题的方式。
             </div>
         </div>
 
         <div class="thinking-paths" id="thinkingPaths">
             <div class="thinking-indicator">
-                Ask me a question and I'll show you different thinking approaches...
+                提一个问题，我会向你展示不同的思维方法...
             </div>
 
             <div class="input-container">
-                <input type="text" class="chat-input" id="chatInput" placeholder="Type your question..." onkeypress="handleKeyPress(event)">
-                <button class="send-btn" id="sendBtn" onclick="sendMessage()">Send</button>
+                <input type="text" class="chat-input" id="chatInput" placeholder="输入您的问题..." onkeypress="handleKeyPress(event)">
+                <button class="send-btn" id="sendBtn" onclick="sendMessage()">发送</button>
             </div>
         </div>
     </div>

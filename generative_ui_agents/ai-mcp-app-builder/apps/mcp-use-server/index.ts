@@ -29,7 +29,7 @@ const server = new MCPServer({
   name: "mcp-use-server",
   title: "mcp-use-server",
   version: "1.0.0",
-  description: "MCP server with MCP Apps integration",
+  description: "集成MCP应用的MCP服务器",
   baseUrl: process.env.MCP_URL || "http://localhost:3109",
   favicon: "favicon.ico",
   websiteUrl: "https://mcp-use.com",

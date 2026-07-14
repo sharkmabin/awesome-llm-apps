@@ -46,14 +46,14 @@ export const WeatherCard = memo(function WeatherCard({
         <div className="flex items-center justify-between">
           <div>
             <h3 className="text-xl font-bold capitalize text-[var(--gray-dark)]">{location}</h3>
-            <p className="text-[var(--gray-dark)]/75">Current Weather</p>
+            <p className="text-[var(--gray-dark)]/75">当前天气</p>
           </div>
           <SunIcon />
         </div>
 
         <div className="mt-4 flex items-end justify-between">
           <div className="text-3xl font-bold text-[var(--gray-dark)]">{temperature}°</div>
-          <div className="text-sm text-[var(--gray-dark)]/80">Clear skies</div>
+          <div className="text-sm text-[var(--gray-dark)]/80">晴朗天气</div>
         </div>
 
         <div className="mt-4 border-t border-[var(--gray-dark)]/14 pt-4">
@@ -67,7 +67,7 @@ export const WeatherCard = memo(function WeatherCard({
               <p className="font-semibold text-[var(--gray-dark)]">{windSpeed} mph</p>
             </div>
             <div>
-              <p className="text-xs text-[var(--gray-dark)]/70">Feels Like</p>
+              <p className="text-xs text-[var(--gray-dark)]/70">体感温度</p>
               <p className="font-semibold text-[var(--gray-dark)]">{feelsLike}°</p>
             </div>
           </div>

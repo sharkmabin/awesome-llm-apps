@@ -20,7 +20,7 @@ const TaskForm = ({ task = null, onSubmit, onCancel }) => {
             setTaskTypes(response.data);
          } catch (err) {
             console.error('Error fetching task types:', err);
-            setError('Failed to load task types. Please try again.');
+            setError('加载任务类型失败。请重试。');
          } finally {
             setLoadingTypes(false);
          }
@@ -84,7 +84,7 @@ const TaskForm = ({ task = null, onSubmit, onCancel }) => {
          )}
          <div>
             <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1">
-               Task Name <span className="text-red-400">*</span>
+               任务名称 <span className="text-red-400">*</span>
             </label>
             <input
                type="text"
@@ -97,12 +97,12 @@ const TaskForm = ({ task = null, onSubmit, onCancel }) => {
          </div>
          <div>
             <label htmlFor="taskType" className="block text-sm font-medium text-gray-300 mb-1">
-               Task Type <span className="text-red-400">*</span>
+               任务类型 <span className="text-red-400">*</span>
             </label>
             {loadingTypes ? (
                <div className="flex items-center space-x-2 text-gray-400 text-sm">
                   <div className="w-4 h-4 border-2 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
-                  <span>Loading task types...</span>
+                  <span>正在加载任务类型...</span>
                </div>
             ) : (
                <select
@@ -112,7 +112,7 @@ const TaskForm = ({ task = null, onSubmit, onCancel }) => {
                   required
                   className="w-full px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
                >
-                  <option value="">-- Select a task type --</option>
+                  <option value="">-- 选择任务类型 --</option>
                   {Object.entries(taskTypes).map(([key, type]) => (
                      <option key={key} value={key}>
                         {type.name}
@@ -125,7 +125,7 @@ const TaskForm = ({ task = null, onSubmit, onCancel }) => {
             )}
             {taskType && taskTypes[taskType] && (
                <div className="mt-2 p-2 bg-gray-900 rounded-sm border border-gray-700">
-                  <p className="text-xs text-gray-500 mb-1">Command (auto-generated):</p>
+                  <p className="text-xs text-gray-500 mb-1">命令（自动生成）：</p>
                   <code className="text-xs text-emerald-400 font-mono">
                      {taskTypes[taskType].command}
                   </code>
@@ -134,7 +134,7 @@ const TaskForm = ({ task = null, onSubmit, onCancel }) => {
          </div>
          <div>
             <label htmlFor="description" className="block text-sm font-medium text-gray-300 mb-1">
-               Description
+               描述
             </label>
             <textarea
                id="description"
@@ -164,7 +164,7 @@ const TaskForm = ({ task = null, onSubmit, onCancel }) => {
                   htmlFor="frequencyUnit"
                   className="block text-sm font-medium text-gray-300 mb-1"
                >
-                  Frequency Unit <span className="text-red-400">*</span>
+                  频率单位 <span className="text-red-400">*</span>
                </label>
                <select
                   id="frequencyUnit"
@@ -187,7 +187,7 @@ const TaskForm = ({ task = null, onSubmit, onCancel }) => {
                className="h-4 w-4 text-emerald-600 bg-gray-900 border-gray-700 rounded focus:ring-emerald-500 focus:ring-offset-gray-900"
             />
             <label htmlFor="enabled" className="ml-2 block text-sm text-gray-300">
-               Enable task on creation
+               启用创建时的任务
             </label>
          </div>
          <div className="flex justify-end space-x-3 pt-4">
@@ -196,7 +196,7 @@ const TaskForm = ({ task = null, onSubmit, onCancel }) => {
                onClick={onCancel}
                className="px-4 py-2 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-gray-300 rounded-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-gray-900 text-sm transition-colors duration-200"
             >
-               Cancel
+               取消
             </button>
             <button
                type="submit"

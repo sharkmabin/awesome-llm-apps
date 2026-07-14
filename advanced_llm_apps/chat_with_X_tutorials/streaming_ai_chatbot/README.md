@@ -1,31 +1,31 @@
 # Streaming AI Chatbot
 
-A minimal example demonstrating **real-time AI streaming** and **conversation state management** using the Motia framework.
+一个使用 Motia framework 演示 **real-time AI streaming** 和 **conversation state management** 的最小示例。
 ![streaming-ai-chatbot](docs/images/streaming-ai-chatbot.gif)
 
-## 🚀 Features
+## 🚀 功能
 
-- **Real-time AI Streaming**: Token-by-token response generation using OpenAI's streaming API
-- **Live State Management**: Conversation state updates in real-time with message history
-- **Event-driven Architecture**: Clean API → Event → Streaming Response flow
-- **Minimal Complexity**: Maximum impact with just 3 core files
+- **Real-time AI Streaming**：使用 OpenAI streaming API 逐 token 生成回答
+- **Live State Management**：结合消息历史实时更新对话状态
+- **Event-driven Architecture**：清晰的 API → Event → Streaming Response 流程
+- **Minimal Complexity**：仅用 3 个核心文件实现最大效果
 
-## 📁 Architecture
+## 📁 架构
 
 ```
 streaming-ai-chatbot/
 ├── steps/
 │   ├── conversation.stream.ts    # Real-time conversation state
-│   ├── chat-api.step.ts         # Simple chat API endpoint  
+│   ├── chat-api.step.ts         # Simple chat API endpoint
 │   └── ai-response.step.ts      # Streaming AI response handler
 ├── package.json                 # Dependencies
 ├── .env.example                 # Configuration template
 └── README.md                    # This file
 ```
 
-## 🛠️ Setup
+## 🛠️ 设置
 
-### Installation & Setup
+### 安装与设置
 
 ```bash
 # Clone the repository
@@ -39,18 +39,19 @@ npm install
 npm run dev
 ```
 
-### Configure OpenAI API
+### 配置 OpenAI API
    ```bash
    cp .env.example .env
    # Edit .env and add your OpenAI API key
+   默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
    ```
 
 **Open Motia Workbench**:
-   Navigate to `http://localhost:3000` to interact with the chatbot
+   访问 `http://localhost:3000` 与 chatbot 交互
 
-## 🔧 Usage
+## 🔧 用法
 
-### Send a Chat Message
+### 发送聊天消息
 
 **POST** `/chat`
 
@@ -70,21 +71,21 @@ npm run dev
 }
 ```
 
-The response will update as the AI processes the message, with possible status values:
-- `created`: Initial message state
-- `streaming`: AI is generating the response
-- `completed`: Response is complete with full message
+随着 AI 处理消息，响应会持续更新，可能的 status 值包括：
+- `created`：初始消息状态
+- `streaming`：AI 正在生成回答
+- `completed`：回答已完成，并包含完整消息
 
-When completed, the response will contain the actual AI message instead of the processing message.
+完成后，响应会包含实际的 AI 消息，而不是处理中消息。
 
-### Real-time State Updates
+### 实时状态更新
 
-The conversation state stream provides live updates as the AI generates responses:
+当 AI 生成回答时，conversation state stream 会提供实时更新：
 
-- **User messages**: Immediately stored with `status: 'completed'`
-- **AI responses**: Start with `status: 'streaming'`, update in real-time, end with `status: 'completed'`
+- **User messages**：立即以 `status: 'completed'` 存储
+- **AI responses**：以 `status: 'streaming'` 开始，实时更新，并以 `status: 'completed'` 结束
 
-## 🎯 Key Concepts Demonstrated
+## 🎯 演示的关键概念
 
 ### 1. **Streaming API Integration**
 ```typescript
@@ -133,17 +134,17 @@ export const config: EventConfig = {
 }
 ```
 
-## 🌟 Why This Example Matters
+## 🌟 为什么这个示例重要
 
-This example showcases Motia's power in just **3 files**:
+这个示例仅用 **3 个文件** 展示了 Motia 的能力：
 
-- **Effortless streaming**: Real-time AI responses with automatic state updates
-- **Type-safe events**: End-to-end type safety from API to event handlers
-- **Built-in state management**: No external state libraries needed
-- **Scalable architecture**: Event-driven design that grows with your needs
+- **轻松实现 streaming**：实时 AI 回答，并自动更新状态
+- **类型安全的 events**：从 API 到 event handlers 的端到端类型安全
+- **内置 state management**：无需外部状态库
+- **可扩展架构**：event-driven design 可随需求增长
 
-Perfect for demonstrating how Motia makes complex real-time applications simple and maintainable.
+非常适合展示 Motia 如何让复杂的实时应用变得简单且易维护。
 
-## 🔑 Environment Variables
+## 🔑 环境变量
 
-- `OPENAI_API_KEY`: Your OpenAI API key (required)
+- `OPENAI_API_KEY`：你的 OpenAI API key（必需）

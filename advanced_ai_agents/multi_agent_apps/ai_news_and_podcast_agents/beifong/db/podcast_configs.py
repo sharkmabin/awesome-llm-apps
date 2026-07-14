@@ -25,7 +25,7 @@ def get_podcast_config(db_path: str, config_id: int) -> Optional[Dict[str, Any]]
         config["is_active"] = bool(config.get("is_active", 0))
         return config
     except Exception as e:
-        print(f"Error fetching podcast config: {e}")
+        print(f"获取播客配置时出错: {e}")
         return None
     finally:
         conn.close()
@@ -62,7 +62,7 @@ def get_all_podcast_configs(db_path: str, active_only: bool = False) -> List[Dic
             configs.append(config)
         return configs
     except Exception as e:
-        print(f"Error fetching podcast configs: {e}")
+        print(f"获取播客配置列表时出错: {e}")
         return []
     finally:
         conn.close()
@@ -112,7 +112,7 @@ def create_podcast_config(
         return cursor.lastrowid
     except Exception as e:
         conn.rollback()
-        print(f"Error creating podcast config: {e}")
+        print(f"创建播客配置时出错: {e}")
         return None
     finally:
         conn.close()
@@ -160,7 +160,7 @@ def update_podcast_config(db_path: str, config_id: int, updates: Dict[str, Any])
         return True
     except Exception as e:
         conn.rollback()
-        print(f"Error updating podcast config: {e}")
+        print(f"更新播客配置时出错: {e}")
         return False
     finally:
         conn.close()
@@ -176,7 +176,7 @@ def delete_podcast_config(db_path: str, config_id: int) -> bool:
         return cursor.rowcount > 0
     except Exception as e:
         conn.rollback()
-        print(f"Error deleting podcast config: {e}")
+        print(f"删除播客配置时出错: {e}")
         return False
     finally:
         conn.close()
@@ -199,7 +199,7 @@ def toggle_podcast_config(db_path: str, config_id: int, is_active: bool) -> bool
         return cursor.rowcount > 0
     except Exception as e:
         conn.rollback()
-        print(f"Error toggling podcast config: {e}")
+        print(f"切换播客配置时出错: {e}")
         return False
     finally:
         conn.close()

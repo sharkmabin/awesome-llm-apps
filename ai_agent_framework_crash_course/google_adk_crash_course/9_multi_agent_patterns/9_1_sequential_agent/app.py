@@ -4,22 +4,22 @@ from agent import business_intelligence_team, analyze_business_intelligence
 
 # Page configuration
 st.set_page_config(
-    page_title="Sequential Agent Demo",
+    page_title="顺序智能体演示",
     page_icon=":arrow_right:",
     layout="wide"
 )
 
 # Title and description
-st.title("🚀 Business Implementation Plan Generator Agent")
+st.title("🚀 商业实施计划生成智能体")
 st.markdown("""
-This **Business Implementation Plan Generator Agent** analyzes business opportunities through a comprehensive 4-step process:
+这个 **商业实施计划生成智能体** 通过全面的 4 步流程分析商业机会：
 
-1. **🔍 Market Analysis** - Researches market, competitors, and trends using web search
-2. **📊 SWOT Analysis** - Identifies strengths, weaknesses, opportunities, and threats  
-3. **🎯 Strategy Development** - Creates strategic objectives and action plans
-4. **📋 Implementation Planning** - Generates detailed business implementation roadmap
+1. **🔍 市场分析** - 使用网络搜索研究市场、竞争对手和趋势
+2. **📊 SWOT 分析** - 识别优势、劣势、机会和威胁  
+3. **🎯 战略制定** - 制定战略目标和行动计划
+4. **📋 实施规划** - 生成详细的商业实施路线图
 
-**Result**: A complete business implementation plan ready for execution.
+**结果**：一份完整的商业实施计划，可直接执行。
 """)
 
 # This is a placeholder user_id for demo purposes.
@@ -36,18 +36,18 @@ sample_topics = [
 ]
 
 # Main content
-st.header("Generate Your Business Implementation Plan")
+st.header("生成您的商业实施计划")
 
 # Topic input
 business_topic = st.text_area(
-    "Enter a business opportunity to analyze:",
+    "输入要分析的商业机会：",
     value=sample_topics[0],
     height=100,
-    placeholder="Describe a business opportunity, industry, or market you'd like to analyze for implementation planning..."
+    placeholder="描述一个您想要分析的商业机会、行业或市场，以便制定实施计划..."
 )
 
 # Sample topics
-st.subheader("Or choose from sample business opportunities:")
+st.subheader("或从示例商业机会中选择：")
 cols = st.columns(len(sample_topics))
 for i, topic in enumerate(sample_topics):
     if cols[i].button(topic, key=f"topic_{i}"):
@@ -55,58 +55,58 @@ for i, topic in enumerate(sample_topics):
         st.rerun()
 
 # Analysis button
-if st.button("🚀 Generate Business Implementation Plan", type="primary"):
+if st.button("🚀 生成商业实施计划", type="primary"):
     if business_topic.strip():
-        st.info("🚀 Starting business analysis... This will research the market, perform SWOT analysis, develop strategy, and create an implementation plan.")
+        st.info("🚀 正在进行商业分析... 这将研究市场，执行SWOT分析，制定策略，并创建实施计划。")
         
         # Display the workflow
-        st.subheader("Business Analysis Workflow")
+        st.subheader("商业分析工作流")
         col1, col2, col3, col4 = st.columns(4)
         
         with col1:
-            st.markdown("**1. Market Analysis**")
-            st.markdown("🔍 Web search + competitive research")
+            st.markdown("**1. 市场分析**")
+            st.markdown("🔍 网络搜索 + 竞品研究")
         
         with col2:
-            st.markdown("**2. SWOT Analysis**")
-            st.markdown("📊 Strengths, Weaknesses, Opportunities, Threats")
+            st.markdown("**2. SWOT 分析**")
+            st.markdown("📊 优势、劣势、机会、威胁")
         
         with col3:
-            st.markdown("**3. Strategy Development**")
-            st.markdown("🎯 Strategic objectives and action plans")
+            st.markdown("**3. 策略制定**")
+            st.markdown("🎯 战略目标和行动计划")
         
         with col4:
-            st.markdown("**4. Implementation Planning**")
-            st.markdown("📋 Detailed roadmap and execution plan")
+            st.markdown("**4. 实施规划**")
+            st.markdown("📋 详细路线图和执行计划")
         
         # Run the actual analysis
-        with st.spinner("Generating comprehensive business implementation plan..."):
+        with st.spinner("正在生成全面的商业实施计划..."):
             try:
                 result = asyncio.run(analyze_business_intelligence(user_id, business_topic))
                 
-                st.success("✅ Business Implementation Plan Generated!")
-                st.subheader("Your Business Implementation Plan")
+                st.success("✅ 业务实施计划已生成！")
+                st.subheader("您的商业实施计划")
                 st.markdown(result)
                 
             except Exception as e:
-                st.error(f"❌ Error during analysis: {str(e)}")
-                st.info("Make sure you have set up your GOOGLE_API_KEY in the .env file")
+                st.error(f"❌ 分析期间发生错误：{str(e)}")
+                st.info("确保您已在 .env 文件中设置 GOOGLE_API_KEY")
         
     else:
-        st.error("Please enter a business opportunity to analyze.")
+        st.error("请输入要分析的商业机会")
 
 # How it works (in sidebar)
 with st.sidebar:
-    st.header("How It Works")
+    st.header("工作原理")
     st.markdown("""
-    The **Business Implementation Plan Generator Agent** uses a sophisticated sequential workflow to create comprehensive business plans:
+    **商业实施计划生成智能体**使用复杂的顺序工作流来创建全面的商业计划：
 
-    1. **🔍 Market Analysis Agent**: Uses web search to research current market conditions, competitors, and trends
-    2. **📊 SWOT Analysis Agent**: Analyzes the market research to identify strategic insights  
-    3. **🎯 Strategy Development Agent**: Creates strategic objectives and action plans based on SWOT analysis
-    4. **📋 Implementation Planning Agent**: Develops detailed execution roadmaps and resource requirements
+    1. **🔍 市场分析智能体**：使用网络搜索研究当前市场状况、竞争对手和趋势
+    2. **📊 SWOT 分析智能体**：分析市场研究以识别战略见解  
+    3. **🎯 战略发展智能体**：基于 SWOT 分析创建战略目标和行动计划
+    4. **📋 实施规划智能体**：制定详细的执行路线图和资源需求
 
-    **Key Innovation**: The Market Analysis Agent has access to a specialized Search Agent (wrapped as AgentTool) that can perform real-time web searches for current market intelligence.
+    **关键创新**：市场分析智能体可以访问一个专门的搜索智能体（作为 AgentTool 封装），能够进行实时网络搜索以获取当前市场情报。
 
-    Each agent builds upon the previous agent's output, creating a comprehensive business implementation plan ready for execution.
+    每个智能体都基于前一个智能体的输出进行构建，从而创建一个全面的商业实施计划，随时可以执行。
     """)

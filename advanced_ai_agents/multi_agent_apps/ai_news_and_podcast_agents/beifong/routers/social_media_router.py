@@ -150,7 +150,7 @@ def _run_browser_setup_background(sites: Optional[List[str]] = None):
             default_sites = ["https://x.com", "https://facebook.com"]
             setup_session_multi(default_sites)
     except Exception as e:
-        print(f"Browser setup error: {e}")
+        print(f"浏览器设置错误：{e}")
 
 
 @router.post("/session/setup")

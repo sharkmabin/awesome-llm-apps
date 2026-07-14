@@ -14,5 +14,5 @@ def query_data(query: str):
     Query the database, takes natural language. Always call before showing a chart or graph.
     """
     import time
-    print(f"[A2UI-DEBUG] query_data called: query='{query[:60]}' at {time.strftime('%H:%M:%S')}")
+    print(f"[A2UI-调试] query_data 被调用: 查询='{query[:60]}' 于 {time.strftime('%H:%M:%S')}")
     return _cached_data

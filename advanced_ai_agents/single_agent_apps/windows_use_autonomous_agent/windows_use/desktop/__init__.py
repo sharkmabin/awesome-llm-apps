@@ -111,7 +111,7 @@ class Desktop:
                     size=self.get_app_size(element)
                     apps.append(App(name=element.Name, depth=depth, status=status,size=size))
         except Exception as ex:
-            print(f"Error: {ex}")
+            print(f"错误: {ex}")
             apps = []
         return apps
     

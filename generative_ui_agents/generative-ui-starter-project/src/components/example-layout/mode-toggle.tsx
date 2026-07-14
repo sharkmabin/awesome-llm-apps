@@ -14,7 +14,7 @@ export function ModeToggle({ mode, onModeChange }: ModeToggleProps) {
             : "text-[var(--muted-foreground)]"
         }`}
       >
-        Chat
+        聊天
       </button>
       <button
         onClick={() => onModeChange("app")}

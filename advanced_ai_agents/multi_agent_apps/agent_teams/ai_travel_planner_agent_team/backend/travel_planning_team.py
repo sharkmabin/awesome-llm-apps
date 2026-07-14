@@ -11,4 +11,4 @@ result: Result = get_flights(
 print(result)
 
 # The price is currently... low/typical/high
-print("The price is currently", result.flights)
+print("当前价格为", result.flights)

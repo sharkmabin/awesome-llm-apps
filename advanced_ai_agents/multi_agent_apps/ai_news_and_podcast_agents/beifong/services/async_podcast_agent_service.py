@@ -38,10 +38,10 @@ class PodcastAgentService:
                     if task_id:
                         return task_id
                 except (json.JSONDecodeError, AttributeError) as e:
-                    print(f"Error parsing lock info: {e}")
+                    print(f"解析锁定信息错误: {e}")
             return None
         except Exception as e:
-            print(f"Error checking active task: {e}")
+            print(f"检查活动任务时出错：{e}")
             return None
 
     async def create_session(self, request=None):
@@ -56,7 +56,7 @@ class PodcastAgentService:
                 if exists:
                     return {"session_id": session_id}
             except Exception as e:
-                print(f"Error checking session existence: {e}")
+                print(f"检查会话存在时出错：{e}")
         new_session_id = str(uuid.uuid4())
         return {"session_id": new_session_id}
 
@@ -247,7 +247,7 @@ class PodcastAgentService:
                             updated_at = row["updated_at"]
                             sessions.append({"session_id": row["session_id"], "topic": title, "stage": stage, "updated_at": updated_at})
                         except Exception as e:
-                            print(f"Error parsing session data: {e}")
+                            print(f"解析会话数据错误: {e}")
             return {
                 "sessions": sessions,
                 "pagination": {
@@ -258,7 +258,7 @@ class PodcastAgentService:
                 },
             }
         except Exception as e:
-            print(f"Error listing sessions: {e}")
+            print(f"列出会话时出错：{e}")
             return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error": f"Failed to list sessions: {str(e)}"})
 
     async def delete_session(self, session_id: str):
@@ -281,24 +281,24 @@ class PodcastAgentService:
                     await conn.execute("DELETE FROM podcast_sessions WHERE session_id = ?", (session_id,))
                     await conn.commit()
                     if is_completed:
-                        print(f"Session {session_id} is in 'complete' stage, keeping assets but removing session record")
+                        print(f"会话 {session_id} 处于'完成'阶段，保留资源但删除会话记录")
                     else:
                         if banner_url:
                             banner_path = os.path.join(PODCAST_IMG_DIR, banner_url)
                             if os.path.exists(banner_path):
                                 try:
                                     os.remove(banner_path)
-                                    print(f"Deleted banner image: {banner_path}")
+                                    print(f"已删除横幅图像: {banner_path}")
                                 except Exception as e:
-                                    print(f"Error deleting banner image: {e}")
+                                    print(f"删除横幅图像时出错: {e}")
                         if audio_url:
                             audio_path = os.path.join(PODCAST_AUIDO_DIR, audio_url)
                             if os.path.exists(audio_path):
                                 try:
                                     os.remove(audio_path)
-                                    print(f"Deleted audio file: {audio_path}")
+                                    print(f"已删除音频文件: {audio_path}")
                                 except Exception as e:
-                                    print(f"Error deleting audio file: {e}")
+                                    print(f"删除音频文件时出错: {e}")
                         if web_search_recording:
                             recording_dir = os.path.join(PODCAST_RECORDINGS_DIR, session_id)
                             if os.path.exists(recording_dir):
@@ -306,18 +306,18 @@ class PodcastAgentService:
                                     import shutil
 
                                     shutil.rmtree(recording_dir)
-                                    print(f"Deleted recordings directory: {recording_dir}")
+                                    print(f"已删除录音目录: {recording_dir}")
                                 except Exception as e:
-                                    print(f"Error deleting recordings directory: {e}")
+                                    print(f"删除录制目录时出错: {e}")
                     if is_completed:
                         return {"success": True, "message": f"Session {session_id} deleted, but assets preserved"}
                     else:
                         return {"success": True, "message": f"Session {session_id} and its associated data deleted successfully"}
                 except Exception as e:
-                    print(f"Error parsing session data for deletion: {e}")
+                    print(f"解析会话数据删除错误: {e}")
                     return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error": f"Error deleting session: {str(e)}"})
         except Exception as e:
-            print(f"Error deleting session: {e}")
+            print(f"删除会话时出错：{e}")
             return JSONResponse(status_code=status.HTTP_500_INTERNAL_SERVER_ERROR, content={"error": f"Failed to delete session: {str(e)}"})
 
     async def _get_chat_messages(self, row, session_id):
@@ -328,7 +328,7 @@ class PodcastAgentService:
                 session = SessionService.get_session(session_id)
                 session_state = session.get("state", {})
             except Exception as e:
-                print(f"Error parsing session_data: {e}")
+                print(f"解析 session_data 时出错: {e}")
 
         if row["memory"]:
             try:
@@ -344,7 +344,7 @@ class PodcastAgentService:
                                     if msg.get("content"):
                                         formatted_messages.append({"role": msg["role"], "content": msg["content"]})
             except json.JSONDecodeError as e:
-                print(f"Error parsing memory data: {e}")
+                print(f"解析内存数据错误: {e}")
 
         return formatted_messages, session_state
 

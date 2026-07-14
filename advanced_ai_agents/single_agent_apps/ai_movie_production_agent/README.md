@@ -1,44 +1,44 @@
-## 🎬 AI Movie Production Agent
+## 🎬 AI 电影制作智能体
 
-### 🎓 FREE Step-by-Step Tutorial 
-**👉 [Click here to follow our complete step-by-step tutorial](https://www.theunwindai.com/p/build-an-ai-movie-production-agent-with-claude-3-5-sonnet) and learn how to build this from scratch with detailed code walkthroughs, explanations, and best practices.**
+### 🎓 免费分步教程
+**👉 [点击这里查看完整分步教程](https://www.theunwindai.com/p/build-an-ai-movie-production-agent-with-claude-3-5-sonnet)，通过详细代码讲解、说明和最佳实践，学习如何从零构建这个项目。**
 
-This Streamlit app is an AI-powered movie production assistant that helps bring your movie ideas to life using Claude 3.5 Sonnet model. It automates the process of script writing and casting, allowing you to create compelling movie concepts with ease.
+这个 Streamlit 应用是一个 AI 驱动的电影制作助手，使用 Claude 3.5 Sonnet model 帮助你把电影想法变成现实。它自动化剧本写作和选角流程，让你轻松创建有吸引力的电影概念。
 
-### Features
-- Generates script outlines based on your movie idea, genre, and target audience
-- Suggests suitable actors for main roles, considering their past performances and current availability
-- Provides a concise movie concept overview
+### 功能
+- 根据你的电影想法、类型和目标受众生成剧本大纲
+- 结合演员过往表现和当前档期，为主要角色建议合适演员
+- 提供简明电影概念概览
 
-### How to get Started?
+### 如何开始？
 
-1. Clone the GitHub repository
+1. 克隆 GitHub 仓库
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd advanced_ai_agents/single_agent_apps/ai_movie_production_agent
 ```
-2. Install the required dependencies:
+2. 安装所需依赖：
 
 ```bash
 pip install -r requirements.txt
 ```
-3. Get your Anthropic API Key
+3. 获取你的 Anthropic API Key
 
-- Sign up for an [Anthropic account](https://console.anthropic.com) (or the LLM provider of your choice) and obtain your API key.
+- 注册 [Anthropic account](https://console.anthropic.com)（或你选择的 LLM provider）并获取 API key。
 
-4. Get your SerpAPI Key
+4. 获取你的 SerpAPI Key
 
-- Sign up for an [SerpAPI account](https://serpapi.com/) and obtain your API key.
+- 注册 [SerpAPI account](https://serpapi.com/) 并获取 API key。
 
-5. Run the Streamlit App
+5. 运行 Streamlit 应用
 ```bash
 streamlit run movie_production_agent.py
 ```
 
-### How it Works?
+### 工作原理？
 
-The AI Movie Production Agent utilizes three main components:
-- **ScriptWriter**: Develops a compelling script outline with character descriptions and key plot points based on the given movie idea and genre.
-- **CastingDirector**: Suggests suitable actors for the main roles, considering their past performances and current availability.
-- **MovieProducer**: Oversees the entire process, coordinating between the ScriptWriter and CastingDirector, and providing a concise movie concept overview.
+AI Movie Production Agent 使用三个主要组件：
+- **ScriptWriter**：基于给定电影想法和类型，开发带角色描述和关键情节点的吸引人剧本大纲。
+- **CastingDirector**：结合过往表现和当前档期，为主要角色建议合适演员。
+- **MovieProducer**：监督整个流程，协调 ScriptWriter 和 CastingDirector，并提供简明电影概念概览。

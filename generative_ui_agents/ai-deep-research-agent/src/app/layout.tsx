@@ -5,18 +5,18 @@ import "./globals.css";
 import "@copilotkit/react-ui/styles.css";
 
 export const metadata: Metadata = {
-  title: "Deep Research Assistant | CopilotKit Deep Agents Demo",
+  title: "深度研究助手 | CopilotKit 深度智能体演示",
   description:
-    "A research assistant powered by Deep Agents and CopilotKit - demonstrating planning, memory, subagents, and generative UI",
+    "由 Deep Agents 和 CopilotKit 驱动的研究助手——演示规划、记忆、子智能体和生成式 UI",
   openGraph: {
-    title: "Deep Research Assistant",
-    description: "A research assistant powered by Deep Agents and CopilotKit",
+    title: "深度研究助手",
+    description: "由 Deep Agents 和 CopilotKit 驱动的研究助手",
     images: ["/og-image.png"],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Deep Research Assistant",
-    description: "A research assistant powered by Deep Agents and CopilotKit",
+    title: "深度研究助手",
+    description: "由 Deep Agents 和 CopilotKit 驱动的研究助手",
     images: ["/og-image.png"],
   },
 };

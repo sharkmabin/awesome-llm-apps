@@ -10,7 +10,7 @@ TEXT_TO_SPEECH_MODEL = "eleven_multilingual_v2"
 
 def create_silence_audio(silence_duration: float, sampling_rate: int) -> np.ndarray:
     if sampling_rate <= 0:
-        print(f"Warning: Invalid sampling rate ({sampling_rate}) for silence generation")
+        print(f"警告：静音生成的采样率无效（{sampling_rate}）")
         return np.zeros(0, dtype=np.float32)
     return np.zeros(int(sampling_rate * silence_duration), dtype=np.float32)
 
@@ -36,12 +36,12 @@ def combine_audio_segments(audio_segments: List[np.ndarray], silence_duration: f
 
 def write_to_disk(output_path: str, audio_data: np.ndarray, sampling_rate: int) -> None:
     if sampling_rate <= 0:
-        print(f"Error: Cannot write audio file with invalid sampling rate ({sampling_rate})")
+        print(f"错误：无法使用无效采样率({sampling_rate})写入音频文件")
         return
     try:
         sf.write(output_path, audio_data, sampling_rate)
     except Exception as e:
-        print(f"Error writing audio file '{output_path}': {e}")
+        print(f"写入音频文件 '{output_path}' 时出错: {e}")
 
 
 def text_to_speech_elevenlabs(
@@ -55,7 +55,7 @@ def text_to_speech_elevenlabs(
         return None
     voice_name_or_id = voice_map.get(speaker_id)
     if not voice_name_or_id:
-        print(f"No voice found for speaker_id {speaker_id}")
+        print(f"未找到 speaker_id {speaker_id} 的语音")
         return None
     try:
         from pydub import AudioSegment
@@ -94,7 +94,7 @@ def text_to_speech_elevenlabs(
                 os.unlink(temp_path)
                 return samples, frame_rate
             except Exception as pydub_error:
-                print(f"Pydub processing failed: {pydub_error}")
+                print(f"Pydub 处理失败：{pydub_error}")
         try:
             audio_np, samplerate = sf.read(temp_path)
             os.unlink(temp_path)
@@ -117,7 +117,7 @@ def text_to_speech_elevenlabs(
         return None
 
     except Exception as e:
-        print(f"Error during ElevenLabs API call: {e}")
+        print(f"ElevenLabs API 调用时出错: {e}")
         import traceback
 
         traceback.print_exc()
@@ -135,16 +135,16 @@ def create_podcast(
     api_key: str = None,
 ) -> str:
     if not api_key:
-        print("Warning: Using hardcoded API key")
+        print("警告：使用硬编码 API 密钥")
     try:
         client = ElevenLabs(api_key=api_key)
         try:
             voices = client.voices.get_all()
-            print(f"API connection successful. Found {len(voices)} available voices.")
+            print(f"API 连接成功。发现 {len(voices)} 个可用声音。")
         except Exception as voice_error:
-            print(f"Warning: Could not retrieve voices: {voice_error}")
+            print(f"警告：无法检索声音：{voice_error}")
     except Exception as e:
-        print(f"Fatal Error: Failed to initialize ElevenLabs client: {e}")
+        print(f"致命错误：初始化 ElevenLabs 客户端失败: {e}")
         return None
     output_path = os.path.abspath(output_path)
     os.makedirs(os.path.dirname(output_path), exist_ok=True)

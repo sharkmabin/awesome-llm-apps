@@ -55,7 +55,7 @@ def process_facebook_graphql_response(response_text, seen_post_ids, analysis_que
         except json.JSONDecodeError:
             continue
         except Exception as e:
-            print(f"Error processing Facebook post: {e}")
+            print(f"处理 Facebook 帖子时出错: {e}")
             continue
 
     return posts_processed

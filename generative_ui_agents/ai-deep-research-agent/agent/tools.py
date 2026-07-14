@@ -26,11 +26,11 @@ def _do_internet_search(query: str, max_results: int = 5) -> list[dict[str, Any]
     Returns:
         List of dicts with url, title, and content for each result
     """
-    print(f"[TOOL] internet_search: query='{query}', max_results={max_results}")
+    print(f"[工具] internet_search: 查询='{query}', 最大结果数={max_results}")
 
     tavily_key = os.environ.get("TAVILY_API_KEY")
     if not tavily_key:
-        raise RuntimeError("TAVILY_API_KEY not set")
+        raise RuntimeError("TAVILY_API_KEY 未设置")
 
     try:
         client = TavilyClient(api_key=tavily_key)
@@ -54,11 +54,11 @@ def _do_internet_search(query: str, max_results: int = 5) -> list[dict[str, Any]
                 }
             )
 
-        print(f"[TOOL] internet_search: found {len(formatted_results)} results")
+        print(f"[工具] internet_search: 找到 {len(formatted_results)} 个结果")
         return formatted_results
 
     except Exception as e:
-        print(f"[TOOL] internet_search error: {e}")
+        print(f"[工具] internet_search 错误: {e}")
         return [{"error": str(e)}]
 
 
@@ -97,7 +97,7 @@ def research(query: str) -> dict:
             "sources": list[dict] - [{url, title, content, status}, ...]
         }
     """
-    print(f"[TOOL] research: query='{query}' (using thread isolation)")
+    print(f"[工具] 研究: 查询='{query}' (使用线程隔离)")
 
     from deepagents import create_deep_agent
     from langchain_openai import ChatOpenAI
@@ -175,5 +175,5 @@ Rules:
         future = executor.submit(_run_research_isolated)
         result = future.result()  # Blocks until complete
 
-    print(f"[TOOL] research: completed with {len(result['sources'])} sources")
+    print(f"[工具] 研究: 完成，使用了 {len(result['sources'])} 个来源")
     return result

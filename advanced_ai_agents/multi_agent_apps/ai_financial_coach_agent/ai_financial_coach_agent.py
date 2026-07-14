@@ -256,7 +256,7 @@ IMPORTANT: Store your final plan in state['debt_reduction'] and ensure it aligns
             return results
             
         except Exception as e:
-            logger.exception(f"Error during finance analysis: {str(e)}")
+            logger.exception(f"财务分析时出错: {str(e)}")
             raise
         finally:
             self.session_service.delete_session(
@@ -359,15 +359,15 @@ def display_budget_analysis(analysis: Dict[str, Any]):
         try:
             analysis = json.loads(analysis)
         except json.JSONDecodeError:
-            st.error("Failed to parse budget analysis results")
+            st.error("解析预算分析结果失败")
             return
     
     if not isinstance(analysis, dict):
-        st.error("Invalid budget analysis format")
+        st.error("预算分析格式无效")
         return
     
     if "spending_categories" in analysis:
-        st.subheader("Spending by Category")
+        st.subheader("按类别支出")
         fig = px.pie(
             values=[cat["amount"] for cat in analysis["spending_categories"]],
             names=[cat["category"] for cat in analysis["spending_categories"]],
@@ -376,7 +376,7 @@ def display_budget_analysis(analysis: Dict[str, Any]):
         st.plotly_chart(fig)
     
     if "total_expenses" in analysis:
-        st.subheader("Income vs. Expenses")
+        st.subheader("收入与支出")
         income = analysis.get("monthly_income", 0)
         expenses = analysis["total_expenses"]
         surplus_deficit = income - expenses
@@ -388,36 +388,36 @@ def display_budget_analysis(analysis: Dict[str, Any]):
         fig.update_layout(title="Monthly Income vs. Expenses")
         st.plotly_chart(fig)
         
-        st.metric("Monthly Surplus/Deficit", 
+        st.metric("月盈亏", 
                   f"${surplus_deficit:.2f}", 
                   delta=f"{surplus_deficit:.2f}")
     
     if "recommendations" in analysis:
-        st.subheader("Spending Reduction Recommendations")
+        st.subheader("支出削减建议")
         for rec in analysis["recommendations"]:
             st.markdown(f"**{rec['category']}**: {rec['recommendation']}")
             if "potential_savings" in rec:
-                st.metric(f"Potential Monthly Savings", f"${rec['potential_savings']:.2f}")
+                st.metric(f"潜在月度节省", f"${rec['potential_savings']:.2f}")
 
 def display_savings_strategy(strategy: Dict[str, Any]):
     if isinstance(strategy, str):
         try:
             strategy = json.loads(strategy)
         except json.JSONDecodeError:
-            st.error("Failed to parse savings strategy results")
+            st.error("解析储蓄策略结果失败")
             return
     
     if not isinstance(strategy, dict):
-        st.error("Invalid savings strategy format")
+        st.error("保存策略格式无效")
         return
     
-    st.subheader("Savings Recommendations")
+    st.subheader("节省建议")
     
     if "emergency_fund" in strategy:
         ef = strategy["emergency_fund"]
-        st.markdown(f"### Emergency Fund")
-        st.markdown(f"**Recommended Size**: ${ef['recommended_amount']:.2f}")
-        st.markdown(f"**Current Status**: {ef['current_status']}")
+        st.markdown(f"### 应急基金")
+        st.markdown(f"**推荐大小**: ${ef['recommended_amount']:.2f}")
+        st.markdown(f"**当前状态**: {ef['current_status']}")
         
         if "current_amount" in ef and "recommended_amount" in ef:
             progress = ef["current_amount"] / ef["recommended_amount"]
@@ -425,13 +425,13 @@ def display_savings_strategy(strategy: Dict[str, Any]):
             st.markdown(f"${ef['current_amount']:.2f} of ${ef['recommended_amount']:.2f}")
     
     if "recommendations" in strategy:
-        st.markdown("### Recommended Savings Allocations")
+        st.markdown("### 推荐的节省资金分配")
         for rec in strategy["recommendations"]:
-            st.markdown(f"**{rec['category']}**: ${rec['amount']:.2f}/month")
+            st.markdown(f"**{rec['category']}**: ${rec['amount']:.2f}/月")
             st.markdown(f"_{rec['rationale']}_")
     
     if "automation_techniques" in strategy:
-        st.markdown("### Automation Techniques")
+        st.markdown("### 自动化技术")
         for technique in strategy["automation_techniques"]:
             st.markdown(f"**{technique['name']}**: {technique['description']}")
 
@@ -440,18 +440,18 @@ def display_debt_reduction(plan: Dict[str, Any]):
         try:
             plan = json.loads(plan)
         except json.JSONDecodeError:
-            st.error("Failed to parse debt reduction results")
+            st.error("解析债务减少结果失败")
             return
     
     if not isinstance(plan, dict):
-        st.error("Invalid debt reduction format")
+        st.error("债务减免格式无效")
         return
     
     if "total_debt" in plan:
-        st.metric("Total Debt", f"${plan['total_debt']:.2f}")
+        st.metric("总债务", f"${plan['total_debt']:.2f}")
     
     if "debts" in plan:
-        st.subheader("Your Debts")
+        st.subheader("您的债务")
         debt_df = pd.DataFrame(plan["debts"])
         st.dataframe(debt_df)
         
@@ -461,31 +461,31 @@ def display_debt_reduction(plan: Dict[str, Any]):
         st.plotly_chart(fig)
     
     if "payoff_plans" in plan:
-        st.subheader("Debt Payoff Plans")
-        tabs = st.tabs(["Avalanche Method", "Snowball Method", "Comparison"])
+        st.subheader("债务偿还计划")
+        tabs = st.tabs(["雪崩法", "雪球法", "Comparison"])
         
         with tabs[0]:
-            st.markdown("### Avalanche Method (Highest Interest First)")
+            st.markdown("### 雪崩方法（兴趣优先）")
             if "avalanche" in plan["payoff_plans"]:
                 avalanche = plan["payoff_plans"]["avalanche"]
-                st.markdown(f"**Total Interest Paid**: ${avalanche['total_interest']:.2f}")
-                st.markdown(f"**Time to Debt Freedom**: {avalanche['months_to_payoff']} months")
+                st.markdown(f"**总利息支付：** ${avalanche['total_interest']:.2f}")
+                st.markdown(f"**偿清债务时间：** {avalanche['months_to_payoff']} 个月")
                 
                 if "monthly_payment" in avalanche:
-                    st.markdown(f"**Recommended Monthly Payment**: ${avalanche['monthly_payment']:.2f}")
+                    st.markdown(f"**推荐月供：** ${avalanche['monthly_payment']:.2f}")
         
         with tabs[1]:
-            st.markdown("### Snowball Method (Smallest Balance First)")
+            st.markdown("### 雪球法（最小余额优先）")
             if "snowball" in plan["payoff_plans"]:
                 snowball = plan["payoff_plans"]["snowball"]
-                st.markdown(f"**Total Interest Paid**: ${snowball['total_interest']:.2f}")
-                st.markdown(f"**Time to Debt Freedom**: {snowball['months_to_payoff']} months")
+                st.markdown(f"**总利息支付：** ${snowball['total_interest']:.2f}")
+                st.markdown(f"**偿清债务时间：** {snowball['months_to_payoff']} 个月")
                 
                 if "monthly_payment" in snowball:
-                    st.markdown(f"**Recommended Monthly Payment**: ${snowball['monthly_payment']:.2f}")
+                    st.markdown(f"**推荐月供：** ${snowball['monthly_payment']:.2f}")
         
         with tabs[2]:
-            st.markdown("### Method Comparison")
+            st.markdown("### 方法对比")
             if "avalanche" in plan["payoff_plans"] and "snowball" in plan["payoff_plans"]:
                 avalanche = plan["payoff_plans"]["avalanche"]
                 snowball = plan["payoff_plans"]["snowball"]
@@ -507,11 +507,11 @@ def display_debt_reduction(plan: Dict[str, Any]):
                 st.plotly_chart(fig)
     
     if "recommendations" in plan:
-        st.subheader("Debt Reduction Recommendations")
+        st.subheader("债务减免建议")
         for rec in plan["recommendations"]:
             st.markdown(f"**{rec['title']}**: {rec['description']}")
             if "impact" in rec:
-                st.markdown(f"_Impact: {rec['impact']}_")
+                st.markdown(f"_影响: {rec['impact']}_")
 
 def parse_csv_transactions(file_content) -> List[Dict[str, Any]]:
     """Parse CSV file content into a list of transactions"""
@@ -524,7 +524,7 @@ def parse_csv_transactions(file_content) -> List[Dict[str, Any]]:
         missing_columns = [col for col in required_columns if col not in df.columns]
         
         if missing_columns:
-            raise ValueError(f"Missing required columns: {', '.join(missing_columns)}")
+            raise ValueError(f"缺少必要列：{', '.join(missing_columns)}")
         
         # Convert date strings to datetime and then to string format YYYY-MM-DD
         df['Date'] = pd.to_datetime(df['Date']).dt.strftime('%Y-%m-%d')
@@ -543,7 +543,7 @@ def parse_csv_transactions(file_content) -> List[Dict[str, Any]]:
             'category_totals': category_totals.to_dict('records')
         }
     except Exception as e:
-        raise ValueError(f"Error parsing CSV file: {str(e)}")
+        raise ValueError(f"解析 CSV 文件错误: {str(e)}")
 
 def validate_csv_format(file) -> bool:
     """Validate CSV file format and content"""
@@ -581,7 +581,7 @@ def validate_csv_format(file) -> bool:
 
 def display_csv_preview(df: pd.DataFrame):
     """Display a preview of the CSV data with basic statistics"""
-    st.subheader("CSV Data Preview")
+    st.subheader("CSV数据预览")
     
     # Show basic statistics
     total_transactions = len(df)
@@ -593,44 +593,44 @@ def display_csv_preview(df: pd.DataFrame):
     
     col1, col2, col3 = st.columns(3)
     with col1:
-        st.metric("Total Transactions", total_transactions)
+        st.metric("交易总数", total_transactions)
     with col2:
-        st.metric("Total Amount", f"${total_amount:,.2f}")
+        st.metric("总金额", f"${total_amount:,.2f}")
     with col3:
-        st.metric("Date Range", date_range)
+        st.metric("日期范围", date_range)
     
     # Show category breakdown
-    st.subheader("Spending by Category")
+    st.subheader("按类别支出")
     category_totals = df.groupby('Category')['Amount'].agg(['sum', 'count']).reset_index()
     category_totals.columns = ['Category', 'Total Amount', 'Transaction Count']
     st.dataframe(category_totals)
     
     # Show sample transactions
-    st.subheader("Sample Transactions")
+    st.subheader("示例交易")
     st.dataframe(df.head())
 
 def main():
     st.set_page_config(
-        page_title="AI Financial Coach with Google ADK",
+        page_title="AI 财务教练 Google ADK 版",
         layout="wide",
         initial_sidebar_state="expanded"
     )
     
     # Sidebar with API key info and CSV template
     with st.sidebar:
-        st.title("🔑 Setup & Templates")
-        st.info("📝 Please ensure you have your Gemini API key in the .env file:\n```\nGOOGLE_API_KEY=your_api_key_here\n```")
-        st.caption("This application uses Google's ADK (Agent Development Kit) and Gemini AI to provide personalized financial advice.")
+        st.title("🔑 设置与模板")
+        st.info("📝 请确保您的Gemini API密钥已在.env文件中:\n```\nGOOGLE_API_KEY=your_api_key_here\n```")
+        st.caption("该应用程序使用 Google 的 ADK（智能体开发工具包）和 Gemini AI 提供个性化的财务建议。")
         
         st.divider()
         
         # Add CSV template download
-        st.subheader("📊 CSV Template")
+        st.subheader("📊 CSV 模板")
         st.markdown("""
-        Download the template CSV file with the required format:
-        - Date (YYYY-MM-DD)
-        - Category
-        - Amount (numeric)
+        下载带有所需格式的模板CSV文件：
+        - 日期 (YYYY-MM-DD)
+        - 类别
+        - 金额 (数值)
         """)
         
         # Create sample CSV content
@@ -640,59 +640,59 @@ def main():
 2024-01-03,Transportation,45.00"""
         
         st.download_button(
-            label="📥 Download CSV Template",
+            label="📥 下载 CSV 模板",
             data=sample_csv,
             file_name="expense_template.csv",
             mime="text/csv"
         )
     
     if not GEMINI_API_KEY:
-        st.error("🔑 GOOGLE_API_KEY not found in environment variables. Please add it to your .env file.")
+        st.error("🔑 在环境变量中未找到 GOOGLE_API_KEY。请将其添加到 .env 文件中。")
         return
     
     # Main content
-    st.title("📊 AI Financial Coach with Google ADK")
-    st.caption("Powered by Google's Agent Development Kit (ADK) and Gemini AI")
-    st.info("This tool analyzes your financial data and provides tailored recommendations for budgeting, savings, and debt management using multiple specialized AI agents.")
+    st.title("📊 携带 Google ADK 的 AI 财务教练")
+    st.caption("由 Google 的智能体开发工具包 (ADK) 和 Gemini AI 驱动")
+    st.info("此工具分析您的财务数据，并使用多个专业 AI 智能体提供量身定制的预算、储蓄和债务管理建议。")
     st.divider()
     
     # Create tabs for different sections
-    input_tab, about_tab = st.tabs(["💼 Financial Information", "ℹ️ About"])
+    input_tab, about_tab = st.tabs(["💼 财务信息", "ℹ️ 关于"])
     
     with input_tab:
-        st.header("Enter Your Financial Information")
-        st.caption("All data is processed locally and not stored anywhere.")
+        st.header("输入您的财务信息")
+        st.caption("所有数据都在本地处理，不会存储在任何地方。")
         
         # Income and Dependants section in a container
         with st.container():
-            st.subheader("💰 Income & Household")
+            st.subheader("💰 收入与家庭")
             income_col, dependants_col = st.columns([2, 1])
             with income_col:
                 monthly_income = st.number_input(
-                    "Monthly Income ($)",
+                    "月度收入 ($)",
                     min_value=0.0,
                     step=100.0,
                     value=3000.0,
                     key="income",
-                    help="Enter your total monthly income after taxes"
+                    help="请输入您税后月收入"
                 )
             with dependants_col:
                 dependants = st.number_input(
-                    "Number of Dependants",
+                    "依赖人数",
                     min_value=0,
                     step=1,
                     value=0,
                     key="dependants",
-                    help="Include all dependants in your household"
+                    help="包括您家庭中的所有依赖人"
                 )
         
         st.divider()
         
         # Expenses section
         with st.container():
-            st.subheader("💳 Expenses")
+            st.subheader("💳 支出")
             expense_option = st.radio(
-                "How would you like to enter your expenses?",
+                "您希望如何输入您的支出？",
                 ("📤 Upload CSV Transactions", "✍️ Enter Manually"),
                 key="expense_option",
                 horizontal=True
@@ -707,18 +707,18 @@ def main():
                 col1, col2 = st.columns([2, 1])
                 with col1:
                     st.markdown("""
-                    #### Upload your transaction data
-                    Your CSV file should have these columns:
-                    - 📅 Date (YYYY-MM-DD)
-                    - 📝 Category
-                    - 💲 Amount
+                    #### 上传您的交易数据
+                    您的 CSV 文件应包含以下列：
+                    - 📅 日期 (YYYY-MM-DD)
+                    - 📝 类别
+                    - 💲 金额
                     """)
                     
                     transaction_file = st.file_uploader(
-                        "Choose your CSV file",
+                        "选择CSV文件",
                         type=["csv"],
                         key="transaction_file",
-                        help="Upload a CSV file containing your transactions"
+                        help="上传包含交易记录的CSV文件"
                     )
                 
                 if transaction_file is not None:
@@ -738,16 +738,16 @@ def main():
                             # Display preview
                             display_csv_preview(transactions_df)
                             
-                            st.success("✅ Transaction file uploaded and validated successfully!")
+                            st.success("✅ 交易文件上传并验证成功！")
                         except Exception as e:
-                            st.error(f"❌ Error processing CSV file: {str(e)}")
+                            st.error(f"❌ 处理 CSV 文件时出错: {str(e)}")
                             transactions_df = None
                     else:
                         st.error(message)
                         transactions_df = None
             else:
                 use_manual_expenses = True
-                st.markdown("#### Enter your monthly expenses by category")
+                st.markdown("#### 输入您按类别划分的月度支出")
                 
                 # Define expense categories with emojis
                 categories = [
@@ -775,11 +775,11 @@ def main():
                             step=50.0,
                             value=0.0,
                             key=f"manual_{cat}",
-                            help=f"Enter your monthly {cat.lower()} expenses"
+                            help=f"输入您的月度 {cat.lower()} 支出"
                         )
                 
                 if manual_expenses and any(manual_expenses.values()):
-                    st.markdown("#### 📊 Summary of Entered Expenses")
+                    st.markdown("#### 📊 输入费用摘要")
                     manual_df_disp = pd.DataFrame({
                         'Category': list(manual_expenses.keys()),
                         'Amount': list(manual_expenses.values())
@@ -801,7 +801,7 @@ def main():
                             )
                         with col2:
                             st.metric(
-                                "Total Monthly Expenses",
+                                "月度支出总计",
                                 f"${manual_df_disp['Amount'].sum():,.2f}"
                             )
         
@@ -809,11 +809,11 @@ def main():
         
         # Debt Information section
         with st.container():
-            st.subheader("🏦 Debt Information")
-            st.info("Enter your debts to get personalized payoff strategies using both avalanche and snowball methods.")
+            st.subheader("🏦 债务信息")
+            st.info("输入您的债务信息，使用斜面法和雪球法获得个性化的还款策略。")
             
             num_debts = st.number_input(
-                "How many debts do you have?",
+                "您有几笔债务？",
                 min_value=0,
                 max_value=10,
                 step=1,
@@ -830,35 +830,35 @@ def main():
                     with cols[col_idx]:
                         st.markdown(f"##### Debt #{i+1}")
                         debt_name = st.text_input(
-                            "Name",
+                            "名称",
                             value=f"Debt {i+1}",
                             key=f"debt_name_{i}",
-                            help="Enter a name for this debt (e.g., Credit Card, Student Loan)"
+                            help="输入此债务的名称（例如，信用卡、学生贷款）"
                         )
                         debt_amount = st.number_input(
-                            "Amount ($)",
+                            "金额 ($)",
                             min_value=0.01,
                             step=100.0,
                             value=1000.0,
                             key=f"debt_amount_{i}",
-                            help="Enter the current balance of this debt"
+                            help="输入此债务的当前余额"
                         )
                         interest_rate = st.number_input(
-                            "Interest Rate (%)",
+                            "利率(%)",
                             min_value=0.0,
                             max_value=100.0,
                             step=0.1,
                             value=5.0,
                             key=f"debt_rate_{i}",
-                            help="Enter the annual interest rate"
+                            help="输入年利率"
                         )
                         min_payment = st.number_input(
-                            "Minimum Payment ($)",
+                            "最低付款 ($)",
                             min_value=0.0,
                             step=10.0,
                             value=50.0,
                             key=f"debt_min_payment_{i}",
-                            help="Enter the minimum monthly payment required"
+                            help="输入最低月付款要求"
                         )
                         
                         debts.append({
@@ -877,21 +877,21 @@ def main():
         col1, col2, col3 = st.columns([1, 2, 1])
         with col2:
             analyze_button = st.button(
-                "🔄 Analyze My Finances",
+                "🔄 分析我的财务",
                 key="analyze_button",
                 use_container_width=True,
-                help="Click to get your personalized financial analysis"
+                help="点击获取您的个性化财务分析"
             )
         
         if analyze_button:
             if expense_option == "Upload CSV Transactions" and transactions_df is None:
-                st.error("Please upload a valid transaction CSV file or choose manual entry.")
+                st.error("请上传有效的交易 CSV 文件或选择手动输入")
                 return
             if use_manual_expenses and (not manual_expenses or not any(manual_expenses.values())):
-                st.warning("No manual expenses entered. Analysis might be limited.")
+                st.warning("未输入手动费用。分析可能受限。")
 
-            st.header("Financial Analysis Results")
-            with st.spinner("🤖 AI agents are analyzing your financial data..."): 
+            st.header("财务分析结果")
+            with st.spinner("🤖 AI智能体正在分析您的财务数据..."): 
                 financial_data = {
                     "monthly_income": monthly_income,
                     "dependants": dependants,
@@ -905,63 +905,63 @@ def main():
                 try:
                     results = asyncio.run(finance_system.analyze_finances(financial_data))
                     
-                    tabs = st.tabs(["💰 Budget Analysis", "📈 Savings Strategy", "💳 Debt Reduction"])
+                    tabs = st.tabs(["💰 预算分析", "📈 节省策略", "💳 债务减少"])
                     
                     with tabs[0]:
-                        st.subheader("Budget Analysis")
+                        st.subheader("预算分析")
                         if "budget_analysis" in results and results["budget_analysis"]:
                             display_budget_analysis(results["budget_analysis"])
                         else:
-                            st.write("No budget analysis available.")
+                            st.write("暂无预算分析可用。")
                     
                     with tabs[1]:
-                        st.subheader("Savings Strategy")
+                        st.subheader("节省策略")
                         if "savings_strategy" in results and results["savings_strategy"]:
                             display_savings_strategy(results["savings_strategy"])
                         else:
-                            st.write("No savings strategy available.")
+                            st.write("无节省策略可用")
                     
                     with tabs[2]:
-                        st.subheader("Debt Reduction Plan")
+                        st.subheader("债务减免计划")
                         if "debt_reduction" in results and results["debt_reduction"]:
                             display_debt_reduction(results["debt_reduction"])
                         else:
-                            st.write("No debt reduction plan available.")
+                            st.write("无债务减免计划可用")
                 except Exception as e:
-                    st.error(f"An error occurred during analysis: {str(e)}")
+                    st.error(f"分析过程中发生错误：{str(e)}")
     
     with about_tab:
         st.markdown("""
-        ### About AI Financial Coach
+        ### 关于AI财务教练
         
-        This application uses Google's Agent Development Kit (ADK) to provide comprehensive financial analysis and advice through multiple specialized AI agents:
+        该应用程序使用Google的智能体开发工具包（ADK）通过多个专业AI智能体提供全面的财务分析和建议：
         
-        1. **🔍 Budget Analysis Agent**
-           - Analyzes spending patterns
-           - Identifies areas for cost reduction
-           - Provides actionable recommendations
+        1. **🔍 预算分析智能体**
+           - 分析支出模式
+           - 识别成本削减领域
+           - 提供可操作的建议
         
-        2. **💰 Savings Strategy Agent**
-           - Creates personalized savings plans
-           - Calculates emergency fund requirements
-           - Suggests automation techniques
+        2. **💰 储蓄策略智能体**
+           - 创建个性化的储蓄计划
+           - 计算应急资金需求
+           - 建议自动化技巧
         
-        3. **💳 Debt Reduction Agent**
-           - Develops optimal debt payoff strategies
-           - Compares different repayment methods
-           - Provides actionable debt reduction tips
+        3. **💳 债务减少智能体**
+           - 制定最优债务偿还策略
+           - 比较不同的还款方式
+           - 提供可操作的债务减少技巧
         
-        ### Privacy & Security
+        ### 隐私与安全
         
-        - All data is processed locally
-        - No financial information is stored or transmitted
-        - Secure API communication with Google's services
+        - 所有数据在本地处理
+        - 不存储或传输任何财务信息
+        - 与Google服务的安全API通信
         
-        ### Need Help?
+        ### 需要帮助？
         
-        For support or questions:
-        - Check the [documentation](https://github.com/Shubhamsaboo/awesome-llm-apps)
-        - Report issues on [GitHub](https://github.com/Shubhamsaboo/awesome-llm-apps/issues)
+        如需支持或有疑问：
+        - 查看[文档](https://github.com/Shubhamsaboo/awesome-llm-apps)
+        - 在[GitHub](https://github.com/Shubhamsaboo/awesome-llm-apps/issues)上报告问题
         """)
 
 if __name__ == "__main__":

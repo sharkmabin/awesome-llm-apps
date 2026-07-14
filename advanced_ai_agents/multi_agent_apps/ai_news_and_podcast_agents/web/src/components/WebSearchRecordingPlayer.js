@@ -8,13 +8,13 @@ const WebSearchRecordingPlayer = ({ sessionId, recordingPath, onClose, isProcess
 
    useEffect(() => {
       if (!recordingPath) {
-         setError('No recording available');
+         setError('无可用录音');
          setIsLoading(false);
          return;
       }
       if (!sessionId) {
          console.error('SessionId is missing when constructing recording URL');
-         setError('Session ID missing. Cannot play recording.');
+         setError('会话ID缺失。无法播放录制内容。');
          setIsLoading(false);
          return;
       }
@@ -26,7 +26,7 @@ const WebSearchRecordingPlayer = ({ sessionId, recordingPath, onClose, isProcess
          setIsLoading(false);
       } catch (error) {
          console.error('Error constructing video URL:', error);
-         setError('Failed to prepare the recording for playback.');
+         setError('准备录制以进行回放失败。');
          setIsLoading(false);
       }
    }, [recordingPath, sessionId]);
@@ -49,7 +49,7 @@ const WebSearchRecordingPlayer = ({ sessionId, recordingPath, onClose, isProcess
                            clipRule="evenodd"
                         />
                      </svg>
-                     Web Search Recording
+                     网络搜索记录
                   </div>
                   <button
                      onClick={onClose}
@@ -85,7 +85,7 @@ const WebSearchRecordingPlayer = ({ sessionId, recordingPath, onClose, isProcess
                            d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"
                         />
                      </svg>
-                     <span className="text-gray-300">Loading web search recording...</span>
+                     <span className="text-gray-300">正在加载网页搜索记录...</span>
                   </div>
                </div>
             </div>
@@ -111,7 +111,7 @@ const WebSearchRecordingPlayer = ({ sessionId, recordingPath, onClose, isProcess
                            clipRule="evenodd"
                         />
                      </svg>
-                     Web Search Recording
+                     网络搜索记录
                   </div>
                   <button
                      onClick={onClose}
@@ -140,13 +140,13 @@ const WebSearchRecordingPlayer = ({ sessionId, recordingPath, onClose, isProcess
                         d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
                      />
                   </svg>
-                  <p className="text-gray-300 font-medium mb-2">Unable to load recording</p>
+                  <p className="text-gray-300 font-medium mb-2">无法加载录音</p>
                   <p className="text-gray-400 text-sm mb-3">{error}</p>
                   <button
                      onClick={onClose}
                      className="px-4 py-1.5 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-white text-sm font-medium rounded-sm transition"
                   >
-                     Continue
+                     继续
                   </button>
                </div>
             </div>
@@ -171,11 +171,11 @@ const WebSearchRecordingPlayer = ({ sessionId, recordingPath, onClose, isProcess
                         clipRule="evenodd"
                      />
                   </svg>
-                  <span className="text-sm font-medium text-white">Web Search Recording</span>
+                  <span className="text-sm font-medium text-white">网络搜索记录</span>
                </div>
                <div className="flex items-center space-x-2">
                   <div className="text-xs px-2 py-0.5 rounded-sm bg-emerald-900/50 text-emerald-300 border border-emerald-800/50">
-                     AI Search Process
+                     AI搜索过程
                   </div>
                   <button
                      onClick={onClose}
@@ -196,12 +196,12 @@ const WebSearchRecordingPlayer = ({ sessionId, recordingPath, onClose, isProcess
             </div>
             <div className="relative aspect-video max-h-96 w-full bg-black">
                <video className="w-full h-full" src={videoUrl} controls autoPlay>
-                  Your browser does not support the video tag.
+                  您的浏览器不支持视频标签。
                </video>
             </div>
             <div className="px-4 py-3 bg-gradient-to-r from-gray-800 to-gray-900 flex justify-between items-center">
                <div className="text-xs text-gray-400">
-                  Watch how AI searched the web for podcast content
+                  观看 AI 如何在网络上搜索播客内容
                </div>
                <button
                   onClick={onClose}

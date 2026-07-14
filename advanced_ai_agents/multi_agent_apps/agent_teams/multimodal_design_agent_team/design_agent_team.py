@@ -60,24 +60,24 @@ def initialize_agents(api_key: str) -> tuple[Agent, Agent, Agent]:
         
         return vision_agent, ux_agent, market_agent
     except Exception as e:
-        st.error(f"Error initializing agents: {str(e)}")
+        st.error(f"初始化智能体时出错：{str(e)}")
         return None, None, None
 
 # Set page config and UI elements
-st.set_page_config(page_title="Multimodal AI Design Agent Team", layout="wide")
+st.set_page_config(page_title="多模态AI设计智能体团队", layout="wide")
 
 # Sidebar for API key input
 with st.sidebar:
-    st.header("🔑 API Configuration")
+    st.header("🔑 API 配置")
 
     if "api_key_input" not in st.session_state:
         st.session_state.api_key_input = ""
         
     api_key = st.text_input(
-        "Enter your Gemini API Key",
+        "输入您的 Gemini API 密钥",
         value=st.session_state.api_key_input,
         type="password",
-        help="Get your API key from Google AI Studio",
+        help="从 Google AI Studio 获取 API 密钥",
         key="api_key_widget"  
     )
 
@@ -85,28 +85,28 @@ with st.sidebar:
         st.session_state.api_key_input = api_key
     
     if api_key:
-        st.success("API Key provided! ✅")
+        st.success("已提供 API 密钥！✅")
     else:
-        st.warning("Please enter your API key to proceed")
+        st.warning("请输入API密钥以继续")
         st.markdown("""
-        To get your API key:
-        1. Go to [Google AI Studio](https://makersuite.google.com/app/apikey)
-        2. Enable the Generative Language API in your [Google Cloud Console](https://console.developers.google.com/apis/api/generativelanguage.googleapis.com)
+        获取 API 密钥:
+        1. 前往 [Google AI Studio](https://makersuite.google.com/app/apikey)
+        2. 在 [Google Cloud Console](https://console.developers.google.com/apis/api/generativelanguage.googleapis.com) 中启用 Generative Language API
         """)
 
-st.title("Multimodal AI Design Agent Team")
+st.title("多模态AI设计智能体团队")
 
 if st.session_state.api_key_input:
     vision_agent, ux_agent, market_agent = initialize_agents(st.session_state.api_key_input)
     
     if all([vision_agent, ux_agent, market_agent]):
         # File Upload Section
-        st.header("📤 Upload Content")
+        st.header("📤 上传内容")
         col1, space, col2 = st.columns([1, 0.1, 1])
         
         with col1:
             design_files = st.file_uploader(
-                "Upload UI/UX Designs",
+                "上传 UI/UX 设计",
                 type=["jpg", "jpeg", "png"],
                 accept_multiple_files=True,
                 key="designs"
@@ -118,7 +118,7 @@ if st.session_state.api_key_input:
 
         with col2:
             competitor_files = st.file_uploader(
-                "Upload Competitor Designs (Optional)",
+                "上传竞争对手设计（可选）",
                 type=["jpg", "jpeg", "png"],
                 accept_multiple_files=True,
                 key="competitors"
@@ -129,7 +129,7 @@ if st.session_state.api_key_input:
                     st.image(file, caption=f"Competitor: {file.name}", use_container_width=True)
 
         # Analysis Configuration
-        st.header("🎯 Analysis Configuration")
+        st.header("🎯 分析配置")
 
         analysis_types = st.multiselect(
             "Select Analysis Types",
@@ -138,21 +138,21 @@ if st.session_state.api_key_input:
         )
 
         specific_elements = st.multiselect(
-            "Focus Areas",
+            "专注领域",
             ["Color Scheme", "Typography", "Layout", "Navigation", 
              "Interactions", "Accessibility", "Branding", "Market Fit"]
         )
 
         context = st.text_area(
-            "Additional Context",
-            placeholder="Describe your product, target audience, or specific concerns..."
+            "附加上下文",
+            placeholder="描述您的目标受众或特定关注点..."
         )
 
         # Analysis Process
-        if st.button("🚀 Run Analysis", type="primary"):
+        if st.button("🚀 运行分析", type="primary"):
             if design_files:
                 try:
-                    st.header("📊 Analysis Results")
+                    st.header("📊 分析结果")
                     
                     def process_images(files):
                         processed_images = []
@@ -168,7 +168,7 @@ if st.session_state.api_key_input:
                                 processed_images.append(agno_image)
                                 
                             except Exception as e:
-                                logger.error(f"Error processing image {file.name}: {str(e)}")
+                                logger.error(f"处理图片 {file.name} 时出错：{str(e)}")
                                 continue
                         return processed_images
                     
@@ -178,7 +178,7 @@ if st.session_state.api_key_input:
                     
                     # Visual Design Analysis
                     if "Visual Design" in analysis_types and design_files:
-                        with st.spinner("🎨 Analyzing visual design..."):
+                        with st.spinner("🎨 正在分析视觉设计..."):
                             if all_images:
                                 vision_prompt = f"""
                                 Analyze these designs focusing on: {', '.join(specific_elements)}
@@ -194,12 +194,12 @@ if st.session_state.api_key_input:
                                     images=all_images
                                 )
                                 
-                                st.subheader("🎨 Visual Design Analysis")
+                                st.subheader("🎨 视觉设计分析")
                                 st.markdown(response.content)
                     
                     # UX Analysis
                     if "User Experience" in analysis_types:
-                        with st.spinner("🔄 Analyzing user experience..."):
+                        with st.spinner("🔄 分析用户体验..."):
                             if all_images:
                                 ux_prompt = f"""
                                 Evaluate the user experience considering: {', '.join(specific_elements)}
@@ -215,12 +215,12 @@ if st.session_state.api_key_input:
                                     images=all_images
                                 )
                                 
-                                st.subheader("🔄 UX Analysis")
+                                st.subheader("🔄 UX 分析")
                                 st.markdown(response.content)
                     
                     # Market Analysis
                     if "Market Analysis" in analysis_types:
-                        with st.spinner("📊 Conducting market analysis..."):
+                        with st.spinner("📊 正在进行市场分析..."):
                             market_prompt = f"""
                             Analyze market positioning and trends based on these designs.
                             Context: {context}
@@ -236,29 +236,29 @@ if st.session_state.api_key_input:
                                 images=all_images
                             )
                             
-                            st.subheader("📊 Market Analysis")
+                            st.subheader("📊 市场分析")
                             st.markdown(response.content)
                             
                 except Exception as e:
-                    logger.error(f"Error during analysis: {str(e)}")
-                    st.error("An error occurred during analysis. Please check the logs for details.")
+                    logger.error(f"分析过程中出现错误: {str(e)}")
+                    st.error("分析过程中发生错误。请查看日志了解详细信息。")
             else:
-                st.warning("Please upload at least one design to analyze.")
+                st.warning("请上传至少一个设计文件进行分析")
     else:
-        st.info("👈 Please enter your API key in the sidebar to get started")
+        st.info("👈 请在侧边栏中输入您的 API 密钥以开始使用")
 else:
-    st.info("👈 Please enter your API key in the sidebar to get started")
+    st.info("👈 请在侧边栏中输入您的 API 密钥以开始使用")
 
 # Footer with usage tips
 st.markdown("---")
 st.markdown("""
 <div style='text-align: center'>
-    <h4>Tips for Best Results</h4>
+    <h4>最佳效果提示</h4>
     <p>
-    • Upload clear, high-resolution images<br>
-    • Include multiple views/screens for better context<br>
-    • Add competitor designs for comparative analysis<br>
-    • Provide specific context about your target audience
+    • 上传清晰、高分辨率的图像<br>
+    • 包含多个视角/屏幕截图以获得更好的上下文<br>
+    • 添加竞争对手的设计进行对比分析<br>
+    • 提供关于目标受众的具体背景信息
     </p>
 </div>
 """, unsafe_allow_html=True) 

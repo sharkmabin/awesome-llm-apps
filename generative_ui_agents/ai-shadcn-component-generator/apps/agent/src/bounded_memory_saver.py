@@ -47,7 +47,7 @@ class BoundedMemorySaver(MemorySaver):
             oldest_thread, _ = self._insertion_order.popitem(last=False)
             if oldest_thread in self.storage:
                 logger.info(
-                    "BoundedMemorySaver: evicting thread %s (%d threads stored)",
+                    "BoundedMemorySaver：正在驱逐线程 %s（已存储 %d 个线程）",
                     oldest_thread,
                     len(self.storage),
                 )

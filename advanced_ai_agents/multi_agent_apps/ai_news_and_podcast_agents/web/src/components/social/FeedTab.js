@@ -72,8 +72,8 @@ const FeedTab = ({
                      />
                   </svg>
                </div>
-               <h3 className="text-lg font-medium text-gray-300 mb-2">No posts found</h3>
-               <p className="text-gray-400">Try adjusting your filters or search terms</p>
+               <h3 className="text-lg font-medium text-gray-300 mb-2">未找到文章</h3>
+               <p className="text-gray-400">尝试调整您的筛选条件或搜索词</p>
             </div>
          ) : (
             <>

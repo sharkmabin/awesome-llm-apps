@@ -37,7 +37,7 @@ def google_news_discovery_run(
         Either set top_news=True for top headlines or provide a keyword for search.
         If both are provided, top_news takes precedence.
     """
-    print("Google News Discovery:", keyword)
+    print("Google 新闻发现：", keyword)
     google_news = GNews(
         language=None,
         country=None,
@@ -49,5 +49,5 @@ def google_news_discovery_run(
         results = get_top_news(google_news)
     if keyword:
         results = search_news(google_news, keyword)
-    print('google news search found:', len(results))
+    print('google 新闻搜索找到：', len(results))
     return f"for all results is_scrapping_required: True, results: {json.dumps(results)}"

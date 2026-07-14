@@ -45,7 +45,7 @@ def init_session_state() -> None:
 def setup_sidebar() -> None:
     """Configure sidebar with API settings and voice options."""
     with st.sidebar:
-        st.title("🔑 Configuration")
+        st.title("🔑 配置")
         st.markdown("---")
         
         st.session_state.qdrant_url = st.text_input(
@@ -54,30 +54,30 @@ def setup_sidebar() -> None:
             type="password"
         )
         st.session_state.qdrant_api_key = st.text_input(
-            "Qdrant API Key",
+            "Qdrant API 密钥",
             value=st.session_state.qdrant_api_key,
             type="password"
         )
         st.session_state.openai_api_key = st.text_input(
-            "OpenAI API Key",
+            "OpenAI API 密钥",
             value=st.session_state.openai_api_key,
             type="password"
         )
         
         st.markdown("---")
-        st.markdown("### 🎤 Voice Settings")
+        st.markdown("### 🎤 语音设置")
         voices = ["alloy", "ash", "ballad", "coral", "echo", "fable", "onyx", "nova", "sage", "shimmer", "verse"]
         st.session_state.selected_voice = st.selectbox(
             "Select Voice",
             options=voices,
             index=voices.index(st.session_state.selected_voice),
-            help="Choose the voice for the audio response"
+            help="选择音频回复的语音"
         )
 
 def setup_qdrant() -> Tuple[QdrantClient, TextEmbedding]:
     """Initialize Qdrant client and embedding model."""
     if not all([st.session_state.qdrant_url, st.session_state.qdrant_api_key]):
-        raise ValueError("Qdrant credentials not provided")
+        raise ValueError("未提供 Qdrant 凭据")
     
     client = QdrantClient(
         url=st.session_state.qdrant_url,
@@ -124,7 +124,7 @@ def process_pdf(file) -> List:
             )
             return text_splitter.split_documents(documents)
     except Exception as e:
-        st.error(f"📄 PDF processing error: {str(e)}")
+        st.error(f"📄 PDF处理错误: {str(e)}")
         return []
 
 def store_embeddings(
@@ -190,10 +190,10 @@ async def process_query(
 ) -> Dict:
     """Process user query and generate voice response."""
     try:
-        st.info("🔄 Step 1: Generating query embedding and searching documents...")
+        st.info("🔄 第 1 步：生成查询嵌入并搜索文档...")
         # Get query embedding and search
         query_embedding = list(embedding_model.embed([query]))[0]
-        st.write(f"Generated embedding of size: {len(query_embedding)}")
+        st.write(f"生成的嵌入向量大小: {len(query_embedding)}")
         
         search_response = client.query_points(
             collection_name=collection_name,
@@ -203,12 +203,12 @@ async def process_query(
         )
         
         search_results = search_response.points if hasattr(search_response, 'points') else []
-        st.write(f"Found {len(search_results)} relevant documents")
+        st.write(f"找到 {len(search_results)} 份相关文档")
         
         if not search_results:
-            raise Exception("No relevant documents found in the vector database")
+            raise Exception("向量数据库中未找到相关文档")
         
-        st.info("🔄 Step 2: Preparing context from search results...")
+        st.info("🔄 第 2 步：从搜索结果中准备上下文...")
         # Prepare context from search results
         context = "Based on the following documentation:\n\n"
         for i, result in enumerate(search_results, 1):
@@ -218,34 +218,34 @@ async def process_query(
             content = payload.get('content', '')
             source = payload.get('file_name', 'Unknown Source')
             context += f"From {source}:\n{content}\n\n"
-            st.write(f"Document {i} from: {source}")
+            st.write(f"文档 {i} 来自：{source}")
         
         context += f"\nUser Question: {query}\n\n"
         context += "Please provide a clear, concise answer that can be easily spoken out loud."
         
-        st.info("🔄 Step 3: Setting up agents...")
+        st.info("🔄 第 3 步：设置智能体...")
         # Setup agents if not already done
         if not st.session_state.processor_agent or not st.session_state.tts_agent:
             processor_agent, tts_agent = setup_agents(openai_api_key)
             st.session_state.processor_agent = processor_agent
             st.session_state.tts_agent = tts_agent
-            st.write("Initialized new processor and TTS agents")
+            st.write("已初始化新的处理器和TTS智能体")
         else:
-            st.write("Using existing agents")
+            st.write("使用现有智能体")
         
-        st.info("🔄 Step 4: Generating text response...")
+        st.info("🔄 第 4 步：生成文本响应...")
         # Generate text response using processor agent
         processor_result = await Runner.run(st.session_state.processor_agent, context)
         text_response = processor_result.final_output
-        st.write(f"Generated text response of length: {len(text_response)}")
+        st.write(f"生成的文本响应长度: {len(text_response)}")
         
-        st.info("🔄 Step 5: Generating voice instructions...")
+        st.info("🔄 第 5 步：生成语音指令...")
         # Generate voice instructions using TTS agent
         tts_result = await Runner.run(st.session_state.tts_agent, text_response)
         voice_instructions = tts_result.final_output
-        st.write(f"Generated voice instructions of length: {len(voice_instructions)}")
+        st.write(f"生成的语音指令长度: {len(voice_instructions)}")
         
-        st.info("🔄 Step 6: Generating and playing audio...")
+        st.info("🔄 第 6 步：生成并播放音频...")
         # Generate and play audio with streaming
         async_openai = AsyncOpenAI(api_key=openai_api_key)
         
@@ -257,12 +257,12 @@ async def process_query(
             instructions=voice_instructions,
             response_format="pcm",
         ) as stream_response:
-            st.write("Starting audio playback...")
+            st.write("正在启动音频播放...")
             # Play audio directly using LocalAudioPlayer
             await LocalAudioPlayer().play(stream_response)
-            st.write("Audio playback complete")
+            st.write("音频播放完成")
             
-            st.write("Generating downloadable MP3 version...")
+            st.write("正在生成可下载的MP3版本...")
             # Also save as MP3 for download
             audio_response = await async_openai.audio.speech.create(
                 model="gpt-4o-mini-tts",
@@ -277,9 +277,9 @@ async def process_query(
             
             with open(audio_path, "wb") as f:
                 f.write(audio_response.content)
-            st.write(f"Saved MP3 file to: {audio_path}")
+            st.write(f"已将 MP3 文件保存至：{audio_path}")
         
-        st.success("✅ Query processing complete!")
+        st.success("✅ 查询处理完成！")
         return {
             "status": "success",
             "text_response": text_response,
@@ -289,7 +289,7 @@ async def process_query(
         }
     
     except Exception as e:
-        st.error(f"❌ Error during query processing: {str(e)}")
+        st.error(f"❌ 查询处理过程中出现错误: {str(e)}")
         return {
             "status": "error",
             "error": str(e),
@@ -299,7 +299,7 @@ async def process_query(
 def main() -> None:
     """Main application function."""
     st.set_page_config(
-        page_title="Voice RAG Agent",
+        page_title="语音 RAG 智能体",
         page_icon="🎙️",
         layout="wide"
     )
@@ -307,16 +307,16 @@ def main() -> None:
     init_session_state()
     setup_sidebar()
     
-    st.title("🎙️ Voice RAG Agent")
-    st.info("Get voice-powered answers to your documentation questions by configuring your API keys and uploading PDF documents. Then, simply ask questions to receive both text and voice responses!")
+    st.title("🎙️ 语音 RAG 智能体")
+    st.info("通过配置API密钥并上传PDF文档，获得语音驱动的文档问题解答。然后，只需提问即可收到文本和语音回答！")
     
     # File upload section
-    uploaded_file = st.file_uploader("Upload PDF", type=["pdf"])
+    uploaded_file = st.file_uploader("上传 PDF", type=["pdf"])
     
     if uploaded_file:
         file_name = uploaded_file.name
         if file_name not in st.session_state.processed_documents:
-            with st.spinner('Processing PDF...'):
+            with st.spinner('正在处理 PDF...'):
                 try:
                     # Setup Qdrant if not already done
                     if not st.session_state.client:
@@ -334,26 +334,26 @@ def main() -> None:
                             COLLECTION_NAME
                         )
                         st.session_state.processed_documents.append(file_name)
-                        st.success(f"✅ Added PDF: {file_name}")
+                        st.success(f"✅ 已添加 PDF: {file_name}")
                         st.session_state.setup_complete = True
                 except Exception as e:
-                    st.error(f"Error processing document: {str(e)}")
+                    st.error(f"处理文档时出错: {str(e)}")
     
     # Display processed documents
     if st.session_state.processed_documents:
-        st.sidebar.header("📚 Processed Documents")
+        st.sidebar.header("📚 已处理文档")
         for doc in st.session_state.processed_documents:
             st.sidebar.text(f"📄 {doc}")
     
     # Query interface
     query = st.text_input(
-        "What would you like to know about the documentation?",
-        placeholder="e.g., How do I authenticate API requests?",
+        "您想了解文档的哪些内容？",
+        placeholder="例如：我如何验证 API 请求？",
         disabled=not st.session_state.setup_complete
     )
     
     if query and st.session_state.setup_complete:
-        with st.status("Processing your query...", expanded=True) as status:
+        with st.status("正在处理您的查询...", expanded=True) as status:
             try:
                 result = asyncio.run(process_query(
                     query,
@@ -367,35 +367,35 @@ def main() -> None:
                 if result["status"] == "success":
                     status.update(label="✅ Query processed!", state="complete")
                     
-                    st.markdown("### Response:")
+                    st.markdown("### 响应:")
                     st.write(result["text_response"])
                     
                     if "audio_path" in result:
-                        st.markdown(f"### 🔊 Audio Response (Voice: {st.session_state.selected_voice})")
+                        st.markdown(f"### 🔊 音频响应（语音：{st.session_state.selected_voice}）")
                         st.audio(result["audio_path"], format="audio/mp3", start_time=0)
                         
                         with open(result["audio_path"], "rb") as audio_file:
                             audio_bytes = audio_file.read()
                             st.download_button(
-                                label="📥 Download Audio Response",
+                                label="📥 下载音频回复",
                                 data=audio_bytes,
                                 file_name=f"voice_response_{st.session_state.selected_voice}.mp3",
                                 mime="audio/mp3"
                             )
                     
-                    st.markdown("### Sources:")
+                    st.markdown("### 来源：")
                     for source in result["sources"]:
                         st.markdown(f"- {source}")
                 else:
                     status.update(label="❌ Error processing query", state="error")
-                    st.error(f"Error: {result.get('error', 'Unknown error occurred')}")
+                    st.error(f"错误: {result.get('error', 'Unknown error occurred')}")
             
             except Exception as e:
                 status.update(label="❌ Error processing query", state="error")
-                st.error(f"Error processing query: {str(e)}")
+                st.error(f"处理查询时出错: {str(e)}")
     
     elif not st.session_state.setup_complete:
-        st.info("👈 Please configure the system and upload documents first!")
+        st.info("👈 请先在侧边栏配置系统并上传文档！")
 
 if __name__ == "__main__":
     main()

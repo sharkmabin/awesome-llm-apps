@@ -95,7 +95,7 @@ support_ticket_agent = Agent(
 
 def demonstrate_support_tickets():
     """Demonstrate the support ticket agent with various examples"""
-    print("🎯 OpenAI Agents SDK - Tutorial 2: Support Ticket Agent")
+    print("🎯 OpenAI Agents SDK - 教程 2：支持工单智能体")
     print("=" * 60)
     print()
     
@@ -121,7 +121,7 @@ def demonstrate_support_tickets():
     
     for i, test_case in enumerate(test_cases, 1):
         print(f"=== Test Case {i}: {test_case['description']} ===")
-        print(f"Customer Complaint:")
+        print(f"客户投诉：")
         print(f'"{test_case["complaint"]}"')
         print()
         
@@ -130,23 +130,23 @@ def demonstrate_support_tickets():
             result = Runner.run_sync(support_ticket_agent, test_case["complaint"])
             ticket = result.final_output
             
-            print("Generated Support Ticket:")
-            print(f"📋 Title: {ticket.title}")
-            print(f"🏷️  Category: {ticket.category.value.title()}")
-            print(f"⚡ Priority: {ticket.priority.value.title()}")
+            print("生成的支持工单:")
+            print(f"📋 标题: {ticket.title}")
+            print(f"🏷️  类别: {ticket.category.value.title()}")
+            print(f"⚡ 优先级: {ticket.priority.value.title()}")
             if ticket.customer_name:
-                print(f"👤 Customer: {ticket.customer_name}")
-            print(f"📝 Description: {ticket.description}")
+                print(f"👤 客户: {ticket.customer_name}")
+            print(f"📝 描述: {ticket.description}")
             if ticket.steps_to_reproduce:
-                print(f"🔄 Steps to Reproduce:")
+                print(f"🔄 重现步骤：")
                 for step in ticket.steps_to_reproduce:
                     print(f"   • {step}")
-            print(f"⏱️  Estimated Resolution: {ticket.estimated_resolution_time}")
+            print(f"⏱️ 预计解决时间: {ticket.estimated_resolution_time}")
             if ticket.urgency_keywords:
-                print(f"🚨 Urgency Keywords: {', '.join(ticket.urgency_keywords)}")
+                print(f"🚨 紧急关键词: {', '.join(ticket.urgency_keywords)}")
             
         except Exception as e:
-            print(f"❌ Error: {e}")
+            print(f"❌ 错误: {e}")
         
         print()
         print("-" * 60)
@@ -154,55 +154,55 @@ def demonstrate_support_tickets():
 
 def interactive_mode():
     """Interactive mode for creating support tickets"""
-    print("=== Interactive Support Ticket Creation ===")
-    print("Describe a customer issue and I'll create a structured support ticket.")
-    print("Type 'quit' to exit.")
+    print("=== 交互式支持工单创建 ===")
+    print("描述一个客户问题，我将创建一个结构化的支持工单。")
+    print("输入 'quit' 退出。")
     print()
     
     while True:
-        complaint = input("Customer Complaint: ").strip()
+        complaint = input("客户投诉： ").strip()
         
         if complaint.lower() in ['quit', 'exit', 'bye']:
-            print("Goodbye!")
+            print("再见！")
             break
         
         if not complaint:
             continue
         
         try:
-            print("\nGenerating support ticket...")
+            print("\n正在生成支持工单...")
             result = Runner.run_sync(support_ticket_agent, complaint)
             ticket = result.final_output
             
             print("\n" + "="*50)
-            print("📋 SUPPORT TICKET CREATED")
+            print("📋 支持工单已创建")
             print("="*50)
-            print(f"Title: {ticket.title}")
-            print(f"Category: {ticket.category.value.title()}")
-            print(f"Priority: {ticket.priority.value.title()}")
+            print(f"标题：{ticket.title}")
+            print(f"分类：{ticket.category.value.title()}")
+            print(f"优先级：{ticket.priority.value.title()}")
             if ticket.customer_name:
-                print(f"Customer: {ticket.customer_name}")
-            print(f"Description: {ticket.description}")
+                print(f"客户：{ticket.customer_name}")
+            print(f"描述: {ticket.description}")
             if ticket.steps_to_reproduce:
-                print("Steps to Reproduce:")
+                print("重现步骤：")
                 for i, step in enumerate(ticket.steps_to_reproduce, 1):
                     print(f"  {i}. {step}")
-            print(f"Estimated Resolution: {ticket.estimated_resolution_time}")
+            print(f"预计解决时间：{ticket.estimated_resolution_time}")
             if ticket.urgency_keywords:
-                print(f"Urgency Keywords: {', '.join(ticket.urgency_keywords)}")
+                print(f"紧急关键词：{', '.join(ticket.urgency_keywords)}")
             print("="*50)
             print()
             
         except Exception as e:
-            print(f"❌ Error: {e}")
+            print(f"❌ 错误: {e}")
             print()
 
 def main():
     """Main function"""
     # Check API key
     if not os.getenv("OPENAI_API_KEY"):
-        print("❌ Error: OPENAI_API_KEY not found in environment variables")
-        print("Please create a .env file with your OpenAI API key")
+        print("❌ 错误: 在环境变量中未找到 OPENAI_API_KEY")
+        print("请创建一个包含OpenAI API密钥的.env文件")
         return
     
     try:
@@ -213,7 +213,7 @@ def main():
         interactive_mode()
         
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"❌ 错误: {e}")
 
 if __name__ == "__main__":
     main()

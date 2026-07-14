@@ -1,73 +1,73 @@
 # 🐋 Qwen 3 Local RAG Reasoning Agent
 
-This RAG Application demonstrates how to build a powerful Retrieval-Augmented Generation (RAG) system using locally running Qwen 3 and Gemma 3 models via Ollama. It combines document processing, vector search, and web search capabilities to provide accurate, context-aware responses to user queries. Built with Agno v2.0.
+这个 RAG Application 演示如何通过 Ollama 使用本地运行的 Qwen 3 和 Gemma 3 模型，构建强大的 Retrieval-Augmented Generation (RAG，检索增强生成) 系统。它结合文档处理、向量搜索和 Web 搜索能力，为用户查询提供准确且上下文感知的响应。使用 Agno v2.0 构建。
 
-## Features
+## 功能
 
-- **🧠 Multiple Local LLM Options**:
+- **🧠 多种本地 LLM 选项**：
 
-  - Qwen3 (1.7b, 8b) - Alibaba's latest language models
-  - Gemma3 (1b, 4b) - Google's efficient language models with multimodal capabilities
-  - DeepSeek (1.5b) - Alternative model option
-- **📚 Comprehensive RAG System**:
+  - Qwen3 (1.7b, 8b) - Alibaba 最新语言模型
+  - Gemma3 (1b, 4b) - Google 具备多模态能力的高效语言模型
+  - DeepSeek (1.5b) - 备选模型选项
+- **📚 完整 RAG 系统**：
 
-  - Upload and process PDF documents
-  - Extract content from web URLs
-  - Intelligent chunking and embedding
-  - Similarity search with adjustable threshold
-- **🌐 Web Search Integration**:
+  - 上传并处理 PDF 文档
+  - 从 Web URL 提取内容
+  - 智能分块和嵌入
+  - 带可调阈值的相似度搜索
+- **🌐 Web 搜索集成**：
 
-  - Fallback to web search when document knowledge is insufficient
-  - Configurable domain filtering
-  - Source attribution in responses
-- **🔄 Flexible Operation Modes**:
+  - 当文档知识不足时兜底到 Web 搜索
+  - 可配置的域名过滤
+  - 响应中的来源归因
+- **🔄 灵活运行模式**：
 
-  - Toggle between RAG and direct LLM interaction
-  - Force web search when needed
-  - Adjust similarity thresholds for document retrieval
-- **💾 Vector Database Integration**:
+  - 在 RAG 和直接 LLM 交互之间切换
+  - 需要时强制 Web 搜索
+  - 调整文档检索的相似度阈值
+- **💾 向量数据库集成**：
 
-  - Qdrant vector database for efficient similarity search
-  - Persistent storage of document embeddings
-- **🔧 Agno v2.0 Framework**:
+  - 使用 Qdrant vector database 进行高效相似度搜索
+  - 持久化存储文档 embeddings
+- **🔧 Agno v2.0 Framework**：
 
-  - Uses Agno v2.0 Knowledge embedder system
-  - Debug mode for enhanced development experience
-  - Modern agent architecture with improved tool integration
+  - 使用 Agno v2.0 Knowledge embedder system
+  - Debug mode 改善开发体验
+  - 现代智能体架构，具备改进的工具集成
 
-## How to Get Started
+## 如何开始
 
-### Prerequisites
+### 前置条件
 
-- [Ollama](https://ollama.ai/) installed locally
+- 本地安装 [Ollama](https://ollama.ai/)
 - Python 3.8+
-- Qdrant running locally (via Docker) for vector storage
-- Exa API key (optional, for web search capability)
-- Agno v2.0 installed
+- 本地运行 Qdrant（通过 Docker）用于向量存储
+- Exa API key（可选，用于 Web 搜索能力）
+- 已安装 Agno v2.0
 
-### Installation
+### 安装
 
-1. Clone the GitHub repository
+1. 克隆 GitHub 仓库
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd rag_tutorials/qwen_local_rag
 ```
 
-2. Install the required dependencies:
+2. 安装所需依赖：
 
 ```bash
 pip install -r requirements.txt
 ```
 
-3. Pull the required models using Ollama:
+3. 使用 Ollama 拉取所需模型：
 
 ```bash
 ollama pull qwen3:1.7b # Or any other model you want to use
 ollama pull snowflake-arctic-embed # For embeddings
 ```
 
-4. Run Qdrant locally through Docker:
+4. 通过 Docker 在本地运行 Qdrant：
 
 ```bash
 docker pull qdrant/qdrant
@@ -77,61 +77,61 @@ docker run -p 6333:6333 -p 6334:6334 \
     qdrant/qdrant
 ```
 
-5. Get your API keys (optional):
+5. 获取你的 API keys（可选）：
 
-   - Exa API key (for web search fallback capability)
-   
-6. Run the application:
+   - Exa API key（用于 Web 搜索兜底能力）
+
+6. 运行应用：
 
 ```bash
 streamlit run qwen_local_rag_agent.py
 ```
 
-## How It Works
+## 工作原理
 
-1. **Document Processing**:
+1. **文档处理**：
 
-   - PDF files are processed using PyPDFLoader
-   - Web content is extracted using WebBaseLoader
-   - Documents are split into chunks with RecursiveCharacterTextSplitter
-   - Metadata is added to track source types and timestamps
+   - 使用 PyPDFLoader 处理 PDF 文件
+   - 使用 WebBaseLoader 提取 Web 内容
+   - 使用 RecursiveCharacterTextSplitter 将文档拆分为 chunks
+   - 添加 metadata 以跟踪来源类型和时间戳
 
-2. **Vector Database**:
+2. **向量数据库**：
 
-   - Document chunks are embedded using Ollama's embedding models via Agno's OllamaEmbedder
-   - Embeddings are stored in Qdrant vector database
-   - Similarity search retrieves relevant documents based on query with configurable threshold
+   - 通过 Agno 的 OllamaEmbedder 使用 Ollama 的 embedding models 对文档 chunks 进行嵌入
+   - Embeddings 存储在 Qdrant vector database 中
+   - 相似度搜索会基于查询和可配置阈值检索相关文档
 
-3. **Query Processing**:
+3. **查询处理**：
 
-   - User queries are analyzed to determine the best information source
-   - System checks document relevance using similarity threshold
-   - Falls back to web search if no relevant documents are found (when enabled)
-   - Supports forced web search mode via toggle
+   - 分析用户查询以确定最佳信息来源
+   - 系统使用相似度阈值检查文档相关性
+   - 如果未找到相关文档，则兜底到 Web 搜索（启用时）
+   - 支持通过 toggle 强制 Web 搜索模式
 
-4. **Response Generation**:
+4. **响应生成**：
 
-   - Local LLM (Qwen/Gemma/DeepSeek) generates responses based on retrieved context
-   - Agno agents use debug mode for enhanced visibility into tool calls
-   - Sources are cited and displayed to the user
-   - Web search results are clearly indicated when used
-   - Reasoning process is displayed for reasoning models
+   - 本地 LLM（Qwen/Gemma/DeepSeek）基于检索到的上下文生成响应
+   - Agno agents 使用 debug mode，增强对工具调用的可见性
+   - 来源会被引用并展示给用户
+   - 使用 Web 搜索结果时会明确标识
+   - 推理模型会显示推理过程
 
-## Configuration Options
+## 配置选项
 
-- **Model Selection**: Choose between different Qwen, Gemma, and DeepSeek models
-- **RAG Mode**: Toggle between RAG-enabled and direct LLM interaction
-- **Search Tuning**: Adjust similarity threshold (0.0-1.0) for document retrieval
-- **Web Search**: Enable/disable web search fallback and configure domain filtering
-- **Debug Mode**: Agents use debug mode by default for better visibility into tool calls and execution flow
+- **Model Selection**：在不同 Qwen、Gemma 和 DeepSeek models 之间选择
+- **RAG Mode**：在启用 RAG 和直接 LLM 交互之间切换
+- **Search Tuning**：调整文档检索的相似度阈值（0.0-1.0）
+- **Web Search**：启用/禁用 Web 搜索兜底，并配置域名过滤
+- **Debug Mode**：Agents 默认使用 debug mode，以便更好地查看工具调用和执行流
 
-## Use Cases
+## 使用场景
 
-- **Document Q&A**: Ask questions about your uploaded documents
-- **Research Assistant**: Combine document knowledge with web search
-- **Local Privacy**: Process sensitive documents without sending data to external APIs
-- **Offline Operation**: Run advanced AI capabilities with limited or no internet access
+- **Document Q&A**：针对上传的文档提问
+- **Research Assistant**：将文档知识与 Web 搜索结合
+- **Local Privacy**：处理敏感文档，无需将数据发送到外部 API
+- **Offline Operation**：在互联网访问受限或无互联网的情况下运行高级 AI 能力
 
-## Requirements
+## 要求
 
-See `requirements.txt` for the complete list of dependencies.
+完整依赖列表见 `requirements.txt`。

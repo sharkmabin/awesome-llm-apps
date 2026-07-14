@@ -31,7 +31,7 @@ def run_async(func, *args, **kwargs):
 
 # Set page config for a better UI
 st.set_page_config(
-    page_title="AI Audio Tour Agent",
+    page_title="AI 音频导览智能体",
     page_icon="🎧",
     layout="wide",
     initial_sidebar_state="collapsed"
@@ -39,20 +39,20 @@ st.set_page_config(
 
 # Sidebar for API key
 with st.sidebar:
-    st.title("🔑 Settings")
-    api_key = st.text_input("OpenAI API Key:", type="password")
+    st.title("🔑 设置")
+    api_key = st.text_input("OpenAI API 密钥：", type="password")
     if api_key:
         st.session_state["OPENAI_API_KEY"] = api_key
-        st.success("API key saved!")
+        st.success("API 密钥已保存！")
 
 set_default_openai_key(api_key)
 
 # Main content
-st.title("🎧 AI Audio Tour Agent")
+st.title("🎧 AI 音频导览智能体")
 st.markdown("""
     <div class='welcome-card'>
-        <h3>Welcome to your personalized audio tour guide!</h3>
-        <p>I'll help you explore any location with an engaging, natural-sounding tour tailored to your interests.</p>
+        <h3>欢迎使用您的个性化音频导览指南！</h3>
+        <p>我将帮助您探索任何地点，提供引人入胜、自然的声音导览，贴合您的兴趣.</p>
     </div>
 """, unsafe_allow_html=True)
 
@@ -60,10 +60,10 @@ st.markdown("""
 col1, col2 = st.columns([2, 1])
 
 with col1:
-    st.markdown("### 📍 Where would you like to explore?")
-    location = st.text_input("", placeholder="Enter a city, landmark, or location...")
+    st.markdown("### 📍 您想探索哪里？")
+    location = st.text_input("", placeholder="输入城市、地标或位置...")
     
-    st.markdown("### 🎯 What interests you?")
+    st.markdown("### 🎯 您感兴趣的是？")
     interests = st.multiselect(
         "",
         options=["History", "Architecture", "Culinary", "Culture"],
@@ -72,56 +72,56 @@ with col1:
     )
 
 with col2:
-    st.markdown("### ⏱️ Tour Settings")
+    st.markdown("### ⏱️ 导览设置")
     duration = st.slider(
-        "Tour Duration (minutes)",
+        "游览时长（分钟）",
         min_value=5,
         max_value=60,
         value=10,
         step=5,
-        help="Choose how long you'd like your tour to be"
+        help="选择您希望游览的时长"
     )
     
-    st.markdown("### 🎙️ Voice Settings")
+    st.markdown("### 🎙️ 语音设置")
     voice_style = st.selectbox(
-        "Guide's Voice Style",
+        "导师语音风格",
         options=["Friendly & Casual", "Professional & Detailed", "Enthusiastic & Energetic"],
         help="Select the personality of your tour guide"
     )
 
 # Generate Tour Button
-if st.button("🎧 Generate Tour", type="primary"):
+if st.button("🎧 生成游览", type="primary"):
     if "OPENAI_API_KEY" not in st.session_state:
-        st.error("Please enter your OpenAI API key in the sidebar.")
+        st.error("请在侧边栏中输入您的 OpenAI API 密钥。")
     elif not location:
-        st.error("Please enter a location.")
+        st.error("请输入位置")
     elif not interests:
-        st.error("Please select at least one interest.")
+        st.error("请至少选择一个兴趣点。")
     else:
-        with st.spinner(f"Creating your personalized tour of {location}..."):
+        with st.spinner(f"正在为您创建{location}的个性化游览..."):
             mgr = TourManager()
             final_tour = run_async(
                 mgr.run, location, interests, duration
             )
 
             # Display the tour content in an expandable section
-            with st.expander("📝 Tour Content", expanded=True):
+            with st.expander("📝 导览内容", expanded=True):
                 st.markdown(final_tour)
             
             # Add a progress bar for audio generation
-            with st.spinner("🎙️ Generating audio tour..."):
+            with st.spinner("🎙️ 正在生成音频导览..."):
                 progress_bar = st.progress(0)
                 tour_audio = tts(final_tour)
                 progress_bar.progress(100)
             
             # Display audio player with custom styling
-            st.markdown("### 🎧 Listen to Your Tour")
+            st.markdown("### 🎧 收听您的导览")
             st.audio(tour_audio, format="audio/mp3")
             
             # Add download button for the audio
             with open(tour_audio, "rb") as file:
                 st.download_button(
-                    label="📥 Download Audio Tour",
+                    label="📥 下载音频导览",
                     data=file,
                     file_name=f"{location.lower().replace(' ', '_')}_tour.mp3",
                     mime="audio/mp3"

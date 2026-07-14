@@ -2,24 +2,24 @@
 
 ![Screenshot](screenshot.png)
 
-Interactive 3D scene renderer using Three.js. Demonstrates streaming code preview and full MCP App integration.
+使用 Three.js 的交互式 3D 场景渲染器。演示流式代码预览和完整 MCP App 集成。
 
-## Features
+## 功能
 
-- **Interactive 3D Rendering**: Execute JavaScript code to create and animate Three.js scenes
-- **Streaming Preview**: See the scene build in real-time as code is being written
-- **Built-in Helpers**: Pre-configured `OrbitControls`, post-processing effects (bloom), and render passes
-- **Documentation Tool**: `learn_threejs` provides API docs and code examples on demand
+- **Interactive 3D Rendering**：执行 JavaScript 代码来创建并动画化 Three.js 场景
+- **Streaming Preview**：在代码编写过程中实时查看场景构建
+- **Built-in Helpers**：预配置的 `OrbitControls`、后处理效果（bloom）和 render passes
+- **Documentation Tool**：`learn_threejs` 按需提供 API 文档和代码示例
 
-## Running
+## 运行
 
-1. Install dependencies:
+1. 安装依赖：
 
    ```bash
    npm install
    ```
 
-2. Build and start the server:
+2. 构建并启动 server：
 
    ```bash
    npm run start:http  # for Streamable HTTP transport
@@ -27,13 +27,13 @@ Interactive 3D scene renderer using Three.js. Demonstrates streaming code previe
    npm run start:stdio  # for stdio transport
    ```
 
-3. View using the [`basic-host`](https://github.com/modelcontextprotocol/ext-apps/tree/main/examples/basic-host) example or another MCP Apps-compatible host.
+3. 使用 [`basic-host`](https://github.com/modelcontextprotocol/ext-apps/tree/main/examples/basic-host) 示例或其他兼容 MCP Apps 的 host 查看。
 
 ### Tool Input
 
-To test the example, copy the contents of [`test-input.json`](test-input.json) into the tool input field in `basic-host`.
+要测试该示例，请将 [`test-input.json`](test-input.json) 的内容复制到 `basic-host` 中的工具输入字段。
 
-The test input creates a simple scene with a rotating cube:
+测试输入会创建一个包含旋转立方体的简单场景：
 
 ```javascript
 const scene = new THREE.Scene();
@@ -74,9 +74,9 @@ function animate() {
 animate();
 ```
 
-#### Available Three.js Globals
+#### 可用的 Three.js Globals
 
-When writing custom code, these globals are available:
+编写自定义代码时，可以使用这些 globals：
 
 ```javascript
 THREE; // Three.js library
@@ -89,22 +89,22 @@ RenderPass; // Render pass
 UnrealBloomPass; // Bloom effect
 ```
 
-## Architecture
+## 架构
 
 ### Server (`server.ts`)
 
-Exposes two tools:
+暴露两个工具：
 
-- `show_threejs_scene` - Renders a 3D scene from JavaScript code
-- `learn_threejs` - Returns documentation and code examples for Three.js APIs
+- `show_threejs_scene` - 从 JavaScript 代码渲染 3D 场景
+- `learn_threejs` - 返回 Three.js APIs 的文档和代码示例
 
-Supports Streamable HTTP and stdio transports.
+支持 Streamable HTTP 和 stdio transports。
 
 ### App (`src/threejs-app.tsx`)
 
-React component that:
+React 组件会：
 
-- Receives tool inputs via the MCP App SDK
-- Displays streaming preview from `toolInputsPartial.code` as code arrives
-- Executes final code from `toolInputs.code` when complete
-- Renders to a pre-created canvas with configurable height
+- 通过 MCP App SDK 接收工具输入
+- 随着代码到达，显示来自 `toolInputsPartial.code` 的流式预览
+- 完成后执行来自 `toolInputs.code` 的最终代码
+- 渲染到预先创建且高度可配置的 canvas

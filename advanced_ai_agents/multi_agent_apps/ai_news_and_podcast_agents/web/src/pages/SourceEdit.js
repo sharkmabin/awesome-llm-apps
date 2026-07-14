@@ -29,7 +29,7 @@ const SourceEdit = () => {
             setCategories(response.data || []);
          } catch (err) {
             console.error('Error fetching categories:', err);
-            setError('Failed to load categories. Please try again later.');
+            setError('加载分类失败。请稍后重试。');
          }
       };
       fetchCategories();
@@ -57,7 +57,7 @@ const SourceEdit = () => {
                }
                setSource(sourceData);
             } catch (err) {
-               setError('Failed to fetch source: ' + (err.response?.data?.detail || err.message));
+               setError('获取源失败: ' + (err.response?.data?.detail || err.message));
                console.error('Error fetching source:', err);
             } finally {
                setLoading(false);
@@ -118,7 +118,7 @@ const SourceEdit = () => {
             navigate(`/sources/${sourceId}`, { replace: true });
          }
       } catch (err) {
-         setError('Failed to save source: ' + (err.response?.data?.detail || err.message));
+         setError('保存源失败：' + (err.response?.data?.detail || err.message));
          console.error('Error saving source:', err);
          setLoading(false);
       }
@@ -147,7 +147,7 @@ const SourceEdit = () => {
       return (
          <div className="max-w-4xl mx-auto py-20 text-center">
             <div className="w-16 h-16 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-            <p className="text-gray-400">Loading source data...</p>
+            <p className="text-gray-400">正在加载源数据...</p>
          </div>
       );
    }
@@ -168,7 +168,7 @@ const SourceEdit = () => {
                <div className="grid grid-cols-1 gap-6">
                   <div>
                      <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1">
-                        Name <span className="text-red-400">*</span>
+                        名称 <span className="text-red-400">*</span>
                      </label>
                      <input
                         type="text"
@@ -178,12 +178,12 @@ const SourceEdit = () => {
                         value={source.name}
                         onChange={handleInputChange}
                         className="w-full px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
-                        placeholder="Source name"
+                        placeholder="来源名称"
                      />
                   </div>
                   <div>
                      <label htmlFor="url" className="block text-sm font-medium text-gray-300 mb-1">
-                        Website URL
+                        网站 URL
                      </label>
                      <input
                         type="url"
@@ -235,7 +235,7 @@ const SourceEdit = () => {
                               onChange={handleCategoryChange}
                               className="flex-1 px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-l-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
                            >
-                              <option value="">-- Select Category --</option>
+                              <option value="">-- 选择分类 --</option>
                               {categories.map(category => (
                                  <option
                                     key={category.id}
@@ -246,7 +246,7 @@ const SourceEdit = () => {
                                     {source.categories.includes(category.name) ? '(Added)' : ''}
                                  </option>
                               ))}
-                              <option value="new">➕ Create new category</option>
+                              <option value="new">➕ 创建新分类</option>
                            </select>
                            <button
                               type="button"
@@ -266,14 +266,14 @@ const SourceEdit = () => {
                                  type="text"
                                  value={customCategory}
                                  onChange={e => setCustomCategory(e.target.value)}
-                                 placeholder="Enter new category name"
+                                 placeholder="输入新分类名称"
                                  className="flex-1 px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
                               />
                            </div>
                         )}
                      </div>
                      <p className="text-xs text-gray-500 mt-2">
-                        You can select multiple categories for this source or create new ones.
+                        您可以为该内容源选择多个分类或创建新分类。
                      </p>
                   </div>
                   <div>
@@ -281,7 +281,7 @@ const SourceEdit = () => {
                         htmlFor="description"
                         className="block text-sm font-medium text-gray-300 mb-1"
                      >
-                        Description
+                        描述
                      </label>
                      <textarea
                         id="description"
@@ -290,7 +290,7 @@ const SourceEdit = () => {
                         onChange={handleInputChange}
                         rows="4"
                         className="w-full px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
-                        placeholder="Brief description of the source"
+                        placeholder="源的简要描述"
                      ></textarea>
                   </div>
                   <div className="flex items-center">
@@ -308,17 +308,16 @@ const SourceEdit = () => {
                   </div>
                   {isNewSource && (
                      <div className="border-t border-gray-700 pt-4 mt-2">
-                        <h3 className="text-lg font-medium text-gray-200 mb-3">Initial Feed</h3>
+                        <h3 className="text-lg font-medium text-gray-200 mb-3">初始信息流</h3>
                         <p className="text-sm text-gray-400 mb-4">
-                           You can add a feed URL to start collecting content from this source. More
-                           feeds can be added later.
+                           您可以添加一个内容源 URL 来开始收集该来源的内容。稍后可以添加更多内容源。
                         </p>
                         <div>
                            <label
                               htmlFor="feed_url"
                               className="block text-sm font-medium text-gray-300 mb-1"
                            >
-                              Feed URL
+                              信息源 URL
                            </label>
                            <input
                               type="url"
@@ -356,7 +355,7 @@ const SourceEdit = () => {
                         onClick={handleCancel}
                         className="px-4 py-2 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-gray-300 rounded-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-gray-900 text-sm transition-colors duration-200"
                      >
-                        Cancel
+                        取消
                      </button>
                      <button
                         type="submit"

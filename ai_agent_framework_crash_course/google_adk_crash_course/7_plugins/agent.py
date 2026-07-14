@@ -28,7 +28,7 @@ class SimplePlugin(BasePlugin):
     # Called when user sends a message - can modify the input
     async def on_user_message_callback(self, *, invocation_context, user_message: types.Content) -> Optional[types.Content]:
         timestamp = datetime.now().strftime("%H:%M:%S")
-        print(f"🔍 [Plugin] User message at {timestamp}")
+        print(f"🔍 [插件] 用户消息位于 {timestamp}")
         # Add timestamp to each message part for context
         modified_parts = [types.Part(text=f"[{timestamp}] {part.text}") for part in user_message.parts if hasattr(part, 'text')]
         return types.Content(role='user', parts=modified_parts)
@@ -36,29 +36,29 @@ class SimplePlugin(BasePlugin):
     # Called before each agent execution - good for logging and setup
     async def before_agent_callback(self, *, agent: BaseAgent, callback_context: CallbackContext) -> None:
         self.agent_count += 1
-        print(f"🤖 [Plugin] Agent {agent.name} starting (count: {self.agent_count})")
+        print(f"🤖 [插件] 智能体 {agent.name} 启动（次数: {self.agent_count}）")
     
     # Called before each tool execution - track tool usage
     async def before_tool_callback(self, *, tool: BaseTool, tool_args: Dict[str, Any], tool_context: ToolContext) -> None:
         self.tool_count += 1
-        print(f"🔧 [Plugin] Tool {tool.name} starting (count: {self.tool_count})")
+        print(f"🔧 [插件] 工具 {tool.name} 正在启动（次数：{self.tool_count}）")
     
     # Called after the entire run completes - generate final report
     async def after_run_callback(self, *, invocation_context) -> None:
-        print(f"📊 [Plugin] Final Report: {self.agent_count} agents, {self.tool_count} tools")
+        print(f"📊 [插件] 最终报告：{self.agent_count} 个智能体，{self.tool_count} 个工具")
 
 # ============================================================================
 # TOOL DEFINITION
 # ============================================================================
 # This tool can fail (division by zero) to demonstrate error handling
 async def calculator_tool(tool_context: ToolContext, operation: str, a: float, b: float) -> Dict[str, Any]:
-    print(f"🔧 [Tool] Calculator: {operation}({a}, {b})")
+    print(f"🔧 [工具] 计算器：{operation}({a}, {b})")
     if operation == "divide" and b == 0:
-        raise ValueError("Division by zero is not allowed")
+        raise ValueError("不允许除零")
     # Dictionary of operations for cleaner code
     ops = {"add": lambda x, y: x + y, "subtract": lambda x, y: x - y, "multiply": lambda x, y: x * y, "divide": lambda x, y: x / y}
     if operation not in ops:
-        raise ValueError(f"Unknown operation: {operation}")
+        raise ValueError(f"未知操作: {operation}")
     return {"operation": operation, "a": a, "b": b, "result": ops[operation](a, b)}
 
 # ============================================================================

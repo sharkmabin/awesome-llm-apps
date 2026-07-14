@@ -51,10 +51,10 @@ with col1:
 
     if st.session_state.begin:
         with spacer1:
-            st.markdown("<h4>📽️ Video</h4>", unsafe_allow_html=True)
+            st.markdown("<h4>📽️ 视频</h4>", unsafe_allow_html=True)
         
         with btn_col:
-            if st.button("📤 Upload Video"):
+            if st.button("📤 上传视频"):
                 if st.session_state.video_path:
                     os.remove(st.session_state.video_path)
                 st.session_state.video_path = None
@@ -64,7 +64,7 @@ with col1:
 
     
     if st.session_state.get("upload_file"):
-        uploaded_file = st.file_uploader("📤 Upload Video", type=["mp4"])
+        uploaded_file = st.file_uploader("📤 上传视频", type=["mp4"])
         
         if uploaded_file is not None:
             temp_dir = tempfile.gettempdir()
@@ -82,16 +82,16 @@ with col1:
     # elif not st.session_state.get("video_path"):
     if not st.session_state.begin:
         st.success("""
-            **Welcome to AI Speech Trainer!**  
-            Your ultimate companion to help improve your public speaking skills.
+            **欢迎使用 AI 演讲训练师！**  
+            您提升公开演讲技能的终极伴侣。
             """)        
         st.info("""
-                🚀 To get started:
-                \n\t1. Record a video of yourself practicing a speech or presentation - use any video recording app.
-                \n\t2. Upload the recorded video.
-                \n\t3. Analyze the video to get personalized feedback.
+                🚀 开始使用：
+                \n\t1. 录制一段您练习演讲或演示的视频 - 可使用任何视频录制应用。
+                \n\t2. 上传录制的视频。
+                \n\t3. 分析视频以获得个性化反馈。
                 """)
-        if st.button("👉 Let's begin!"):
+        if st.button("👉 我们开始吧！"):
             st.session_state.begin = True
             st.rerun()
 
@@ -99,14 +99,14 @@ with col1:
         st.video(st.session_state.video_path, autoplay=False)
         
         if not st.session_state.response:
-            if st.button("▶️ Analyze Video"):
-                with st.spinner("Analyzing video..."):
-                    st.warning("⚠️ This process may take some time, so please be patient and wait for the analysis to complete.")
+            if st.button("▶️ 分析视频"):
+                with st.spinner("正在分析视频..."):
+                    st.warning("⚠️ 此过程可能需要一些时间，请耐心等待分析完成。")
                     API_URL = "http://localhost:8000/analyze"
                     response = requests.post(API_URL, json={"video_url": st.session_state.video_path})
                     
                     if response.status_code == 200:
-                        st.success("Video analysis completed successfully.")
+                        st.success("视频分析成功完成。")
                         response = response.json()
                         st.session_state.response = response
                         st.session_state.facial_expression_response = response.get("facial_expression_response")
@@ -115,11 +115,11 @@ with col1:
                         st.session_state.feedback_response = response.get("feedback_response")
                         st.rerun()
                     else:   
-                        st.error("🚨 Error during video analysis. Please try again.")
+                        st.error("🚨 视频分析期间出错。请重试。")
 
 # Right column: Transcript and feedback
 with col2:
-    st.markdown("<h4>📝 Transcript</h4>", unsafe_allow_html=True)
+    st.markdown("<h4>📝 转录</h4>", unsafe_allow_html=True)
     transcript_text = "Your transcript will be displayed here."
     if st.session_state.response:
         voice_analysis_response = st.session_state.voice_analysis_response
@@ -139,5 +139,5 @@ with col2:
         unsafe_allow_html=True
     )
 
-    if st.button("📝 Get Feedback"):
+    if st.button("📝 获取反馈"):
         st.switch_page("pages/1 - Feedback.py")

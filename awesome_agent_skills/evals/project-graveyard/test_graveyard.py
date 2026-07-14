@@ -119,7 +119,7 @@ def main():
     try:
         build_graveyard(root)
 
-        print("classification:")
+        print("分类：")
         out = run(root, "--days", "45")
         check("census separates alive/finished/dead",
               "alive: 1   finished: 1   dead: 3" in out, out.splitlines()[2] if out else "no output")
@@ -134,12 +134,12 @@ def main():
         check("unversioned folder counted, not autopsied",
               "never-born" in out and "no git" in out)
 
-        print("redaction:")
+        print("删除内容：")
         out = run(root, "--days", "45", "--redact")
         check("names are redacted", "project-1" in out and "almost-shipped" not in out)
         check("kill-chain survives redaction", "killed by `project-" in out)
 
-        print("state and relapse:")
+        print("状态与复发：")
         state = os.path.join(root, "state.json")
         run(root, "--days", "45", "--state", state)
         with open(state) as f:
@@ -158,7 +158,7 @@ def main():
         check("relapse is detected and named",
               "RELAPSE WATCH" in out and "almost-shipped" in out and "dying again" in out)
 
-        print("json report:")
+        print("json 报告:")
         rpt = os.path.join(root, "report.json")
         run(root, "--days", "45", "--json", rpt)
         with open(rpt) as f:

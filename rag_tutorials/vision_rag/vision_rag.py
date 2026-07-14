@@ -12,22 +12,22 @@ from google import genai
 import fitz # PyMuPDF
 
 # --- Streamlit App Configuration ---
-st.set_page_config(layout="wide", page_title="Vision RAG with Cohere Embed-4")
-st.title("Vision RAG with Cohere Embed-4 🖼️")
+st.set_page_config(layout="wide", page_title="使用 Cohere Embed-4 的 Vision RAG")
+st.title("使用 Cohere Embed-4 的 Vision RAG 🖼️")
 
 # --- API Key Input ---
 with st.sidebar:
-    st.header("🔑 API Keys")
-    cohere_api_key = st.text_input("Cohere API Key", type="password", key="cohere_key")
-    google_api_key = st.text_input("Google API Key (Gemini)", type="password", key="google_key")
+    st.header("🔑 API 密钥")
+    cohere_api_key = st.text_input("Cohere API 密钥", type="password", key="cohere_key")
+    google_api_key = st.text_input("Google API 密钥（Gemini）", type="password", key="google_key")
     "[Get a Cohere API key](https://dashboard.cohere.com/api-keys)"
     "[Get a Google API key](https://aistudio.google.com/app/apikey)"
 
     st.markdown("---")
     if not cohere_api_key:
-        st.warning("Please enter your Cohere API key to proceed.")
+        st.warning("请输入您的 Cohere API 密钥以继续。")
     if not google_api_key:
-        st.warning("Please enter your Google API key to proceed.")
+        st.warning("请在继续之前输入您的 Google API 密钥。")
     st.markdown("---")
 
 
@@ -43,36 +43,36 @@ if 'doc_embeddings' not in st.session_state:
 if cohere_api_key and google_api_key:
     try:
         co = cohere.ClientV2(api_key=cohere_api_key)
-        st.sidebar.success("Cohere Client Initialized!")
+        st.sidebar.success("Cohere客户端已初始化！")
     except Exception as e:
-        st.sidebar.error(f"Cohere Initialization Failed: {e}")
+        st.sidebar.error(f"Cohere初始化失败：{e}")
 
     try:
         genai_client = genai.Client(api_key=google_api_key)
-        st.sidebar.success("Gemini Client Initialized!")
+        st.sidebar.success("Gemini 客户端已初始化！")
     except Exception as e:
-        st.sidebar.error(f"Gemini Initialization Failed: {e}")
+        st.sidebar.error(f"Gemini 初始化失败：{e}")
 else:
-    st.info("Enter your API keys in the sidebar to start.")
+    st.info("在侧边栏输入您的 API 密钥开始。")
 
 # Information about the models
-with st.expander("ℹ️ About the models used"):
+with st.expander("ℹ️ 关于所使用模型"):
     st.markdown("""
     ### Cohere Embed-4
     
-    Cohere's Embed-4 is a state-of-the-art multimodal embedding model designed for enterprise search and retrieval. 
-    It enables:
+    Cohere Embed-4 是一款面向企业搜索和检索的尖端多模态嵌入模型。
+    它支持：
     
-    - **Multimodal search**: Search text and images together seamlessly
-    - **High accuracy**: State-of-the-art performance for retrieval tasks
-    - **Efficient embedding**: Process complex images like charts, graphs, and infographics
+    - **多模态搜索**：无缝地同时搜索文本和图像
+    - **高精度**：检索任务的尖端性能
+    - **高效嵌入**：处理图表、图形和信息图等复杂图像
     
-    The model processes images without requiring complex OCR pre-processing and maintains the connection between visual elements and text.
+    该模型在无需复杂 OCR 预处理的情况下处理图像，并保持视觉元素与文本之间的关联。
     
     ### Google Gemini 2.5 Flash
     
-    Gemini 2.5 Flash is Google's efficient multimodal model that can process text and image inputs to generate high-quality responses.
-    It's designed for fast inference while maintaining high accuracy, making it ideal for real-time applications like this RAG system.
+    Gemini 2.5 Flash 是 Google 的高效多模态模型，能够处理文本和图像输入以生成高质量响应。
+    它专为快速推理而设计，同时保持高精度，使其非常适合实时应用，如本 RAG 系统。
     """)
 
 # --- Helper functions ---
@@ -138,10 +138,10 @@ def compute_image_embedding(base64_img: str, _cohere_client) -> np.ndarray | Non
         if api_response.embeddings and api_response.embeddings.float:
             return np.asarray(api_response.embeddings.float[0])
         else:
-            st.warning("Could not get embedding. API response might be empty.")
+            st.warning("无法获取嵌入。API 响应可能为空。")
             return None
     except Exception as e:
-        st.error(f"Error computing embedding: {e}")
+        st.error(f"计算嵌入时出错: {e}")
         return None
 
 # Process a PDF file: extract pages as images and embed them
@@ -169,7 +169,7 @@ def process_pdf_file(pdf_file, cohere_client, base_output_folder="pdf_pages") ->
     try:
         # Open PDF from stream
         doc = fitz.open(stream=pdf_file.read(), filetype="pdf")
-        st.write(f"Processing PDF: {pdf_filename} ({len(doc)} pages)")
+        st.write(f"正在处理 PDF: {pdf_filename} ({len(doc)} 页)")
         pdf_progress = st.progress(0.0)
 
         for i, page in enumerate(doc.pages()):
@@ -192,7 +192,7 @@ def process_pdf_file(pdf_file, cohere_client, base_output_folder="pdf_pages") ->
             if emb is not None:
                 page_embeddings.append(emb)
             else:
-                st.warning(f"Could not embed page {page_num} from {pdf_filename}. Skipping.")
+                st.warning(f"无法嵌入页面 {page_num} 来自 {pdf_filename}。跳过。")
                 # Add a placeholder to keep lists aligned, will be filtered later
                 page_embeddings.append(None)
 
@@ -207,13 +207,13 @@ def process_pdf_file(pdf_file, cohere_client, base_output_folder="pdf_pages") ->
         valid_embeddings = [emb for emb in page_embeddings if emb is not None]
         
         if not valid_embeddings:
-             st.error(f"Failed to generate any embeddings for {pdf_filename}.")
+             st.error(f"为 {pdf_filename} 生成任何嵌入失败。")
              return [], None
 
         return valid_paths, valid_embeddings
 
     except Exception as e:
-        st.error(f"Error processing PDF {pdf_filename}: {e}")
+        st.error(f"处理 PDF {pdf_filename} 时出错: {e}")
         return [], None
 
 # Download and embed sample images
@@ -238,7 +238,7 @@ def download_and_embed_sample_images(_cohere_client) -> tuple[list[str], np.ndar
     doc_embeddings = []
     
     # Wrap TQDM with st.spinner for better UI integration
-    with st.spinner("Downloading and embedding sample images..."):
+    with st.spinner("正在下载并嵌入示例图像..."):
         pbar = tqdm.tqdm(images.items(), desc="Processing sample images")
         for name, url in pbar:
             img_path = os.path.join(img_folder, name)
@@ -254,7 +254,7 @@ def download_and_embed_sample_images(_cohere_client) -> tuple[list[str], np.ndar
                         with open(img_path, "wb") as fOut:
                             fOut.write(response.content)
                     except requests.exceptions.RequestException as e:
-                        st.error(f"Failed to download {name}: {e}")
+                        st.error(f"下载 {name} 失败: {e}")
                         # Optionally remove the path if download failed
                         img_paths.pop()
                         continue # Skip if download fails
@@ -285,7 +285,7 @@ def download_and_embed_sample_images(_cohere_client) -> tuple[list[str], np.ndar
                                  doc_embeddings.append(None)
                          doc_embeddings.append(None)
                  except Exception as e:
-                     st.error(f"Failed to embed {name}: {e}")
+                     st.error(f"嵌入 {name} 失败: {e}")
                      # Add placeholder on error
                      while len(doc_embeddings) < current_index:
                              doc_embeddings.append(None)
@@ -305,10 +305,10 @@ def download_and_embed_sample_images(_cohere_client) -> tuple[list[str], np.ndar
 def search(question: str, co_client: cohere.Client, embeddings: np.ndarray, image_paths: list[str], max_img_size: int = 800) -> str | None:
     """Finds the most relevant image path for a given question."""
     if not co_client or embeddings is None or embeddings.size == 0 or not image_paths:
-        st.warning("Search prerequisites not met (client, embeddings, or paths missing/empty).")
+        st.warning("搜索前提条件未满足（客户端、嵌入向量或路径缺失/为空）")
         return None
     if embeddings.shape[0] != len(image_paths):
-         st.error(f"Mismatch between embeddings count ({embeddings.shape[0]}) and image paths count ({len(image_paths)}). Cannot perform search.")
+         st.error(f"嵌入数量 ({embeddings.shape[0]}) 与图像路径数量 ({len(image_paths)}) 不匹配。无法执行搜索。")
          return None
 
     try:
@@ -321,14 +321,14 @@ def search(question: str, co_client: cohere.Client, embeddings: np.ndarray, imag
         )
 
         if not api_response.embeddings or not api_response.embeddings.float:
-            st.error("Failed to get query embedding.")
+            st.error("获取查询嵌入失败。")
             return None
 
         query_emb = np.asarray(api_response.embeddings.float[0])
 
         # Ensure query embedding has the correct shape for dot product
         if query_emb.shape[0] != embeddings.shape[1]:
-            st.error(f"Query embedding dimension ({query_emb.shape[0]}) does not match document embedding dimension ({embeddings.shape[1]}).")
+            st.error(f"查询嵌入维度 ({query_emb.shape[0]}) 与文档嵌入维度 ({embeddings.shape[1]}) 不匹配。")
             return None
 
         # Compute cosine similarities
@@ -337,12 +337,12 @@ def search(question: str, co_client: cohere.Client, embeddings: np.ndarray, imag
         # Get the most relevant image
         top_idx = np.argmax(cos_sim_scores)
         hit_img_path = image_paths[top_idx]
-        print(f"Question: {question}") # Keep for debugging
-        print(f"Most relevant image: {hit_img_path}") # Keep for debugging
+        print(f"问题: {question}") # Keep for debugging
+        print(f"最相关图像: {hit_img_path}") # Keep for debugging
 
         return hit_img_path
     except Exception as e:
-        st.error(f"Error during search: {e}")
+        st.error(f"搜索时出错：{e}")
         return None
 
 # Answer function
@@ -368,17 +368,17 @@ Question: {question}""", img]
         )
 
         llm_answer = response.text
-        print("LLM Answer:", llm_answer) # Keep for debugging
+        print("LLM 答案：", llm_answer) # Keep for debugging
         return llm_answer
     except Exception as e:
-        st.error(f"Error during answer generation: {e}")
+        st.error(f"生成回答时出错: {e}")
         return f"Failed to generate answer: {e}"
 
 # --- Main UI Setup ---
-st.subheader("📊 Load Sample Images")
+st.subheader("📊 加载示例图像")
 if cohere_api_key and co:
     # If button clicked, load sample images into session state
-    if st.button("Load Sample Images", key="load_sample_button"):
+    if st.button("加载示例图像", key="load_sample_button"):
         sample_img_paths, sample_doc_embeddings = download_and_embed_sample_images(_cohere_client=co)
         if sample_img_paths and sample_doc_embeddings is not None:
             # Append sample images to session state (avoid duplicates if clicked again)
@@ -394,28 +394,28 @@ if cohere_api_key and co:
                     st.session_state.doc_embeddings = new_embeddings_to_add
                 else:
                     st.session_state.doc_embeddings = np.vstack((st.session_state.doc_embeddings, new_embeddings_to_add))
-                st.success(f"Loaded {len(new_paths)} sample images.")
+                st.success(f"已加载 {len(new_paths)} 个示例图像。")
             else:
-                 st.info("Sample images already loaded.")
+                 st.info("示例图像已加载。")
         else:
-             st.error("Failed to load sample images. Check console for errors.")
+             st.error("加载示例图像失败。请检查控制台错误。")
 else:
-     st.warning("Enter API keys to enable loading sample images.")
+     st.warning("输入 API 密钥以启用加载示例图像。")
 
 st.markdown("--- ")
 # --- File Uploader (Main UI) ---
-st.subheader("📤 Upload Your Images")
-st.info("Or, upload your own images or PDFs. The RAG process will search across all loaded content.")
+st.subheader("📤 上传图片")
+st.info("或上传您自己的图片或 PDF 文件。RAG 进程将在所有加载的内容中进行搜索。")
 
 # File uploader
-uploaded_files = st.file_uploader("Upload images (PNG, JPG, JPEG) or PDFs", 
+uploaded_files = st.file_uploader("上传图像（PNG、JPG、JPEG）或PDF文件", 
                                 type=["png", "jpg", "jpeg", "pdf"], 
                                 accept_multiple_files=True, key="image_uploader",
                                 label_visibility="collapsed")
 
 # Process uploaded images
 if uploaded_files and co:
-    st.write(f"Processing {len(uploaded_files)} uploaded images...")
+    st.write(f"正在处理 {len(uploaded_files)} 个上传的图像...")
     progress_bar = st.progress(0)
     
     # Create a temporary directory for uploaded images
@@ -457,10 +457,10 @@ if uploaded_files and co:
                         newly_uploaded_paths.append(img_path)
                         newly_uploaded_embeddings.append(emb)
                 else:
-                     st.warning(f"Unsupported file type skipped: {uploaded_file.name} ({file_type})")
+                     st.warning(f"跳过的不支持的文件类型: {uploaded_file.name} ({file_type})")
 
             except Exception as e:
-                st.error(f"Error processing {uploaded_file.name}: {e}")
+                st.error(f"处理 {uploaded_file.name} 时出错：{e}")
         # Update progress regardless of processing status for user feedback
         progress_bar.progress((i + 1) / len(uploaded_files))
 
@@ -473,23 +473,23 @@ if uploaded_files and co:
                 st.session_state.doc_embeddings = new_embeddings_array
             else:
                 st.session_state.doc_embeddings = np.vstack((st.session_state.doc_embeddings, new_embeddings_array))
-            st.success(f"Successfully processed and added {len(newly_uploaded_paths)} new images.")
+            st.success(f"成功处理并添加了 {len(newly_uploaded_paths)} 张新图像。")
         else:
-             st.warning("Failed to generate embeddings for newly uploaded images.")
+             st.warning("为新上传的图像生成嵌入失败。")
     elif uploaded_files: # If files were selected but none were new
-         st.info("Selected images already seem to be processed.")
+         st.info("所选图片似乎已处理完毕。")
 
 # --- Vision RAG Section (Main UI) ---
 st.markdown("---")
-st.subheader("❓ Ask a Question")
+st.subheader("❓ 提问")
 
 if not st.session_state.image_paths:
-    st.warning("Please load sample images or upload your own images first.")
+    st.warning("请先加载示例图像或上传您自己的图像。")
 else:
-    st.info(f"Ready to answer questions about {len(st.session_state.image_paths)} images.")
+    st.info(f"准备好回答关于 {len(st.session_state.image_paths)} 图像的问题。")
 
     # Display thumbnails of all loaded images (optional)
-    with st.expander("View Loaded Images", expanded=False):
+    with st.expander("查看加载的图像", expanded=False):
         if st.session_state.image_paths:
             num_images_to_show = len(st.session_state.image_paths)
             cols = st.columns(5) # Show 5 thumbnails per row
@@ -500,30 +500,30 @@ else:
                          # Display PDF pages differently? For now, just show the image
                          st.image(st.session_state.image_paths[i], width=100, caption=os.path.basename(st.session_state.image_paths[i]))
                     except FileNotFoundError:
-                        st.error(f"Missing: {os.path.basename(st.session_state.image_paths[i])}")
+                        st.error(f"缺少：{os.path.basename(st.session_state.image_paths[i])}")
         else:
-            st.write("No images loaded yet.")
+            st.write("暂无加载图像。")
 
-question = st.text_input("Ask a question about the loaded images:", 
+question = st.text_input("询问关于加载图像的问题：", 
                           key="main_question_input",
-                          placeholder="E.g., What is Nike's net profit?",
+                          placeholder="例如，耐克的净利润是多少？",
                           disabled=not st.session_state.image_paths)
 
-run_button = st.button("Run Vision RAG", key="main_run_button", 
+run_button = st.button("运行Vision RAG", key="main_run_button", 
                       disabled=not (cohere_api_key and google_api_key and question and st.session_state.image_paths and st.session_state.doc_embeddings is not None and st.session_state.doc_embeddings.size > 0))
 
 # Output Area
-st.markdown("### Results")
+st.markdown("### 结果")
 retrieved_image_placeholder = st.empty()
 answer_placeholder = st.empty()
 
 # Run search and answer logic
 if run_button:
     if co and genai_client and st.session_state.doc_embeddings is not None and len(st.session_state.doc_embeddings) > 0:
-         with st.spinner("Finding relevant image..."):
+         with st.spinner("正在查找相关图像..."):
             # Ensure embeddings and paths match before search
              if len(st.session_state.image_paths) != st.session_state.doc_embeddings.shape[0]:
-                 st.error("Error: Mismatch between number of images and embeddings. Cannot proceed.")
+                 st.error("错误：图像数量与嵌入向量数量不匹配。无法继续。")
              else:
                 top_image_path = search(question, co, st.session_state.doc_embeddings, st.session_state.image_paths)
 
@@ -539,7 +539,7 @@ if run_button:
 
                     retrieved_image_placeholder.image(top_image_path, caption=caption, use_container_width=True)
 
-                    with st.spinner("Generating answer..."):
+                    with st.spinner("正在生成答案..."):
                         final_answer = answer(question, top_image_path, genai_client)
                         answer_placeholder.markdown(f"**Answer:**\n{final_answer}")
                 else:
@@ -547,8 +547,8 @@ if run_button:
                     answer_placeholder.text("") # Clear answer placeholder
     else:
         # This case should ideally be prevented by the disabled state of the button
-        st.error("Cannot run RAG. Check API clients and ensure images are loaded with embeddings.")
+        st.error("无法运行 RAG。请检查 API 客户端并确保图像已加载并生成嵌入向量。")
 
 # Footer
 st.markdown("---")
-st.caption("Vision RAG with Cohere Embed-4 | Built with Streamlit, Cohere Embed-4, and Google Gemini 2.5 Flash")
+st.caption("使用 Streamlit、Cohere Embed-4 和 Google Gemini 2.5 Flash 构建的 Vision RAG")

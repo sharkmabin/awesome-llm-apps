@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Kanban Board</title>
+    <title>看板面板</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -934,7 +934,7 @@
           </svg>
         </div>
         <div class="spinner"></div>
-        <p class="loading-text">Setting up your board...</p>
+        <p class="loading-text">正在设置您的看板...</p>
       </div>
     </div>
 
@@ -956,7 +956,7 @@
               <path d="M17 3a2.85 2.83 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
               <path d="m15 5 4 4" />
             </svg>
-            Edit Card
+            编辑卡片
           </span>
           <button class="modal-close" onclick="closeModal()">
             <!-- x icon -->
@@ -976,21 +976,21 @@
         </div>
         <div class="modal-field">
           <label>Title</label>
-          <input type="text" id="modal-title" placeholder="Enter card title" />
+          <input type="text" id="modal-title" placeholder="输入卡片标题" />
         </div>
         <div class="modal-field">
-          <label>Description</label>
+          <label>描述</label>
           <textarea
             id="modal-desc"
-            placeholder="Add a description..."
+            placeholder="添加描述..."
           ></textarea>
         </div>
         <div class="modal-field">
           <label>Priority</label>
           <select id="modal-priority">
-            <option value="low">Low Priority</option>
-            <option value="medium">Medium Priority</option>
-            <option value="high">High Priority</option>
+            <option value="low">低优先级</option>
+            <option value="medium">中等优先级</option>
+            <option value="high">高优先级</option>
           </select>
         </div>
         <div class="modal-actions">
@@ -1011,13 +1011,13 @@
               <path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6" />
               <path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2" />
             </svg>
-            Delete
+            删除
           </button>
           <button class="btn btn-secondary" onclick="closeModal()">
-            Cancel
+            取消
           </button>
           <button class="btn btn-primary" onclick="saveCard()">
-            Save Changes
+            保存更改
           </button>
         </div>
       </div>
@@ -1045,11 +1045,11 @@
           </div>
           <h3 class="delete-title">Delete Card?</h3>
           <p class="delete-message">
-            This action cannot be undone. The card will be permanently removed.
+            此操作无法撤销。卡片将被永久删除。
           </p>
           <div class="delete-actions">
             <button class="btn btn-secondary" onclick="cancelDelete()">
-              Cancel
+              取消
             </button>
             <button class="btn btn-danger" onclick="confirmDelete()">
               Delete Card

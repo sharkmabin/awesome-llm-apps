@@ -33,9 +33,9 @@ def kayak_hotel_url_generator(
         rooms=rooms,
         sort=sort)
 
-    logger.info(f"Request: {request}")
+    logger.info(f"请求: {request}")
 
-    logger.info(f"Generating Kayak URL for {destination} on {check_in} to {check_out}")
+    logger.info(f"正在为 {destination} 生成Kayak链接，日期从 {check_in} 至 {check_out}")
     URL = f"https://www.kayak.com/hotels/{destination}/{check_in}/{check_out}"
     URL += f"/{adults}adults"
     if children > 0:

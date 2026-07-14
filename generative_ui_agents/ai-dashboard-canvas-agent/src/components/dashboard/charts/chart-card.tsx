@@ -34,7 +34,7 @@ export const ChartCard = ({
           {status !== "complete" && onHumanInput && (
             <button
               className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-foreground transition-opacity"
-              title="Remove chart"
+              title="移除图表"
             ></button>
           )}
         </CardHeader>
@@ -45,7 +45,7 @@ export const ChartCard = ({
       {status !== "complete" && onHumanInput && (
         <div className="flex justify-end gap-2 py-4">
           <Button variant="outline" onClick={() => onHumanInput(false)}>
-            Cancel
+            取消
           </Button>
           <Button
             className="bg-accent/10 border border-accent/40 text-black hover:bg-accent/20"

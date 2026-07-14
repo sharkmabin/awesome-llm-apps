@@ -31,7 +31,7 @@ def extract_search_terms(prompt: str, api_key: str, max_terms: int = 10) -> list
         if isinstance(parsed, dict) and isinstance(parsed.get("terms"), list):
             return parsed["terms"]
     except Exception as e:
-        print(f"Error extracting search terms: {e}")
+        print(f"提取搜索关键词时出错: {e}")
     return [prompt.strip()]
 
 
@@ -50,7 +50,7 @@ def search_articles(
     terms = extract_search_terms(prompt, api_key)
     if not terms:
         return []
-    print(f"Search terms: {terms}")
+    print(f"搜索词：{terms}")
     conn = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     conn.row_factory = sqlite3.Row
     cursor = conn.cursor()
@@ -58,7 +58,7 @@ def search_articles(
     try:
         results = _execute_search(cursor, terms, from_date, operator, limit, use_categories)
         if fallback_to_broader and len(results) < min(5, limit):
-            print(f"Initial search returned only {len(results)} results. Trying broader search...")
+            print(f"初始搜索仅返回 {len(results)} 个结果。正在尝试更广泛的搜索...")
             if operator == "AND":
                 broader_results = _execute_search(
                     cursor,
@@ -69,14 +69,14 @@ def search_articles(
                     use_categories=True,
                 )
                 if len(broader_results) > len(results):
-                    print(f"Broader search found {len(broader_results)} results")
+                    print(f"广泛搜索找到 {len(broader_results)} 个结果")
                     results = broader_results
         if results:
             _add_source_names(cursor, results)
         for article in results:
             article["categories"] = _get_article_categories(cursor, article["id"])
     except Exception as e:
-        print(f"Error searching articles: {e}")
+        print(f"搜索文章时出错: {e}")
     finally:
         conn.close()
     return results
@@ -98,7 +98,7 @@ def _execute_search(
             adjusted_date = (from_date_obj - timedelta(days=days_fallback)).isoformat()
             from_date = adjusted_date
         except Exception as e:
-            print(f"Warning: Could not adjust date with fallback: {e}")
+            print(f"警告：无法使用回退机制调整日期：{e}")
     base_query = """
         SELECT DISTINCT ca.id, ca.title, ca.url, ca.published_date, ca.summary as content, 
                ca.source_id, ca.feed_id
@@ -148,7 +148,7 @@ def _add_source_names(cursor, articles):
                 for row in cursor.fetchall():
                     source_names[row["id"]] = row["name"]
             except Exception as e:
-                print(f"Error fetching source names: {e}")
+                print(f"获取来源名称时出错: {e}")
     if feed_ids:
         feed_ids = [id for id in feed_ids if id is not None]
         if feed_ids:
@@ -166,7 +166,7 @@ def _add_source_names(cursor, articles):
                 for row in cursor.fetchall():
                     source_names[row["id"]] = row["name"]
             except Exception as e:
-                print(f"Error fetching feed source names: {e}")
+                print(f"获取内容源名称时出错: {e}")
     for article in articles:
         source_id = article.get("source_id")
         feed_id = article.get("feed_id")
@@ -186,5 +186,5 @@ def _get_article_categories(cursor, article_id):
         )
         return [row["category_name"] for row in cursor.fetchall()]
     except Exception as e:
-        print(f"Error fetching article categories: {e}")
+        print(f"获取文章分类时出错：{e}")
         return []

@@ -1,43 +1,44 @@
 ## ModelsLab Music Generator
 
-This is a Streamlit-based application that allows users to generate music using the ModelsLab API and OpenAI's GPT-4 model. Users can input a prompt describing the type of music they want to generate, and the application will generate a music track in MP3 format based on the given prompt.
+这是一个基于 Streamlit 的应用，允许用户使用 ModelsLab API 和 OpenAI 的 GPT-4 模型生成音乐。用户可以输入描述想要生成音乐类型的提示词，应用会根据该提示生成 MP3 格式的音乐曲目。
 
-## Features
+## 功能
 
-- **Generate Music**: Enter a detailed prompt for music generation (genre, instruments, mood, etc.), and the app will generate a music track.
-- **MP3 Output**: The generated music will be in MP3 format, available for listening or download.
-- **User-Friendly Interface**: Simple and clean Streamlit UI for ease of use.
-- **API Key Integration**: Requires both OpenAI and ModelsLab API keys to function. API keys are entered in the sidebar for authentication.
+- **Generate Music**：输入用于生成音乐的详细提示词（类型、乐器、情绪等），应用会生成一段音乐曲目。
+- **MP3 Output**：生成的音乐为 MP3 格式，可试听或下载。
+- **User-Friendly Interface**：简洁清晰的 Streamlit UI，易于使用。
+- **API Key Integration**：需要 OpenAI 和 ModelsLab API key 才能运行。API key 在侧边栏输入，用于身份验证。
+- 默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
 
-## Setup
+## 设置
 
-### Requirements 
+### 要求
 
-1. **API Keys**:
-   - **OpenAI API Key**: Sign up at [OpenAI](https://platform.openai.com/api-keys) to obtain your API key.
-   - **ModelsLab API Key**: Sign up at [ModelsLab](https://modelslab.com/dashboard/api-keys) to get your API key.
+1. **API Keys**：
+   - **OpenAI API Key**：在 [OpenAI](https://platform.openai.com/api-keys) 注册以获取 API key。
+   - **ModelsLab API Key**：在 [ModelsLab](https://modelslab.com/dashboard/api-keys) 注册以获取 API key。
 
-2. **Python 3.8+**: Ensure you have Python 3.8 or higher installed.
+2. **Python 3.8+**：确保已安装 Python 3.8 或更高版本。
 
-### Installation
-1. Clone this repository:
+### 安装
+1. 克隆此仓库：
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps
    cd starter_ai_agents/ai_models_lab_music_generator_agent
    ```
 
-2. Install the required Python packages:
+2. 安装所需的 Python 包：
    ```bash
    pip install -r requirements.txt
    ```
-### Running the App
+### 运行应用
 
-1. Start the Streamlit app:
+1. 启动 Streamlit 应用：
    ```bash
    streamlit run models_lab_music_generator_agent.py
    ```
 
-2. In the app interface:
-   - Enter a music generation prompt
-   - Click "Generate Music"
-   - Play the music & Download it.
+2. 在应用界面中：
+   - 输入音乐生成提示词
+   - 点击 "Generate Music"
+   - 播放音乐并下载。

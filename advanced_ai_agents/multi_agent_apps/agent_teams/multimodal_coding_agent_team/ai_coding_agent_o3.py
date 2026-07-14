@@ -24,14 +24,14 @@ def initialize_session_state() -> None:
 
 def setup_sidebar() -> None:
     with st.sidebar:
-        st.title("API Configuration")
-        st.session_state.openai_key = st.text_input("OpenAI API Key", 
+        st.title("API 配置")
+        st.session_state.openai_key = st.text_input("OpenAI API 密钥", 
                                                    value=st.session_state.openai_key,
                                                    type="password")
-        st.session_state.gemini_key = st.text_input("Gemini API Key", 
+        st.session_state.gemini_key = st.text_input("Gemini API 密钥", 
                                                    value=st.session_state.gemini_key,
                                                    type="password")
-        st.session_state.e2b_key = st.text_input("E2B API Key",
+        st.session_state.e2b_key = st.text_input("E2B API 密钥",
                                                 value=st.session_state.e2b_key,
                                                 type="password")
 
@@ -84,7 +84,7 @@ def initialize_sandbox() -> None:
         # Initialize sandbox with 60 second timeout
         st.session_state.sandbox = Sandbox(timeout=60)
     except Exception as e:
-        st.error(f"Failed to initialize sandbox: {str(e)}")
+        st.error(f"沙盒初始化失败：{str(e)}")
         st.session_state.sandbox = None
 
 def run_code_in_sandbox(code: str) -> Dict[str, Any]:
@@ -123,7 +123,7 @@ def process_image_with_gemini(vision_agent: Agent, image: Image) -> str:
         )
         return response.content
     except Exception as e:
-        st.error(f"Error processing image: {str(e)}")
+        st.error(f"处理图片时出错：{str(e)}")
         return "Failed to process the image. Please try again or use text input instead."
     finally:
         # Clean up temporary file
@@ -171,26 +171,26 @@ def execute_code_with_agent(execution_agent: Agent, code: str, sandbox: Sandbox)
         return f"⚠️ Sandbox Error: {str(e)}"
 
 def main() -> None:
-    st.title("O3-Mini Coding Agent")
+    st.title("O3-Mini 编码智能体")
     
     # Add timeout info in sidebar
     initialize_session_state()
     setup_sidebar()
     with st.sidebar:
-        st.info("⏱️ Code execution timeout: 30 seconds")
+        st.info("⏱️ 代码执行超时: 30 秒")
     
     # Check all required API keys
     if not (st.session_state.openai_key and 
             st.session_state.gemini_key and 
             st.session_state.e2b_key):
-        st.warning("Please enter all required API keys in the sidebar.")
+        st.warning("请在侧边栏中输入所有必需的 API 密钥。")
         return
     
     vision_agent, coding_agent, execution_agent = create_agents()
     
     # Clean, single-column layout
     uploaded_image = st.file_uploader(
-        "Upload an image of your coding problem (optional)",
+        "上传代码问题的图像（可选）",
         type=['png', 'jpg', 'jpeg']
     )
     
@@ -198,16 +198,16 @@ def main() -> None:
         st.image(uploaded_image, caption="Uploaded Image", use_container_width=True)
     
     user_query = st.text_area(
-        "Or type your coding problem here:",
-        placeholder="Example: Write a function to find the sum of two numbers. Include sample input/output cases.",
+        "或在此输入您的编程问题：",
+        placeholder="示例：编写一个函数来计算两个数的和。包含示例输入/输出案例。",
         height=100
     )
     
     # Process button
-    if st.button("Generate & Execute Solution", type="primary"):
+    if st.button("生成并执行解决方案", type="primary"):
         if uploaded_image and not user_query:
             # Process image with Gemini
-            with st.spinner("Processing image..."):
+            with st.spinner("正在处理图像..."):
                 try:
                     # Save uploaded file to temporary location
                     image = Image.open(uploaded_image)
@@ -217,32 +217,32 @@ def main() -> None:
                         st.error(extracted_query)
                         return
                     
-                    st.info("📝 Extracted Problem:")
+                    st.info("📝 提取的问题:")
                     st.write(extracted_query)
                     
                     # Pass extracted query to coding agent
-                    with st.spinner("Generating solution..."):
+                    with st.spinner("正在生成解决方案..."):
                         response: RunOutput = coding_agent.run(extracted_query)
                 except Exception as e:
-                    st.error(f"Error processing image: {str(e)}")
+                    st.error(f"处理图片时出错：{str(e)}")
                     return
                 
         elif user_query and not uploaded_image:
             # Direct text input processing
-            with st.spinner("Generating solution..."):
+            with st.spinner("正在生成解决方案..."):
                 response: RunOutput = coding_agent.run(user_query)
                 
         elif user_query and uploaded_image:
-            st.error("Please use either image upload OR text input, not both.")
+            st.error("请使用图像上传或文本输入，不要两个都用。")
             return
         else:
-            st.warning("Please provide either an image or text description of your coding problem.")
+            st.warning("请提供您的编码问题的图像或文本描述。")
             return
         
         # Display and execute solution
         if 'response' in locals():
             st.divider()
-            st.subheader("💻 Solution")
+            st.subheader("💻 解决方案")
             
             # Extract code from markdown response
             code_blocks = response.content.split("```python")
@@ -253,7 +253,7 @@ def main() -> None:
                 st.code(code, language="python")
                 
                 # Execute code with execution agent
-                with st.spinner("Executing code..."):
+                with st.spinner("执行代码..."):
                     # Always initialize a fresh sandbox for each execution
                     initialize_sandbox()
                     
@@ -266,14 +266,14 @@ def main() -> None:
                         
                         # Display execution results
                         st.divider()
-                        st.subheader("🚀 Execution Results")
+                        st.subheader("🚀 执行结果")
                         st.markdown(execution_results)
                         
                         # Try to display files if available
                         try:
                             files = st.session_state.sandbox.files.list("/")
                             if files:
-                                st.markdown("📁 **Generated Files:**")
+                                st.markdown("📁 **生成文件:**")
                                 st.json(files)
                         except:
                             pass

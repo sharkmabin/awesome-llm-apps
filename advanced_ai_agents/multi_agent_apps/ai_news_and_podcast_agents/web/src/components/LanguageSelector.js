@@ -50,7 +50,7 @@ const LanguageSelector = ({ languages, selectedLanguage, onSelectLanguage, isDis
             <div className="mb-2">
                <label className="text-xs font-medium text-gray-300 flex items-center gap-1.5">
                   <Globe2 className="w-3 h-3" />
-                  Podcast Language
+                  播客语言
                </label>
             </div>
             <button
@@ -89,7 +89,7 @@ const LanguageSelector = ({ languages, selectedLanguage, onSelectLanguage, isDis
                            <Globe2 className="w-3 h-3 text-emerald-400" />
                            Select Language
                         </h3>
-                        <p className="text-xs text-gray-400">Choose podcast language</p>
+                        <p className="text-xs text-gray-400">选择播客语言</p>
                      </div>
                      <button
                         onClick={handleClose}
@@ -105,7 +105,7 @@ const LanguageSelector = ({ languages, selectedLanguage, onSelectLanguage, isDis
                            <input
                               ref={searchInputRef}
                               type="text"
-                              placeholder="Search languages..."
+                              placeholder="搜索语言..."
                               value={searchQuery}
                               onChange={e => setSearchQuery(e.target.value)}
                               className="w-full pl-7 pr-2 py-1.5 bg-gray-800/50 border border-gray-700/50 rounded-md text-xs text-white placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-transparent"
@@ -144,8 +144,8 @@ const LanguageSelector = ({ languages, selectedLanguage, onSelectLanguage, isDis
                      ) : (
                         <div className="text-center text-gray-400 py-4">
                            <Search className="w-8 h-8 mx-auto mb-2 opacity-50" />
-                           <p className="text-xs font-medium">No languages found</p>
-                           <p className="text-[10px] mt-1">Try a different search term</p>
+                           <p className="text-xs font-medium">未找到语言</p>
+                           <p className="text-[10px] mt-1">尝试不同的搜索词</p>
                         </div>
                      )}
                   </div>

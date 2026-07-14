@@ -33,7 +33,7 @@ def load_whisper_model():
         model = WhisperModel("small", device="cpu", compute_type="int8")
         return model
     except Exception as e:
-        print(f"Error loading Whisper model: {e}")
+        print(f"加载 Whisper 模型错误: {e}")
         return None
     
 def transcribe_audio(audio_file):
@@ -51,22 +51,22 @@ def transcribe_audio(audio_file):
         return "Model failed to load. Please check system resources or model path."
 
     try:
-        print("Model loaded successfully. Transcribing audio...")
+        print("模型加载成功。正在转录音频...")
         segments, _ = model.transcribe(audio_file)
         full_text = " ".join(segment.text for segment in segments)
         return full_text.strip() if full_text else "I couldn't understand the audio. Please try again."
 
     except Exception as e:
-        print(f"Error transcribing audio with faster-whisper: {e}")
+        print(f"使用 faster-whisper 转录音频时出错: {e}")
         return "I'm having trouble transcribing your audio. Please try again or speak more clearly."
 
 def log_before_call(fc):
     """Pre-hook function that runs before the tool execution"""
-    print(f"About to call function with arguments: {fc.arguments}")
+    print(f"即将使用参数调用函数：{fc.arguments}")
 
 def log_after_call(fc):
     """Post-hook function that runs after the tool execution"""
-    print(f"Function call completed with result: {fc.result}")
+    print(f"函数调用完成，结果：{fc.result}")
 
 @tool(
     name="analyze_voice_attributes",            # Custom name for the tool (otherwise the function name is used)

@@ -24,7 +24,7 @@ DB_PATH = get_slack_sessions_db_path()
 
 
 def send_error_message(thread_key: str, error_message: str):
-    print(f"Error for {thread_key}: {error_message}")
+    print(f"{thread_key} 出错: {error_message}")
     asyncio.create_task(send_slack_message(thread_key, f"❌ {error_message}"))
 
 
@@ -117,7 +117,7 @@ class PodcastAgentClient:
                     resp.raise_for_status()
                     return await resp.json()
         except Exception as e:
-            print(f"API create_session error: {e}")
+            print(f"API 创建会话错误：{e}")
             raise
 
     async def chat(self, session_id: str, message: str):
@@ -128,7 +128,7 @@ class PodcastAgentClient:
                     resp.raise_for_status()
                     return await resp.json()
         except Exception as e:
-            print(f"API chat error: {e}")
+            print(f"API 聊天错误：{e}")
             raise
 
     async def check_status(self, session_id: str, task_id=None):
@@ -141,7 +141,7 @@ class PodcastAgentClient:
                     resp.raise_for_status()
                     return await resp.json()
         except Exception as e:
-            print(f"API check_status error: {e}")
+            print(f"API 检查状态错误：{e}")
             raise
 
 
@@ -161,7 +161,7 @@ async def get_or_create_session(thread_key: str, channel_id: str, user_id: str =
         response = await api_client.create_session(thread_key)
         session_id = response["session_id"]
         save_session_mapping(thread_key, session_id, channel_id, user_id)
-        print(f"Created new session: {session_id} for thread: {thread_key}")
+        print(f"已为线程 {thread_key} 创建新会话: {session_id}")
         return session_id
     else:
         return session_info[0]
@@ -181,7 +181,7 @@ def run_async_in_thread(coro):
 
 
 async def poll_for_completion(session_id: str, thread_key: str, task_id=None):
-    print(f"Starting polling for session: {session_id}, task: {task_id}")
+    print(f"正在轮询会话：{session_id}，任务：{task_id}")
     max_polls = 60
     poll_count = 0
     active_sessions[session_id] = {
@@ -207,7 +207,7 @@ async def poll_for_completion(session_id: str, thread_key: str, task_id=None):
                 await asyncio.sleep(3)
                 poll_count += 1
             except Exception as e:
-                print(f"Polling error: {e}")
+                print(f"轮询错误：{e}")
                 await send_slack_message(
                     thread_key,
                     "❌ Something went wrong while processing your request. Please try again.",
@@ -220,7 +220,7 @@ async def poll_for_completion(session_id: str, thread_key: str, task_id=None):
 
 def start_background_polling(session_id: str, thread_key: str, task_id=None):
     if session_id in active_sessions:
-        print(f"Replacing existing poll for session: {session_id}")
+        print(f"替换会话的现有投票：{session_id}")
     future = run_async_in_thread(poll_for_completion(session_id, thread_key, task_id))
     active_sessions[session_id] = {
         "thread_key": thread_key,
@@ -249,7 +249,7 @@ async def send_completion_message(thread_key: str, status_response):
             else:
                 await send_slack_message(thread_key, response_text)
         except Exception as e:
-            print(f"Error parsing session state: {e}")
+            print(f"解析会话状态错误: {e}")
             await send_slack_message(thread_key, response_text)
     else:
         await send_slack_message(thread_key, response_text)
@@ -584,7 +584,7 @@ async def send_slack_blocks(thread_key: str, blocks: list, fallback_text: str = 
     try:
         session_info = get_session_info(thread_key)
         if not session_info:
-            print(f"No session info found for thread: {thread_key}")
+            print(f"未找到线程的会话信息: {thread_key}")
             return
         session_id, channel_id, user_id = session_info
         if thread_key.startswith("dm_"):
@@ -596,9 +596,9 @@ async def send_slack_blocks(thread_key: str, blocks: list, fallback_text: str = 
                 text=fallback_text,
                 thread_ts=thread_key,
             )
-        print(f"Sent interactive blocks to {thread_key}")
+        print(f"已发送交互块给 {thread_key}")
     except Exception as e:
-        print(f"Error sending Slack blocks: {e}")
+        print(f"发送 Slack 消息块时出错: {e}")
         await send_slack_message(
             thread_key,
             "Interactive elements failed to load. Please continue with text responses.",
@@ -609,7 +609,7 @@ async def send_slack_message(thread_key: str, text: str):
     try:
         session_info = get_session_info(thread_key)
         if not session_info:
-            print(f"No session info found for thread: {thread_key}")
+            print(f"未找到线程的会话信息: {thread_key}")
             return
         session_id, channel_id, user_id = session_info
         if len(text) > 3800:
@@ -634,9 +634,9 @@ async def send_slack_message(thread_key: str, text: str):
                 app.client.chat_postMessage(channel=channel_id, text=text)
             else:
                 app.client.chat_postMessage(channel=channel_id, text=text, thread_ts=thread_key)
-        print(f"Sent message to {thread_key}: {text[:50]}...")
+        print(f"已发送消息给 {thread_key}: {text[:50]}...")
     except Exception as e:
-        print(f"Error sending Slack message: {e}")
+        print(f"发送 Slack 消息时出错: {e}")
 
 
 def clean_text(text, bot_id):
@@ -694,7 +694,7 @@ def format_script_for_slack(script_data) -> List[str]:
             else:
                 return [text[i : i + 3500] for i in range(0, len(text), 3500)]
         except Exception as e:
-            print(f"Error converting script data to string: {e}")
+            print(f"转换脚本数据为字符串时出错: {e}")
             return ["Error: Could not format script data for display."]
 
 
@@ -765,9 +765,9 @@ def handle_confirm_sources(ack, body, client):
                     blocks=confirmation_blocks,
                     text="✅ Selection Confirmed",
                 )
-                print(f"Updated interactive message to confirmation state for {thread_key}")
+                print(f"已将交互式消息更新为确认状态 {thread_key}")
             except Exception as e:
-                print(f"Error updating message: {e}")
+                print(f"更新消息时出错: {e}")
             client.chat_postMessage(
                 channel=body["channel"]["id"],
                 thread_ts=thread_key if not thread_key.startswith("dm_") else None,
@@ -775,7 +775,7 @@ def handle_confirm_sources(ack, body, client):
             )
             asyncio.run(process_source_confirmation(thread_key, message))
         except Exception as e:
-            print(f"Error in confirm_sources: {e}")
+            print(f"confirm_sources 中出错: {e}")
             client.chat_postMessage(
                 channel=body["channel"]["id"],
                 thread_ts=thread_key if not thread_key.startswith("dm_") else None,
@@ -839,7 +839,7 @@ async def process_source_confirmation(thread_key: str, message: str):
             response_text = chat_response.get("response", "Selection processed!")
             await send_slack_message(thread_key, response_text)
     except Exception as e:
-        print(f"Error processing source confirmation: {e}")
+        print(f"处理源确认时出错: {e}")
         await send_slack_message(thread_key, "❌ Error processing your selection. Please try again.")
 
 
@@ -867,14 +867,14 @@ def handle_request_script_changes(ack, body, client):
                     text="Changes Requested",
                 )
             except Exception as e:
-                print(f"Error updating script message: {e}")
+                print(f"更新脚本消息时出错: {e}")
             client.chat_postMessage(
                 channel=body["channel"]["id"],
                 thread_ts=thread_key if not thread_key.startswith("dm_") else None,
                 text="What specific changes would you like me to make to the script? For example:\n• Adjust the tone or style\n• Add more detail on certain topics\n• Change the dialogue flow\n• Modify the structure",
             )
         except Exception as e:
-            print(f"Error in request_script_changes: {e}")
+            print(f"请求脚本更改时出错: {e}")
 
     executor.submit(process_request)
 
@@ -912,7 +912,7 @@ def handle_approve_script(ack, body, client):
                     text="✅ Script Approved",
                 )
             except Exception as e:
-                print(f"Error updating script message: {e}")
+                print(f"更新脚本消息时出错: {e}")
             client.chat_postMessage(
                 channel=body["channel"]["id"],
                 thread_ts=thread_key if not thread_key.startswith("dm_") else None,
@@ -920,7 +920,7 @@ def handle_approve_script(ack, body, client):
             )
             asyncio.run(process_approval_action(body, "I approve this script. It looks good!"))
         except Exception as e:
-            print(f"Error in approve_script: {e}")
+            print(f"approve_script 中出错: {e}")
 
     executor.submit(process_approval)
 
@@ -958,7 +958,7 @@ def handle_approve_banner(ack, body, client):
                     text="✅ Banner Approved",
                 )
             except Exception as e:
-                print(f"Error updating banner message: {e}")
+                print(f"更新横幅消息时出错: {e}")
             client.chat_postMessage(
                 channel=body["channel"]["id"],
                 thread_ts=thread_key if not thread_key.startswith("dm_") else None,
@@ -966,7 +966,7 @@ def handle_approve_banner(ack, body, client):
             )
             asyncio.run(process_approval_action(body, "I approve this banner. It looks good!"))
         except Exception as e:
-            print(f"Error in approve_banner: {e}")
+            print(f"approve_banner 中出错: {e}")
 
     executor.submit(process_approval)
 
@@ -1004,7 +1004,7 @@ def handle_approve_audio(ack, body, client):
                     text="✅ Audio Approved",
                 )
             except Exception as e:
-                print(f"Error updating audio message: {e}")
+                print(f"更新音频消息时出错: {e}")
             client.chat_postMessage(
                 channel=body["channel"]["id"],
                 thread_ts=thread_key if not thread_key.startswith("dm_") else None,
@@ -1012,7 +1012,7 @@ def handle_approve_audio(ack, body, client):
             )
             asyncio.run(process_approval_action(body, "The audio sounds great! I'm happy with the final podcast."))
         except Exception as e:
-            print(f"Error in approve_audio: {e}")
+            print(f"approve_audio 中出错: {e}")
 
     executor.submit(process_approval)
 
@@ -1033,9 +1033,9 @@ def handle_new_podcast(ack, body, client):
                 channel=channel_id,
                 text="🎙️ *Welcome to AI Podcast Studio!*\n\nI'll help you create a professional podcast from your trusted sources. What topic would you like to create a podcast about?",
             )
-            print(f"Started new podcast conversation: {new_thread_key}")
+            print(f"已启动新的播客对话：{new_thread_key}")
         except Exception as e:
-            print(f"Error starting new podcast: {e}")
+            print(f"启动新播客时出错: {e}")
             client.chat_postMessage(
                 channel=body["channel"]["id"],
                 text="❌ Error starting new podcast. Please try sending a new message.",
@@ -1065,7 +1065,7 @@ async def process_approval_action(body, approval_message: str):
             response_text = chat_response.get("response", "Approved! Processing next step...")
             await send_slack_message(thread_key, response_text)
     except Exception as e:
-        print(f"Error processing approval: {e}")
+        print(f"处理审批时出错: {e}")
         await send_slack_message(thread_key, "❌ Error processing approval. Please try again.")
 
 
@@ -1146,7 +1146,7 @@ async def handle_user_message(
                 say(text=completion_message, thread_ts=thread_key)
             else:
                 say(text=completion_message)
-            print(f"Session {session_id} is complete - prevented API call for: {user_input[:50]}...")
+            print(f"会话 {session_id} 已完成 - 已阻止 API 调用：{user_input[:50]}...")
             return
         if session_id in active_sessions:
             active_session = active_sessions[session_id]
@@ -1181,9 +1181,9 @@ async def handle_user_message(
                 say(text=progress_message, thread_ts=thread_key)
             else:
                 say(text=progress_message)
-            print(f"Session {session_id} already processing ({current_stage}) - prevented API call for: {user_input[:50]}...")
+            print(f"会话 {session_id} 正在处理中 ({current_stage}) - 已阻止 API 调用：{user_input[:50]}...")
             return
-        print(f"Processing message for session {session_id}: {user_input[:50]}...")
+        print(f"正在处理会话 {session_id} 的消息：{user_input[:50]}...")
         chat_response = await api_client.chat(session_id, user_input)
         if chat_response.get("response"):
             response_text = chat_response["response"]
@@ -1202,7 +1202,7 @@ async def handle_user_message(
         else:
             await send_completion_message(thread_key, chat_response)
     except Exception as e:
-        print(f"Error handling message: {e}")
+        print(f"处理消息时出错: {e}")
         if "timeout" in str(e).lower():
             error_msg = "⏱️ Request timed out. The system might be busy. Please try again in a moment."
         elif "connection" in str(e).lower():
@@ -1219,6 +1219,6 @@ init_db()
 
 if __name__ == "__main__":
     handler = SocketModeHandler(app, os.environ["SLACK_APP_TOKEN"])
-    print("⚡️ Podcast Bot is running! Press Ctrl+C to stop.")
-    print(f"🎙️ Connected to API at: {API_BASE_URL}")
+    print("⚡️ 播客机器人正在运行！按 Ctrl+C 停止。")
+    print(f"🎙️ 已连接到 API：{API_BASE_URL}")
     handler.start()

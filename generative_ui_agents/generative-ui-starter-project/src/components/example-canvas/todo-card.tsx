@@ -103,7 +103,7 @@ export function TodoCard({
             "block text-3xl leading-none cursor-pointer rounded-xl p-2 transition-colors",
             isCompleted ? "bg-[var(--muted)]" : "bg-[var(--secondary)]",
           )}
-          aria-label="Change emoji"
+          aria-label="更改表情符号"
         >
           {todo.emoji}
         </button>
@@ -147,7 +147,7 @@ export function TodoCard({
               }}
               className="w-full text-base font-semibold focus:outline-none bg-transparent text-[var(--foreground)] border-b-2 border-[var(--primary)] pb-[2px]"
               autoFocus
-              aria-label="Edit todo title"
+              aria-label="编辑待办标题"
             />
           ) : (
             <div
@@ -175,7 +175,7 @@ export function TodoCard({
               className="w-full mt-1.5 text-sm leading-relaxed focus:outline-none resize-none bg-transparent text-[var(--muted-foreground)] border-b-2 border-[var(--primary)] pb-[2px]"
               rows={1}
               autoFocus
-              aria-label="Edit todo description"
+              aria-label="编辑待办描述"
             />
           ) : (
             <p

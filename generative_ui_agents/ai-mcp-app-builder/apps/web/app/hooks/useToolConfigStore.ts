@@ -111,7 +111,7 @@ export function validateToolConfig(config: MergedToolConfig): {
     results.push({
       test: "Schema structure",
       passed: false,
-      message: "Schema is not a valid object",
+      message: "模式不是有效的对象",
     });
   } else if (
     !(schema as Record<string, unknown>).properties &&
@@ -120,13 +120,13 @@ export function validateToolConfig(config: MergedToolConfig): {
     results.push({
       test: "Schema structure",
       passed: false,
-      message: "Schema missing 'type' or 'properties'",
+      message: "模式缺少'type'或'properties'",
     });
   } else {
     results.push({
       test: "Schema structure",
       passed: true,
-      message: "Valid JSON Schema structure",
+      message: "有效的 JSON Schema 结构",
     });
   }
 
@@ -139,13 +139,13 @@ export function validateToolConfig(config: MergedToolConfig): {
     results.push({
       test: "Mock data completeness",
       passed: false,
-      message: `Missing required fields: ${missingRequired.join(", ")}`,
+      message: `缺少必要字段：${missingRequired.join(", ")}`,
     });
   } else {
     results.push({
       test: "Mock data completeness",
       passed: true,
-      message: `All ${required.length} required fields present`,
+      message: `所有 ${required.length} 必填字段均已填写`,
     });
   }
 
@@ -182,19 +182,19 @@ export function validateToolConfig(config: MergedToolConfig): {
       results.push({
         test: "UI HTML",
         passed: false,
-        message: "HTML source is empty",
+        message: "HTML 源码为空",
       });
     } else if (!config.htmlSource.includes("<script")) {
       results.push({
         test: "UI HTML",
         passed: false,
-        message: "HTML has no <script> tags",
+        message: "HTML 没有 <script> 标签",
       });
     } else {
       results.push({
         test: "UI HTML",
         passed: true,
-        message: `Valid HTML (${(config.htmlSource.length / 1024).toFixed(1)} KB)`,
+        message: `有效的 HTML（${(config.htmlSource.length / 1024).toFixed(1)} KB）`,
       });
     }
   }
@@ -204,13 +204,13 @@ export function validateToolConfig(config: MergedToolConfig): {
     results.push({
       test: "Description",
       passed: false,
-      message: "Description is too short or missing",
+      message: "描述太短或缺失",
     });
   } else {
     results.push({
       test: "Description",
       passed: true,
-      message: "Description looks good",
+      message: "描述看起来很好",
     });
   }
 

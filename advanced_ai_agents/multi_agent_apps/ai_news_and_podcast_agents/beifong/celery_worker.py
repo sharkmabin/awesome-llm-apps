@@ -9,5 +9,5 @@ worker_options = [
 ]
 
 if __name__ == "__main__":
-    print("Starting Beifong podcast agent workers...")
+    print("正在启动Beifong播客智能体工作者...")
     app.worker_main(worker_options)

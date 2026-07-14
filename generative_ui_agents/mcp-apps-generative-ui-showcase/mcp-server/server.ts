@@ -86,7 +86,7 @@ const loadHtml = async (name: string): Promise<string> => {
 <body>
   <div style="padding: 20px; font-family: system-ui;">
     <h2>${name} Loading...</h2>
-    <p>The app UI needs to be built. Run:</p>
+    <p>需要构建应用 UI。运行：</p>
     <code>npm run build:app</code>
   </div>
 </body>
@@ -134,9 +134,9 @@ const getServer = async () => {
     {
       name: "flights-app-template",
       uri: "ui://flights/flights-app.html",
-      title: "Airline Booking",
+      title: "航空公司预订",
       description:
-        "Interactive flight search and booking wizard with seat selection",
+        "交互式航班搜索和预订向导，支持座位选择",
       mimeType: "text/html+mcp",
     },
     flightsAppHtml,
@@ -147,9 +147,9 @@ const getServer = async () => {
     {
       name: "hotels-app-template",
       uri: "ui://hotels/hotels-app.html",
-      title: "Hotel Booking",
+      title: "酒店预订",
       description:
-        "Interactive hotel search and booking wizard with room selection",
+        "交互式酒店搜索和预订向导，支持房间选择",
       mimeType: "text/html+mcp",
     },
     hotelsAppHtml,
@@ -160,9 +160,9 @@ const getServer = async () => {
     {
       name: "trading-app-template",
       uri: "ui://trading/trading-app.html",
-      title: "Investment Simulator",
+      title: "投资模拟器",
       description:
-        "Interactive portfolio UI with holdings, charts, and trading",
+        "交互式投资组合界面，包含持仓、图表和交易功能",
       mimeType: "text/html+mcp",
     },
     tradingAppHtml,
@@ -173,8 +173,8 @@ const getServer = async () => {
     {
       name: "kanban-app-template",
       uri: "ui://kanban/kanban-app.html",
-      title: "Kanban Board",
-      description: "Interactive task board with drag-drop cards and columns",
+      title: "看板面板",
+      description: "交互式任务看板，支持拖拽卡片和列",
       mimeType: "text/html+mcp",
     },
     kanbanAppHtml,
@@ -188,9 +188,9 @@ const getServer = async () => {
   server.registerTool(
     "search-flights",
     {
-      title: "Search Flights",
+      title: "搜索航班",
       description:
-        "Searches for available flights between two airports. Returns an interactive booking wizard UI.",
+        "搜索两个机场之间的可用航班。返回一个交互式预订向导界面。",
       inputSchema: {
         origin: z
           .string()
@@ -275,7 +275,7 @@ const getServer = async () => {
     {
       title: "Select Flight",
       description:
-        "Selects a flight from search results and returns the seat map",
+        "从搜索结果中选择航班并返回座位图",
       inputSchema: {
         searchId: z.string().describe("The search session ID"),
         flightId: z.string().describe("The flight ID to select"),
@@ -315,7 +315,7 @@ const getServer = async () => {
     "select-seats",
     {
       title: "Select Seats",
-      description: "Selects seats for the chosen flight",
+      description: "为所选航班选择座位",
       inputSchema: {
         searchId: z.string().describe("The search session ID"),
         flightId: z.string().describe("The flight ID"),
@@ -343,8 +343,8 @@ const getServer = async () => {
   server.registerTool(
     "book-flight",
     {
-      title: "Book Flight",
-      description: "Completes the flight booking with passenger details",
+      title: "预订航班",
+      description: "使用乘客详情完成航班预订",
       inputSchema: {
         searchId: z.string().describe("The search session ID"),
         passengers: z
@@ -391,9 +391,9 @@ const getServer = async () => {
   server.registerTool(
     "search-hotels",
     {
-      title: "Search Hotels",
+      title: "搜索酒店",
       description:
-        "Searches for available hotels in a city. Returns an interactive booking wizard UI.",
+        "搜索城市中的可用酒店。返回一个交互式预订向导界面。",
       inputSchema: {
         city: z.string().describe("City name (e.g., Paris, New York, Tokyo)"),
         checkIn: z.string().describe("Check-in date in YYYY-MM-DD format"),
@@ -473,7 +473,7 @@ const getServer = async () => {
     {
       title: "Select Hotel",
       description:
-        "Selects a hotel from search results and returns available rooms",
+        "从搜索结果中选择酒店并返回可用房间",
       inputSchema: {
         searchId: z.string().describe("The search session ID"),
         hotelId: z.string().describe("The hotel ID to select"),
@@ -517,7 +517,7 @@ const getServer = async () => {
     "select-room",
     {
       title: "Select Room",
-      description: "Selects a room type and quantity for the booking",
+      description: "为预订选择房间类型和数量",
       inputSchema: {
         searchId: z.string().describe("The search session ID"),
         hotelId: z.string().describe("The hotel ID"),
@@ -549,8 +549,8 @@ const getServer = async () => {
   server.registerTool(
     "book-hotel",
     {
-      title: "Book Hotel",
-      description: "Completes the hotel booking with guest details",
+      title: "预订酒店",
+      description: "使用客人详情完成酒店预订",
       inputSchema: {
         searchId: z.string().describe("The search session ID"),
         guests: z
@@ -602,7 +602,7 @@ const getServer = async () => {
     {
       title: "Create Portfolio",
       description:
-        "Creates an investment portfolio based on initial balance, risk tolerance, and focus area. Returns an interactive UI for trading.",
+        "根据初始余额、风险承受能力和关注领域创建投资组合。返回一个交互式的交易界面。",
       inputSchema: {
         initialBalance: z
           .number()
@@ -669,8 +669,8 @@ const getServer = async () => {
   server.registerTool(
     "execute-trade",
     {
-      title: "Execute Trade",
-      description: "Buys or sells shares of a stock in the portfolio",
+      title: "执行交易",
+      description: "买入或卖出投资组合中的股票份额",
       inputSchema: {
         portfolioId: z.string().describe("The portfolio ID"),
         symbol: z.string().describe("Stock symbol to trade"),
@@ -723,8 +723,8 @@ const getServer = async () => {
   server.registerTool(
     "refresh-prices",
     {
-      title: "Refresh Prices",
-      description: "Simulates market movement by updating stock prices",
+      title: "刷新价格",
+      description: "通过更新股价模拟市场波动",
       inputSchema: {
         portfolioId: z.string().describe("The portfolio ID"),
       },
@@ -772,7 +772,7 @@ const getServer = async () => {
     {
       title: "Create Kanban Board",
       description:
-        "Creates a kanban board for project management with customizable columns and cards. Returns an interactive drag-drop UI.",
+        "创建一个看板用于项目管理，支持自定义列和卡片。返回一个交互式的拖拽界面。",
       inputSchema: {
         projectName: z.string().describe("Name for the project board"),
         template: z
@@ -821,8 +821,8 @@ const getServer = async () => {
   server.registerTool(
     "move-card",
     {
-      title: "Move Card",
-      description: "Moves a card to a different column on the board",
+      title: "移动卡片",
+      description: "将卡片移动到棋盘上的不同列",
       inputSchema: {
         boardId: z.string().describe("The board ID"),
         cardId: z.string().describe("The card ID to move"),
@@ -868,8 +868,8 @@ const getServer = async () => {
   server.registerTool(
     "add-card",
     {
-      title: "Add Card",
-      description: "Adds a new card to a column",
+      title: "添加卡片",
+      description: "向列中添加新卡片",
       inputSchema: {
         boardId: z.string().describe("The board ID"),
         columnId: z.string().describe("The column ID"),
@@ -923,7 +923,7 @@ const getServer = async () => {
     "update-card",
     {
       title: "Update Card",
-      description: "Updates an existing card's title, description, or priority",
+      description: "更新现有卡片的标题、描述或优先级",
       inputSchema: {
         boardId: z.string().describe("The board ID"),
         cardId: z.string().describe("The card ID"),
@@ -967,7 +967,7 @@ const getServer = async () => {
     "delete-card",
     {
       title: "Delete Card",
-      description: "Removes a card from the board",
+      description: "从面板中移除一张卡片",
       inputSchema: {
         boardId: z.string().describe("The board ID"),
         cardId: z.string().describe("The card ID to delete"),
@@ -1055,7 +1055,7 @@ const mcpPostHandler = async (req: Request, res: Response) => {
       // Invalid request
       res.status(400).json({
         jsonrpc: "2.0",
-        error: { code: -32000, message: "Bad Request: No valid session ID" },
+        error: { code: -32000, message: "错误请求：无有效会话ID" },
         id: null,
       });
       return;
@@ -1067,7 +1067,7 @@ const mcpPostHandler = async (req: Request, res: Response) => {
     if (!res.headersSent) {
       res.status(500).json({
         jsonrpc: "2.0",
-        error: { code: -32603, message: "Internal server error" },
+        error: { code: -32603, message: "内部服务器错误" },
         id: null,
       });
     }

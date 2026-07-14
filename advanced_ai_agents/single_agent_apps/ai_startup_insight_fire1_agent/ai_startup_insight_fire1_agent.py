@@ -7,52 +7,52 @@ from agno.run.agent import RunOutput
 from agno.models.openai import OpenAIChat
 
 st.set_page_config(
-    page_title="Startup Info Extraction",
+    page_title="启动信息提取",
     page_icon="🔍",
     layout="wide"
 )
 
-st.title("AI Startup Insight with Firecrawl's FIRE-1 Agent")
+st.title("AI初创企业洞察与Firecrawl的FIRE-1智能体")
 
 # Sidebar for API key
 with st.sidebar:
-    st.header("API Configuration")
-    firecrawl_api_key = st.text_input("Firecrawl API Key", type="password")
-    openai_api_key = st.text_input("OpenAI API Key", type="password")
-    st.caption("Your API keys are securely stored and not shared.")
+    st.header("API 配置")
+    firecrawl_api_key = st.text_input("Firecrawl API 密钥", type="password")
+    openai_api_key = st.text_input("OpenAI API 密钥", type="password")
+    st.caption("您的 API 密钥被安全存储且不会共享。")
     
     st.markdown("---")
     st.markdown("### About")
-    st.markdown("This tool extracts company information from websites using Firecrawl's FIRE-1 agent and provides AI-powered business analysis.")
+    st.markdown("此工具使用 Firecrawl 的 FIRE-1 智能体从网站提取公司信息，并提供人工智能驱动的商业分析。")
     
-    st.markdown("### How It Works")
-    st.markdown("1. 🔍 **FIRE - 1 Agent** extracts structured data from websites")
-    st.markdown("2. 🧠 **Agno Agent** analyzes the data for business insights")
-    st.markdown("3. 📊 **Results** are presented in an organized format")
+    st.markdown("### 工作原理")
+    st.markdown("1. 🔍 **FIRE - 1 Agent** 从网站提取结构化数据")
+    st.markdown("2. 🧠 **Agno Agent** 分析数据以获取商业洞察")
+    st.markdown("3. 📊 **结果** 以组织格式呈现")
     
 
 # Main content
 # Add information about Firecrawl's capabilities
-st.markdown("## 🔥 Firecrawl FIRE 1 Agent Capabilities")
+st.markdown("## 🔥 Firecrawl FIRE 1 智能体能力")
 
 col1, col2 = st.columns(2)
 
 with col1:
-    st.info("**Advanced Web Extraction**\n\nFirecrawl's FIRE 1 agent combined with the extract endpoint can intelligently navigate websites to extract structured data, even from complex layouts and dynamic content.")
+    st.info("**高级网络提取**\n\nFirecrawl 的 FIRE 1 智能体结合提取端点可以智能导航网站以提取结构化数据，即使是从复杂布局和动态内容中提取。")
     
-    st.success("**Interactive Navigation**\n\nThe agent can interact with buttons, links, input fields, and other dynamic elements to access hidden information.")
+    st.success("**交互式导航**\n\n智能体可以与按钮、链接、输入字段和其他动态元素交互以访问隐藏信息。")
 
 with col2:
-    st.warning("**Multi-page Processing**\n\nFIRE can handle pagination and multi-step processes, allowing it to gather comprehensive data across entire websites.")
+    st.warning("**多页处理**\n\nFIRE 可以处理分页和多步骤流程，从而能够跨整个网站收集全面的数据。")
     
-    st.error("**Intelligent Data Structuring**\n\nThe agent automatically structures extracted information according to your specified schema, making it immediately usable.")
+    st.error("**智能数据结构化**\n\n智能体会根据您指定的模式自动结构化提取的信息，使其立即可用。")
 
 st.markdown("---")
 
-st.markdown("### 🌐 Enter Website URLs")
-st.markdown("Provide one or more company website URLs (one per line) to extract information.")
+st.markdown("### 🌐 输入网站地址")
+st.markdown("提供一个或多个公司网站 URL（每行一个）以提取信息。")
 
-website_urls = st.text_area("Website URLs (one per line)", placeholder="https://example.com\nhttps://another-company.com")
+website_urls = st.text_area("网站 URL（每行一个）", placeholder="https://example.com\nhttps://another-company.com")
 
 # Define a JSON schema directly without Pydantic
 extraction_schema = {
@@ -113,12 +113,12 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Start extraction when button is clicked
-if st.button("🚀 Start Analysis", type="primary"):
+if st.button("🚀 开始分析", type="primary"):
     if not website_urls.strip():
-        st.error("Please enter at least one website URL")
+        st.error("请至少输入一个网站 URL")
     else:
         try:
-            with st.spinner("Extracting information from website..."):
+            with st.spinner("正在从网站提取信息..."):
                 # Initialize the FirecrawlApp with the API key
                 app = FirecrawlApp(api_key=firecrawl_api_key)
                 
@@ -127,12 +127,12 @@ if st.button("🚀 Start Analysis", type="primary"):
                 urls = [url.strip() for url in website_urls.split('\n') if url.strip()]
                 
                 # Debug: Show the parsed URLs
-                st.info(f"Attempting to process these URLs: {urls}")
+                st.info(f"正在尝试处理这些URL: {urls}")
                 
                 if not urls:
-                    st.error("No valid URLs found after parsing. Please check your input.")
+                    st.error("解析后未找到有效的 URL。请检查您的输入。")
                 elif not openai_api_key:
-                    st.warning("Please provide an OpenAI API key in the sidebar to get AI analysis.")
+                    st.warning("请在侧边栏提供 OpenAI API 密钥以获得 AI 分析。")
                 else:
                     # Create tabs for each URL
                     tabs = st.tabs([f"Website {i+1}: {url}" for i, url in enumerate(urls)])
@@ -156,10 +156,10 @@ if st.button("🚀 Start Analysis", type="primary"):
                     # Process each URL one at a time
                     for i, (url, tab) in enumerate(zip(urls, tabs)):
                         with tab:
-                            st.markdown(f"### 🔍 Analyzing: {url}")
+                            st.markdown(f"### 🔍 正在分析: {url}")
                             st.markdown("<hr style='border: 2px solid #FF4B4B; border-radius: 5px;'>", unsafe_allow_html=True)
                             
-                            with st.spinner(f"FIRE agent is extracting information from {url}..."):
+                            with st.spinner(f"FIRE 智能体正在从 {url} 提取信息..."):
                                 try:
                                     # Extract data for this single URL
                                     data = app.extract(
@@ -204,7 +204,7 @@ Important guidelines:
                                     # Check if extraction was successful
                                     if data and data.get('data'):
                                         # Display extracted data
-                                        st.subheader("📊 Extracted Information")
+                                        st.subheader("📊 提取的信息")
                                         company_data = data.get('data')
                                         
                                         # Display company name prominently
@@ -233,35 +233,35 @@ Important guidelines:
                                         
                                         # Process with Agno agent
                                         if openai_api_key:
-                                            with st.spinner("Generating AI analysis..."):
+                                            with st.spinner("正在生成 AI 分析..."):
                                                 # Run the agent with the extracted data
                                                 agent_response: RunOutput = agno_agent.run(f"Analyze this company data and provide insights: {json.dumps(company_data)}")
                                                 
                                                 # Display the agent's analysis in a highlighted box
-                                                st.subheader("🧠 AI Business Analysis")
+                                                st.subheader("🧠 AI 商业分析")
                                                 st.markdown(agent_response.content)
                                         
                                         # Show raw data in expander
-                                        with st.expander("🔍 View Raw API Response"):
+                                        with st.expander("🔍 查看原始 API 响应"):
                                             st.json(data)
                                             
                                         # Add processing details
-                                        with st.expander("ℹ️ Processing Details"):
-                                            st.markdown("**FIRE Agent Actions:**")
-                                            st.markdown("- 🔍 Scanned website content and structure")
-                                            st.markdown("- 🖱️ Interacted with necessary page elements")
-                                            st.markdown("- 📊 Extracted and structured data according to schema")
-                                            st.markdown("- 🧠 Applied AI reasoning to identify relevant information")
+                                        with st.expander("ℹ️ 处理详情"):
+                                            st.markdown("**FIRE 智能体操作:**")
+                                            st.markdown("- 🔍 扫描网站内容和结构")
+                                            st.markdown("- 🖱️ 与必要的页面元素交互")
+                                            st.markdown("- 📊 按照模式提取并结构化数据")
+                                            st.markdown("- 🧠 应用 AI 推理以识别相关信息")
                                             
                                             if 'status' in data:
-                                                st.markdown(f"**Status:** {data['status']}")
+                                                st.markdown(f"**状态:** {data['status']}")
                                             if 'expiresAt' in data:
-                                                st.markdown(f"**Data Expires:** {data['expiresAt']}")
+                                                st.markdown(f"**数据过期时间:** {data['expiresAt']}")
                                     else:
-                                        st.error(f"No data was extracted from {url}. The website might be inaccessible, or the content structure may not match the expected format.")
+                                        st.error(f"未从 {url} 提取数据。网站可能无法访问，或内容结构与预期格式不匹配")
                                         
                                 except Exception as e:
-                                    st.error(f"Error processing {url}: {str(e)}")
+                                    st.error(f"处理 {url} 时出错：{str(e)}")
         except Exception as e:
-            st.error(f"Error during extraction: {str(e)}")
+            st.error(f"提取时出错: {str(e)}")
 

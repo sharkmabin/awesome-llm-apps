@@ -18,64 +18,64 @@ def wait_for_completion(client, iid, timeout=300):
     return client.interactions.get(iid)
 
 # Setup
-st.set_page_config(page_title="Research Planner", page_icon="🔬", layout="wide")
-st.title("🔬 AI Research Planner & Executor Agent (Gemini Interactions API) ✨")
+st.set_page_config(page_title="研究规划器", page_icon="🔬", layout="wide")
+st.title("🔬 AI 研究规划执行智能体（Gemini 交互 API）✨")
 
 for k in ["plan_id", "plan_text", "tasks", "research_id", "research_text", "synthesis_text", "infographic"]:
     if k not in st.session_state: st.session_state[k] = [] if k == "tasks" else None
 
 with st.sidebar:
-    api_key = st.text_input("🔑 Google API Key", type="password")
-    if st.button("Reset"): [setattr(st.session_state, k, [] if k == "tasks" else None) for k in ["plan_id", "plan_text", "tasks", "research_id", "research_text", "synthesis_text", "infographic"]]; st.rerun()
+    api_key = st.text_input("🔑 Google API 密钥", type="password")
+    if st.button("重置"): [setattr(st.session_state, k, [] if k == "tasks" else None) for k in ["plan_id", "plan_text", "tasks", "research_id", "research_text", "synthesis_text", "infographic"]]; st.rerun()
     st.markdown("""
-    ### How It Works
-    1. **Plan** → Gemini 3 Flash creates research tasks
-    2. **Select** → Choose which tasks to research  
-    3. **Research** → Deep Research Agent investigates
-    4. **Synthesize** → Gemini 3 Pro writes report + TL;DR infographic
+    ### 工作原理
+    1. **规划** → Gemini 3 Flash 创建研究任务
+    2. **选择** → 选择要研究的任务  
+    3. **研究** → 深度研究智能体进行调查
+    4. **综合** → Gemini 3 Pro 撰写报告 + TL;DR 信息图
     
-    Each phase chains via `previous_interaction_id` for context.
+    每个阶段通过 `previous_interaction_id` 进行上下文串联。
     """)
 client = genai.Client(api_key=api_key) if api_key else None
-if not client: st.info("👆 Enter API key to start"); st.stop()
+if not client: st.info("👆 输入API密钥开始"); st.stop()
 
 # Phase 1: Plan
-research_goal = st.text_area("📝 Research Goal", placeholder="e.g., Research B2B HR SaaS market in Germany")
-if st.button("📋 Generate Plan", disabled=not research_goal, type="primary"):
+research_goal = st.text_area("📝 研究目标", placeholder="例如，研究德国B2B人力资源SaaS市场")
+if st.button("📋 生成计划", disabled=not research_goal, type="primary"):
     with st.spinner("Planning..."):
         try:
             i = client.interactions.create(model="gemini-3-flash-preview", input=f"Create a numbered research plan for: {research_goal}\n\nFormat: 1. [Task] - [Details]\n\nInclude 5-8 specific tasks.", tools=[{"type": "google_search"}], store=True)
             st.session_state.plan_id, st.session_state.plan_text, st.session_state.tasks = i.id, get_text(i.outputs), parse_tasks(get_text(i.outputs))
-        except Exception as e: st.error(f"Error: {e}")
+        except Exception as e: st.error(f"错误: {e}")
 
 # Phase 2: Select & Research  
 if st.session_state.plan_text:
-    st.divider(); st.subheader("🔍 Select Tasks & Research")
+    st.divider(); st.subheader("🔍 选择任务与研究")
     selected = [f"{t['num']}. {t['text']}" for t in st.session_state.tasks if st.checkbox(f"**{t['num']}.** {t['text']}", True, key=f"t{t['num']}")]
-    st.caption(f"✅ {len(selected)}/{len(st.session_state.tasks)} selected")
+    st.caption(f"✅ {len(selected)}/{len(st.session_state.tasks)} 个已选择")
     
-    if st.button("🚀 Start Deep Research", type="primary", disabled=not selected):
-        with st.spinner("Researching (2-5 min)..."):
+    if st.button("🚀 开始深度研究", type="primary", disabled=not selected):
+        with st.spinner("正在研究（2-5分钟）..."):
             try:
                 i = client.interactions.create(agent="deep-research-pro-preview-12-2025", input=f"Research these tasks thoroughly with sources:\n\n" + "\n\n".join(selected), previous_interaction_id=st.session_state.plan_id, background=True, store=True)
                 i = wait_for_completion(client, i.id)
                 st.session_state.research_id, st.session_state.research_text = i.id, get_text(i.outputs) or f"Status: {i.status}"
                 st.rerun()
-            except Exception as e: st.error(f"Error: {e}")
+            except Exception as e: st.error(f"错误: {e}")
 
 if st.session_state.research_text:
-    st.divider(); st.subheader("📄 Research Results"); st.markdown(st.session_state.research_text)
+    st.divider(); st.subheader("📄 研究结果"); st.markdown(st.session_state.research_text)
 
 # Phase 3: Synthesis + Infographic
 if st.session_state.research_id:
-    if st.button("📊 Generate Executive Report", type="primary"):
-        with st.spinner("Synthesizing report..."):
+    if st.button("📊 生成执行报告", type="primary"):
+        with st.spinner("正在合成报告..."):
             try:
                 i = client.interactions.create(model="gemini-3-pro-preview", input=f"Create executive report with Summary, Findings, Recommendations, Risks:\n\n{st.session_state.research_text}", previous_interaction_id=st.session_state.research_id, store=True)
                 st.session_state.synthesis_text = get_text(i.outputs)
-            except Exception as e: st.error(f"Error: {e}"); st.stop()
+            except Exception as e: st.error(f"错误: {e}"); st.stop()
         
-        with st.spinner("Creating TL;DR infographic..."):
+        with st.spinner("正在创建TL;DR信息图..."):
             try:
                 response = client.models.generate_content(
                     model="gemini-3-pro-image-preview",
@@ -85,19 +85,19 @@ if st.session_state.research_id:
                     if hasattr(part, 'inline_data') and part.inline_data:
                         st.session_state.infographic = part.inline_data.data
                         break
-            except Exception as e: st.warning(f"Infographic error: {e}")
+            except Exception as e: st.warning(f"信息图错误: {e}")
         st.rerun()
 
 if st.session_state.synthesis_text:
-    st.divider(); st.markdown("## 📊 Executive Report")
+    st.divider(); st.markdown("## 📊 执行报告")
     
     # TL;DR Infographic at the top
     if st.session_state.infographic:
-        st.markdown("### 🎨 TL;DR")
+        st.markdown("### 🎨 简而言之")
         st.image(st.session_state.infographic, use_container_width=True)
         st.divider()
     
     st.markdown(st.session_state.synthesis_text)
-    st.download_button("📥 Download Report", st.session_state.synthesis_text, "research_report.md", "text/markdown")
+    st.download_button("📥 下载报告", st.session_state.synthesis_text, "research_report.md", "text/markdown")
 
-st.divider(); st.caption("[Gemini Interactions API](https://ai.google.dev/gemini-api/docs/interactions)")
+st.divider(); st.caption("[Gemini 交互 API](https://ai.google.dev/gemini-api/docs/interactions)")

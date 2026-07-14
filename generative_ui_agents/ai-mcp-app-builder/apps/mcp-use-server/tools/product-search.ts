@@ -37,7 +37,7 @@ export function register(server: MCPServer) {
     {
       name: "search-tools",
       description:
-        "Search for fruits and display the results in a visual widget",
+        "搜索水果并在可视化小部件中显示结果",
       schema: z.object({
         query: z.string().optional().describe("Search query to filter fruits"),
       }),
@@ -78,7 +78,7 @@ export function register(server: MCPServer) {
   server.tool(
     {
       name: "get-fruit-details",
-      description: "Get detailed information about a specific fruit",
+      description: "获取特定水果的详细信息",
       schema: z.object({
         fruit: z.string().describe("The fruit name"),
       }),

@@ -36,7 +36,7 @@ export default function ThemeToggle() {
     <button
       onClick={toggle}
       className="fixed top-4 right-4 z-50 p-2 rounded-lg bg-zinc-200 dark:bg-zinc-800 hover:bg-zinc-300 dark:hover:bg-zinc-700 transition-colors border border-zinc-300 dark:border-zinc-700"
-      aria-label="Toggle theme"
+      aria-label="切换主题"
     >
       {isDark ? (
         <svg className="w-5 h-5 text-yellow-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">

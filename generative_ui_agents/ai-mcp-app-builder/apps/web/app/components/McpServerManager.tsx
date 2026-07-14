@@ -39,7 +39,7 @@ function AddServerForm({
         type="url"
         value={endpoint}
         onChange={(e) => setEndpoint(e.target.value)}
-        placeholder="MCP endpoint URL (e.g. http://localhost:3108/mcp)"
+        placeholder="MCP 端点 URL（例如 http://localhost:3108/mcp）"
         className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400"
         required
       />
@@ -47,7 +47,7 @@ function AddServerForm({
         type="text"
         value={serverId}
         onChange={(e) => setServerId(e.target.value)}
-        placeholder="Server ID (optional, e.g. threejs)"
+        placeholder="服务器 ID（可选，例如 threejs）"
         className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:border-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-400"
       />
       <div className="flex gap-2">
@@ -55,14 +55,14 @@ function AddServerForm({
           type="submit"
           className="rounded-lg bg-slate-900 px-3 py-1.5 text-sm font-medium text-white hover:bg-slate-800"
         >
-          Add server
+          添加服务器
         </button>
         <button
           type="button"
           onClick={onCancel}
           className="rounded-lg border border-slate-300 px-3 py-1.5 text-sm font-medium text-slate-700 hover:bg-slate-100"
         >
-          Cancel
+          取消
         </button>
       </div>
     </form>
@@ -134,7 +134,7 @@ export function McpServerManager({
   return (
     <div className="flex flex-col gap-3">
       <div className="flex items-center justify-between">
-        <h2 className="text-sm font-semibold text-slate-800">MCP servers</h2>
+        <h2 className="text-sm font-semibold text-slate-800">MCP服务器</h2>
         <button
           type="button"
           onClick={() => setShowAddForm((v: boolean) => !v)}
@@ -203,7 +203,7 @@ export function McpServerManager({
               triggerBlobDownload(blob, filename);
             } catch (e) {
               setDownloadError(
-                e instanceof Error ? e.message : "Download failed",
+                e instanceof Error ? e.message : "下载失败",
               );
             } finally {
               setDownloading(false);
@@ -250,7 +250,7 @@ export function McpServerManager({
                             d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 00-8 8h4z"
                           />
                         </svg>
-                        Setting up…
+                        正在设置…
                       </span>
                     )}
                     {isConnecting && !hasError && (
@@ -274,7 +274,7 @@ export function McpServerManager({
                             d="M4 12a8 8 0 018-8v4l3-3-3-3v4a8 8 0 00-8 8h4z"
                           />
                         </svg>
-                        Connecting…
+                        正在连接…
                       </span>
                     )}
                     {isRunning && !hasError && (
@@ -285,7 +285,7 @@ export function McpServerManager({
                     )}
                     {hasError && (
                       <span className="shrink-0 inline-flex items-center gap-1 rounded-full bg-red-100 px-1.5 py-0.5 text-[10px] font-medium text-red-700">
-                        Error
+                        错误
                       </span>
                     )}
                   </div>
@@ -302,7 +302,7 @@ export function McpServerManager({
                       onClick={onReconnect}
                       disabled={globalLoading}
                       className="rounded-lg border border-red-200 bg-white px-2 py-1 text-[10px] font-medium text-red-700 hover:bg-red-50 disabled:opacity-50"
-                      title="Reconnect to this server"
+                      title="重新连接到此服务器"
                     >
                       {globalLoading ? "…" : "Reconnect"}
                     </button>
@@ -313,8 +313,8 @@ export function McpServerManager({
                       onClick={handleDownload}
                       disabled={downloading}
                       className="rounded-lg p-1.5 text-slate-400 hover:bg-emerald-100 hover:text-emerald-700 disabled:opacity-50"
-                      aria-label="Download workspace"
-                      title="Download full app kit (.tar.gz) — monorepo + your MCP server, or MCP-only if base kit missing"
+                      aria-label="下载工作区"
+                      title="下载完整应用套件 (.tar.gz) — 单体仓库 + 你的 MCP 服务器，或仅 MCP（如果基础套件缺失）"
                     >
                       {downloading ? (
                         <svg
@@ -358,7 +358,7 @@ export function McpServerManager({
                     type="button"
                     onClick={() => removeServer(i)}
                     className="rounded-lg p-1.5 text-slate-400 hover:bg-red-50 hover:text-red-600"
-                    aria-label="Remove server"
+                    aria-label="移除服务器"
                   >
                     <svg
                       xmlns="http://www.w3.org/2000/svg"
@@ -390,7 +390,7 @@ export function McpServerManager({
       </ul>
       {servers.length === 0 && (
         <p className="text-xs text-slate-500">
-          No servers. Add one to let the assistant use MCP tools.
+          没有服务器。添加一个以让助手使用 MCP 工具。
         </p>
       )}
     </div>

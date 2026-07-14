@@ -158,9 +158,9 @@ export function createServer(): McpServer {
     server,
     "show_threejs_scene",
     {
-      title: "Show Three.js Scene",
+      title: "显示 Three.js 场景",
       description:
-        "Render an interactive 3D scene with custom Three.js code. Available globals: THREE, OrbitControls, EffectComposer, RenderPass, UnrealBloomPass, canvas, width, height.",
+        "使用自定义 Three.js 代码渲染交互式 3D 场景。可用全局变量：THREE、OrbitControls、EffectComposer、RenderPass、UnrealBloomPass、canvas、width、height。",
       inputSchema: {
         code: z
           .string()
@@ -192,9 +192,9 @@ export function createServer(): McpServer {
   server.registerTool(
     "learn_threejs",
     {
-      title: "Learn Three.js",
+      title: "学习Three.js",
       description:
-        "Get documentation and examples for using the Three.js widget",
+        "获取使用Three.js小部件的文档和示例",
       inputSchema: {},
     },
     async () => {
@@ -209,7 +209,7 @@ export function createServer(): McpServer {
     server,
     resourceUri,
     resourceUri,
-    { mimeType: RESOURCE_MIME_TYPE, description: "Three.js Widget UI" },
+    { mimeType: RESOURCE_MIME_TYPE, description: "Three.js 小部件 UI" },
     async (): Promise<ReadResourceResult> => {
       const html = await fs.readFile(
         path.join(DIST_DIR, "mcp-app.html"),

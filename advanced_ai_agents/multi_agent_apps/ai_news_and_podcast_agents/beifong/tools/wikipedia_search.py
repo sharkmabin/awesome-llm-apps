@@ -18,7 +18,7 @@ def wikipedia_search(agent: Agent, query: str, srlimit: int = 5) -> str:
     import html
     import json
     
-    print("Wikipedia Search Input:", query)
+    print("维基百科搜索输入：", query)
     try:
         search_url = "https://en.wikipedia.org/w/api.php"
         search_params = {
@@ -36,7 +36,7 @@ def wikipedia_search(agent: Agent, query: str, srlimit: int = 5) -> str:
             or "search" not in search_data["query"]
             or not search_data["query"]["search"]
         ):
-            print(f"No Wikipedia results found for query: {query}")
+            print(f"未找到关于查询 {query} 的维基百科结果")
             return "No relevant Wikipedia articles found for this topic."
         results = []
         for item in search_data["query"]["search"]:
@@ -58,5 +58,5 @@ def wikipedia_search(agent: Agent, query: str, srlimit: int = 5) -> str:
             return "No Wikipedia search results found."
         return f"for all results is_scrapping_required: True, results: {json.dumps(results, ensure_ascii=False, indent=2)}"
     except Exception as e:
-        print(f"Error during Wikipedia search: {str(e)}")
+        print(f"维基百科搜索时出错: {str(e)}")
         return f"Error in Wikipedia search: {str(e)}"

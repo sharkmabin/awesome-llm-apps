@@ -41,7 +41,7 @@ class PodcastSource(BaseModel):
             return cls(url=v)
         if isinstance(v, dict):
             return cls(**v)
-        raise ValueError("Source must be a string or a dict")
+        raise ValueError("来源必须是字符串或字典")
 
 
 class PodcastDetail(BaseModel):

@@ -1,23 +1,23 @@
-# 🔍 Tutorial 8: Tracing & Observability
+# 🔍 教程 10：追踪与可观测性
 
-Master monitoring and debugging with built-in tracing! This tutorial teaches you how to use the OpenAI Agents SDK's comprehensive tracing system to visualize, debug, and monitor your agent workflows during development and production.
+掌握内置追踪带来的监控与调试能力！本教程将教你如何使用 OpenAI Agents SDK 完整的追踪系统，在开发和生产环境中可视化、调试并监控你的智能体工作流。
 
-## 🎯 What You'll Learn
+## 🎯 你将学到什么
 
-- **Built-in Tracing**: Automatic capture of LLM generations, tool calls, handoffs
-- **Traces & Spans**: Understanding workflow structure and execution flow
-- **Custom Tracing**: Creating custom traces and spans for complex workflows
-- **Production Monitoring**: Debugging and performance optimization
+- **内置追踪**：自动捕获 LLM 生成、工具调用和移交
+- **Trace 与 Span**：理解工作流结构和执行流程
+- **自定义追踪**：为复杂工作流创建自定义 trace 和 span
+- **生产监控**：调试与性能优化
 
-## 🧠 Core Concept: What Is Tracing?
+## 🧠 核心概念：什么是追踪？
 
-Tracing provides **comprehensive workflow monitoring** that automatically captures every event during agent execution:
+追踪提供**完整的工作流监控**，会自动捕获智能体执行期间的每个事件：
 
-- **LLM Generations**: Model calls, inputs, outputs, and performance
-- **Tool Calls**: Function executions, parameters, and results  
-- **Handoffs**: Agent-to-agent delegations and context transfer
-- **Guardrails**: Input/output validation events
-- **Custom Events**: Your own monitoring points
+- **LLM 生成**：模型调用、输入、输出和性能
+- **工具调用**：函数执行、参数和结果
+- **移交**：智能体之间的委派与上下文传递
+- **护栏**：输入/输出验证事件
+- **自定义事件**：你自己的监控点
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -42,37 +42,37 @@ Tracing provides **comprehensive workflow monitoring** that automatically captur
 │  ┌─────────────────────────────────────────────────────┐  │ │
 │  │         OPENAI TRACES DASHBOARD                     │  │ │
 │  │    • Execution Visualization                        │  │ │
-│  │    • Performance Metrics                            │__| │ 
+│  │    • Performance Metrics                            │__| │
 │  │    • Debug Information                              │    │
 │  └─────────────────────────────────────────────────────┘    │
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## 🚀 Tutorial Overview
+## 🚀 教程概览
 
-This tutorial demonstrates **three key tracing patterns**:
+本教程演示**三种关键追踪模式**：
 
-### **1. Default Tracing** (`default_tracing.py`)
-- Built-in automatic tracing (enabled by default)
-- Understanding traces and spans structure
-- Basic workflow monitoring
+### **1. 默认追踪** (`default_tracing.py`)
+- 内置自动追踪（默认启用）
+- 理解 trace 和 span 的结构
+- 基础工作流监控
 
-### **2. Custom Tracing** (`custom_tracing.py`)
-- Creating custom traces for multi-step workflows
-- Adding custom spans for monitoring points
-- Grouping multiple agent runs in single trace
+### **2. 自定义追踪** (`custom_tracing.py`)
+- 为多步骤工作流创建自定义 trace
+- 添加用于监控点的自定义 span
+- 将多次智能体运行归入同一个 trace
 
-### **3. Advanced Observability** (`advanced_observability.py`)
-- Sensitive data handling and configuration
-- Custom trace processors for external systems
-- Production monitoring patterns
+### **3. 高级可观测性** (`advanced_observability.py`)
+- 敏感数据处理与配置
+- 面向外部系统的自定义 trace processor
+- 生产监控模式
 
-## 📁 Project Structure
+## 📁 项目结构
 
 ```
 8_tracing_observability/
 ├── README.md                    # This file - concept explanation
-├── requirements.txt             # Dependencies  
+├── requirements.txt             # Dependencies
 ├── default_tracing.py           # Built-in tracing basics (35 lines)
 ├── custom_tracing.py            # Custom traces and spans (45 lines)
 ├── advanced_observability.py    # Production tracing patterns (40 lines)
@@ -80,68 +80,69 @@ This tutorial demonstrates **three key tracing patterns**:
 └── env.example                 # Environment variables template
 ```
 
-## 🎯 Learning Objectives
+## 🎯 学习目标
 
-By the end of this tutorial, you'll understand:
-- ✅ How built-in tracing captures agent workflow events
-- ✅ Difference between traces (workflows) and spans (operations)
-- ✅ Creating custom traces for complex multi-step workflows
-- ✅ Monitoring and debugging agent performance in production
-- ✅ Integrating with external observability systems
+完成本教程后，你将理解：
+- ✅ 内置追踪如何捕获智能体工作流事件
+- ✅ trace（工作流）与 span（操作）的区别
+- ✅ 如何为复杂的多步骤工作流创建自定义 trace
+- ✅ 如何在生产环境中监控和调试智能体性能
+- ✅ 如何与外部可观测性系统集成
 
-## 🚀 Getting Started
+## 🚀 开始使用
 
-1. **Install OpenAI Agents SDK**:
+1. **安装 OpenAI Agents SDK**：
    ```bash
    pip install openai-agents
    ```
 
-2. **Install dependencies**:
+2. **安装依赖项**：
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Set up environment variables**:
+2. **设置环境变量**：
    ```bash
    cp env.example .env
-   # Edit .env and add your OpenAI API key
+   # 编辑 .env 并添加你的 OpenAI API key
+   默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
    ```
 
-3. **Test default tracing**:
+3. **测试默认追踪**：
    ```bash
    python default_tracing.py
    ```
 
-4. **Try custom tracing**:
+4. **尝试自定义追踪**：
    ```bash
    python custom_tracing.py
    ```
 
-5. **Explore advanced patterns**:
+5. **探索高级模式**：
    ```bash
    python advanced_observability.py
    ```
 
-## 🧪 Sample Use Cases
+## 🧪 示例用例
 
-### Default Tracing
-- Monitor basic agent workflows automatically
-- Debug tool call failures and LLM generation issues
-- Track performance metrics for optimization
+### 默认追踪
+- 自动监控基础智能体工作流
+- 调试工具调用失败和 LLM 生成问题
+- 跟踪用于优化的性能指标
 
-### Custom Tracing
-- Group related agent runs in complex workflows
-- Add custom monitoring points in business logic
-- Create hierarchical span structures for debugging
+### 自定义追踪
+- 在复杂工作流中分组相关的智能体运行
+- 在业务逻辑中添加自定义监控点
+- 创建用于调试的分层 span 结构
 
-### Advanced Observability
-- Configure sensitive data handling for compliance
-- Export traces to external monitoring systems
-- Set up production alerting and dashboards
+### 高级可观测性
+- 为合规要求配置敏感数据处理
+- 将 trace 导出到外部监控系统
+- 设置生产环境告警和仪表盘
 
-## 🔧 Key Tracing Patterns
+## 🔧 关键追踪模式
 
-### 1. **Default Tracing (Automatic)**
+### 1. **默认追踪（自动）**
 ```python
 from agents import Agent, Runner
 
@@ -151,7 +152,7 @@ result = await Runner.run(agent, "Hello")
 # View traces at: https://platform.openai.com/traces
 ```
 
-### 2. **Custom Trace Creation**
+### 2. **创建自定义 Trace**
 ```python
 from agents import Agent, Runner, trace
 
@@ -161,7 +162,7 @@ with trace("Multi-step Workflow") as my_trace:
     # Both runs are part of the same trace
 ```
 
-### 3. **Custom Spans**
+### 3. **自定义 Span**
 ```python
 from agents import custom_span
 
@@ -171,39 +172,39 @@ with custom_span("Data Processing") as span:
     span.add_event("Processing complete", {"records": len(data)})
 ```
 
-## 💡 Tracing Design Best Practices
+## 💡 追踪设计最佳实践
 
-1. **Meaningful Names**: Use descriptive trace and span names
-2. **Logical Grouping**: Group related operations in single traces  
-3. **Custom Events**: Add key business events as custom spans
-4. **Sensitive Data**: Configure data handling for compliance
-5. **Performance Monitoring**: Track execution time and resource usage
+1. **有意义的名称**：使用描述清楚的 trace 和 span 名称
+2. **逻辑分组**：将相关操作归入同一个 trace
+3. **自定义事件**：把关键业务事件作为自定义 span 添加
+4. **敏感数据**：按合规要求配置数据处理方式
+5. **性能监控**：跟踪执行时间和资源使用情况
 
-## 🚨 Important Notes
+## 🚨 重要说明
 
-- **Enabled by Default**: Tracing is automatically enabled
-- **Zero Data Retention**: Tracing unavailable for ZDR policy organizations
-- **Free Dashboard**: View traces at OpenAI Traces dashboard
-- **Disable if Needed**: Set `OPENAI_AGENTS_DISABLE_TRACING=1` to disable
+- **默认启用**：追踪会自动启用
+- **零数据保留**：ZDR 策略组织无法使用追踪
+- **免费仪表盘**：可在 OpenAI Traces dashboard 查看 trace
+- **按需禁用**：设置 `OPENAI_AGENTS_DISABLE_TRACING=1` 即可禁用
 
-## 🔗 Next Steps
+## 🔗 下一步
 
-After completing this tutorial, you'll be ready for:
-- **[Tutorial 9: Handoffs & Delegation](../8_handoffs_delegation/README.md)** - Agent handoffs and task delegation
-- **[Tutorial 10: Multi-Agent Orchestration](../9_multi_agent_orchestration/README.md)** - Complex multi-agent workflows
-- **[Tutorial 11: Production Patterns](../11_voice/README.md)** - Real-world deployment strategies
+完成本教程后，你将可以继续学习：
+- **[教程 9：移交 & Delegation](../8_handoffs_delegation/README.md)** - 智能体移交与任务委派
+- **[教程 10：Multi-智能体 Orchestration](../9_multi_agent_orchestration/README.md)** - 复杂多智能体工作流
+- **[教程 11：Production Patterns](../11_voice/README.md)** - 真实世界部署策略
 
-## 🚨 Troubleshooting
+## 🚨 故障排除
 
-- **No Traces Visible**: Check OpenAI API key and internet connectivity
-- **Missing Spans**: Ensure operations are within trace context
-- **Performance Issues**: Configure sensitive data filtering
-- **ZDR Policy**: Tracing unavailable - disable or use custom processors
+- **看不到 Trace**：检查 OpenAI API key 和网络连接
+- **缺少 Span**：确保操作位于 trace 上下文内
+- **性能问题**：配置敏感数据过滤
+- **ZDR 策略**：追踪不可用 - 请禁用追踪或使用自定义 processor
 
-## 💡 Pro Tips
+## 💡 专业提示
 
-- **Start Simple**: Use default tracing first, add custom traces as needed
-- **Strategic Naming**: Use consistent naming conventions for traces/spans
-- **Monitor Performance**: Track execution time trends over time
-- **External Integration**: Consider custom processors for your monitoring stack
-- **Development vs Production**: Different tracing strategies for each environment
+- **从简单开始**：先使用默认追踪，再按需添加自定义 trace
+- **策略化命名**：为 trace/span 使用一致的命名约定
+- **监控性能**：持续跟踪执行时间趋势
+- **外部集成**：为你的监控栈考虑自定义 processor
+- **开发与生产**：为不同环境采用不同的追踪策略

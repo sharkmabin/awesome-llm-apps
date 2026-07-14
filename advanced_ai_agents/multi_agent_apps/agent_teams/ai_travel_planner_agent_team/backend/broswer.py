@@ -4,16 +4,16 @@ from config.logger import setup_logging
 setup_logging(console_level="INFO")
 from loguru import logger
 
-logger.info("Starting the application")
-logger.info("Loading environment variables")
+logger.info("启动应用程序")
+logger.info("正在加载环境变量")
 from dotenv import load_dotenv
 load_dotenv()
-logger.info("Loaded environment variables")
+logger.info("已加载环境变量")
 
-logger.info("Loading agents")
+logger.info("正在加载智能体")
 from agents.flight import flight_search_agent
 from agents.hotel import hotel_search_agent
-logger.info("Loaded agents")
+logger.info("已加载智能体")
 
 # structured_output_agent = Agent(
 #     name="Structured Output Generator",

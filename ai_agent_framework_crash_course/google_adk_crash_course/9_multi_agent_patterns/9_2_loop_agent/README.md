@@ -1,15 +1,15 @@
-# 🔁 Tutorial 9.2: Loop Agents - Iterative Plan Refiner
+# 🔁 教程 9.2：循环智能体 - 迭代式计划优化器
 
-## 🎯 What You'll Learn
+## 🎯 你将学到什么
 
-- **Loop Agent Composition**: Execute sub-agents sequentially in a loop
-- **Stateful Iterations**: Persist counters and flags across iterations
-- **Termination Conditions**: Stop by reaching a max or when a sub-agent escalates
-- **Streamlit Web Interface**: Interactive UI to run iterative refinements
+- **循环智能体组合**：在循环中按顺序执行子智能体
+- **有状态迭代**：在多次迭代之间持久化计数器和标志
+- **终止条件**：在达到最大次数或某个子智能体升级时停止
+- **Streamlit Web 界面**：用于运行迭代式优化的交互式 UI
 
-## 🧠 Core Concept: LoopAgent with Condition
+## 🧠 核心概念：使用条件的 LoopAgent
 
-According to the ADK workflow agents documentation, **LoopAgent** repeats a set of sub-agents while sharing the same context/state across iterations. This tutorial demonstrates an **Iterative Plan Refiner** that improves a plan over multiple iterations and stops when a condition is met.
+根据 ADK 工作流智能体文档，**LoopAgent** 会重复执行一组子智能体，并在迭代之间共享同一个上下文和状态。本教程演示一个 **Iterative Plan Refiner**，它会在多次迭代中改进计划，并在满足条件时停止。
 
 ```
 Topic → LoopAgent → [Refine Plan] → [Increment Iteration] → [Check Completion]
@@ -17,11 +17,11 @@ Topic → LoopAgent → [Refine Plan] → [Increment Iteration] → [Check Compl
         └──────────────────────────── Repeat until stop ─────────┘
 ```
 
-**Termination**: The loop stops if the optional `max_iterations` is reached, or if any sub-agent returns an `Event` with `escalate=True` in its `EventActions`.
+**终止**：如果达到可选的 `max_iterations`，或任何子智能体在其 `EventActions` 中返回带有 `escalate=True` 的 `Event`，循环就会停止。
 
-**Context & State**: The same `InvocationContext` and `session.state` are used across iterations, allowing values like `iteration`, `target_iterations`, and `accepted` to persist and control the loop.
+**上下文与状态**：每次迭代都会使用同一个 `InvocationContext` 和 `会话.state`，因此 `iteration`、`target_iterations` 和 `accepted` 等值可以持久化，并用于控制循环。
 
-## 📁 Project Structure
+## 📁 项目结构
 
 ```
 9_2_loop agent/
@@ -30,58 +30,56 @@ Topic → LoopAgent → [Refine Plan] → [Increment Iteration] → [Check Compl
 └── README.md             # This documentation
 ```
 
-## 🚀 Getting Started
+## 🚀 开始使用
 
-### 1. Install Dependencies
+### 1. 安装依赖
 ```bash
 cd "9_2_loop agent"
 pip install -r ../9_1_sequential_agent/requirements.txt
 ```
 
-### 2. Set Up Environment
-Create a `.env` file with your Google API key (or reuse from the sequential example):
+### 2. 设置环境
+创建包含你的 Google API key 的 `.env` 文件（或复用顺序示例中的文件）：
 ```bash
 echo "GOOGLE_API_KEY=your_ai_studio_key_here" > .env
 ```
 
-### 3. Run the Streamlit App
+### 3. 运行 Streamlit 应用
 ```bash
 streamlit run app.py
 ```
 
-## 🧪 How It Works
+## 🧪 工作方式
 
-- **plan_refiner (LlmAgent)**: Produces a concise, improved plan each iteration.
-- **increment_iteration (BaseAgent)**: Increments `session.state['iteration']`.
-- **check_completion (BaseAgent)**: Escalates (to stop) if `accepted=True` or `iteration >= target_iterations`.
+- **plan_refiner (LlmAgent)**：每次迭代生成一份简洁、改进后的计划。
+- **increment_iteration (BaseAgent)**：递增 `会话.state['iteration']`。
+- **check_completion (BaseAgent)**：如果 `accepted=True` 或 `iteration >= target_iterations`，则升级以停止循环。
 
-The `LoopAgent` sequences these sub-agents on every iteration, persisting and updating state until a stop condition is met.
+`LoopAgent` 会在每次迭代中按顺序执行这些子智能体，持续持久化并更新状态，直到满足停止条件。
 
-### Session State Keys
-- **topic**: The subject being refined.
-- **iteration**: Current iteration counter.
-- **target_iterations**: Loop budget before stopping.
-- **accepted**: When set to `True`, the loop stops immediately.
+### 会话状态键
+- **topic**：正在优化的主题。
+- **iteration**：当前迭代计数器。
+- **target_iterations**：停止前的循环预算。
+- **accepted**：设置为 `True` 时，循环会立即停止。
 
-## 🧪 Try It
-- Enter a topic (e.g., "AI-powered customer support platform launch plan").
-- Set `Target iterations` to 3–5.
-- Run and observe the final refined plan and run metadata.
+## 🧪 试试看
+- 输入一个主题（例如："AI-powered customer support platform launch plan"）。
+- 将 `Target iterations` 设置为 3-5。
+- 运行并观察最终优化后的计划以及运行元数据。
 
-## 🔧 ADK Concepts Demonstrated
-- **LoopAgent pattern** with sequential sub-agents.
-- **Session state persistence** across iterations.
-- **Escalation-based termination** with `EventActions(escalate=True)`.
-- **Runner + SessionService** execution pattern.
+## 🔧 演示的 ADK 概念
+- 使用顺序子智能体的 **Loop智能体 模式**。
+- 跨迭代的**会话状态持久化**。
+- 使用 `EventActions(escalate=True)` 的**基于升级的终止**。
+- **Runner + 会话Service** 执行模式。
 
-## 🔎 Troubleshooting
-- Ensure `GOOGLE_API_KEY` is set in `.env`.
-- Run from the directory containing `app.py`.
-- If you previously ran the app, the same session id is reused; changing the topic or target updates state accordingly.
+## 🔎 故障排查
+- 确保已在 `.env` 中设置 `GOOGLE_API_KEY`。
+- 从包含 `app.py` 的目录运行。
+- 如果你之前运行过应用，同一个会话 id 会被复用；更改主题或目标次数会相应更新状态。
 
-## 📚 Key Takeaways
-- **LoopAgent** enables iterative refinement workflows.
-- **Shared state** allows complex control signals to accumulate across iterations.
-- **Clean, modular sub-agents** keep the loop logic clear and maintainable.
-
-
+## 📚 关键要点
+- **LoopAgent** 支持迭代式优化工作流。
+- **共享状态**允许复杂控制信号在迭代之间累积。
+- **清晰、模块化的子智能体**可以让循环逻辑保持清楚且易于维护。

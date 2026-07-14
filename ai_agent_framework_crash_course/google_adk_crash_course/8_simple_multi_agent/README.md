@@ -1,13 +1,13 @@
-# 🎯 Tutorial 8: Simple Multi‑Agent Researcher (Runs with ADK)
+# 🎯 教程 8：简单多智能体研究员（可通过 ADK 运行）
 
-## 🎯 What You'll Learn
-- **Multi‑agent orchestration** using a coordinator agent with specialized sub‑agents
-- **Sequential workflow** where agents build upon each other's outputs
-- **Web search integration** for real-time research capabilities
-- **Running with ADK Web** to interactively test the multi‑agent system
+## 🎯 你将学到什么
+- 使用协调智能体和专业子智能体进行**多智能体编排**
+- 智能体基于彼此输出逐步推进的**顺序工作流**
+- 用于实时研究能力的 **Web search 集成**
+- 使用 **ADK Web** 交互式测试多智能体系统
 
-## 🧠 Core Concept: Multi-Agent Research Pipeline
-A coordinator `LlmAgent` orchestrates three specialized agents in a sequential workflow: Research → Summarize → Critique. Each agent contributes to building a comprehensive research report.
+## 🧠 核心概念：多智能体研究流水线
+协调器 `LlmAgent` 在顺序工作流中编排三个专业智能体：Research → Summarize → Critique。每个智能体都为构建全面的研究报告贡献一部分结果。
 
 ```
 User Query → Coordinator Agent
@@ -25,7 +25,7 @@ User Query → Coordinator Agent
                             └──▶ Final Report with Recommendations
 ```
 
-## 📁 Project Structure
+## 📁 项目结构
 ```
 8_simple_multi_agent/
 ├── README.md                    # This file
@@ -35,47 +35,47 @@ User Query → Coordinator Agent
 └── .env                        # Environment variables (create this)
 ```
 
-## 🚀 Getting Started
+## 🚀 开始使用
 
-### 1. Install Dependencies
-Navigate to the `8_simple_multi_agent` folder and install the required libraries:
+### 1. 安装依赖
+进入 `8_simple_multi_agent` 文件夹并安装所需库：
 ```bash
 cd 8_simple_multi_agent
 pip install -r requirements.txt
 ```
 
-### 2. Set Up Environment
-Create a `.env` file in the `8_simple_multi_agent` folder:
+### 2. 设置环境
+在 `8_simple_multi_agent` 文件夹中创建 `.env` 文件：
 ```bash
 # Create .env file
 echo "GOOGLE_API_KEY=your_ai_studio_key_here" > .env
 ```
 
-**Important**: Replace `your_ai_studio_key_here` with your actual Google AI Studio API key from [https://aistudio.google.com/](https://aistudio.google.com/)
+**重要说明**：将 `your_ai_studio_key_here` 替换为你从 [https://aistudio.google.com/](https://aistudio.google.com/) 获取的实际 Google AI Studio API key。
 
-### 3. Run with ADK Web (Recommended)
-From the `8_simple_multi_agent` folder:
+### 3. 使用 ADK Web 运行（推荐）
+在 `8_simple_multi_agent` 文件夹中执行：
 ```bash
 adk web
 ```
 
-**ADK Web Setup:**
-- Open the local URL printed in the terminal
-- In the import section, use this path:
+**ADK Web 设置：**
+- 打开终端中打印的本地 URL
+- 在导入区域中使用此路径：
   ```
   ai_agent_framework_crash_course.google_adk_crash_course.8_simple_multi_agent.multi_agent_researcher
   ```
-- Select the `root_agent` object
-- Start chatting with your multi-agent researcher!
+- 选择 `root_agent` 对象
+- 开始与你的多智能体研究员聊天！
 
-## 🧪 Sample Prompts to Try
+## 🧪 可尝试的示例提示词
 
-### **Comprehensive Research Query:**
+### **综合研究查询：**
 ```
 Research the future of renewable energy integration in smart cities, including current technologies, implementation challenges, economic feasibility, and policy requirements. Provide a critique and suggestions.
 ```
 
-### **Other Test Queries:**
+### **其他测试查询：**
 ```
 "Research the current state of AI regulation in the European Union and its impact on business innovation"
 ```
@@ -88,41 +88,41 @@ Research the future of renewable energy integration in smart cities, including c
 "Research the effectiveness of personalized learning platforms in K-12 education, including current implementations and learning outcomes"
 ```
 
-## 🔍 How It Works
+## 🔍 工作方式
 
-### **Research Agent:**
-- Conducts comprehensive web research using Google Search
-- Gathers current information, trends, and developments
-- Provides structured findings with sources and outlines
+### **Research 智能体：**
+- 使用 Google Search 进行全面的 Web research
+- 收集当前信息、趋势和发展动态
+- 提供带有来源和提纲的结构化发现
 
-### **Summarizer Agent:**
-- Synthesizes research into clear, actionable insights
-- Creates executive summaries and key bullet points
-- Identifies critical patterns and takeaways
+### **Summarizer 智能体：**
+- 将研究内容综合为清晰、可执行的洞察
+- 创建执行摘要和关键要点列表
+- 识别关键模式和结论
 
-### **Critic Agent:**
-- Performs quality analysis and gap identification
-- Provides risk assessment and opportunity analysis
-- Gives actionable recommendations and next steps
+### **Critic 智能体：**
+- 执行质量分析并识别缺口
+- 提供风险评估和机会分析
+- 给出可执行建议和后续步骤
 
-### **Coordinator:**
-- Orchestrates the entire research workflow
-- Ensures proper sequence: Research → Summarize → Critique
-- Integrates all outputs into a cohesive final report
+### **Coordinator：**
+- 编排整个研究工作流
+- 确保正确顺序：Research → Summarize → Critique
+- 将所有输出整合为连贯的最终报告
 
-## 📝 Tips for Best Results
-- **Be specific** in your research queries for better agent coordination
-- **Allow completion** of the full workflow for comprehensive results
-- The system automatically follows the research pipeline for thorough analysis
-- Each agent builds upon the previous agent's work for better insights
+## 📝 获得最佳结果的提示
+- 在研究查询中**保持具体**，以便更好地协调智能体
+- **等待完整工作流完成**，以获得全面结果
+- 系统会自动遵循研究流水线进行深入分析
+- 每个智能体都会基于前一个智能体的工作继续推进，以获得更好的洞察
 
-## 🔗 Next Steps
-After mastering this tutorial, explore:
-- **Tutorial 9**: Workflow Agents (Sequential, Parallel, Branching)
-- **Advanced Patterns**: Custom tools and agent communication
-- **Integration**: Connect with external data sources and APIs
+## 🔗 下一步
+掌握本教程后，可以继续探索：
+- **教程 9**：工作流智能体（顺序、并行、分支）
+- **高级模式**：自定义工具和智能体通信
+- **集成**：连接外部数据源和 API
 
-## 🚨 Troubleshooting
-- **API Key Issues**: Ensure your `.env` file is in the correct location and contains a valid `GOOGLE_API_KEY`
-- **Import Errors**: Make sure you're using the exact import path shown above
-- **Agent Not Found**: Verify that `root_agent` is properly exported from the module
+## 🚨 故障排查
+- **API Key 问题**：确保 `.env` 文件位于正确位置，并包含有效的 `GOOGLE_API_KEY`
+- **导入错误**：确保使用上方显示的精确导入路径
+- **找不到智能体**：验证模块中已正确导出 `root_agent`

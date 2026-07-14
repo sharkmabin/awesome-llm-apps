@@ -7,7 +7,7 @@ from agno.vectordb.lancedb import LanceDb, SearchType
 
 # Page configuration
 st.set_page_config(
-    page_title="Agentic RAG with Google's EmbeddingGemma",
+    page_title="使用 Google EmbeddingGemma 的智能代理 RAG",
     page_icon="🔥",
     layout="wide"
 )
@@ -60,55 +60,55 @@ with st.sidebar:
         st.image("ollama.png")
     with col3:
         st.image("agno.png")
-    st.header("🌐 Add Knowledge Sources")
+    st.header("🌐 添加知识源")
     new_url = st.text_input(
-        "Add URL",
+        "添加网址",
         placeholder="https://example.com/sample.pdf",
-        help="Enter a PDF URL to add to the knowledge base",
+        help="输入要添加到知识库的PDF URL",
     )
-    if st.button("➕ Add URL", type="primary"):
+    if st.button("➕ 添加网址", type="primary"):
         if new_url:
             if new_url not in st.session_state.urls:
                 st.session_state.urls.append(new_url)
-                with st.spinner("📥 Adding new URL..."):
+                with st.spinner("📥 正在添加新 URL..."):
                     kb.add_content(url=new_url)
                     st.session_state.urls_loaded.add(new_url)
-                st.success(f"✅ Added: {new_url}")
+                st.success(f"✅ 已添加: {new_url}")
                 st.rerun()
             else:
-                st.warning("This URL has already been added.")
+                st.warning("此 URL 已经被添加过了。")
         else:
-            st.error("Please enter a URL")
+            st.error("请输入URL")
 
     # Display current URLs
     if st.session_state.urls:
-        st.subheader("📚 Current Knowledge Sources")
+        st.subheader("📚 当前知识来源")
         for i, url in enumerate(st.session_state.urls, 1):
             st.markdown(f"{i}. {url}")
 
 # Main title and description
-st.title("🔥 Agentic RAG with EmbeddingGemma (100% local)")
+st.title("🔥 使用 EmbeddingGemma 的智能代理 RAG（100% 本地）")
 st.markdown(
     """
-This app demonstrates an agentic RAG system using local models via [Ollama](https://ollama.com/):
+此应用演示了通过 [Ollama](https://ollama.com/) 使用本地模型的代理 RAG 系统：
 
-- **EmbeddingGemma** for creating vector embeddings
-- **LanceDB** as the local vector database
+- **EmbeddingGemma** 用于创建向量嵌入
+- **LanceDB** 作为本地向量数据库
 
-Add PDF URLs in the sidebar to start and ask questions about the content.
+在侧边栏添加 PDF URL 开始，并询问内容相关问题。
     """
 )
                 
-query = st.text_input("Enter your question:")
+query = st.text_input("输入您的问题：")
 
 # Simple answer generation
-if st.button("🚀 Get Answer", type="primary"):
+if st.button("🚀 获取答案", type="primary"):
     if not query:
-        st.error("Please enter a question")
+        st.error("请输入问题")
     else:
-        st.markdown("### 💡 Answer")
+        st.markdown("### 💡 答案")
         
-        with st.spinner("🔍 Searching knowledge and generating answer..."):
+        with st.spinner("🔍 搜索知识并生成答案..."):
             try:
                 response = ""
                 resp_container = st.empty()
@@ -119,22 +119,22 @@ if st.button("🚀 Get Answer", type="primary"):
                         response += resp_chunk.content
                         resp_container.markdown(response)
             except Exception as e:
-                st.error(f"Error: {e}")
+                st.error(f"错误: {e}")
 
-with st.expander("📖 How This Works"):
+with st.expander("📖 这是如何工作的"):
     st.markdown(
         """
-**This app uses the Agno framework to create an intelligent Q&A system:**
+**该应用程序使用 Agno 框架创建智能问答系统：**
 
-1. **Knowledge Loading**: PDF URLs are processed and stored in LanceDB vector database
-2. **EmbeddingGemma as Embedder**: EmbeddingGemma generates local embeddings for semantic search
-3. **Llama 3.2**: The Llama 3.2 model generates answers based on retrieved context
+1. **知识加载**：处理并存储 PDF URL 到 LanceDB 向量数据库
+2. **EmbeddingGemma 作为嵌入器**：EmbeddingGemma 生成本地嵌入用于语义搜索
+3. **Llama 3.2**：Llama 3.2 模型根据检索到的上下文生成答案
 
-**Key Components:**
-- `EmbeddingGemma` as the embedder
-- `LanceDB` as the vector database
-- `Knowledge`: Manages document loading from PDF URLs
-- `OllamaEmbedder`: Uses EmbeddingGemma for embeddings
-- `Agno Agent`: Orchestrates everything to answer questions
+**关键组件：**
+- `EmbeddingGemma` 作为嵌入器
+- `LanceDB` 作为向量数据库
+- `Knowledge`：管理从 PDF URL 加载文档
+- `OllamaEmbedder`：使用 EmbeddingGemma 进行嵌入
+- `Agno Agent`：协调一切以回答问题
         """
     )

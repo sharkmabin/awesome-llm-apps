@@ -1,70 +1,71 @@
-# Agents as Tools
+# 智能体 as 工具
 
-Demonstrates advanced orchestration patterns where agents are used as tools by other agents.
+演示高级 orchestration patterns：一个 智能体 将其他 智能体 作为 工具 使用。
 
-## 🎯 What This Demonstrates
+## 🎯 本示例演示内容
 
-- **Agent.as_tool()**: Converting agents to tools for orchestration
-- **Custom Agent Tools**: Using `@function_tool` with `Runner.run()`
-- **Multi-Agent Workflows**: Coordinating multiple specialized agents
-- **Custom Configuration**: Per-agent settings like max_turns and run_config
+- **Agent.as_tool()**：将 智能体 转换为 工具 以进行 orchestration
+- **Custom 智能体 工具**：将 `@function_tool` 与 `Runner.run()` 搭配使用
+- **Multi-智能体 Workflows**：协调多个专用 智能体
+- **Custom Configuration**：每个 智能体 的设置，例如 max_turns 和 run_config
 
-## 🚀 Quick Start
+## 🚀 快速开始
 
-1. **Install OpenAI Agents SDK**:
+1. **安装 OpenAI Agents SDK**：
    ```bash
    pip install openai-agents
    ```
 
-2. **Set up environment**:
+2. **设置环境**：
    ```bash
    cp ../env.example .env
    # Edit .env and add your OpenAI API key
+   默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
    ```
 
-3. **Run basic orchestration**:
+3. **运行基础 orchestration**：
    ```python
    from agents import Runner
    from agent import root_agent
-   
+
    result = Runner.run_sync(root_agent, "Say 'Hello, how are you?' in Spanish.")
    print(result.final_output)
    ```
 
-4. **Try advanced orchestration**:
+4. **尝试高级 orchestration**：
    ```python
    from advanced_agent import advanced_orchestrator
-   
+
    result = Runner.run_sync(advanced_orchestrator, "Research the benefits of AI in healthcare.")
    print(result.final_output)
    ```
 
-## 💡 Key Concepts
+## 💡 关键概念
 
-### Basic Agent Tools (`agent.py`)
-- **Agent.as_tool()**: Simple agent-to-tool conversion
-- **Translation Orchestration**: Multiple language agents coordinated
-- **Tool Naming**: Custom tool names and descriptions
+### Basic 智能体 工具 (`agent.py`)
+- **Agent.as_tool()**：简单的 智能体-to-工具 转换
+- **Translation Orchestration**：协调多个语言 智能体
+- **工具 Naming**：自定义 工具 names 和 descriptions
 
-### Advanced Agent Tools (`advanced_agent.py`)
-- **@function_tool with Runner.run()**: Custom agent tool implementations
-- **Custom Configuration**: Per-run settings (max_turns, temperature)
-- **Research-Writing Pipeline**: Complex multi-stage workflows
+### Advanced 智能体 工具 (`advanced_agent.py`)
+- **@function_tool with Runner.run()**：自定义 智能体 工具 implementations
+- **Custom Configuration**：每次运行的设置（max_turns、temperature）
+- **Research-Writing Pipeline**：复杂 multi-stage 工作流s
 
-## 🧪 Available Patterns
+## 🧪 可用 Patterns
 
 ### Basic Orchestration
-- Spanish translation agent
-- French translation agent
-- Orchestrator coordinates language tasks
+- Spanish translation 智能体
+- French translation 智能体
+- Orchestrator 协调语言任务
 
-### Advanced Orchestration  
-- Research agent for information gathering
-- Writing agent for content creation
-- Custom tool functions with Runner configuration
+### Advanced Orchestration
+- 用于信息收集的 Research 智能体
+- 用于内容创作的 Writing 智能体
+- 带 Runner configuration 的 custom 工具 functions
 
-## 🔗 Next Steps
+## 🔗 下一步
 
-- [Function Tools](../3_1_function_tools/README.md) - Custom function tools
-- [Built-in Tools](../3_2_builtin_tools/README.md) - SDK provided tools
-- [Tutorial 4: Running Agents](../../4_running_agents/README.md) - Advanced execution patterns
+- [Function 工具](../3_1_function_tools/README.md) - 自定义 function 工具
+- [Built-in 工具](../3_2_builtin_tools/README.md) - SDK 提供的 工具
+- [Tutorial 4: Running 智能体](../../4_running_agents/README.md) - 高级 execution patterns

@@ -11,65 +11,65 @@ if 'output' not in st.session_state:
         'followup': ''
     }
 
-st.sidebar.title("OpenAI API Key")
-api_key = st.sidebar.text_input("Enter your OpenAI API Key", type="password")
+st.sidebar.title("OpenAI API 密钥")
+api_key = st.sidebar.text_input("输入您的 OpenAI API 密钥", type="password")
 
 st.sidebar.warning("""
-## ⚠️ Important Notice
+## ⚠️ 重要通知
 
-This application is a supportive tool and does not replace professional mental health care. If you're experiencing thoughts of self-harm or severe crisis:
+此应用程序是一个辅助工具，并不能替代专业的心理健康护理。如果您有自伤或严重危机的想法：
 
-- Call National Crisis Hotline: 988
-- Call Emergency Services: 911
-- Seek immediate professional help
+- 拨打国家危机热线：988
+- 拨打紧急服务：911
+- 寻求专业帮助
 """)
 
-st.title("🧠 Mental Wellbeing Agent")
+st.title("🧠 心理健康智能体")
 
 st.info("""
-**Meet Your Mental Wellbeing Agent Team:**
+**认识您的心理健康智能体团队：**
 
-🧠 **Assessment Agent** - Analyzes your situation and emotional needs
-🎯 **Action Agent** - Creates immediate action plan and connects you with resources
-🔄 **Follow-up Agent** - Designs your long-term support strategy
+🧠 **评估智能体** - 分析您的情况和情感需求
+🎯 **行动智能体** - 创建即时行动计划并为您连接资源
+🔄 **跟进智能体** - 设计您的长期支持策略
 """)
 
-st.subheader("Personal Information")
+st.subheader("个人信息")
 col1, col2 = st.columns(2)
 
 with col1:
-    mental_state = st.text_area("How have you been feeling recently?", 
-        placeholder="Describe your emotional state, thoughts, or concerns...")
+    mental_state = st.text_area("最近您感觉如何？", 
+        placeholder="描述您的情绪状态、想法或担忧...")
     sleep_pattern = st.select_slider(
-        "Sleep Pattern (hours per night)",
+        "睡眠模式（每晚小时数）",
         options=[f"{i}" for i in range(0, 13)],
         value="7"
     )
     
 with col2:
-    stress_level = st.slider("Current Stress Level (1-10)", 1, 10, 5)
+    stress_level = st.slider("当前压力等级（1-10）", 1, 10, 5)
     support_system = st.multiselect(
-        "Current Support System",
+        "当前支持系统",
         ["Family", "Friends", "Therapist", "Support Groups", "None"]
     )
 
 recent_changes = st.text_area(
-    "Any significant life changes or events recently?",
-    placeholder="Job changes, relationships, losses, etc..."
+    "最近是否有重大的生活变化或事件？",
+    placeholder="工作变动、人际关系、损失等..."
 )
 
 current_symptoms = st.multiselect(
-    "Current Symptoms",
+    "当前症状",
     ["Anxiety", "Depression", "Insomnia", "Fatigue", "Loss of Interest", 
      "Difficulty Concentrating", "Changes in Appetite", "Social Withdrawal",
      "Mood Swings", "Physical Discomfort"]
 )
 
-if st.button("Get Support Plan"):
+if st.button("获取支持计划"):
     if not api_key:
-        st.error("Please enter your OpenAI API key.")
+        st.error("请输入您的OpenAI API密钥")
     else:
-        with st.spinner('🤖 AI Agents are analyzing your situation...'):
+        with st.spinner('🤖 AI智能体正在分析您的情况...'):
             try:
                 task = f"""
                 Create a comprehensive mental health support plan based on:
@@ -135,17 +135,17 @@ if st.button("Get Support Plan"):
 
                 def update_assessment_overview(assessment_summary: str, context_variables: dict) -> SwarmResult:
                     context_variables["assessment"] = assessment_summary
-                    st.sidebar.success('Assessment: ' + assessment_summary)
+                    st.sidebar.success('评估: ' + assessment_summary)
                     return SwarmResult(agent="action_agent", context_variables=context_variables)
 
                 def update_action_overview(action_summary: str, context_variables: dict) -> SwarmResult:
                     context_variables["action"] = action_summary
-                    st.sidebar.success('Action Plan: ' + action_summary)
+                    st.sidebar.success('行动计划： ' + action_summary)
                     return SwarmResult(agent="followup_agent", context_variables=context_variables)
 
                 def update_followup_overview(followup_summary: str, context_variables: dict) -> SwarmResult:
                     context_variables["followup"] = followup_summary
-                    st.sidebar.success('Follow-up Strategy: ' + followup_summary)
+                    st.sidebar.success('跟进策略： ' + followup_summary)
                     return SwarmResult(agent="assessment_agent", context_variables=context_variables)
 
                 def update_system_message_func(agent: SwarmAgent, messages) -> str:
@@ -211,16 +211,16 @@ if st.button("Get Support Plan"):
                     'followup': result.chat_history[-1]['content']
                 }
 
-                with st.expander("Situation Assessment"):
+                with st.expander("情况评估"):
                     st.markdown(st.session_state.output['assessment'])
 
-                with st.expander("Action Plan & Resources"):
+                with st.expander("行动计划与资源"):
                     st.markdown(st.session_state.output['action'])
 
-                with st.expander("Long-term Support Strategy"):
+                with st.expander("长期支持策略"):
                     st.markdown(st.session_state.output['followup'])
 
-                st.success('✨ Mental health support plan generated successfully!')
+                st.success('✨ 心理健康支持计划生成成功！')
 
             except Exception as e:
-                st.error(f"An error occurred: {str(e)}")
+                st.error(f"发生错误: {str(e)}")

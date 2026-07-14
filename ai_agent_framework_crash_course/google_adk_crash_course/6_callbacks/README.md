@@ -1,15 +1,15 @@
-# 📋 Tutorial 6: Callbacks
+# 📋 Tutorial 6: 回调
 
-## 🎯 What You'll Learn
-- **Agent Lifecycle Callbacks**: Monitor agent creation, initialization, and cleanup
-- **LLM Interaction Callbacks**: Track model requests, responses, and token usage
-- **Tool Execution Callbacks**: Monitor tool calls, parameters, and results
+## 🎯 你将学到什么
+- **智能体 生命周期回调**：监控 智能体 创建、初始化和清理
+- **LLM 交互回调**：跟踪模型请求、响应和 token 使用量
+- **工具执行回调**：监控工具调用、参数和结果
 
-## 💡 Core Concept: Callbacks
+## 💡 核心概念：回调
 
-Callbacks are functions that get executed at specific points during agent execution, allowing you to monitor, log, and control the agent's behavior without modifying the core logic.
+回调是在 智能体执行过程中特定时间点运行的函数，让你无需修改核心逻辑即可监控、记录和控制 智能体 的行为。
 
-### **Callback Flow Diagram**
+### **回调流程图**
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   Agent Start   │───▶│  LLM Request    │───▶│  Tool Execution │
@@ -23,24 +23,24 @@ Callbacks are functions that get executed at specific points during agent execut
 └─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
 
-### **Why Use Callbacks?**
-- **Monitoring**: Track agent performance and behavior
-- **Logging**: Record interactions for debugging and analysis
-- **Control**: Modify behavior based on specific events
-- **Integration**: Connect agents to external systems
-- **Debugging**: Understand what's happening inside the agent
+### **为什么使用回调？**
+- **监控**：跟踪 智能体 性能和行为
+- **日志记录**：记录交互以便调试和分析
+- **控制**：根据特定事件修改行为
+- **集成**：将 智能体 连接到外部系统
+- **调试**：理解 智能体 内部发生了什么
 
-## 📖 Tutorial Overview
+## 📖 教程概览
 
-This tutorial covers three essential callback patterns in Google ADK:
+本教程涵盖 Google ADK 中三种关键回调模式：
 
-1. **Agent Lifecycle Callbacks**: Monitor agent creation, initialization, and cleanup events
-2. **LLM Interaction Callbacks**: Track model requests, responses, and token usage
-3. **Tool Execution Callbacks**: Monitor tool calls, parameters, and execution results
+1. **智能体 生命周期回调**：监控 智能体 创建、初始化和清理事件
+2. **LLM 交互回调**：跟踪模型请求、响应和 token 使用量
+3. **工具执行回调**：监控工具调用、参数和执行结果
 
-Each sub-tutorial provides simple, focused examples that demonstrate specific callback patterns.
+每个子教程都提供简单、聚焦的示例，用于演示特定回调模式。
 
-## 📁 Project Structure
+## 📁 项目结构
 
 ```
 6_callbacks/
@@ -62,36 +62,36 @@ Each sub-tutorial provides simple, focused examples that demonstrate specific ca
     └── requirements.txt                # Dependencies
 ```
 
-## 🎯 Learning Objectives
+## 🎯 学习目标
 
-By the end of this tutorial, you'll understand:
+完成本教程后，你将理解：
 
-- ✅ **Callback Fundamentals**: How callbacks work in Google ADK
-- ✅ **Lifecycle Monitoring**: Track agent creation, initialization, and cleanup
-- ✅ **LLM Tracking**: Monitor model requests, responses, and performance
-- ✅ **Tool Monitoring**: Track tool execution and results
-- ✅ **Practical Applications**: Real-world use cases for callbacks
-- ✅ **Debugging Techniques**: Use callbacks for troubleshooting
+- ✅ **回调基础**：回调在 Google ADK 中如何工作
+- ✅ **生命周期监控**：跟踪 智能体 创建、初始化和清理
+- ✅ **LLM 跟踪**：监控模型请求、响应和性能
+- ✅ **工具监控**：跟踪工具执行和结果
+- ✅ **实践应用**：回调的真实场景用例
+- ✅ **调试技巧**：使用回调进行故障排查
 
-## 🚀 Getting Started
+## 🚀 开始使用
 
-### **Prerequisites**
+### **前置要求**
 - Python 3.11+
 - Google AI Studio API key
-- Basic understanding of Google ADK (Tutorials 1-5)
+- 对 Google ADK 有基本了解（Tutorials 1-5）
 
-### **Setup**
-1. **Get API Key**: Visit [Google AI Studio](https://aistudio.google.com/)
-2. **Create .env file**: Add `GOOGLE_API_KEY=your_key_here`
-3. **Install dependencies**: `pip install -r requirements.txt`
+### **设置**
+1. **获取 API Key**：访问 [Google AI Studio](https://aistudio.google.com/)
+2. **创建 .env 文件**：添加 `GOOGLE_API_KEY=your_key_here`
+3. **安装依赖**：`pip install -r requirements.txt`
 
-### **Run Tutorials**
+### **运行教程**
 ```bash
 # Agent Lifecycle Callbacks
 cd 6_1_agent_lifecycle_callbacks
 streamlit run app.py
 
-# LLM Interaction Callbacks  
+# LLM Interaction Callbacks
 cd ../6_2_llm_interaction_callbacks
 streamlit run app.py
 
@@ -100,9 +100,9 @@ cd ../6_3_tool_execution_callbacks
 streamlit run app.py
 ```
 
-## ⚙️ Callback Patterns
+## ⚙️ 回调模式
 
-### **1. Agent Lifecycle Callbacks**
+### **1. 智能体 生命周期回调**
 ```python
 def on_agent_start(agent_name: str):
     print(f"▶️ Agent {agent_name} started")
@@ -119,7 +119,7 @@ agent = LlmAgent(
 )
 ```
 
-### **2. LLM Interaction Callbacks**
+### **2. LLM 交互回调**
 ```python
 def on_llm_request(model: str, prompt: str):
     print(f"📤 LLM Request to {model}: {prompt[:50]}...")
@@ -136,7 +136,7 @@ agent = LlmAgent(
 )
 ```
 
-### **3. Tool Execution Callbacks**
+### **3. 工具执行回调**
 ```python
 def on_tool_start(tool_name: str, params: dict):
     print(f"🔧 Tool {tool_name} started with params: {params}")
@@ -154,36 +154,36 @@ agent = LlmAgent(
 )
 ```
 
-## 📊 Use Cases
+## 📊 用例
 
-### **Monitoring & Analytics**
-- Track agent performance metrics
-- Monitor token usage and costs
-- Analyze tool usage patterns
-- Debug agent behavior
+### **监控与分析**
+- 跟踪 智能体 性能指标
+- 监控 token 使用量和成本
+- 分析工具使用模式
+- 调试 智能体 行为
 
-### **Logging & Debugging**
-- Log all agent interactions
-- Debug tool execution issues
-- Monitor LLM response quality
-- Track error patterns
+### **日志记录与调试**
+- 记录所有 智能体 交互
+- 调试工具执行问题
+- 监控 LLM 响应质量
+- 跟踪错误模式
 
-### **Integration & Control**
-- Connect to external monitoring systems
-- Implement custom error handling
-- Add authentication and validation
-- Control agent behavior dynamically
+### **集成与控制**
+- 连接外部监控系统
+- 实现自定义错误处理
+- 添加身份认证和验证
+- 动态控制 智能体 行为
 
-## 🔗 Next Steps
+## 🔗 下一步
 
-After completing this tutorial, you'll be ready for:
+完成本教程后，你将可以继续：
 
-- **[Advanced Agent Patterns](../6_callbacks/README.md)** - Complex agent architectures
-- **[Production Deployment](../7_plugins/README.md)** - Deploying agents to production
-- **[Custom Tools](../4_tool_using_agent/README.md)** - Building custom tools and integrations
+- **[Advanced 智能体 Patterns](../6_回调/README.md)** - 复杂 智能体 架构
+- **[Production Deployment](../7_plugins/README.md)** - 将 智能体 部署到生产环境
+- **[Custom 工具](../4_tool_using_agent/README.md)** - 构建自定义工具和集成
 
-## 📚 Additional Resources
+## 📚 其他资源
 
 - [Google ADK Documentation](https://google.github.io/adk-docs/)
-- [Callback API Reference](https://google.github.io/adk-docs/api-reference/python/)
-- [Best Practices Guide](https://google.github.io/adk-docs/best-practices/) 
+- [回调 API Reference](https://google.github.io/adk-docs/api-reference/python/)
+- [Best Practices Guide](https://google.github.io/adk-docs/best-practices/)

@@ -337,7 +337,7 @@ def main(argv=None):
 
     if args.mark_resurrected:
         if not args.state:
-            print("error: --mark-resurrected needs --state FILE to write into", file=sys.stderr)
+            print("错误: --mark-resurrected 需要 --state FILE 来写入", file=sys.stderr)
             return 2
         target = str(Path(os.path.expanduser(args.mark_resurrected)).resolve())
         state["resurrections"] = [r for r in state["resurrections"] if r["path"] != target]
@@ -362,8 +362,8 @@ def main(argv=None):
         if unversioned:
             print("But %d project folder(s) with no git at all: %s"
                   % (len(unversioned), ", ".join(p.name for p in unversioned[:8])))
-            print("No history means no autopsy — get them under git before they rot further.")
-        print("Pass the directories where your projects actually live.")
+            print("没有历史记录就意味着没有尸检——在它们进一步腐烂之前，把它们纳入git管理。")
+        print("指定项目实际所在的目录。")
         return 1
     if len(paths) > args.max_repos:
         print("(found %d repos; reading the first %d — raise --max to widen)"
@@ -430,7 +430,7 @@ def main(argv=None):
     if skipped:
         print("skipped as not-yours (by commit email): %s" % ", ".join(s.split(" (")[0] for s in skipped[:10])
               + (" …" if len(skipped) > 10 else ""))
-        print("  (yours under another email? rerun with --me that@email.com, or --include-foreign)")
+        print("  (你用另一个邮箱的吗？使用 --me that@email.com 或 --include-foreign 重新运行)")
     if unversioned:
         if args.redact:
             print("unversioned (no git — died before their first commit): %d project folder(s)"
@@ -439,16 +439,16 @@ def main(argv=None):
             print("unversioned (no git — died before their first commit): %s"
                   % ", ".join(p.name for p in unversioned[:8])
                   + (" …" if len(unversioned) > 8 else ""))
-        print("  no history means no autopsy; `git init` is the only medicine here")
+        print("  无历史记录意味着无 autopsy；`git init` 是这里唯一的解药")
     if not dead:
-        print("\nNo corpses. Either you finish everything or you delete the evidence.")
+        print("\n没有尸体。要么你完成了一切，要么你删除证据。")
         return 0
     print("combined lifespan of the dead: ~%d days of your life" % total_days)
     oldest = min(dead, key=lambda r: r["last"])
     print("oldest corpse: %s (silent since %s)" % (oldest["name"], fmt_date(oldest["last"])))
 
     # ---- the dead ----
-    print("\nTHE DEAD" + " " * 24 + "lived      commits  cause of death")
+    print("\n死神" + " " * 24 + "已故提交导致的死亡原因")
     print("-" * 60)
     for r in dead:
         cause = r["causes"][0][0].replace("_", " ")
@@ -467,11 +467,11 @@ def main(argv=None):
     if shiny:
         print("- %d of %d were killed by a newer project. You don't abandon projects;"
               % (len(shiny), len(dead)))
-        print("  you leave them for younger ones.")
+        print("  你必须这样做.")
     walls = [r for r in dead if r["causes"][0][0] in ("auth_wall", "payments_wall")]
     if len(walls) >= 2:
         print("- %d projects died at the same wall (auth/payments). That wall isn't moving;" % len(walls))
-        print("  your approach to it has to.")
+        print("  你的方法必须如此.")
     fear = [r for r in dead if any(c[0] == "deploy_fear" for c in r["causes"])]
     if fear:
         print("- %d finished project(s) never shipped. Building was never the problem." % len(fear))
@@ -493,7 +493,7 @@ def main(argv=None):
             else:
                 lines.append("- %s: resurrected %s, last commit %dd ago. Holding."
                              % (res["name"], res["date"], silent_days))
-        print("\nRELAPSE WATCH")
+        print("\n复发监测")
         print("-" * 60)
         for l in lines:
             print(l)

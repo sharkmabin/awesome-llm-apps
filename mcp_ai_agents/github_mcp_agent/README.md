@@ -1,69 +1,70 @@
 # 🐙 GitHub MCP Agent
 
-### 🎓 FREE Step-by-Step Tutorial 
-**👉 [Click here to follow our complete step-by-step tutorial](https://www.theunwindai.com/p/build-an-mcp-github-agent-in-less-than-50-lines-of-code) and learn how to build this from scratch with detailed code walkthroughs, explanations, and best practices.**
+### 🎓 免费分步教程
+**👉 [点击这里查看完整分步教程](https://www.theunwindai.com/p/build-an-mcp-github-agent-in-less-than-50-lines-of-code)，通过详细的代码讲解、说明和最佳实践，学习如何从零构建它。**
 
-A Streamlit application that allows you to explore and analyze GitHub repositories using natural language queries through the Model Context Protocol (MCP).
+这是一个 Streamlit 应用，允许你通过 Model Context Protocol (MCP) 使用自然语言查询来探索和分析 GitHub 仓库。
 
-**✨ Now using the official [GitHub MCP Server](https://github.com/github/github-mcp-server) from GitHub!**
+**✨ 现在使用 GitHub 官方的 [GitHub MCP Server](https://github.com/github/github-mcp-server)！**
 
-## Features
+## 功能
 
-- **Natural Language Interface**: Ask questions about repositories in plain English
-- **Comprehensive Analysis**: Explore issues, pull requests, repository activity, and code statistics
-- **Interactive UI**: User-friendly interface with example queries and custom input
-- **MCP Integration**: Leverages the Model Context Protocol to interact with GitHub's API
-- **Real-time Results**: Get immediate insights on repository activity and health
+- **Natural Language Interface**：用自然语言询问关于仓库的问题
+- **Comprehensive Analysis**：探索 issues、pull requests、仓库活动和代码统计
+- **Interactive UI**：用户友好的界面，包含示例查询和自定义输入
+- **MCP Integration**：利用 Model Context Protocol 与 GitHub 的 API 交互
+- **Real-time Results**：即时获得关于仓库活动和健康状况的洞察
 
-## Setup
+## 设置
 
-### Requirements
+### 要求
 
 - Python 3.8+
-- Docker (for official GitHub MCP server)
-  - Download and install from [docker.com](https://www.docker.com/get-started)
-  - Make sure Docker is running before starting the app
+- Docker（用于官方 GitHub MCP server）
+  - 从 [docker.com](https://www.docker.com/get-started) 下载并安装
+  - 启动应用前确保 Docker 正在运行
 - OpenAI API Key
+- 默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
 - GitHub Personal Access Token
 
-### Installation
+### 安装
 
-1. Clone this repository:
+1. 克隆此仓库：
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd mcp-github-agent
    ```
 
-2. Install the required Python packages:
+2. 安装所需的 Python 包：
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Verify Docker is installed and running:
+3. 验证 Docker 已安装并正在运行：
    ```bash
    docker --version
    docker ps
    ```
 
-4. Get your API keys:
-   - **OpenAI API Key**: Get from [platform.openai.com/api-keys](https://platform.openai.com/api-keys)
-   - **GitHub Token**: Create at [github.com/settings/tokens](https://github.com/settings/tokens) with `repo` scope
+4. 获取你的 API keys：
+   - **OpenAI API Key**：从 [platform.openai.com/api-keys](https://platform.openai.com/api-keys) 获取
+   - **GitHub Token**：在 [github.com/settings/tokens](https://github.com/settings/tokens) 创建，并赋予 `repo` scope
 
-### Running the App
+### 运行应用
 
-1. Start the Streamlit app:
+1. 启动 Streamlit 应用：
    ```bash
    streamlit run github_agent.py
    ```
 
-2. In the app interface:
-   - Enter your OpenAI API key
-   - Enter your GitHub token
-   - Specify a repository to analyze
-   - Select a query type or write your own
-   - Click "Run Query"
+2. 在应用界面中：
+   - 输入你的 OpenAI API key
+   - 输入你的 GitHub token
+   - 指定要分析的仓库
+   - 选择查询类型或自行编写查询
+   - 点击 "Run Query"
 
-### Example Queries
+### 示例查询
 
 #### Issues
 - "Show me issues by label"

@@ -33,7 +33,7 @@ const Voyager = () => {
          setTasks(response.data);
       } catch (err) {
          console.error('Error fetching tasks:', err);
-         setError('Failed to load tasks: ' + (err.message || 'Unknown error'));
+         setError('加载任务失败： ' + (err.message || 'Unknown error'));
       } finally {
          setLoading(false);
       }
@@ -47,7 +47,7 @@ const Voyager = () => {
          setPodcastConfigs(response.data);
       } catch (err) {
          console.error('Error fetching podcast configs:', err);
-         setError('Failed to load podcast configurations: ' + (err.message || 'Unknown error'));
+         setError('加载播客配置失败： ' + (err.message || 'Unknown error'));
       } finally {
          setLoading(false);
       }
@@ -71,7 +71,7 @@ const Voyager = () => {
          setSelectedTaskId(taskId);
       } catch (err) {
          console.error('Error fetching task executions:', err);
-         setError('Failed to load task executions: ' + (err.message || 'Unknown error'));
+         setError('加载任务执行失败： ' + (err.message || 'Unknown error'));
       } finally {
          setLoading(false);
       }
@@ -116,7 +116,7 @@ const Voyager = () => {
          );
       } catch (err) {
          console.error('Error toggling task:', err);
-         alert('Failed to update task: ' + (err.message || 'Unknown error'));
+         alert('更新任务失败: ' + (err.message || 'Unknown error'));
       }
    };
 
@@ -130,7 +130,7 @@ const Voyager = () => {
          );
       } catch (err) {
          console.error('Error toggling podcast config:', err);
-         alert('Failed to update podcast configuration: ' + (err.message || 'Unknown error'));
+         alert('更新播客配置失败: ' + (err.message || 'Unknown error'));
       }
    };
 
@@ -147,7 +147,7 @@ const Voyager = () => {
    };
 
    const handleTaskDelete = async taskId => {
-      if (!window.confirm('Are you sure you want to delete this task?')) {
+      if (!window.confirm('确定要删除此任务吗？')) {
          return;
       }
       try {
@@ -155,12 +155,12 @@ const Voyager = () => {
          setTasks(prevTasks => prevTasks.filter(task => task.id !== taskId));
       } catch (err) {
          console.error('Error deleting task:', err);
-         alert('Failed to delete task: ' + (err.message || 'Unknown error'));
+         alert('删除任务失败：' + (err.message || 'Unknown error'));
       }
    };
 
    const handleConfigDelete = async configId => {
-      if (!window.confirm('Are you sure you want to delete this podcast configuration?')) {
+      if (!window.confirm('确定要删除此播客配置吗？')) {
          return;
       }
       try {
@@ -168,7 +168,7 @@ const Voyager = () => {
          setPodcastConfigs(prevConfigs => prevConfigs.filter(config => config.id !== configId));
       } catch (err) {
          console.error('Error deleting podcast config:', err);
-         alert('Failed to delete podcast configuration: ' + (err.message || 'Unknown error'));
+         alert('删除播客配置失败：' + (err.message || 'Unknown error'));
       }
    };
 
@@ -314,7 +314,7 @@ const Voyager = () => {
                } transition-colors duration-200`}
                onClick={() => setActiveTab('podcast-configs')}
             >
-               Podcast Configs
+               播客配置
             </button>
             <button
                className={`py-2 px-4 text-sm font-medium border-b-2 ${
@@ -358,19 +358,19 @@ const Voyager = () => {
                <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-emerald-800 to-transparent opacity-60"></div>
                <div className="p-4">
                   <div className="flex justify-between items-center mb-4">
-                     <h3 className="text-lg font-medium text-gray-200">System Tasks</h3>
+                     <h3 className="text-lg font-medium text-gray-200">系统任务</h3>
                      <div className="flex space-x-2">
                         <button
                            onClick={loadTasks}
                            className="px-3 py-1.5 text-sm rounded-sm bg-gradient-to-r from-gray-700 to-gray-800 text-gray-300 border border-gray-700 hover:border-gray-600 transition-colors duration-200"
                         >
-                           Refresh
+                           刷新
                         </button>
                         <button
                            onClick={handleNewTask}
                            className="px-3 py-1.5 text-sm rounded-sm bg-gradient-to-r from-emerald-700 to-emerald-800 text-white border border-emerald-600 hover:from-emerald-600 hover:to-emerald-700 transition-colors duration-200"
                         >
-                           New Task
+                           新任务
                         </button>
                      </div>
                   </div>
@@ -405,13 +405,13 @@ const Voyager = () => {
                                     scope="col"
                                     className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"
                                  >
-                                    Status
+                                    状态
                                  </th>
                                  <th
                                     scope="col"
                                     className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"
                                  >
-                                    Last Run
+                                    上次运行
                                  </th>
                                  <th
                                     scope="col"
@@ -472,7 +472,7 @@ const Voyager = () => {
                                           <button
                                              onClick={() => handleEditTask(task)}
                                              className="text-gray-400 hover:text-blue-400 transition-colors duration-200"
-                                             title="Edit"
+                                             title="编辑"
                                           >
                                              <svg
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -492,7 +492,7 @@ const Voyager = () => {
                                           <button
                                              onClick={() => handleTaskDelete(task.id)}
                                              className="text-gray-400 hover:text-red-400 transition-colors duration-200"
-                                             title="Delete"
+                                             title="删除"
                                           >
                                              <svg
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -516,7 +516,7 @@ const Voyager = () => {
                            </tbody>
                         </table>
                         {tasks.length === 0 && !loading && (
-                           <div className="text-center py-8 text-gray-500">No tasks found</div>
+                           <div className="text-center py-8 text-gray-500">未找到任务</div>
                         )}
                      </div>
                   )}
@@ -528,19 +528,19 @@ const Voyager = () => {
                <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-emerald-800 to-transparent opacity-60"></div>
                <div className="p-4">
                   <div className="flex justify-between items-center mb-4">
-                     <h3 className="text-lg font-medium text-gray-200">Podcast Configurations</h3>
+                     <h3 className="text-lg font-medium text-gray-200">播客配置</h3>
                      <div className="flex space-x-2">
                         <button
                            onClick={loadPodcastConfigs}
                            className="px-3 py-1.5 text-sm rounded-sm bg-gradient-to-r from-gray-700 to-gray-800 text-gray-300 border border-gray-700 hover:border-gray-600 transition-colors duration-200"
                         >
-                           Refresh
+                           刷新
                         </button>
                         <button
                            onClick={handleNewConfig}
                            className="px-3 py-1.5 text-sm rounded-sm bg-gradient-to-r from-emerald-700 to-emerald-800 text-white border border-emerald-600 hover:from-emerald-600 hover:to-emerald-700 transition-colors duration-200"
                         >
-                           New Configuration
+                           新配置
                         </button>
                      </div>
                   </div>
@@ -563,19 +563,19 @@ const Voyager = () => {
                                     scope="col"
                                     className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"
                                  >
-                                    Search Prompt
+                                    搜索提示
                                  </th>
                                  <th
                                     scope="col"
                                     className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"
                                  >
-                                    Settings
+                                    设置
                                  </th>
                                  <th
                                     scope="col"
                                     className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"
                                  >
-                                    Status
+                                    状态
                                  </th>
                                  <th
                                     scope="col"
@@ -644,7 +644,7 @@ const Voyager = () => {
                                           <button
                                              onClick={() => handleEditConfig(config)}
                                              className="text-gray-400 hover:text-blue-400 transition-colors duration-200"
-                                             title="Edit"
+                                             title="编辑"
                                           >
                                              <svg
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -664,7 +664,7 @@ const Voyager = () => {
                                           <button
                                              onClick={() => handleConfigDelete(config.id)}
                                              className="text-gray-400 hover:text-red-400 transition-colors duration-200"
-                                             title="Delete"
+                                             title="删除"
                                           >
                                              <svg
                                                 xmlns="http://www.w3.org/2000/svg"
@@ -689,7 +689,7 @@ const Voyager = () => {
                         </table>
                         {podcastConfigs.length === 0 && !loading && (
                            <div className="text-center py-8 text-gray-500">
-                              No podcast configurations found
+                              未找到播客配置
                            </div>
                         )}
                      </div>
@@ -702,7 +702,7 @@ const Voyager = () => {
                <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-emerald-800 to-transparent opacity-60"></div>
                <div className="p-4">
                   <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4 space-y-2 sm:space-y-0">
-                     <h3 className="text-lg font-medium text-gray-200">Task Executions</h3>
+                     <h3 className="text-lg font-medium text-gray-200">任务执行</h3>
                      <div className="flex flex-wrap items-center space-x-2">
                         <div className="relative">
                            <select
@@ -713,7 +713,7 @@ const Voyager = () => {
                               }}
                               className="bg-gradient-to-r from-gray-800 to-gray-900 border border-gray-700 text-gray-300 text-sm rounded-sm px-3 py-1.5 focus:outline-none focus:ring-1 focus:ring-emerald-500"
                            >
-                              <option value="">All Tasks</option>
+                              <option value="">所有任务</option>
                               {tasks.map(task => (
                                  <option key={task.id} value={task.id}>
                                     {task.name}
@@ -724,7 +724,7 @@ const Voyager = () => {
                               <button
                                  onClick={handleClearTaskFilter}
                                  className="absolute inset-y-0 right-0 pr-3 flex items-center text-gray-500 hover:text-gray-300"
-                                 title="Clear filter"
+                                 title="清除筛选器"
                               >
                                  <svg
                                     xmlns="http://www.w3.org/2000/svg"
@@ -745,7 +745,7 @@ const Voyager = () => {
                            onClick={() => loadTaskExecutions(selectedTaskId, executionsPage)}
                            className="px-3 py-1.5 text-sm rounded-sm bg-gradient-to-r from-gray-700 to-gray-800 text-gray-300 border border-gray-700 hover:border-gray-600 transition-colors duration-200"
                         >
-                           Refresh
+                           刷新
                         </button>
                      </div>
                   </div>
@@ -768,19 +768,19 @@ const Voyager = () => {
                                     scope="col"
                                     className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"
                                  >
-                                    Status
+                                    状态
                                  </th>
                                  <th
                                     scope="col"
                                     className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"
                                  >
-                                    Start Time
+                                    开始时间
                                  </th>
                                  <th
                                     scope="col"
                                     className="px-4 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"
                                  >
-                                    End Time
+                                    结束时间
                                  </th>
                                  <th
                                     scope="col"
@@ -847,7 +847,7 @@ const Voyager = () => {
                                                 }
                                                 className="ml-2 text-xs px-2 py-1 rounded-sm bg-gray-800 text-gray-300 hover:bg-gray-700 transition-colors"
                                              >
-                                                View
+                                                查看
                                              </button>
                                           )}
                                        </div>
@@ -857,7 +857,7 @@ const Voyager = () => {
                            </tbody>
                         </table>
                         {taskExecutions.length === 0 && !loading && (
-                           <div className="text-center py-8 text-gray-500">No executions found</div>
+                           <div className="text-center py-8 text-gray-500">未找到执行记录</div>
                         )}
                         {taskExecutions.length > 0 && (
                            <div className="mt-4 flex items-center justify-between">
@@ -932,7 +932,7 @@ const Voyager = () => {
                                           : 'bg-gray-800 text-gray-600 cursor-not-allowed'
                                     }`}
                                  >
-                                    <span className="sr-only">Next</span>
+                                    <span className="sr-only">下一步</span>
                                     <svg
                                        className="h-5 w-5"
                                        xmlns="http://www.w3.org/2000/svg"
@@ -1001,7 +1001,7 @@ const Voyager = () => {
                      <button
                         onClick={handleCloseModal}
                         className="absolute top-4 right-4 text-gray-400 hover:text-gray-200 transition-colors duration-200"
-                        aria-label="Close"
+                        aria-label="关闭"
                      >
                         <svg
                            xmlns="http://www.w3.org/2000/svg"
@@ -1057,7 +1057,7 @@ const Voyager = () => {
                      <button
                         onClick={handleCloseConfigModal}
                         className="absolute top-4 right-4 text-gray-400 hover:text-gray-200 transition-colors duration-200"
-                        aria-label="Close"
+                        aria-label="关闭"
                      >
                         <svg
                            xmlns="http://www.w3.org/2000/svg"
@@ -1115,7 +1115,7 @@ const Voyager = () => {
                      <button
                         onClick={handleCloseOutputModal}
                         className="absolute top-4 right-4 text-gray-400 hover:text-gray-200 transition-colors duration-200"
-                        aria-label="Close"
+                        aria-label="关闭"
                      >
                         <svg
                            xmlns="http://www.w3.org/2000/svg"

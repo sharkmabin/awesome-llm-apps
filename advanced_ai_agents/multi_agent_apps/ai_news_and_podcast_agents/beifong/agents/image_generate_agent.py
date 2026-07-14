@@ -38,18 +38,18 @@ def download_images(image_urls):
                 unique_id = str(uuid.uuid4())
                 filename = f"podcast_banner_{unique_id}.png"
                 os.makedirs(PODCAST_IMG_DIR, exist_ok=True)
-                print(f"Downloading image: {filename}")
+                print(f"正在下载图片：{filename}")
                 response = requests.get(image_url, timeout=30)
                 response.raise_for_status()
                 image_path = os.path.join(PODCAST_IMG_DIR, filename)
                 with open(image_path, "wb") as f:
                     f.write(response.content)
                 local_image_filenames.append(filename)
-                print(f"Successfully downloaded: {filename}")
+                print(f"成功下载: {filename}")
     except requests.exceptions.RequestException as e:
-        print(f"Error downloading images (network): {e}")
+        print(f"下载图片时出错（网络）：{e}")
     except Exception as e:
-        print(f"Error downloading images: {e}")
+        print(f"下载图片时出错：{e}")
 
     return local_image_filenames
 
@@ -69,7 +69,7 @@ def image_generation_agent_run(agent: Agent, query: str) -> str:
     session_id = agent.session_id
     session = SessionService.get_session(session_id)
     session_state = session["state"]
-    print("Image Generation Agent input: ", query)
+    print("图像生成智能体输入： ", query)
 
     try:
         image_agent = Agent(
@@ -93,7 +93,7 @@ def image_generation_agent_run(agent: Agent, query: str) -> str:
         if local_image_filenames:
             session_state["banner_url"] = local_image_filenames[0]
     except Exception as e:
-        print(f"Error in Image Generation Agent: {e}")
+        print(f"图像生成智能体出错：{e}")
         return "Error in Image Generation Agent"
     session_state["stage"] = "image"
     SessionService.save_session(session_id, session_state)

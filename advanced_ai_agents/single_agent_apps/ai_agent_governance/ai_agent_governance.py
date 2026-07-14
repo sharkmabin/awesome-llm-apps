@@ -267,7 +267,7 @@ class PolicyEngine:
             policy_matched=result.policy_name
         )
         self.audit_log.append(entry)
-        logger.info(f"AUDIT: {result.decision.value.upper()} - {action.name} - {result.reason}")
+        logger.info(f"审计：{result.decision.value.upper()} - {action.name} - {result.reason}")
     
     def get_audit_log(self) -> List[Dict]:
         """Get audit log as serializable dictionaries"""
@@ -326,10 +326,10 @@ class PolicyViolation(Exception):
 
 def get_human_approval(action: Action) -> bool:
     """Get human approval for an action (interactive prompt)"""
-    print(f"\n⏸️  APPROVAL REQUIRED")
-    print(f"   Action: {action.name}")
-    print(f"   Args: {action.kwargs}")
-    response = input("   Approve? [y/N]: ").strip().lower()
+    print(f"\n⏸️  需要批准")
+    print(f"   操作: {action.name}")
+    print(f"   参数: {action.kwargs}")
+    response = input("   是否批准？[y/N]: ").strip().lower()
     return response == "y"
 
 
@@ -365,7 +365,7 @@ def governed_tool(policy_engine: PolicyEngine, require_interactive_approval: boo
                     raise PolicyViolation(f"⏸️ PENDING: {result.reason}")
             
             # Action is allowed - execute
-            print(f"✅ ALLOWED: {result.reason}")
+            print(f"✅ 允许：{result.reason}")
             return func(*args, **kwargs)
         
         return wrapper
@@ -456,7 +456,7 @@ If no tool is needed, just respond normally."""
         )
         
         llm_response = response.choices[0].message.content
-        print(f"\n🤖 Agent response: {llm_response}")
+        print(f"\n🤖 智能体响应: {llm_response}")
         
         # Parse and execute tool call if present
         if "TOOL:" in llm_response:
@@ -499,7 +499,7 @@ If no tool is needed, just respond normally."""
 # ============================================================================
 
 def main():
-    print("🛡️ AI Agent Governance Demo")
+    print("🛡️ AI智能体治理演示")
     print("=" * 40)
     
     # Define policy configuration
@@ -527,9 +527,9 @@ policies:
       - execute_shell
 """
     
-    print("\n📋 Loading policy configuration...")
+    print("\n📋 正在加载策略配置...")
     policy_engine = PolicyEngine.from_yaml(policy_yaml)
-    print("✅ Policy engine initialized with rules:")
+    print("✅ 策略引擎已使用规则初始化：")
     for rule in policy_engine.rules:
         print(f"   - {rule.name}")
     
@@ -538,7 +538,7 @@ policies:
     
     # Demo: Test various actions
     print("\n" + "=" * 40)
-    print("📝 Testing Governance Layer")
+    print("📝 测试治理层")
     print("=" * 40)
     
     test_cases = [
@@ -550,7 +550,7 @@ policies:
     ]
     
     for tool_name, kwargs in test_cases:
-        print(f"\n🤖 Testing: {tool_name}({kwargs})")
+        print(f"\n🤖 测试: {tool_name}({kwargs})")
         try:
             # We need to create a temp file for the read test
             if tool_name == "read_file" and kwargs["path"] == "/workspace/data.txt":
@@ -559,15 +559,15 @@ policies:
                     f.write("Test data")
             
             result = tools[tool_name](**kwargs)
-            print(f"   Result: {result}")
+            print(f"   结果: {result}")
         except PolicyViolation as e:
             print(f"   {e}")
         except Exception as e:
-            print(f"   Error: {e}")
+            print(f"   错误: {e}")
     
     # Print audit log
     print("\n" + "=" * 40)
-    print("📊 Audit Log")
+    print("📊 审计日志")
     print("=" * 40)
     for entry in policy_engine.get_audit_log():
         print(f"   {entry['decision'].upper():8} | {entry['action']:15} | {entry['reason'][:50]}")
@@ -575,7 +575,7 @@ policies:
     # Demo with LLM agent (optional - requires API key)
     if os.getenv("OPENAI_API_KEY"):
         print("\n" + "=" * 40)
-        print("🤖 LLM Agent Demo (with governance)")
+        print("🤖 LLM智能体演示（带治理）")
         print("=" * 40)
         
         agent = GovernedAgent(policy_engine)
@@ -587,13 +587,13 @@ policies:
         ]
         
         for request in demo_requests:
-            print(f"\n👤 User: {request}")
+            print(f"\n👤 用户: {request}")
             result = agent.run(request)
-            print(f"📤 Result: {result}")
+            print(f"📤 结果：{result}")
     else:
-        print("\n💡 Set OPENAI_API_KEY to run the full LLM agent demo")
+        print("\n💡 设置 OPENAI_API_KEY 以运行完整的 LLM 智能体演示")
     
-    print("\n✅ Demo complete!")
+    print("\n✅ 演示完成！")
 
 
 if __name__ == "__main__":

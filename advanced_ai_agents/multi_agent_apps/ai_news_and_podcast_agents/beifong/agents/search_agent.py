@@ -71,7 +71,7 @@ def search_agent_run(agent: Agent, query: str) -> str:
     Returns:
         A formatted string response with the search results (link and gist only)
     """
-    print("Search Agent Input:", query)
+    print("搜索智能体输入：", query)
     session_id = agent.session_id
     from services.internal_session_service import SessionService
 

@@ -21,7 +21,7 @@ def format_comparison_demo():
     """Compare JSON vs TOON format sizes and token counts."""
     
     print("=" * 80)
-    print("🎯 TOONIFY TOKEN OPTIMIZATION DEMO")
+    print("🎯 TOONIFY令牌优化演示")
     print("=" * 80)
     
     # Example: E-commerce product catalog
@@ -84,26 +84,26 @@ def format_comparison_demo():
     size_reduction = ((json_size - toon_size) / json_size) * 100
     token_reduction = ((json_tokens - toon_tokens) / json_tokens) * 100
     
-    print("\n📊 FORMAT COMPARISON")
+    print("\n📊 格式对比")
     print("-" * 80)
     
-    print("\n📄 JSON Format:")
+    print("\n📄 JSON 格式：")
     print(json_str)
-    print(f"\nSize: {json_size} bytes")
-    print(f"Tokens: {json_tokens}")
+    print(f"\n大小: {json_size} 字节")
+    print(f"令牌数: {json_tokens}")
     
     print("\n" + "=" * 80)
     
-    print("\n🎯 TOON Format:")
+    print("\n🎯 TOON 格式:")
     print(toon_str)
-    print(f"\nSize: {toon_size} bytes")
-    print(f"Tokens: {toon_tokens}")
+    print(f"\n大小: {toon_size} 字节")
+    print(f"令牌数: {toon_tokens}")
     
     print("\n" + "=" * 80)
-    print("\n💰 SAVINGS")
+    print("\n💰 节省费用")
     print("-" * 80)
-    print(f"Size Reduction: {size_reduction:.1f}%")
-    print(f"Token Reduction: {token_reduction:.1f}%")
+    print(f"尺寸缩减: {size_reduction:.1f}%")
+    print(f"令牌减少：{token_reduction:.1f}%")
     
     # Calculate cost savings
     # GPT-4 pricing: $0.03 per 1K tokens (input)
@@ -112,14 +112,14 @@ def format_comparison_demo():
     toon_cost = toon_tokens * cost_per_token
     savings_per_call = json_cost - toon_cost
     
-    print(f"\n💵 Cost per API call:")
+    print(f"\n💵 每次 API 调用成本：")
     print(f"  JSON: ${json_cost:.6f}")
     print(f"  TOON: ${toon_cost:.6f}")
-    print(f"  Savings: ${savings_per_call:.6f} ({token_reduction:.1f}%)")
+    print(f"  节省: ${savings_per_call:.6f} ({token_reduction:.1f}%)")
     
-    print(f"\n📈 Projected savings:")
-    print(f"  Per 1,000 calls: ${savings_per_call * 1000:.2f}")
-    print(f"  Per 1M calls: ${savings_per_call * 1_000_000:.2f}")
+    print(f"\n📈 预计节省：")
+    print(f"  每 1,000 次调用：${savings_per_call * 1000:.2f}")
+    print(f"  每 100 万次调用：${savings_per_call * 1_000_000:.2f}")
     
     print("\n" + "=" * 80)
     
@@ -129,7 +129,7 @@ def format_comparison_demo():
 def llm_integration_demo():
     """Demonstrate using TOON format with LLM APIs."""
     
-    print("\n🤖 LLM INTEGRATION DEMO")
+    print("\n🤖 大语言模型集成演示")
     print("=" * 80)
     
     # Create sample data
@@ -146,7 +146,7 @@ def llm_integration_demo():
     toon_data = encode(customer_orders)
     json_data = json.dumps(customer_orders, indent=2)
     
-    print("\n📦 Data to analyze:")
+    print("\n📦 待分析数据：")
     print(toon_data)
     
     # Check if API keys are available
@@ -155,7 +155,7 @@ def llm_integration_demo():
     
     if openai_key:
         try:
-            print("\n🔵 Testing with OpenAI GPT-4...")
+            print("\n🔵 正在使用 OpenAI GPT-4 测试...")
             client = OpenAI(api_key=openai_key)
             
             prompt = f"""Analyze these customer orders and provide a brief summary:
@@ -170,29 +170,29 @@ Provide: 1) Total revenue, 2) Orders by status, 3) Average order value"""
                 max_tokens=200
             )
             
-            print("\n✅ GPT-4 Response:")
+            print("\n✅ GPT-4 响应：")
             print(response.choices[0].message.content)
             
             # Show token usage
-            print(f"\n📊 Token Usage:")
-            print(f"  Input tokens: {response.usage.prompt_tokens}")
-            print(f"  Output tokens: {response.usage.completion_tokens}")
-            print(f"  Total tokens: {response.usage.total_tokens}")
+            print(f"\n📊 令牌使用情况：")
+            print(f"  输入token数: {response.usage.prompt_tokens}")
+            print(f"  输出token数: {response.usage.completion_tokens}")
+            print(f"  总令牌数: {response.usage.total_tokens}")
             
             # Compare with JSON
             json_tokens = count_tokens(prompt.replace(toon_data, json_data))
             toon_tokens = response.usage.prompt_tokens
             savings = ((json_tokens - toon_tokens) / json_tokens) * 100
-            print(f"\n💰 Token Savings: {savings:.1f}% (vs JSON)")
+            print(f"\n💰 令牌节省：{savings:.1f}%（相对于 JSON）")
             
         except Exception as e:
-            print(f"❌ OpenAI Error: {e}")
+            print(f"❌ OpenAI 错误: {e}")
     else:
-        print("\n⚠️  Set OPENAI_API_KEY to test with GPT-4")
+        print("\n⚠️ 设置 OPENAI_API_KEY 以使用 GPT-4 进行测试")
     
     if anthropic_key:
         try:
-            print("\n🟣 Testing with Anthropic Claude...")
+            print("\n🟣 正在使用 Anthropic Claude 测试...")
             client = Anthropic(api_key=anthropic_key)
             
             response = client.messages.create(
@@ -208,24 +208,24 @@ Provide: 1) Total revenue, 2) Orders by status, 3) Average order value"""
                 }]
             )
             
-            print("\n✅ Claude Response:")
+            print("\n✅ Claude 响应：")
             print(response.content[0].text)
             
             # Show token usage
-            print(f"\n📊 Token Usage:")
-            print(f"  Input tokens: {response.usage.input_tokens}")
-            print(f"  Output tokens: {response.usage.output_tokens}")
+            print(f"\n📊 令牌使用情况：")
+            print(f"  输入token数: {response.usage.input_tokens}")
+            print(f"  输出token数: {response.usage.output_tokens}")
             
         except Exception as e:
-            print(f"❌ Anthropic Error: {e}")
+            print(f"❌ Anthropic 错误：{e}")
     else:
-        print("\n⚠️  Set ANTHROPIC_API_KEY to test with Claude")
+        print("\n⚠️ 设置 ANTHROPIC_API_KEY 以使用 Claude 进行测试")
 
 
 def advanced_features_demo():
     """Demonstrate advanced TOON features."""
     
-    print("\n⚙️  ADVANCED FEATURES")
+    print("\n⚙️  高级功能")
     print("=" * 80)
     
     # Key folding example
@@ -243,23 +243,23 @@ def advanced_features_demo():
         }
     }
     
-    print("\n1️⃣  Key Folding (collapse nested paths)")
+    print("\n1️⃣  键折叠（合并嵌套路径）")
     print("-" * 80)
     
     # Without key folding
     normal_toon = encode(nested_data)
-    print("Without key folding:")
+    print("无键折叠：")
     print(normal_toon)
     
     # With key folding
     folded_toon = encode(nested_data, {'key_folding': 'safe'})
-    print("\nWith key folding:")
+    print("\n使用密钥折叠：")
     print(folded_toon)
     
-    print(f"\nSavings: {len(normal_toon)} → {len(folded_toon)} bytes")
+    print(f"\n节省：{len(normal_toon)} → {len(folded_toon)} 字节")
     
     # Custom delimiters
-    print("\n2️⃣  Custom Delimiters")
+    print("\n2️⃣  自定义分隔符")
     print("-" * 80)
     
     data = {
@@ -269,11 +269,11 @@ def advanced_features_demo():
         ]
     }
     
-    print("Tab delimiter (for data with commas):")
+    print("制表符分隔符（用于包含逗号的数据）：")
     tab_toon = encode(data, {'delimiter': 'tab'})
     print(tab_toon)
     
-    print("\nPipe delimiter:")
+    print("\n管道分隔符：")
     pipe_toon = encode(data, {'delimiter': 'pipe'})
     print(pipe_toon)
 
@@ -287,7 +287,7 @@ def main():
     # Verify roundtrip
     decoded_data = decode(toon_str)
     assert decoded_data == original_data, "Roundtrip failed!"
-    print("\n✅ Roundtrip verification: PASSED")
+    print("\n✅ 往返验证：通过")
     
     # LLM integration (optional, requires API keys)
     llm_integration_demo()
@@ -296,9 +296,9 @@ def main():
     advanced_features_demo()
     
     print("\n" + "=" * 80)
-    print("🎉 Demo completed!")
-    print("💡 Set OPENAI_API_KEY or ANTHROPIC_API_KEY to test LLM integration")
-    print("🔗 Learn more: https://github.com/ScrapeGraphAI/toonify")
+    print("🎉 演示已完成！")
+    print("💡 设置 OPENAI_API_KEY 或 ANTHROPIC_API_KEY 来测试 LLM 集成")
+    print("🔗 了解更多：https://github.com/ScrapeGraphAI/toonify")
     print("=" * 80)
 
 

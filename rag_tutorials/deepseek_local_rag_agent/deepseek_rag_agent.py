@@ -38,7 +38,7 @@ COLLECTION_NAME = "test-deepseek-r1"
 
 
 # Streamlit App Initialization
-st.title("🐋 Deepseek Local RAG Reasoning Agent")
+st.title("🐋 Deepseek本地RAG推理智能体")
 
 # Session State Initialization
 if 'google_api_key' not in st.session_state:
@@ -68,10 +68,10 @@ if 'rag_enabled' not in st.session_state:
 
 
 # Sidebar Configuration
-st.sidebar.header("🤖 Agent Configuration")
+st.sidebar.header("🤖 智能体配置")
 
 # Model Selection
-st.sidebar.header("📦 Model Selection")
+st.sidebar.header("📦 模型选择")
 model_help = """
 - 1.5b: Lighter model, suitable for most laptops
 - 7b: More capable but requires better GPU/RAM
@@ -83,21 +83,21 @@ st.session_state.model_version = st.sidebar.radio(
     options=["deepseek-r1:1.5b", "deepseek-r1:7b"],
     help=model_help
 )
-st.sidebar.info("Run ollama pull deepseek-r1:7b or deepseek-r1:1.5b respectively")
+st.sidebar.info("分别运行 ollama pull deepseek-r1:7b 或 deepseek-r1:1.5b")
 
 # RAG Mode Toggle
-st.sidebar.header("🔍 RAG Configuration")
-st.session_state.rag_enabled = st.sidebar.toggle("Enable RAG Mode", value=st.session_state.rag_enabled)
+st.sidebar.header("🔍 RAG 配置")
+st.session_state.rag_enabled = st.sidebar.toggle("启用 RAG 模式", value=st.session_state.rag_enabled)
 
 # Clear Chat Button
-if st.sidebar.button("🗑️ Clear Chat History"):
+if st.sidebar.button("🗑️ 清除聊天记录"):
     st.session_state.history = []
     st.rerun()
 
 # Show API Configuration only if RAG is enabled
 if st.session_state.rag_enabled:
-    st.sidebar.header("🔑 API Configuration")
-    qdrant_api_key = st.sidebar.text_input("Qdrant API Key", type="password", value=st.session_state.qdrant_api_key)
+    st.sidebar.header("🔑 API 配置")
+    qdrant_api_key = st.sidebar.text_input("Qdrant API 密钥", type="password", value=st.session_state.qdrant_api_key)
     qdrant_url = st.sidebar.text_input("Qdrant URL", 
                                      placeholder="https://your-cluster.cloud.qdrant.io:6333",
                                      value=st.session_state.qdrant_url)
@@ -107,35 +107,35 @@ if st.session_state.rag_enabled:
     st.session_state.qdrant_url = qdrant_url
     
     # Search Configuration (only shown in RAG mode)
-    st.sidebar.header("🎯 Search Configuration")
+    st.sidebar.header("🎯 搜索配置")
     st.session_state.similarity_threshold = st.sidebar.slider(
-        "Document Similarity Threshold",
+        "文档相似度阈值",
         min_value=0.0,
         max_value=1.0,
         value=0.7,
-        help="Lower values will return more documents but might be less relevant. Higher values are more strict."
+        help="较低的值会返回更多文档，但相关性可能较低。较高的值更为严格。"
     )
 
 # Add in the sidebar configuration section, after the existing API inputs
 
-st.sidebar.header("🌐 Web Search Configuration")
-st.session_state.use_web_search = st.sidebar.checkbox("Enable Web Search Fallback", value=st.session_state.use_web_search)
+st.sidebar.header("🌐 网络搜索配置")
+st.session_state.use_web_search = st.sidebar.checkbox("启用网页搜索后备", value=st.session_state.use_web_search)
 
 if st.session_state.use_web_search:
     exa_api_key = st.sidebar.text_input(
-        "Exa AI API Key", 
+        "Exa AI API 密钥", 
         type="password",
         value=st.session_state.exa_api_key,
-        help="Required for web search fallback when no relevant documents are found"
+        help="当未找到相关文档时，网络搜索回退所需"
     )
     st.session_state.exa_api_key = exa_api_key
     
     # Optional domain filtering
     default_domains = ["arxiv.org", "wikipedia.org", "github.com", "medium.com"]
     custom_domains = st.sidebar.text_input(
-        "Custom domains (comma-separated)", 
+        "自定义域名（用逗号分隔）", 
         value=",".join(default_domains),
-        help="Enter domains to search from, e.g.: arxiv.org,wikipedia.org"
+        help="输入要搜索的域名，例如：arxiv.org,wikipedia.org"
     )
     search_domains = [d.strip() for d in custom_domains.split(",") if d.strip()]
 
@@ -159,7 +159,7 @@ def init_qdrant() -> QdrantClient | None:
             timeout=60
         )
     except Exception as e:
-        st.error(f"🔴 Qdrant connection failed: {str(e)}")
+        st.error(f"🔴 Qdrant 连接失败: {str(e)}")
         return None
 
 
@@ -186,7 +186,7 @@ def process_pdf(file) -> List:
             )
             return text_splitter.split_documents(documents)
     except Exception as e:
-        st.error(f"📄 PDF processing error: {str(e)}")
+        st.error(f"📄 PDF处理错误: {str(e)}")
         return []
 
 
@@ -217,7 +217,7 @@ def process_web(url: str) -> List:
         )
         return text_splitter.split_documents(documents)
     except Exception as e:
-        st.error(f"🌐 Web processing error: {str(e)}")
+        st.error(f"🌐 网页处理错误: {str(e)}")
         return []
 
 
@@ -234,7 +234,7 @@ def create_vector_store(client, texts):
                     distance=Distance.COSINE
                 )
             )
-            st.success(f"📚 Created new collection: {COLLECTION_NAME}")
+            st.success(f"📚 创建了新集合: {COLLECTION_NAME}")
         except Exception as e:
             if "already exists" not in str(e).lower():
                 raise e
@@ -247,13 +247,13 @@ def create_vector_store(client, texts):
         )
         
         # Add documents
-        with st.spinner('📤 Uploading documents to Qdrant...'):
+        with st.spinner('📤 正在上传文档到 Qdrant...'):
             vector_store.add_documents(texts)
-            st.success("✅ Documents stored successfully!")
+            st.success("✅ 文档存储成功！")
             return vector_store
             
     except Exception as e:
-        st.error(f"🔴 Vector store error: {str(e)}")
+        st.error(f"🔴 向量存储错误: {str(e)}")
         return None
 
 def get_web_search_agent() -> Agent:
@@ -319,25 +319,25 @@ def check_document_relevance(query: str, vector_store, threshold: float = 0.7) -
 chat_col, toggle_col = st.columns([0.9, 0.1])
 
 with chat_col:
-    prompt = st.chat_input("Ask about your documents..." if st.session_state.rag_enabled else "Ask me anything...")
+    prompt = st.chat_input("询问您的文档..." if st.session_state.rag_enabled else "随意提问...")
 
 with toggle_col:
-    st.session_state.force_web_search = st.toggle('🌐', help="Force web search")
+    st.session_state.force_web_search = st.toggle('🌐', help="强制网页搜索")
 
 # Check if RAG is enabled 
 if st.session_state.rag_enabled:
     qdrant_client = init_qdrant()
     
     # File/URL Upload Section
-    st.sidebar.header("📁 Data Upload")
-    uploaded_file = st.sidebar.file_uploader("Upload PDF", type=["pdf"])
-    web_url = st.sidebar.text_input("Or enter URL")
+    st.sidebar.header("📁 数据上传")
+    uploaded_file = st.sidebar.file_uploader("上传 PDF", type=["pdf"])
+    web_url = st.sidebar.text_input("或输入URL")
     
     # Process documents
     if uploaded_file:
         file_name = uploaded_file.name
         if file_name not in st.session_state.processed_documents:
-            with st.spinner('Processing PDF...'):
+            with st.spinner('正在处理 PDF...'):
                 texts = process_pdf(uploaded_file)
                 if texts and qdrant_client:
                     if st.session_state.vector_store:
@@ -345,11 +345,11 @@ if st.session_state.rag_enabled:
                     else:
                         st.session_state.vector_store = create_vector_store(qdrant_client, texts)
                     st.session_state.processed_documents.append(file_name)
-                    st.success(f"✅ Added PDF: {file_name}")
+                    st.success(f"✅ 已添加 PDF: {file_name}")
 
     if web_url:
         if web_url not in st.session_state.processed_documents:
-            with st.spinner('Processing URL...'):
+            with st.spinner('正在处理 URL...'):
                 texts = process_web(web_url)
                 if texts and qdrant_client:
                     if st.session_state.vector_store:
@@ -357,11 +357,11 @@ if st.session_state.rag_enabled:
                     else:
                         st.session_state.vector_store = create_vector_store(qdrant_client, texts)
                     st.session_state.processed_documents.append(web_url)
-                    st.success(f"✅ Added URL: {web_url}")
+                    st.success(f"✅ 已添加 URL：{web_url}")
 
     # Display sources in sidebar
     if st.session_state.processed_documents:
-        st.sidebar.header("📚 Processed Sources")
+        st.sidebar.header("📚 处理源文件")
         for source in st.session_state.processed_documents:
             if source.endswith('.pdf'):
                 st.sidebar.text(f"📄 {source}")
@@ -377,14 +377,14 @@ if prompt:
     if st.session_state.rag_enabled:
 
             # Existing RAG flow remains unchanged
-            with st.spinner("🤔Evaluating the Query..."):
+            with st.spinner("🤔 正在评估查询..."):
                 try:
                     rewritten_query = prompt
                     
-                    with st.expander("Evaluating the query"):
-                        st.write(f"User's Prompt: {prompt}")
+                    with st.expander("正在评估查询"):
+                        st.write(f"用户提示：{prompt}")
                 except Exception as e:
-                    st.error(f"❌ Error rewriting query: {str(e)}")
+                    st.error(f"❌ 重写查询错误: {str(e)}")
                     rewritten_query = prompt
 
             # Step 2: Choose search strategy based on force_web_search toggle
@@ -402,29 +402,29 @@ if prompt:
                 docs = retriever.invoke(rewritten_query)
                 if docs:
                     context = "\n\n".join([d.page_content for d in docs])
-                    st.info(f"📊 Found {len(docs)} relevant documents (similarity > {st.session_state.similarity_threshold})")
+                    st.info(f"📊 找到 {len(docs)} 份相关文档 (相似度 > {st.session_state.similarity_threshold})")
                 elif st.session_state.use_web_search:
-                    st.info("🔄 No relevant documents found in database, falling back to web search...")
+                    st.info("🔄 数据库中未找到相关文档，回退到网络搜索...")
 
             # Step 3: Use web search if:
             # 1. Web search is forced ON via toggle, or
             # 2. No relevant documents found AND web search is enabled in settings
             if (st.session_state.force_web_search or not context) and st.session_state.use_web_search and st.session_state.exa_api_key:
-                with st.spinner("🔍 Searching the web..."):
+                with st.spinner("🔍 正在搜索网页..."):
                     try:
                         web_search_agent = get_web_search_agent()
                         web_results = web_search_agent.run(rewritten_query).content
                         if web_results:
                             context = f"Web Search Results:\n{web_results}"
                             if st.session_state.force_web_search:
-                                st.info("ℹ️ Using web search as requested via toggle.")
+                                st.info("ℹ️ 按照切换开关请求使用网络搜索。")
                             else:
-                                st.info("ℹ️ Using web search as fallback since no relevant documents were found.")
+                                st.info("ℹ️ 由于未找到相关文档，使用网络搜索作为后备方案。")
                     except Exception as e:
-                        st.error(f"❌ Web search error: {str(e)}")
+                        st.error(f"❌ 网页搜索错误: {str(e)}")
 
             # Step 4: Generate response using the RAG agent
-            with st.spinner("🤖 Thinking..."):
+            with st.spinner("🤖 正在思考..."):
                 try:
                     rag_agent = get_rag_agent()
                     
@@ -435,7 +435,7 @@ Original Question: {prompt}
 Please provide a comprehensive answer based on the available information."""
                     else:
                         full_prompt = f"Original Question: {prompt}\n"
-                        st.info("ℹ️ No relevant information found in documents or web search.")
+                        st.info("ℹ️ 在文档或网络搜索中未找到相关的信息。")
 
                     response = rag_agent.run(full_prompt)
                     
@@ -451,20 +451,20 @@ Please provide a comprehensive answer based on the available information."""
                         
                         # Show sources if available
                         if not st.session_state.force_web_search and 'docs' in locals() and docs:
-                            with st.expander("🔍 See document sources"):
+                            with st.expander("🔍 查看文档来源"):
                                 for i, doc in enumerate(docs, 1):
                                     source_type = doc.metadata.get("source_type", "unknown")
                                     source_icon = "📄" if source_type == "pdf" else "🌐"
                                     source_name = doc.metadata.get("file_name" if source_type == "pdf" else "url", "unknown")
-                                    st.write(f"{source_icon} Source {i} from {source_name}:")
+                                    st.write(f"{source_icon} 来源 {i} 来自 {source_name}:")
                                     st.write(f"{doc.page_content[:200]}...")
 
                 except Exception as e:
-                    st.error(f"❌ Error generating response: {str(e)}")
+                    st.error(f"❌ 生成响应时出错: {str(e)}")
 
     else:
         # Simple mode without RAG
-        with st.spinner("🤖 Thinking..."):
+        with st.spinner("🤖 正在思考..."):
             try:
                 rag_agent = get_rag_agent()
                 web_search_agent = get_web_search_agent() if st.session_state.use_web_search else None
@@ -472,14 +472,14 @@ Please provide a comprehensive answer based on the available information."""
                 # Handle web search if forced or enabled
                 context = ""
                 if st.session_state.force_web_search and web_search_agent:
-                    with st.spinner("🔍 Searching the web..."):
+                    with st.spinner("🔍 正在搜索网页..."):
                         try:
                             web_results = web_search_agent.run(prompt).content
                             if web_results:
                                 context = f"Web Search Results:\n{web_results}"
-                                st.info("ℹ️ Using web search as requested.")
+                                st.info("ℹ️ 正在使用网络搜索")
                         except Exception as e:
-                            st.error(f"❌ Web search error: {str(e)}")
+                            st.error(f"❌ 网页搜索错误: {str(e)}")
                 
                 # Generate response
                 if context:
@@ -515,12 +515,12 @@ Please provide a comprehensive answer based on the available information."""
                 # Display assistant response
                 with st.chat_message("assistant"):
                     if thinking_process:
-                        with st.expander("🤔 See thinking process"):
+                        with st.expander("🤔 查看思考过程"):
                             st.markdown(thinking_process)
                     st.markdown(final_response)
 
             except Exception as e:
-                st.error(f"❌ Error generating response: {str(e)}")
+                st.error(f"❌ 生成响应时出错: {str(e)}")
 
 else:
-    st.warning("You can directly talk to r1 locally! Toggle the RAG mode to upload documents!")
+    st.warning("您可以直接与 r1 进行本地对话！切换 RAG 模式可上传文档！")

@@ -83,7 +83,7 @@ def process_article_with_ai(client, article, max_tokens=8000):
         return results, True, None
     except Exception as e:
         error_message = str(e)
-        print(f"Error processing article with AI: {error_message}")
+        print(f"使用 AI 处理文章时出错: {error_message}")
         return None, False, error_message
 
 
@@ -91,7 +91,7 @@ def analyze_articles(tracking_db_path=None, openai_api_key=None, batch_size=5, d
     if tracking_db_path is None:
         tracking_db_path = get_tracking_db_path()
     if openai_api_key is None:
-        raise ValueError("OpenAI API key is required")
+        raise ValueError("需要 OpenAI API 密钥")
     client = OpenAI(api_key=openai_api_key)
     articles = get_unprocessed_articles(tracking_db_path, limit=batch_size)
     stats = {"total_articles": len(articles), "success_count": 0, "failed_count": 0}
@@ -99,17 +99,17 @@ def analyze_articles(tracking_db_path=None, openai_api_key=None, batch_size=5, d
         article_id = article["id"]
         title = article["title"]
         attempt = article.get("ai_attempts", 0) + 1
-        print(f"[{i + 1}/{len(articles)}] Processing article: {title} (Attempt {attempt})")
+        print(f"[{i + 1}/{len(articles)}] 正在处理文章：{title}（尝试 {attempt}）")
         results, success, error_message = process_article_with_ai(client, article)
         update_article_status(tracking_db_path, article_id, results, success, error_message)
         if success:
             categories_display = ", ".join(results["categories"])
-            print(f"Successfully processed article ID {article_id}")
-            print(f"Categories: {categories_display}")
-            print(f"Summary: {results['summary'][:100]}..." if len(results["summary"]) > 100 else f"Summary: {results['summary']}")
+            print(f"成功处理文章 ID {article_id}")
+            print(f"分类：{categories_display}")
+            print(f"摘要: {results['summary'][:100]}..." if len(results["summary"]) > 100 else f"摘要: {results['summary']}")
             stats["success_count"] += 1
         else:
-            print(f"Failed to process article ID {article_id}: {error_message}")
+            print(f"处理文章 ID {article_id} 失败： {error_message}")
             stats["failed_count"] += 1
 
         if i < len(articles) - 1:
@@ -119,10 +119,10 @@ def analyze_articles(tracking_db_path=None, openai_api_key=None, batch_size=5, d
 
 
 def print_stats(stats):
-    print("\nAI Analysis Statistics:")
-    print(f"Total articles processed: {stats['total_articles']}")
-    print(f"Successfully analyzed: {stats['success_count']}")
-    print(f"Failed: {stats['failed_count']}")
+    print("\nAI 分析统计：")
+    print(f"已处理文章总数: {stats['total_articles']}")
+    print(f"成功分析：{stats['success_count']}")
+    print(f"失败：{stats['failed_count']}")
 
 
 def analyze_in_batches(
@@ -135,10 +135,10 @@ def analyze_in_batches(
     if tracking_db_path is None:
         tracking_db_path = get_tracking_db_path()
     if openai_api_key is None:
-        raise ValueError("OpenAI API key is required")
+        raise ValueError("需要 OpenAI API 密钥")
     total_stats = {"total_articles": 0, "success_count": 0, "failed_count": 0}
     for i in range(total_batches):
-        print(f"\nProcessing batch {i + 1}/{total_batches}")
+        print(f"\n处理批次 {i + 1}/{total_batches}")
         batch_stats = analyze_articles(
             tracking_db_path=tracking_db_path,
             openai_api_key=openai_api_key,
@@ -148,10 +148,10 @@ def analyze_in_batches(
         total_stats["success_count"] += batch_stats["success_count"]
         total_stats["failed_count"] += batch_stats["failed_count"]
         if batch_stats["total_articles"] == 0:
-            print("No more articles to process")
+            print("无更多文章可处理")
             break
         if i < total_batches - 1:
-            print(f"Waiting {delay_between_batches} seconds before next batch...")
+            print(f"等待 {delay_between_batches} 秒后进行下一批...")
             time.sleep(delay_between_batches)
     return total_stats
 
@@ -178,7 +178,7 @@ if __name__ == "__main__":
     args = parse_arguments()
     api_key = args.api_key or load_api_key()
     if not api_key:
-        print("Error: No OpenAI API key provided. Please provide via --api_key or set OPENAI_API_KEY in .env file")
+        print("错误：未提供 OpenAI API 密钥。请通过 --api_key 提供或在 .env 文件中设置 OPENAI_API_KEY")
         exit(1)
     stats = analyze_in_batches(
         openai_api_key=api_key,

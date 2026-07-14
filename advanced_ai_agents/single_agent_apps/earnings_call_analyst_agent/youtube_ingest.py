@@ -70,7 +70,7 @@ def extract_video_id(value: str) -> str:
     if host == "youtu.be" and path_parts and VIDEO_ID_RE.match(path_parts[0]):
         return path_parts[0]
 
-    raise ValueError("Enter a valid YouTube URL or 11-character video id.")
+    raise ValueError("输入有效的YouTube URL或11位视频ID。")
 
 
 def fetch_video_metadata(url: str, video_id: str) -> VideoMetadata:
@@ -100,7 +100,7 @@ def fetch_transcript(video_id: str) -> list[TranscriptSegment]:
         from youtube_transcript_api import YouTubeTranscriptApi
     except ImportError as exc:
         raise RuntimeError(
-            "Missing youtube-transcript-api. Install requirements.txt before running the app."
+            "缺少 youtube-transcript-api。运行应用前请安装 requirements.txt。"
         ) from exc
 
     try:
@@ -118,7 +118,7 @@ def fetch_transcript(video_id: str) -> list[TranscriptSegment]:
         ]
     except Exception as exc:
         raise RuntimeError(
-            "Could not load captions for this video. Try a YouTube earnings call with English captions."
+            "无法加载此视频的字幕。请尝试带有英文字幕的 YouTube 盈利电话会议。"
         ) from exc
 
     return [
@@ -140,8 +140,8 @@ def load_transcript(video_id: str) -> tuple[list[TranscriptSegment], str]:
             return transcribe_audio_with_adk(video_id), "adk_audio"
         except Exception as audio_error:
             raise RuntimeError(
-                "Could not load captions and ADK audio transcription fallback failed. "
-                f"Captions error: {captions_error}. Audio fallback error: {audio_error}"
+                "无法加载字幕，ADK 音频转录备用失败。"
+                f"字幕错误：{captions_error}。音频备用错误：{audio_error}"
             ) from audio_error
 
 
@@ -150,7 +150,7 @@ def transcribe_audio_with_adk(
 ) -> list[TranscriptSegment]:
     if not has_adk_credentials():
         raise RuntimeError(
-            "GOOGLE_API_KEY or Vertex AI environment is required for audio transcription fallback."
+            "需要 GOOGLE_API_KEY 或 Vertex AI 环境来进行音频转录回退。"
         )
 
     try:
@@ -158,7 +158,7 @@ def transcribe_audio_with_adk(
         from yt_dlp import YoutubeDL
     except ImportError as exc:
         raise RuntimeError(
-            "Audio fallback requires google-genai and yt-dlp. Run pip install -r requirements.txt."
+            "音频回退需要google-genai和yt-dlp。运行pip install -r requirements.txt。"
         ) from exc
 
     with tempfile.TemporaryDirectory(prefix="earnings-audio-") as temp_dir:
@@ -178,7 +178,7 @@ def transcribe_audio_with_adk(
 
         audio_files = [path for path in Path(temp_dir).iterdir() if path.is_file()]
         if not audio_files:
-            raise RuntimeError("yt-dlp did not produce an audio file.")
+            raise RuntimeError("yt-dlp 未生成音频文件。")
 
         audio_path = max(audio_files, key=lambda path: path.stat().st_size)
         audio_chunks = _prepare_audio_chunks(audio_path, Path(temp_dir))
@@ -208,7 +208,7 @@ Return strict JSON only:
 Chunk starts at {chunk_offset} seconds in the original video.
 """
             if transcription_agent is None:
-                raise RuntimeError("ADK transcription agent is unavailable.")
+                raise RuntimeError("ADK 转录智能体不可用。")
             message = types.Content(
                 role="user",
                 parts=[
@@ -230,7 +230,7 @@ Chunk starts at {chunk_offset} seconds in the original video.
         if on_progress:
             on_progress(62, "Audio transcription complete; preparing transcript")
         if not segments:
-            raise RuntimeError("ADK transcription returned no transcript segments from audio.")
+            raise RuntimeError("ADK 转录从音频中未返回任何转录段。")
         return sorted(segments, key=lambda segment: segment.start)
 
 def parse_transcribed_segments(text: str) -> list[TranscriptSegment]:

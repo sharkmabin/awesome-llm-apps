@@ -10,40 +10,40 @@ from google.genai import types
 
 # Page configuration
 st.set_page_config(
-    page_title="Agent Lifecycle Callbacks Demo",
+    page_title="智能体生命周期回调演示",
     page_icon="🔄",
     layout="wide"
 )
 
 # Title and description
-st.title("🔄 Agent Lifecycle Callbacks Demo")
+st.title("🔄 智能体生命周期回调演示")
 st.markdown("""
-This demo shows how to use `before_agent_callback` and `after_agent_callback` to monitor agent execution.
-Watch the console output to see the callback timing information.
+此演示展示了如何使用 `before_agent_callback` 和 `after_agent_callback` 监控智能体执行。
+查看控制台输出以了解回调时间信息。
 """)
 
 # Sidebar
 with st.sidebar:
-    st.header("📊 Callback Information")
+    st.header("📊 回调信息")
     st.markdown("""
-    **Before Callback:**
-    - Records start time
-    - Logs agent execution start
+    **回调前：**
+    - 记录开始时间
+    - 记录智能体执行开始
     
-    **After Callback:**
-    - Calculates execution duration
-    - Logs completion time
+    **回调后：**
+    - 计算执行时长
+    - 记录完成时间
     """)
     
-    st.header("🔧 Technical Details")
+    st.header("🔧 技术详情")
     st.markdown("""
-    - Uses `InMemoryRunner` for session management
-    - Callbacks receive `CallbackContext` with agent info
-    - State is shared between callbacks via session
+    - 使用 `InMemoryRunner` 进行会话管理
+    - 回调函数接收包含智能体信息的 `CallbackContext`
+    - 通过会话在回调函数间共享状态
     """)
 
 # Main chat interface
-st.header("💬 Chat with Agent")
+st.header("💬 与智能体聊天")
 
 # Define the get_response function
 async def get_response(prompt_text: str) -> str:
@@ -96,7 +96,7 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
 
 # Chat input
-if prompt := st.chat_input("Ask me anything..."):
+if prompt := st.chat_input("随意提问..."):
     # Add user message to chat history
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
@@ -120,39 +120,39 @@ if prompt := st.chat_input("Ask me anything..."):
 
 # Quick test buttons
 st.markdown("---")
-st.header("⚡ Quick Tests")
+st.header("⚡ 快速测试")
 
 col1, col2, col3 = st.columns(3)
 
 with col1:
-    if st.button("👋 Greeting Test"):
+    if st.button("👋 欢迎测试"):
         with st.chat_message("user"):
-            st.markdown("Hello, how are you?")
+            st.markdown("你好，最近怎么样？")
         with st.chat_message("assistant"):
-            with st.spinner("🤖 Agent is processing..."):
+            with st.spinner("🤖 智能体正在处理..."):
                 response = asyncio.run(get_response("Hello, how are you?"))
                 st.markdown(response)
 
 with col2:
-    if st.button("🧮 Math Test"):
+    if st.button("🧮 数学测试"):
         with st.chat_message("user"):
-            st.markdown("What's 2 + 2?")
+            st.markdown("2加2等于多少？")
         with st.chat_message("assistant"):
-            with st.spinner("🤖 Agent is processing..."):
+            with st.spinner("🤖 智能体正在处理..."):
                 response = asyncio.run(get_response("What's 2 + 2?"))
                 st.markdown(response)
 
 with col3:
-    if st.button("😄 Joke Test"):
+    if st.button("😄 笑话测试"):
         with st.chat_message("user"):
-            st.markdown("Tell me a short joke")
+            st.markdown("给我讲个短笑话")
         with st.chat_message("assistant"):
-            with st.spinner("🤖 Agent is processing..."):
+            with st.spinner("🤖 智能体正在处理..."):
                 response = asyncio.run(get_response("Tell me a short joke"))
                 st.markdown(response)
 
 # Clear chat button
-if st.button("🗑️ Clear Chat"):
+if st.button("🗑️ 清除聊天"):
     st.session_state.messages = []
     st.rerun()
 
@@ -160,6 +160,6 @@ if st.button("🗑️ Clear Chat"):
 st.markdown("---")
 st.markdown("""
 <div style='text-align: center; color: #666;'>
-    <p>Check the console/terminal for callback timing information</p>
+    <p>检查控制台/终端以获取回调时间信息</p>
 </div>
 """, unsafe_allow_html=True) 

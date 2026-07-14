@@ -1,73 +1,73 @@
-# 🤝 AI Consultant Agent with Google ADK 
+# 🤝 使用 Google ADK 的 AI 咨询智能体
 
-### 🎓 FREE Step-by-Step Tutorial 
-**👉 [Click here to follow our complete step-by-step tutorial](https://www.theunwindai.com/p/build-an-ai-consultant-agent-with-gemini-2-5-flash) and learn how to build this from scratch with detailed code walkthroughs, explanations, and best practices.**
+### 🎓 免费分步教程
+**👉 [点击这里查看完整分步教程](https://www.theunwindai.com/p/build-an-ai-consultant-agent-with-gemini-2-5-flash)，通过详细代码讲解、说明和最佳实践，学习如何从零构建这个项目。**
 
-A powerful business consultant powered by Google's Agent Development Kit that provides comprehensive market analysis, strategic planning, and actionable business recommendations with real-time web research.
+这是一个由 Google Agent Development Kit 驱动的强大商业顾问，可结合实时 Web 研究，提供全面市场分析、战略规划和可执行商业建议。
 
 
-## Features
+## 功能
 
-- **Real-time Web Research**: Uses Perplexity AI search for current market data, trends, and competitor intelligence
-- **Market Analysis**: Leverages web search and AI insights to analyze market conditions and opportunities
-- **Strategic Recommendations**: Generates actionable business strategies with timelines and implementation plans
-- **Risk Assessment**: Identifies potential risks and provides mitigation strategies
-- **Interactive UI**: Clean Google ADK web interface for easy consultation
-- **Evaluation System**: Built-in evaluation and debugging capabilities with session tracking
+- **实时 Web 研究**：使用 Perplexity AI search 获取当前市场数据、趋势和竞品情报
+- **市场分析**：利用 Web 搜索和 AI 洞察分析市场状况与机会
+- **战略建议**：生成带时间线和实施计划的可执行商业策略
+- **风险评估**：识别潜在风险并提供缓解策略
+- **交互式 UI**：清晰的 Google ADK Web 界面，便于咨询
+- **评估系统**：内置带 session 跟踪的评估和调试能力
 
-## How It Works
+## 工作原理
 
-1. **Input Phase**: User provides business questions or consultation requests through the ADK web interface
-2. **Research Phase**: The agent conducts real-time web research using Perplexity AI to gather current market data
-3. **Analysis Phase**: The agent uses market analysis tools to process the query and generate insights
-4. **Strategy Phase**: Strategic recommendations are generated based on the analysis and web research
-5. **Synthesis Phase**: The agent combines findings into a comprehensive consultation report with citations
-6. **Output Phase**: Actionable recommendations with timelines and implementation steps are presented
+1. **输入阶段**：用户通过 ADK Web 界面提供商业问题或咨询请求
+2. **研究阶段**：智能体使用 Perplexity AI 进行实时 Web 研究，收集当前市场数据
+3. **分析阶段**：智能体使用市场分析工具处理查询并生成洞察
+4. **策略阶段**：基于分析和 Web 研究生成战略建议
+5. **综合阶段**：智能体将发现整合为带引用的综合咨询报告
+6. **输出阶段**：呈现带时间线和实施步骤的可执行建议
 
-## Requirements
+## 要求
 
 - Python 3.8+
-- Google API key (for Gemini model)
-- Perplexity API key (for real-time web search)
-- Required Python packages (see `requirements.txt`)
+- Google API key（用于 Gemini model）
+- Perplexity API key（用于实时 Web 搜索）
+- 所需 Python 包（见 `requirements.txt`）
 
-## Installation
+## 安装
 
-1. Clone this repository:
+1. 克隆此仓库：
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd advanced_ai_agents/single_agent_apps
    ```
 
-2. Install the required packages:
+2. 安装所需包：
    ```bash
    pip install -r requirements.txt
    ```
 
-## Usage
+## 使用方法
 
-1. Set your API keys:
+1. 设置你的 API keys：
    ```bash
    export GOOGLE_API_KEY=your-google-api-key
    export PERPLEXITY_API_KEY=your-perplexity-api-key
    ```
 
-2. Start the Google ADK web interface:
+2. 启动 Google ADK Web 界面：
    ```bash
-   adk web 
+   adk web
    ```
 
-3. Open your browser and navigate to `http://localhost:8000`
+3. 打开浏览器并访问 `http://localhost:8000`
 
-4. Select "AI Business Consultant" from the available agents
+4. 从可用智能体中选择 "AI Business Consultant"
 
-5. Enter your business questions or consultation requests
+5. 输入你的商业问题或咨询请求
 
-6. Review the comprehensive analysis and strategic recommendations with real-time web data and citations
+6. 查看带实时 Web 数据和引用的综合分析与战略建议
 
-7. Use the Eval tab to save and evaluate consultation sessions
+7. 使用 Eval tab 保存并评估咨询 sessions
 
-## Example Consultation Topics
+## 示例咨询主题
 
 - "I want to launch a SaaS startup for small businesses"
 - "Should I expand my retail business to e-commerce?"
@@ -75,23 +75,23 @@ A powerful business consultant powered by Google's Agent Development Kit that pr
 - "How should I position my new fintech product?"
 - "What are the risks of entering the renewable energy market?"
 
-## Technical Details
+## 技术细节
 
-The application uses specialized analysis tools:
+该应用使用专业分析工具：
 
-1. **Perplexity Search Tool**: Conducts real-time web research using Perplexity AI's "sonar" model to gather current market data, competitor information, and industry trends with citations.
+1. **Perplexity Search Tool**：使用 Perplexity AI 的 "sonar" model 进行实时 Web 研究，收集带引用的当前市场数据、竞争对手信息和行业趋势。
 
-2. **Market Analysis Tool**: Processes business queries and generates market insights, competitive analysis, and opportunity identification.
+2. **Market Analysis Tool**：处理商业查询并生成市场洞察、竞品分析和机会识别。
 
-3. **Strategic Recommendations Tool**: Creates actionable business strategies with priority levels, timelines, and implementation roadmaps.
+3. **Strategic Recommendations Tool**：创建带优先级、时间线和实施路线图的可执行商业策略。
 
-The agent is built on Google ADK's LlmAgent framework using the Gemini 2.5 Flash model, providing fast and accurate business consultation capabilities backed by real-time web research.
+该智能体基于 Google ADK 的 LlmAgent framework 构建，使用 Gemini 2.5 Flash model，提供由实时 Web 研究支持的快速准确商业咨询能力。
 
-## Evaluation and Testing
+## 评估和测试
 
-The agent includes built-in evaluation features:
+该智能体包含内置评估功能：
 
-- **Session Management**: Track consultation history and progress
-- **Test Case Creation**: Save successful consultations as evaluation cases
-- **Performance Metrics**: Monitor tool usage and response quality
-- **Custom Evaluation**: Configure metrics for specific business requirements 
+- **Session Management**：跟踪咨询历史和进度
+- **Test Case Creation**：将成功咨询保存为评估案例
+- **Performance Metrics**：监控工具使用和响应质量
+- **Custom Evaluation**：为特定业务需求配置指标

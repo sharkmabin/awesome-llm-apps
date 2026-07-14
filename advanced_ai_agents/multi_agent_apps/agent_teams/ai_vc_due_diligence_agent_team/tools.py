@@ -95,7 +95,7 @@ async def generate_financial_chart(
         chart_artifact = types.Part.from_bytes(data=image_bytes, mime_type="image/png")
         
         version = await tool_context.save_artifact(filename=artifact_name, artifact=chart_artifact)
-        logger.info(f"Saved chart artifact: {artifact_name} (version {version})")
+        logger.info(f"已保存图表工件：{artifact_name}（版本 {version}）")
         
         # Also save to outputs folder
         filepath = OUTPUTS_DIR / artifact_name
@@ -114,7 +114,7 @@ async def generate_financial_chart(
         }
         
     except Exception as e:
-        logger.error(f"Error generating chart: {e}")
+        logger.error(f"生成图表时出错: {e}")
         return {"status": "error", "message": str(e)}
 
 
@@ -185,7 +185,7 @@ Generate complete, valid HTML with embedded CSS."""
         )
         
         version = await tool_context.save_artifact(filename=artifact_name, artifact=html_artifact)
-        logger.info(f"Saved HTML artifact: {artifact_name} (version {version})")
+        logger.info(f"已保存 HTML 工件：{artifact_name}（版本 {version}）")
 
         # Also save to outputs folder
         filepath = OUTPUTS_DIR / artifact_name
@@ -199,7 +199,7 @@ Generate complete, valid HTML with embedded CSS."""
         }
 
     except Exception as e:
-        logger.error(f"Error generating HTML report: {e}")
+        logger.error(f"生成 HTML 报告时出错: {e}")
         return {"status": "error", "message": str(e)}
 
 
@@ -256,7 +256,7 @@ Make it look like a Goldman Sachs one-pager. Professional, data-rich."""
                 
                 image_artifact = types.Part.from_bytes(data=image_bytes, mime_type=mime_type)
                 version = await tool_context.save_artifact(filename=artifact_name, artifact=image_artifact)
-                logger.info(f"Saved infographic artifact: {artifact_name} (version {version})")
+                logger.info(f"已保存信息图工件：{artifact_name}（版本 {version}）")
                 
                 # Also save to outputs folder
                 filepath = OUTPUTS_DIR / artifact_name
@@ -276,5 +276,5 @@ Make it look like a Goldman Sachs one-pager. Professional, data-rich."""
         }
 
     except Exception as e:
-        logger.error(f"Error generating infographic: {e}")
+        logger.error(f"生成信息图时出错: {e}")
         return {"status": "error", "message": str(e)}

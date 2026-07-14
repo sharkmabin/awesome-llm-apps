@@ -111,7 +111,7 @@ const apps = [
     id: "flights",
     name: "Airline Booking",
     description:
-      "Search flights, select seats, and complete bookings with a full wizard experience",
+      "搜索航班，选择座位并完成预订，享受完整的向导体验",
     icon: Icons.plane,
     iconClass: "flights",
     prompts: [
@@ -123,7 +123,7 @@ const apps = [
     id: "hotels",
     name: "Hotel Booking",
     description:
-      "Browse hotels, compare rooms, and book accommodations in cities worldwide",
+      "浏览酒店，比较房间，并在全球各大城市预订住宿",
     icon: Icons.building,
     iconClass: "hotels",
     prompts: [
@@ -135,7 +135,7 @@ const apps = [
     id: "trading",
     name: "Investment Simulator",
     description:
-      "Build portfolios, execute trades, and track performance with live charts",
+      "构建投资组合，执行交易并使用实时图表跟踪表现",
     icon: Icons.trendingUp,
     iconClass: "trading",
     prompts: [
@@ -147,7 +147,7 @@ const apps = [
     id: "kanban",
     name: "Kanban Board",
     description:
-      "Manage projects with drag-drop cards, columns, and task tracking",
+      "使用拖拽卡片、列和任务跟踪管理项目",
     icon: Icons.layoutGrid,
     iconClass: "kanban",
     prompts: [
@@ -202,15 +202,13 @@ function AppLayout() {
         <section className="text-center space-y-6">
           <div className="inline-flex items-center gap-2 glass-subtle px-4 py-2 rounded-full text-sm text-[var(--color-text-secondary)]">
             {Icons.sparkles}
-            <span>MCP Apps Demo</span>
+            <span>MCP 应用演示</span>
           </div>
           <h1 className="text-4xl md:text-5xl font-bold tracking-tight text-[var(--color-text-primary)]">
-            Interactive AI Apps in Chat
+            聊天中的交互式AI应用
           </h1>
           <p className="max-w-2xl mx-auto text-lg text-[var(--color-text-secondary)]">
-            Rich UI components that render directly in the chat sidebar. Powered
-            by the MCP Apps Extension (SEP-1865) with bidirectional
-            communication.
+            丰富的 UI 组件直接在聊天侧边栏中渲染。由 MCP Apps 扩展（SEP-1865）提供支持，支持双向通信。
           </p>
 
           {/* Docs buttons */}
@@ -234,7 +232,7 @@ function AppLayout() {
                 <path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z" />
                 <path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z" />
               </svg>
-              Read more
+              了解更多
             </a>
             <a
               href="https://docs.copilotkit.ai/generative-ui/mcp-apps"
@@ -307,13 +305,10 @@ function AppLayout() {
             </div>
             <div>
               <h4 className="font-semibold text-[var(--color-text-primary)] mb-1">
-                How It Works
+                工作原理
               </h4>
               <p className="text-sm text-[var(--color-text-secondary)]">
-                Each app renders in a sandboxed iframe within the chat. The UI
-                communicates with the MCP server via JSON-RPC over postMessage,
-                enabling real-time interactions like selecting flight seats,
-                booking hotel rooms, or executing trades.
+                每个应用都在聊天环境中的沙盒 iframe 内渲染。UI 通过 postMessage 的 JSON-RPC 与 MCP 服务器通信，实现实时交互，如选择航班座位、预订酒店房间或执行交易。
               </p>
               <p className="mt-3 text-xs text-[var(--color-text-tertiary)]">
                 MCP Server:{" "}

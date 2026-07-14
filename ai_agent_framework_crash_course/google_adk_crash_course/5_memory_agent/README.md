@@ -1,20 +1,20 @@
-# 🧠 Tutorial 5: Memory Agents - Sessions, State & Events
+# 🧠 Tutorial 5: 记忆 智能体 - 会话、State 与 Events
 
-Welcome to the memory and session management tutorial! This tutorial teaches you how to create AI agents that can remember conversations, maintain context, and provide personalized experiences across multiple interactions.
+欢迎阅读记忆与会话管理教程！本教程将教你如何创建能够记住对话、保持上下文，并在多次交互中提供个性化体验的 AI 智能体。
 
-## 🎯 What You'll Learn
+## 🎯 你将学到什么
 
-- **Session Management**: How agents maintain conversation context
-- **State Persistence**: Storing and retrieving conversation data
-- **Event Tracking**: Understanding conversation flow and history
-- **Memory Types**: In-memory, database, and cloud-based memory solutions
-- **Personalization**: Creating agents that remember user preferences
+- **会话管理**：智能体 如何保持对话上下文
+- **状态持久化**：存储和检索对话数据
+- **事件跟踪**：理解对话流程和历史
+- **记忆类型**：内存、数据库和云端记忆方案
+- **个性化**：创建能记住用户偏好的 智能体
 
-## 🧠 Core Concepts
+## 🧠 核心概念
 
-### 1. **Sessions** - The Conversation Container
+### 1. **会话** - 对话容器
 
-A **Session** is like a conversation thread that keeps track of all interactions between a user and an agent.
+**会话** 就像一条对话线程，用来跟踪用户和 智能体 之间的所有交互。
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -35,11 +35,11 @@ A **Session** is like a conversation thread that keeps track of all interactions
 └─────────────────────────────────────────────────────────────┘
 ```
 
-**Example**: When you start chatting with a travel agent, a session is created. All your questions about flights, hotels, and preferences are stored in that session.
+**示例**：当你开始和旅行 智能体 聊天时，会创建一个 会话。你关于航班、酒店和偏好的所有问题都会存储在这个 会话 中。
 
-### 2. **State** - The Current Context
+### 2. **State** - 当前上下文
 
-**State** represents the current context and data that the agent needs to remember during a conversation.
+**State** 表示 智能体 在对话期间需要记住的当前上下文和数据。
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -57,15 +57,15 @@ A **Session** is like a conversation thread that keeps track of all interactions
 └─────────────────────────────────────────────────────────────┘
 ```
 
-**Example**: A travel agent's state might include:
-- User's preferred destinations
-- Budget constraints
-- Travel dates
-- Previous recommendations
+**示例**：旅行 智能体 的 state 可能包含：
+- 用户偏好的目的地
+- 预算限制
+- 旅行日期
+- 之前的推荐
 
-### 3. **Events** - The Conversation History
+### 3. **Events** - 对话历史
 
-**Events** are individual interactions that make up the conversation history.
+**Events** 是组成对话历史的单个交互。
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -87,12 +87,12 @@ A **Session** is like a conversation thread that keeps track of all interactions
 └─────────────────────────────────────────────────────────────┘
 ```
 
-**Example Event Sequence**:
-1. **User Event**: "I want to go to Paris"
-2. **Agent Event**: Processing request, checking preferences
-3. **Response Event**: "Great! I see you prefer luxury hotels. Here are some options..."
+**示例事件序列**：
+1. **用户事件**："I want to go to Paris"
+2. **智能体 事件**：处理请求，检查偏好
+3. **响应事件**："Great! I see you prefer luxury hotels. Here are some options..."
 
-### 4. **Session Runtime Flow**
+### 4. **会话 运行时流程**
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -125,64 +125,64 @@ A **Session** is like a conversation thread that keeps track of all interactions
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## 📚 Tutorial Structure
+## 📚 教程结构
 
-This tutorial is divided into three progressive levels:
+本教程分为三个递进层级：
 
-1. **[5_1_in_memory_conversation](./5_1_in_memory_conversation_agent/README.md)** - Basic session management
-   - InMemorySessionService for temporary conversations
-   - Simple state management
-   - Event tracking basics
+1. **[5_1_in_memory_conversation](./5_1_in_memory_conversation_agent/README.md)** - 基础会话管理
+   - 用于临时对话的 InMemorySessionService
+   - 简单状态管理
+   - 事件跟踪基础
 
-2. **[5_2_persistent_conversation](./5_2_persistent_conversation_agent/README.md)** - Database persistence
-   - DatabaseSessionService with SQLite
-   - Persistent state storage
-   - Conversation history across sessions
+2. **[5_2_persistent_conversation](./5_2_persistent_conversation_agent/README.md)** - 数据库持久化
+   - 使用 SQLite 的 DatabaseSessionService
+   - 持久化状态存储
+   - 跨 会话 的对话历史
 
-## 🛠️ Prerequisites
+## 🛠️ 前置要求
 
-Before starting this tutorial, ensure you have:
+开始本教程前，请确保你已具备：
 
-- **Python 3.11+** installed
-- **Google AI API Key** from [Google AI Studio](https://aistudio.google.com/)
-- **SQLite** (usually comes with Python)
-- Basic understanding of databases (for tutorial 5_2)
+- 已安装 **Python 3.11+**
+- 来自 [Google AI Studio](https://aistudio.google.com/) 的 **Google AI API Key**
+- **SQLite**（通常随 Python 一起提供）
+- 数据库基础理解（用于教程 5_2）
 
-## 📖 How to Use This Course
+## 📖 如何使用本课程
 
-Each tutorial follows a consistent structure:
+每个教程都遵循一致结构：
 
-- **README.md**: Concept explanation and learning objectives
-- **agent.py**: Contains the agent implementation
-- **requirements.txt**: Dependencies for the tutorial
-- **app.py**: Streamlit web interface (where applicable)
+- **README.md**：概念说明和学习目标
+- **agent.py**：包含 智能体 实现
+- **requirements.txt**：教程依赖
+- **app.py**：Streamlit Web 界面（如适用）
 
-### Learning Approach:
-1. **Read the README** to understand the memory concept
-2. **Examine the code** to see session management implementation
-3. **Run the example** to see memory in action
-4. **Experiment** by having multi-turn conversations
-5. **Move to the next tutorial** when ready
+### 学习方式：
+1. **阅读 README** 理解记忆概念
+2. **查看代码** 了解会话管理实现
+3. **运行示例** 观察记忆如何生效
+4. **尝试实验** 进行多轮对话
+5. 准备好后**进入下一个教程**
 
-## 🎯 Tutorial Features
+## 🎯 教程特性
 
-Each tutorial includes:
-- ✅ **Clear concept explanation**
-- ✅ **Minimal, working code examples**
-- ✅ **Real-world use cases**
-- ✅ **Step-by-step instructions**
-- ✅ **Memory persistence demonstration**
+每个教程都包含：
+- ✅ **清晰的概念说明**
+- ✅ **最小可运行代码示例**
+- ✅ **真实场景用例**
+- ✅ **分步说明**
+- ✅ **记忆持久化演示**
 
-## 🔗 Next Steps
+## 🔗 下一步
 
-After completing this tutorial, you'll be ready for:
-- **Advanced Agent Patterns** - Multi-agent systems
-- **Custom Memory Implementations** - Building your own memory services
-- **Production Deployment** - Scaling memory agents
+完成本教程后，你将可以继续：
+- **高级 智能体 模式** - 多 智能体 系统
+- **自定义记忆实现** - 构建你自己的记忆服务
+- **生产部署** - 扩展记忆 智能体
 
-## 💡 Pro Tips
+## 💡 专业提示
 
-- **Start Simple**: Begin with in-memory sessions before moving to persistence
-- **Test Conversations**: Have multi-turn conversations to see memory in action
-- **Monitor State**: Use the ADK web interface to inspect session state
-- **Plan Memory Strategy**: Choose the right memory service for your use case 
+- **从简单开始**：先从内存 会话 开始，再进入持久化
+- **测试对话**：进行多轮对话，观察记忆如何生效
+- **监控 State**：使用 ADK Web 界面检查 会话 state
+- **规划记忆策略**：为你的用例选择合适的记忆服务

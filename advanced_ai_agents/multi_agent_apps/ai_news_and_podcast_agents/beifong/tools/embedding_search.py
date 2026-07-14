@@ -93,7 +93,7 @@ def embedding_search(agent: Agent, prompt: str) -> str:
     Returns:
         Search results
     """
-    print("Embedding Search Input:", prompt)
+    print("嵌入搜索输入：", prompt)
     tracking_db_path = get_tracking_db_path()
     index_path, mapping_path = get_faiss_db_path()
     top_k = 20

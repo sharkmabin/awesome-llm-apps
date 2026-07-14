@@ -15,9 +15,9 @@ root_agent = Agent(
 async def basic_automatic_tracing():
     """Demonstrates default tracing that happens automatically"""
     
-    print("=== Basic Automatic Tracing ===")
-    print("Tracing is enabled by default - no setup required!")
-    print("View traces at: https://platform.openai.com/traces")
+    print("=== 基本自动追踪 ===")
+    print("追踪默认启用 - 无需设置！")
+    print("在以下位置查看追踪记录：https://platform.openai.com/traces")
     
     # Single agent run - creates one trace automatically
     result = await Runner.run(
@@ -25,9 +25,9 @@ async def basic_automatic_tracing():
         "Explain what tracing means in software development."
     )
     
-    print(f"Response: {result.final_output}")
-    print(f"Trace ID: {result.run_id}")  # Each run gets a unique ID
-    print("Check the OpenAI Traces dashboard to see this execution!")
+    print(f"响应: {result.final_output}")
+    print(f"追踪 ID: {result.run_id}")  # Each run gets a unique ID
+    print("查看 OpenAI Traces 仪表板以查看此执行！")
     
     return result
 
@@ -35,24 +35,24 @@ async def basic_automatic_tracing():
 async def multiple_separate_traces():
     """Shows how separate runs create individual traces"""
     
-    print("\n=== Multiple Separate Traces ===")
-    print("Each Runner.run() call creates a separate trace")
+    print("\n=== 多个独立追踪 ===")
+    print("每次 Runner.run() 调用都会创建一个独立的追踪")
     
     # First trace
     result1 = await Runner.run(
         root_agent,
         "What are the benefits of monitoring software?"
     )
-    print(f"Trace 1 ID: {result1.run_id}")
+    print(f"追踪 1 ID: {result1.run_id}")
     
     # Second trace (separate from first)
     result2 = await Runner.run(
         root_agent,
         "How do you debug performance issues?"
     )
-    print(f"Trace 2 ID: {result2.run_id}")
+    print(f"追踪 2 ID: {result2.run_id}")
     
-    print("Two separate traces created - each with its own workflow view")
+    print("创建了两个独立的追踪 - 每个都有自己的工作流视图")
     
     return result1, result2
 
@@ -60,12 +60,12 @@ async def multiple_separate_traces():
 async def trace_structure_demo():
     """Demonstrates what gets captured in traces"""
     
-    print("\n=== Trace Structure Demo ===")
-    print("Each trace automatically captures:")
-    print("• LLM generations (input/output)")
-    print("• Execution time and performance")
-    print("• Any errors or exceptions")
-    print("• Metadata and context")
+    print("\n=== 跟踪结构演示 ===")
+    print("每个追踪自动捕获：")
+    print("• 大语言模型生成（输入/输出）")
+    print("• 执行时间和性能")
+    print("• 任何错误或异常")
+    print("• 元数据和上下文")
     
     # Create a run that will generate rich trace data
     result = await Runner.run(
@@ -73,15 +73,15 @@ async def trace_structure_demo():
         "List 3 key components of observability and explain each briefly."
     )
     
-    print(f"Response generated: {len(result.final_output)} characters")
-    print(f"Trace contains rich data for run: {result.run_id}")
+    print(f"响应生成: {len(result.final_output)} 个字符")
+    print(f"追踪包含运行的丰富数据: {result.run_id}")
     
     # Show what type of information is captured
-    print("\nIn the trace dashboard, you'll see:")
-    print("1. Workflow timeline with duration")
-    print("2. LLM generation details (model, tokens, etc.)")
-    print("3. Input/output content and metadata")
-    print("4. Performance metrics and execution flow")
+    print("\n在跟踪仪表板中，您将看到：")
+    print("1. 工作流程时间线和持续时间")
+    print("2. 大语言模型生成详情（模型、令牌等）")
+    print("3. 输入/输出内容和元数据")
+    print("4. 性能指标和执行流程")
     
     return result
 
@@ -89,35 +89,35 @@ async def trace_structure_demo():
 async def tracing_configuration():
     """Shows how to configure tracing behavior"""
     
-    print("\n=== Tracing Configuration ===")
+    print("\n=== 跟踪配置 ===")
     
     # Example of disabling tracing for specific run
     from agents.run import RunConfig
     
-    print("Running with tracing disabled...")
+    print("正在运行且禁用追踪...")
     result_no_trace = await Runner.run(
         root_agent,
         "This run won't be traced.",
         run_config=RunConfig(tracing_disabled=True)
     )
     
-    print(f"Run completed without tracing: {result_no_trace.run_id}")
-    print("(This run won't appear in traces dashboard)")
+    print(f"运行完成，未启用追踪：{result_no_trace.run_id}")
+    print("（此运行不会显示在追踪仪表板中）")
     
-    print("\nRunning with normal tracing...")
+    print("\n正在使用普通追踪模式运行...")
     result_with_trace = await Runner.run(
         root_agent,
         "This run will be traced normally."
     )
     
-    print(f"Run completed with tracing: {result_with_trace.run_id}")
-    print("(This run will appear in traces dashboard)")
+    print(f"运行完成，启用追踪：{result_with_trace.run_id}")
+    print("（此运行将显示在追踪仪表板中）")
     
     return result_no_trace, result_with_trace
 
 # Main execution
 async def main():
-    print("🔍 OpenAI Agents SDK - Tracing Basics")
+    print("🔍 OpenAI Agents SDK - 跟踪基础")
     print("=" * 50)
     
     await basic_automatic_tracing()
@@ -125,8 +125,8 @@ async def main():
     await trace_structure_demo()
     await tracing_configuration()
     
-    print("\n✅ Tracing tutorial complete!")
-    print("Visit https://platform.openai.com/traces to explore your traces")
+    print("\n✅ 跟踪教程完成！")
+    print("访问 https://platform.openai.com/traces 以探索您的追踪记录")
 
 if __name__ == "__main__":
     asyncio.run(main())

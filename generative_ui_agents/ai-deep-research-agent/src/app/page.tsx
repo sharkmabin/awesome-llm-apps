@@ -116,7 +116,7 @@ export default function Page() {
                 }}
                 className="text-gradient"
               >
-                Deep Research Assistant
+                深度研究助手
               </h1>
               <p
                 style={{
@@ -125,7 +125,7 @@ export default function Page() {
                   marginTop: "var(--space-1)",
                 }}
               >
-                Ask me to research any topic
+                让我为您研究任何主题
               </p>
             </header>
 
@@ -140,9 +140,9 @@ export default function Page() {
               <CopilotChat
                 className="h-full"
                 labels={{
-                  title: "Deep Research Assistant",
+                  title: "深度研究助手",
                   initial: "What topic would you like me to research?",
-                  placeholder: "Ask me to research any topic...",
+                  placeholder: "让我来研究任何话题...",
                 }}
               />
             </div>

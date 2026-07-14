@@ -20,13 +20,13 @@ Core Components:
 @function_tool
 def get_weather(city: str) -> str:
     """Get current weather for a city."""
-    print(f"[debug] get_weather called with city: {city}")
+    print(f"[调试] get_weather 被调用，城市: {city}")
     return f"The weather in {city} is sunny, 72°F"
 
 @function_tool
 def book_appointment(date: str, time: str, service: str) -> str:
     """Book an appointment."""
-    print(f"[debug] book_appointment called: {service} on {date} at {time}")
+    print(f"[调试] book_appointment 被调用: {service} 于 {date} {time}")
     return f"Appointment booked for {service} on {date} at {time}"
 
 # Specialized agent for handoffs
@@ -48,7 +48,7 @@ agent = RealtimeAgent(
 async def main():
     """Basic realtime session example"""
     
-    print("🎙️ Basic Realtime Voice Agent")
+    print("🎙️ 基础实时语音智能体")
     print("=" * 40)
     
     # Set up the runner with basic configuration
@@ -72,12 +72,12 @@ async def main():
     )
     
     # Start the session
-    print("Starting realtime session...")
+    print("正在启动实时会话...")
     session = await runner.run()
     
-    print("Session started! Speak naturally - agent will respond in real-time.")
-    print("Try: 'What's the weather in Paris?' or 'Book appointment tomorrow at 2pm'")
-    print("Press Ctrl+C to end")
+    print("会话已开始！自然地说话——智能体将实时响应。")
+    print("尝试：'巴黎天气如何？' 或 '预订明天下午2点的预约'")
+    print("按 Ctrl+C 结束")
     print("-" * 40)
     
     # Handle session events
@@ -86,20 +86,20 @@ async def main():
             async for event in session:
                 # Handle key event types
                 if event.type == "response.audio_transcript.done":
-                    print(f"🤖 Assistant: {event.transcript}")
+                    print(f"🤖 助手：{event.transcript}")
                     
                 elif event.type == "conversation.item.input_audio_transcription.completed":
-                    print(f"👤 User: {event.transcript}")
+                    print(f"👤 用户: {event.transcript}")
                     
                 elif event.type == "response.function_call_arguments.done":
-                    print(f"🔧 Tool called: {event.name}")
+                    print(f"🔧 调用工具：{event.name}")
                     
                 elif event.type == "error":
-                    print(f"❌ Error: {event.error}")
+                    print(f"❌ 错误: {event.error}")
                     break
                     
         except KeyboardInterrupt:
-            print("\n⏹️ Session ended")
+            print("\n⏹️ 会话结束")
 
 if __name__ == "__main__":
     asyncio.run(main())

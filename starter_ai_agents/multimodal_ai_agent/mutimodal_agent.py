@@ -8,19 +8,19 @@ from pathlib import Path
 import tempfile
 
 st.set_page_config(
-    page_title="Multimodal AI Agent",
+    page_title="多模态AI智能体",
     page_icon="🧬",
     layout="wide"
 )
 
-st.title("Multimodal AI Agent 🧬")
+st.title("多模态AI智能体 🧬")
 
 # Get Gemini API key from user in sidebar
 with st.sidebar:
-    st.header("🔑 Configuration")
-    gemini_api_key = st.text_input("Enter your Gemini API Key", type="password")
+    st.header("🔑 配置")
+    gemini_api_key = st.text_input("输入您的 Gemini API 密钥", type="password")
     st.caption(
-        "Get your API key from [Google AI Studio]"
+        "从 [Google AI Studio] 获取您的API密钥"
         "(https://aistudio.google.com/apikey) 🔑"
     )
 
@@ -37,7 +37,7 @@ if gemini_api_key:
     agent = initialize_agent(gemini_api_key)
 
     # File uploader
-    uploaded_file = st.file_uploader("Upload a video file", type=['mp4', 'mov', 'avi'])
+    uploaded_file = st.file_uploader("上传视频文件", type=['mp4', 'mov', 'avi'])
 
     if uploaded_file:
         with tempfile.NamedTemporaryFile(delete=False, suffix='.mp4') as tmp_file:
@@ -47,17 +47,17 @@ if gemini_api_key:
         st.video(video_path)
         
         user_prompt = st.text_area(
-            "What would you like to know?",
-            placeholder="Ask any question related to the video - the AI Agent will analyze it and search the web if needed",
-            help="You can ask questions about the video content and get relevant information from the web"
+            "您想了解什么？",
+            placeholder="询问关于视频的任何问题 - AI智能体将分析它并在需要时搜索网络",
+            help="您可以询问视频内容相关的问题，并从网络获取相关信息"
         )
         
-        if st.button("Analyze & Research"):
+        if st.button("分析与研究"):
             if not user_prompt:
-                st.warning("Please enter your question.")
+                st.warning("请输入您的问题。")
             else:
                 try:
-                    with st.spinner("Processing video and researching..."):
+                    with st.spinner("正在处理视频并搜索中..."):
                         video = Video(filepath=video_path)
                         
                         prompt = f"""
@@ -73,13 +73,13 @@ if gemini_api_key:
                     st.markdown(result.content)
 
                 except Exception as e:
-                    st.error(f"An error occurred: {str(e)}")
+                    st.error(f"发生错误: {str(e)}")
                 finally:
                     Path(video_path).unlink(missing_ok=True)
     else:
-        st.info("Please upload a video to begin analysis.")
+        st.info("请上传视频开始分析")
 else:
-    st.warning("Please enter your Gemini API key to continue.")
+    st.warning("请输入您的 Gemini API 密钥以继续。")
 
 st.markdown("""
     <style>

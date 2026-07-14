@@ -53,7 +53,7 @@ const Sources = () => {
             setHasNext(data.has_next || false);
             setHasPrev(data.has_prev || false);
          } catch (err) {
-            setError(`Failed to fetch sources: ${err.message}`);
+            setError(`获取来源失败：${err.message}`);
             console.error('Error fetching sources:', err);
          } finally {
             setLoading(false);
@@ -80,7 +80,7 @@ const Sources = () => {
    const handleDeleteSource = async sourceId => {
       if (
          window.confirm(
-            'Are you sure you want to delete this source? This action cannot be undone.'
+            '确定要删除此源吗？此操作无法撤销。'
          )
       ) {
          try {
@@ -91,7 +91,7 @@ const Sources = () => {
             }
          } catch (err) {
             console.error('Error deleting source:', err);
-            alert(`Failed to delete source: ${err.message}`);
+            alert(`删除源失败: ${err.message}`);
          }
       }
    };
@@ -111,7 +111,7 @@ const Sources = () => {
          );
       } catch (err) {
          console.error('Error updating source status:', err);
-         alert(`Failed to update source status: ${err.message}`);
+         alert(`更新源状态失败: ${err.message}`);
       } finally {
          setUpdatingSourceId(null);
       }
@@ -245,7 +245,7 @@ const Sources = () => {
                      <div className="absolute inset-0 bg-emerald-500 opacity-30 blur-md rounded-full"></div>
                   </div>
                </div>
-               <h1 className="text-2xl font-medium text-gray-100 ml-10">Sources</h1>
+               <h1 className="text-2xl font-medium text-gray-100 ml-10">来源</h1>
             </div>
             <div className="flex items-center space-x-2">
                <div className="relative flex-grow">
@@ -253,7 +253,7 @@ const Sources = () => {
                      type="text"
                      value={searchQuery}
                      onChange={e => setSearchQuery(e.target.value)}
-                     placeholder="Search sources..."
+                     placeholder="搜索来源..."
                      className="w-full pl-10 pr-4 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 text-gray-300"
                   />
                   <div className="absolute left-3 top-2.5 text-gray-500">
@@ -277,7 +277,7 @@ const Sources = () => {
                   onClick={() => setIsFilterOpen(!isFilterOpen)}
                   className="flex items-center justify-center p-2 bg-gradient-to-r from-gray-800 to-gray-900 border border-gray-700 rounded-sm shadow-sm hover:border-gray-600 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors duration-200"
                   aria-expanded={isFilterOpen}
-                  aria-label="Toggle filters"
+                  aria-label="切换过滤器"
                >
                   <svg
                      xmlns="http://www.w3.org/2000/svg"
@@ -313,7 +313,7 @@ const Sources = () => {
                      />
                   </svg>
                   <span className="ml-1 text-sm font-medium text-gray-200 group-hover:text-white transition-colors duration-200">
-                     Add Source
+                     添加源
                   </span>
                </button>
             </div>
@@ -337,7 +337,7 @@ const Sources = () => {
                         onChange={e => setSelectedCategory(e.target.value)}
                         className="w-full px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
                      >
-                        <option value="">All Categories</option>
+                        <option value="">所有分类</option>
                         {categories.map(category => (
                            <option key={category.id} value={category.name}>
                               {category.name}
@@ -352,7 +352,7 @@ const Sources = () => {
                               htmlFor="showOnlyActive"
                               className="ml-0 block text-sm text-gray-300"
                            >
-                              Show only active sources
+                              仅显示活跃来源
                            </label>
                            <ToggleSwitch
                               isActive={showOnlyActive}
@@ -368,14 +368,14 @@ const Sources = () => {
                         type="submit"
                         className="flex-1 px-4 py-2 bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-600 hover:to-emerald-700 text-white rounded-sm hover:shadow-md hover:shadow-emerald-900/50 focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:ring-offset-2 text-sm font-medium transition-all duration-300"
                      >
-                        Apply Filters
+                        应用筛选器
                      </button>
                      <button
                         type="button"
                         onClick={handleResetFilters}
                         className="flex-1 px-4 py-2 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-gray-300 rounded-sm hover:shadow-md focus:outline-none focus:ring-1 focus:ring-gray-500 focus:ring-offset-2 text-sm font-medium transition-all duration-300"
                      >
-                        Reset
+                        重置
                      </button>
                   </div>
                </form>
@@ -383,7 +383,7 @@ const Sources = () => {
          )}
          {(selectedCategory || showOnlyActive) && (
             <div className="flex flex-wrap items-center gap-2 mb-4">
-               <span className="text-sm text-gray-400 font-medium">Active filters:</span>
+               <span className="text-sm text-gray-400 font-medium">活动筛选器:</span>
                {selectedCategory && (
                   <span className="inline-flex items-center px-2 py-1 rounded-sm text-xs font-medium bg-gradient-to-r from-gray-900 to-gray-800 text-gray-300 border border-gray-700">
                      Category: {selectedCategory}
@@ -409,11 +409,11 @@ const Sources = () => {
                )}
                {showOnlyActive && (
                   <span className="inline-flex items-center px-2 py-1 rounded-sm text-xs font-medium bg-gradient-to-r from-emerald-900 to-emerald-800 text-emerald-300 border border-emerald-700 relative group">
-                     Active sources only
+                     仅活跃来源
                      <button
                         onClick={() => setShowOnlyActive(false)}
                         className="ml-1.5 text-emerald-500 hover:text-emerald-200 transition-colors duration-200"
-                        aria-label="Remove active only filter"
+                        aria-label="移除仅显示活跃项过滤器"
                      >
                         <svg
                            xmlns="http://www.w3.org/2000/svg"
@@ -475,13 +475,13 @@ const Sources = () => {
                      d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"
                   />
                </svg>
-               <p className="text-lg text-gray-300 font-medium">No sources found</p>
-               <p className="text-gray-400 mt-1">Try adjusting your filters or search query</p>
+               <p className="text-lg text-gray-300 font-medium">未找到源</p>
+               <p className="text-gray-400 mt-1">尝试调整您的过滤器或搜索查询</p>
                <Link
                   to="/sources/new"
                   className="mt-4 inline-block px-4 py-2 bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-600 hover:to-emerald-700 text-white rounded-sm hover:shadow-md hover:shadow-emerald-900/50 transition-all duration-300"
                >
-                  Add New Source
+                  添加新源
                </Link>
             </div>
          ) : (
@@ -495,7 +495,7 @@ const Sources = () => {
                               scope="col"
                               className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"
                            >
-                              Name
+                              名称
                            </th>
                            <th
                               scope="col"
@@ -507,13 +507,13 @@ const Sources = () => {
                               scope="col"
                               className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"
                            >
-                              Status
+                              状态
                            </th>
                            <th
                               scope="col"
                               className="px-6 py-3 text-left text-xs font-medium text-gray-400 uppercase tracking-wider"
                            >
-                              Last Crawled
+                              最后爬取时间
                            </th>
                            <th
                               scope="col"
@@ -652,7 +652,7 @@ const Sources = () => {
             <div className="mt-6 flex items-center justify-between bg-gradient-to-r from-gray-800 to-gray-900 p-3 rounded-sm border-t border-gray-700">
                <div className="flex items-center text-xs text-gray-400">
                   Showing <span className="font-medium text-gray-300 px-1">{sources.length}</span>{' '}
-                  of <span className="font-medium text-gray-300 px-1">{totalItems}</span> results
+                  of <span className="font-medium text-gray-300 px-1">{totalItems}</span> 结果
                </div>
 
                <div className="hidden sm:flex sm:flex-1 sm:items-center sm:justify-end">
@@ -720,7 +720,7 @@ const Sources = () => {
                               : 'bg-gradient-to-b from-gray-800 to-gray-900 text-gray-600 border border-gray-700 cursor-not-allowed opacity-70'
                         } transition-colors duration-200`}
                      >
-                        <span className="sr-only">Next</span>
+                        <span className="sr-only">下一步</span>
                         <svg
                            className="h-5 w-5"
                            xmlns="http://www.w3.org/2000/svg"
@@ -786,7 +786,7 @@ const Sources = () => {
                            : 'bg-gradient-to-b from-gray-800 to-gray-900 text-gray-500 border border-gray-700 cursor-not-allowed'
                      } transition-colors duration-200`}
                   >
-                     Next
+                     下一步
                   </button>
                </div>
             </div>

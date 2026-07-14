@@ -2,8 +2,8 @@ import streamlit as st
 from openai import OpenAI
 
 # Set up the Streamlit App
-st.title("ChatGPT Clone using Llama-3 🦙")
-st.caption("Chat with locally hosted Llama-3 using the LM Studio 💯")
+st.title("使用 Llama-3 的 ChatGPT 克隆 🦙")
+st.caption("使用 LM Studio 本地运行 Llama-3 💯")
 
 # Point to the local server setup using LM Studio
 client = OpenAI(base_url="http://localhost:1234/v1", api_key="lm-studio")
@@ -18,7 +18,7 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
 
 # Accept user input
-if prompt := st.chat_input("What is up?"):
+if prompt := st.chat_input("最近怎么样？"):
     # Add user message to chat history
     st.session_state.messages.append({"role": "user", "content": prompt})
     # Display user message in chat message container

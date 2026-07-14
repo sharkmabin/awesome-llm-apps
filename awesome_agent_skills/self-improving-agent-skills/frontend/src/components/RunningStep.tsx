@@ -101,7 +101,7 @@ export default function RunningStep({
 
             if (data.status === "error") {
               setIsRunning(false);
-              alert(`Error: ${data.error || "Unknown error"}`);
+              alert(`错误: ${data.error || "Unknown error"}`);
               return;
             }
 
@@ -130,7 +130,7 @@ export default function RunningStep({
       });
       setIsRunning(false);
     } catch (error) {
-      alert("Failed to stop optimization");
+      alert("停止优化失败");
     }
   };
 
@@ -176,7 +176,7 @@ export default function RunningStep({
               className="px-6 py-3 bg-red-500/20 hover:bg-red-500/30 text-red-400 rounded-xl transition-all flex items-center gap-2"
             >
               <StopCircle className="w-5 h-5" />
-              Stop Optimization
+              停止优化
             </button>
           )}
         </div>
@@ -230,7 +230,7 @@ export default function RunningStep({
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
         <div className="glass rounded-2xl p-8">
-          <h3 className="text-xl font-bold mb-6">Experiment Log</h3>
+          <h3 className="text-xl font-bold mb-6">实验日志</h3>
           <div className="space-y-3 max-h-96 overflow-y-auto">
             {experiments.length === 0 ? (
               <div className="flex items-center justify-center py-12 text-zinc-500">
@@ -277,7 +277,7 @@ export default function RunningStep({
         </div>
 
         <div className="glass rounded-2xl p-8">
-          <h3 className="text-xl font-bold mb-6">Evaluation Breakdown</h3>
+          <h3 className="text-xl font-bold mb-6">评估明细</h3>
           <div className="space-y-4">
             {evalBreakdown.map((evalItem) => (
               <div key={evalItem.id}>

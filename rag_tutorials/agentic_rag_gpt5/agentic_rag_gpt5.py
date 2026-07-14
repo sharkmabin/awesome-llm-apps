@@ -13,47 +13,47 @@ load_dotenv()
 
 # Page configuration
 st.set_page_config(
-    page_title="Agentic RAG with GPT-5",
+    page_title="使用 GPT-5 的智能代理 RAG",
     page_icon="🧠",
     layout="wide"
 )
 
 # Main title and description
-st.title("🧠 Agentic RAG with GPT-5")
+st.title("🧠 带 GPT-5 的代理 RAG")
 st.markdown("""
-This app demonstrates an intelligent AI agent that:
-1. **Retrieves** relevant information from knowledge sources using LanceDB
-2. **Answers** your questions clearly and concisely
+此应用演示了一个智能 AI 智能体：
+1. **检索** 来自知识源的相关信息，使用 LanceDB
+2. **回答** 你的问题，清晰简洁
 
-Enter your OpenAI API key in the sidebar to get started!
+在侧边栏输入你的 OpenAI API 密钥即可开始！
 """)
 
 # Sidebar for API key and settings
 with st.sidebar:
-    st.header("🔧 Configuration")
+    st.header("🔧 配置")
     
     # OpenAI API Key
     openai_key = st.text_input(
-        "OpenAI API Key",
+        "OpenAI API 密钥",
         type="password",
         value=os.getenv("OPENAI_API_KEY", ""),
-        help="Get your key from https://platform.openai.com/"
+        help="从 https://platform.openai.com/ 获取您的密钥"
     )
 
     # Add URLs to knowledge base
-    st.subheader("🌐 Add Knowledge Sources")
+    st.subheader("🌐 添加知识源")
     new_url = st.text_input(
-        "Add URL",
+        "添加网址",
         placeholder="https://www.theunwindai.com/p/mcp-vs-a2a-complementing-or-supplementing",
-        help="Enter a URL to add to the knowledge base"
+        help="输入要添加到知识库的 URL"
     )
     
-    if st.button("➕ Add URL", type="primary"):
+    if st.button("➕ 添加网址", type="primary"):
         if new_url:
             st.session_state.urls_to_add = new_url
-            st.success(f"URL added to queue: {new_url}")
+            st.success(f"URL 已添加到队列：{new_url}")
         else:
-            st.error("Please enter a URL")
+            st.error("请输入URL")
 
 # Check if API key is provided
 if openai_key:
@@ -112,7 +112,7 @@ if openai_key:
     
     # Display current URLs in knowledge base
     if st.session_state.knowledge_urls:
-        st.sidebar.subheader("📚 Current Knowledge Sources")
+        st.sidebar.subheader("📚 当前知识来源")
         for i, url in enumerate(st.session_state.knowledge_urls, 1):
             st.sidebar.markdown(f"{i}. {url}")
     
@@ -121,44 +121,44 @@ if openai_key:
         new_url = st.session_state.urls_to_add
         if new_url not in st.session_state.knowledge_urls:
             st.session_state.knowledge_urls.append(new_url)
-        with st.spinner("📥 Loading new documents..."):
+        with st.spinner("📥 正在加载新文档..."):
             if new_url not in st.session_state.urls_loaded:
                 knowledge.add_content(url=new_url)
                 st.session_state.urls_loaded.add(new_url)
-        st.success(f"✅ Added: {new_url}")
+        st.success(f"✅ 已添加: {new_url}")
         del st.session_state.urls_to_add
         st.rerun()
 
     # Main query section
     st.divider()
-    st.subheader("🤔 Ask a Question")
+    st.subheader("🤔 提问")
     
     # Suggested prompts
-    st.markdown("**Try these prompts:**")
+    st.markdown("**尝试这些提示：**")
     col1, col2, col3 = st.columns(3)
     with col1:
-        if st.button("What is MCP?", use_container_width=True):
+        if st.button("什么是 MCP？", use_container_width=True):
             st.session_state.query = "What is MCP (Model Context Protocol) and how does it work?"
     with col2:
-        if st.button("MCP vs A2A", use_container_width=True):
+        if st.button("MCP 对 A2A", use_container_width=True):
             st.session_state.query = "How do MCP and A2A protocols differ, and are they complementary or competing?"
     with col3:
-        if st.button("Agent Communication", use_container_width=True):
+        if st.button("智能体通信", use_container_width=True):
             st.session_state.query = "How do MCP and A2A work together in AI agent systems for communication and tool access?"
     
     # Query input
     query = st.text_area(
-        "Your question:",
+        "您的问题：",
         value=st.session_state.get("query", "What is the difference between MCP and A2A protocols?"),
         height=100,
-        help="Ask anything about the loaded knowledge sources"
+        help="询问关于加载的知识源的任何问题"
     )
     
     # Run button
-    if st.button("🚀 Get Answer", type="primary"):
+    if st.button("🚀 获取答案", type="primary"):
         if query:
             # Create container for answer
-            st.markdown("### 💡 Answer")
+            st.markdown("### 💡 答案")
             answer_container = st.container()
             answer_placeholder = answer_container.empty()
             
@@ -166,7 +166,7 @@ if openai_key:
             answer_text = ""
             
             # Stream the agent's response
-            with st.spinner("🔍 Searching and generating answer..."):
+            with st.spinner("🔍 搜索并生成答案..."):
                 for chunk in agent.run(
                     query,
                     stream=True,  # Enable streaming
@@ -179,39 +179,39 @@ if openai_key:
                             unsafe_allow_html=True
                         )
         else:
-            st.error("Please enter a question")
+            st.error("请输入问题")
 
 else:
     # Show instructions if API key is missing
     st.info("""
-    👋 **Welcome! To use this app, you need:**
+    👋 **欢迎使用！要使用此应用，您需要：**
     
-    - **OpenAI API Key** (set it in the sidebar)
-      - Sign up at [platform.openai.com](https://platform.openai.com/)
-      - Generate a new API key
+    - **OpenAI API密钥**（在侧边栏中设置）
+      - 在 [platform.openai.com](https://platform.openai.com/) 注册
+      - 生成新的API密钥
     
-    Once you enter the key, the app will load the knowledge base and agent.
+    输入密钥后，应用将加载知识库和智能体。
     """)
 
 # Footer with explanation
 st.divider()
-with st.expander("📖 How This Works"):
+with st.expander("📖 这是如何工作的"):
     st.markdown("""
-    **This app uses the Agno framework to create an intelligent Q&A system:**
+    **该应用使用 Agno 框架创建智能问答系统：**
     
-    1. **Knowledge Loading**: URLs are processed and stored in LanceDB vector database
-    2. **Vector Search**: Uses OpenAI's embeddings for semantic search to find relevant information
-    3. **GPT-5**: OpenAI's GPT-5 model processes the information and generates answers
+    1. **知识加载**：URL 被处理并存储到 LanceDB 向量数据库中
+    2. **向量搜索**：使用 OpenAI 的嵌入模型进行语义搜索以找到相关信息
+    3. **GPT-5**：OpenAI 的 GPT-5 模型处理信息并生成答案
     
-    **Key Components:**
-    - `Knowledge`: Manages document loading from URLs
-    - `LanceDb`: Vector database for efficient similarity search
-    - `OpenAIEmbedder`: Converts text to embeddings using OpenAI's embedding model
-    - `Agent`: Orchestrates everything to answer questions
+    **关键组件：**
+    - `Knowledge`：从 URL 加载文档的管理器
+    - `LanceDb`：用于高效相似性搜索的向量数据库
+    - `OpenAIEmbedder`：使用 OpenAI 嵌入模型将文本转换为嵌入向量
+    - `Agent`：协调所有流程以回答问题
     
-    **Why LanceDB?**
-    - Lightweight and easy to set up
-    - No external database required
-    - Fast vector search capabilities
-    - Perfect for prototyping and small to medium-scale applications
+    **为什么选择 LanceDB？**
+    - 轻量级且易于设置
+    - 无需外部数据库
+    - 快速的向量搜索功能
+    - 适合原型设计和中小型应用
     """)

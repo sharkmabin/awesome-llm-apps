@@ -39,18 +39,18 @@ def download_images(image_urls):
                 unique_id = str(uuid.uuid4())
                 filename = f"podcast_banner_{unique_id}.png"
                 os.makedirs(PODCAST_IMG_DIR, exist_ok=True)
-                print(f"Downloading image: {filename}")
+                print(f"正在下载图片：{filename}")
                 response = requests.get(image_url, timeout=30)
                 response.raise_for_status()
                 image_path = os.path.join(PODCAST_IMG_DIR, filename)
                 with open(image_path, "wb") as f:
                     f.write(response.content)
                 local_image_filenames.append(filename)
-                print(f"Successfully downloaded: {filename}")
+                print(f"成功下载: {filename}")
     except requests.exceptions.RequestException as e:
-        print(f"Error downloading images (network): {e}")
+        print(f"下载图片时出错（网络）：{e}")
     except Exception as e:
-        print(f"Error downloading images: {e}")
+        print(f"下载图片时出错：{e}")
 
     return local_image_filenames
 
@@ -77,5 +77,5 @@ def image_generation_agent_run(query: str, generated_script: Any) -> str:
         local_image_filenames = download_images(image_urls)
         return {"banner_images": local_image_filenames, "banner_url": local_image_filenames[0] if local_image_filenames else None}
     except Exception as e:
-        print(f"Error in Image Generation Agent: {e}")
+        print(f"图像生成智能体出错：{e}")
         return {}

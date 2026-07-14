@@ -1,27 +1,27 @@
 # MCP Server built with mcp-use
 
-This is an MCP server project bootstrapped with [`create-mcp-use-app`](https://mcp-use.com/docs/typescript/getting-started/quickstart).
+这是一个使用 [`create-mcp-use-app`](https://mcp-use.com/docs/typescript/getting-started/quickstart) 引导创建的 MCP server 项目。
 
-## Getting Started
+## 开始使用
 
-First, run the development server:
+首先，运行开发服务器：
 
 ```bash
 npm install
 npm run dev
 ```
 
-Open [http://localhost:3000/inspector](http://localhost:3000/inspector) with your browser to test your server.
+用浏览器打开 [http://localhost:3000/inspector](http://localhost:3000/inspector) 测试你的 server。
 
-You can start building by editing the entry file. Add tools, resources, and prompts — the server auto-reloads as you edit.
+你可以通过编辑入口文件开始构建。添加工具、资源和 prompts，server 会在你编辑时自动重新加载。
 
-## Learn More
+## 了解更多
 
-To learn more about mcp-use and MCP:
+要进一步了解 mcp-use 和 MCP：
 
-- [mcp-use Documentation](https://mcp-use.com/docs/typescript/getting-started/quickstart) — guides, API reference, and tutorials
+- [mcp-use Documentation](https://mcp-use.com/docs/typescript/getting-started/quickstart) — 指南、API 参考和教程
 
-## Deploy on Manufact Cloud
+## 部署到 Manufact Cloud
 
 ```bash
 npm run deploy

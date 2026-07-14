@@ -285,18 +285,18 @@ function ExpandedDetails({
           : "";
     if (!summary)
       return (
-        <p className="text-xs text-[var(--color-text-tertiary)]">No findings</p>
+        <p className="text-xs text-[var(--color-text-tertiary)]">无发现结果</p>
       );
     return (
       <div className="space-y-2">
         <p className="text-xs font-medium text-[var(--color-text-tertiary)]">
-          Query:
+          查询：
         </p>
         <p className="text-xs text-[var(--color-text-secondary)]">
           {(args.query as string) || "..."}
         </p>
         <p className="text-xs font-medium text-[var(--color-text-tertiary)] mt-2">
-          Findings:
+          发现：
         </p>
         <p className="text-sm text-[var(--color-text-primary)] whitespace-pre-wrap">
           {summary}
@@ -312,7 +312,7 @@ function ExpandedDetails({
     )?.todos;
     if (!todos?.length)
       return (
-        <p className="text-xs text-[var(--color-text-tertiary)]">No todos</p>
+        <p className="text-xs text-[var(--color-text-tertiary)]">暂无待办事项</p>
       );
     return (
       <div className="space-y-1 max-h-40 overflow-y-auto">
@@ -410,7 +410,7 @@ function DefaultToolCard({ name, status, args, result }: ToolCardProps) {
         <div className="mt-3 space-y-2">
           <div>
             <p className="text-xs text-[var(--color-text-tertiary)] mb-1">
-              Arguments:
+              参数：
             </p>
             <pre className="text-xs bg-[var(--color-container)] p-2 rounded-md overflow-auto max-h-32 border border-[var(--color-border)]">
               {JSON.stringify(args, null, 2)}
@@ -419,7 +419,7 @@ function DefaultToolCard({ name, status, args, result }: ToolCardProps) {
           {result !== undefined && result !== null && (
             <div>
               <p className="text-xs text-[var(--color-text-tertiary)] mb-1">
-                Result:
+                结果：
               </p>
               <pre className="text-xs bg-[var(--color-container)] p-2 rounded-md overflow-auto max-h-32 border border-[var(--color-border)]">
                 {typeof result === "string"

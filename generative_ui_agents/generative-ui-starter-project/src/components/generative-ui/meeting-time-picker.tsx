@@ -25,7 +25,7 @@ export function MeetingTimePicker({
   respond,
   reasonForScheduling,
   meetingDuration,
-  title = "Schedule a Meeting",
+  title = "安排会议",
   timeSlots = [
     { date: "Tomorrow", time: "2:00 PM", duration: "30 min" },
     { date: "Friday", time: "10:00 AM", duration: "30 min" },
@@ -64,7 +64,7 @@ export function MeetingTimePicker({
             </div>
             <div>
               <h3 className="text-lg font-bold text-[var(--foreground)]">
-                Meeting Scheduled
+                会议已安排
               </h3>
               <p className="text-sm text-[var(--muted-foreground)] mt-1">
                 {selectedSlot.date} at {selectedSlot.time}
@@ -93,10 +93,10 @@ export function MeetingTimePicker({
             </div>
             <div>
               <h3 className="text-lg font-bold text-[var(--foreground)]">
-                No Time Selected
+                未选择时间
               </h3>
               <p className="text-sm text-[var(--muted-foreground)] mt-1">
-                Looking for a better time that works for you
+                寻找更适合您的时间
               </p>
             </div>
           </div>
@@ -167,7 +167,7 @@ export function MeetingTimePicker({
               className="w-full mt-1 text-xs text-[var(--muted-foreground)]"
               onClick={handleDecline}
             >
-              None of these work
+              以上都不行
             </Button>
           </div>
         )}

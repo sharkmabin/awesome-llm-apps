@@ -1,68 +1,69 @@
-# Custom Tracing
+# 自定义追踪
 
-Demonstrates advanced tracing patterns including custom traces, spans, and workflow organization for complex multi-agent systems.
+演示高级追踪模式，包括用于复杂多智能体系统的自定义 trace、span 和工作流组织方式。
 
-## 🎯 What This Demonstrates
+## 🎯 本示例演示内容
 
-- **Custom Traces**: Grouping multiple agent runs in single workflows
-- **Custom Spans**: Adding business logic monitoring points
-- **Hierarchical Tracking**: Nested spans for complex operations
-- **Trace Metadata**: Organizing traces with groups and metadata
+- **自定义 Trace**：将多次智能体运行分组到单个工作流中
+- **自定义 Span**：添加业务逻辑监控点
+- **分层跟踪**：为复杂操作使用嵌套 span
+- **Trace 元数据**：使用分组和元数据组织 trace
 
-## 🚀 Quick Start
+## 🚀 快速开始
 
-1. **Install OpenAI Agents SDK**:
+1. **安装 OpenAI Agents SDK**：
    ```bash
    pip install openai-agents
    ```
 
-2. **Set up environment**:
+2. **设置环境**：
    ```bash
    cp ../env.example .env
-   # Edit .env and add your OpenAI API key
+   # 编辑 .env 并添加你的 OpenAI API key
+   默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
    ```
 
-3. **Run the agent**:
+3. **运行智能体**：
    ```python
    import asyncio
    from agent import main
-   
-   # Test custom tracing patterns
+
+   # 测试自定义追踪模式
    asyncio.run(main())
    ```
 
-## 💡 Key Concepts
+## 💡 关键概念
 
-- **trace() Context Manager**: Creating custom workflow groupings
-- **custom_span()**: Adding business logic monitoring
-- **Trace Metadata**: Workflow naming and organization
-- **Hierarchical Structure**: Nested spans for complex operations
+- **trace() 上下文管理器**：创建自定义工作流分组
+- **custom_span()**：添加业务逻辑监控
+- **Trace 元数据**：工作流命名与组织
+- **分层结构**：用于复杂操作的嵌套 span
 
-## 🧪 Custom Tracing Patterns
+## 🧪 自定义追踪模式
 
-### Multi-Step Workflow Traces
+### 多步骤工作流 Trace
 ```python
 with trace("Research and Analysis Workflow") as workflow_trace:
     # Step 1: Research
     research_result = await Runner.run(research_agent, "Research AI in healthcare")
-    
-    # Step 2: Analysis  
+
+    # Step 2: Analysis
     analysis_result = await Runner.run(analysis_agent, f"Analyze: {research_result.final_output}")
-    
+
     # Step 3: Summary
     summary_result = await Runner.run(analysis_agent, f"Summarize: {analysis_result.final_output}")
 ```
 
-### Custom Business Logic Spans
+### 自定义业务逻辑 Span
 ```python
 with trace("Document Processing Workflow") as doc_trace:
-    
+
     with custom_span("Data Preparation") as prep_span:
         # Your business logic here
         data = prepare_data()
         prep_span.add_event("Data loaded", {"records": 100})
         prep_span.add_event("Data validated", {"errors": 0})
-        
+
     with custom_span("AI Processing") as ai_span:
         result = await Runner.run(agent, "Process the data")
         ai_span.add_event("Processing complete", {
@@ -70,24 +71,24 @@ with trace("Document Processing Workflow") as doc_trace:
         })
 ```
 
-### Hierarchical Spans
+### 分层 Span
 ```python
 with trace("E-commerce Order Processing") as order_trace:
-    
+
     with custom_span("Order Validation") as validation_span:
-        
+
         # Nested span for inventory check
         with custom_span("Inventory Check") as inventory_span:
             inventory_span.add_event("Stock verified", {"available": True})
-        
+
         # Nested span for payment validation
         with custom_span("Payment Validation") as payment_span:
             payment_span.add_event("Payment authorized", {"amount": 99.99})
 ```
 
-## 💻 Advanced Features
+## 💻 高级功能
 
-### Trace Metadata and Grouping
+### Trace 元数据与分组
 ```python
 conversation_id = "conv_12345"
 
@@ -108,7 +109,7 @@ with trace(
     result2 = await Runner.run(support_agent, f"Based on this context: {result1.final_output}")
 ```
 
-### Event Tracking
+### 事件跟踪
 ```python
 with custom_span("Business Process") as span:
     span.add_event("Process started", {"timestamp": datetime.now()})
@@ -118,24 +119,24 @@ with custom_span("Business Process") as span:
     span.add_event("Process completed", {"status": "success"})
 ```
 
-## 🔍 Benefits of Custom Tracing
+## 🔍 自定义追踪的好处
 
-### Workflow Organization
-- **Group Related Operations**: Multiple agent runs in single trace
-- **Business Logic Visibility**: Monitor custom processes alongside AI
-- **Performance Analysis**: Track end-to-end workflow performance
+### 工作流组织
+- **分组相关操作**：将多次智能体运行放入单个 trace
+- **业务逻辑可见性**：在 AI 之外监控自定义流程
+- **性能分析**：跟踪端到端工作流性能
 
-### Production Monitoring
-- **Error Correlation**: Link failures across multiple components
-- **Performance Optimization**: Identify bottlenecks in complex workflows
-- **User Journey Tracking**: Follow conversations across interactions
+### 生产监控
+- **错误关联**：关联多个组件中的失败
+- **性能优化**：识别复杂工作流中的瓶颈
+- **用户旅程跟踪**：跨多次交互追踪对话
 
-### Debugging and Analysis
-- **Complex Workflow Understanding**: Visualize multi-step processes
-- **Context Preservation**: Maintain relationship between related operations
-- **Metadata Organization**: Filter and search traces by business criteria
+### 调试与分析
+- **理解复杂工作流**：可视化多步骤流程
+- **上下文保留**：维护相关操作之间的关系
+- **元数据组织**：按业务条件筛选和搜索 trace
 
-## 🔗 Next Steps
+## 🔗 下一步
 
-- [Default Tracing](../10_1_default_tracing/README.md) - Basic tracing fundamentals
-- [Tutorial 11: Production Patterns](../../11_voice/README.md) - Real-world deployment
+- [默认追踪](../10_1_default_tracing/README.md) - 基础追踪入门
+- [教程 11：Production Patterns](../../11_voice/README.md) - 真实世界部署

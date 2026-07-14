@@ -39,7 +39,7 @@ def is_task_running(tasks_db_path, task_id):
         result = execute_query(tasks_db_path, query, (task_id,), fetch=True, fetch_one=True)
         return result is not None  # True if a running entry exists
     except Exception as e:
-        print(f"Database error checking running status for task {task_id}: {e}")
+        print(f"数据库错误：检查任务 {task_id} 运行状态时出现错误：{e}")
         return True
 
 
@@ -134,7 +134,7 @@ def create_task_execution(tasks_db_path, task_id, status, error_message=None, ou
             conn.commit()
             return cursor.lastrowid  # Return the ID of the inserted row
     except Exception as e:
-        print(f"Database error in create_task_execution: {e}")
+        print(f"数据库错误：create_task_execution 时出现错误：{e}")
         return None  #
 
 

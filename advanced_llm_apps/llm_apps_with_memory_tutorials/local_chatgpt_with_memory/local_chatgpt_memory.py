@@ -33,8 +33,8 @@ config = {
     "version": "v1.1"
 }
 
-st.title("Local ChatGPT using Llama 3.1 with Personal Memory 🧠")
-st.caption("Each user gets their own personalized memory space!")
+st.title("使用Llama 3.1和私人记忆的本地ChatGPT 🧠")
+st.caption("每个用户都有自己的个性化记忆空间！")
 
 # Initialize session state for chat history and previous user ID
 if "messages" not in st.session_state:
@@ -44,8 +44,8 @@ if "previous_user_id" not in st.session_state:
 
 # Sidebar for user authentication
 with st.sidebar:
-    st.title("User Settings")
-    user_id = st.text_input("Enter your Username", key="user_id")
+    st.title("用户设置")
+    user_id = st.text_input("输入您的用户名", key="user_id")
     
     # Check if user ID has changed
     if user_id != st.session_state.previous_user_id:
@@ -53,17 +53,17 @@ with st.sidebar:
         st.session_state.previous_user_id = user_id  # Update previous user ID
     
     if user_id:
-        st.success(f"Logged in as: {user_id}")
+        st.success(f"登录用户：{user_id}")
         
         # Initialize Memory with the configuration
         m = Memory.from_config(config)
         
         # Memory viewing section
-        st.header("Memory Context")
-        if st.button("View My Memory"):
+        st.header("内存上下文")
+        if st.button("查看我的记忆"):
             memories = m.get_all(user_id=user_id)
             if memories and "results" in memories:
-                st.write(f"Memory history for **{user_id}**:")
+                st.write(f"**{user_id}** 的记忆历史：")
                 for memory in memories["results"]:
                     if "memory" in memory:
                         st.write(f"- {memory['memory']}")
@@ -76,7 +76,7 @@ if user_id:  # Only show chat interface if user is "logged in"
             st.markdown(message["content"])
 
     # User input
-    if prompt := st.chat_input("What is your message?"):
+    if prompt := st.chat_input("您的消息是什么？"):
         # Add user message to chat history
         st.session_state.messages.append({"role": "user", "content": prompt})
         
@@ -123,7 +123,7 @@ if user_id:  # Only show chat interface if user is "logged in"
                 # Final update
                 message_placeholder.markdown(full_response)
             except Exception as e:
-                st.error(f"Error generating response: {str(e)}")
+                st.error(f"生成响应时出错：{str(e)}")
                 full_response = "I apologize, but I encountered an error generating the response."
                 message_placeholder.markdown(full_response)
 
@@ -134,4 +134,4 @@ if user_id:  # Only show chat interface if user is "logged in"
         m.add(f"Assistant: {full_response}", user_id=user_id)
 
 else:
-    st.info("👈 Please enter your username in the sidebar to start chatting!")
+    st.info("👈 请在侧边栏输入用户名以开始聊天！")

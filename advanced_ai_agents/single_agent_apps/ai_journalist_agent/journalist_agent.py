@@ -8,14 +8,14 @@ import streamlit as st
 from agno.models.openai import OpenAIChat
 
 # Set up the Streamlit app
-st.title("AI Journalist Agent 🗞️")
-st.caption("Generate High-quality articles with AI Journalist by researching, wriritng and editing quality articles on autopilot using GPT-4o")
+st.title("AI 记者智能体 🗞️")
+st.caption("使用 GPT-4o 自动研究、撰写和编辑高质量文章，由 AI 记者生成文章")
 
 # Get OpenAI API key from user
-openai_api_key = st.text_input("Enter OpenAI API Key to access GPT-4o", type="password")
+openai_api_key = st.text_input("输入 OpenAI API 密钥以访问 GPT-4o", type="password")
 
 # Get SerpAPI key from the user
-serp_api_key = st.text_input("Enter Serp API Key for Search functionality", type="password")
+serp_api_key = st.text_input("输入 Serp API 密钥以启用搜索功能", type="password")
 
 if openai_api_key and serp_api_key:
     searcher = Agent(
@@ -82,7 +82,7 @@ if openai_api_key and serp_api_key:
     )
 
     # Input field for the report query
-    query = st.text_input("What do you want the AI journalist to write an Article on?")
+    query = st.text_input("您希望 AI 记者写关于什么主题的文章？")
 
     if query:
         with st.spinner("Processing..."):

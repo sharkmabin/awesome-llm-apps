@@ -2,14 +2,14 @@ import streamlit as st
 from scrapegraphai.graphs import SmartScraperGraph
 
 # Streamlit app title
-st.title("AI Web Scraper")
+st.title("AI网络爬虫")
 
 # Input fields for user prompt and source URL
-prompt = st.text_input("Enter the information you want to extract:")
-source_url = st.text_input("Enter the source URL:")
+prompt = st.text_input("输入您想要提取的信息：")
+source_url = st.text_input("输入源 URL：")
 
 # Input field for OpenAI API key
-api_key = st.text_input("Enter your OpenAI API key:", type="password")
+api_key = st.text_input("输入您的 OpenAI API 密钥：", type="password")
 
 # Configuration for the scraping pipeline
 graph_config = {
@@ -37,13 +37,13 @@ if st.button("Scrape"):
         # Display the result
         st.write(result)
     else:
-        st.error("Please provide all the required inputs.")
+        st.error("请提供所有必需的输入。")
 
 # Instructions for the user
 st.markdown("""
-### Instructions
-1. Enter the information you want to extract in the first input box.
-2. Enter the source URL from which you want to extract the information.
-3. Enter your OpenAI API key.
-4. Click on the "Scrape" button to start the scraping process.
+### 操作说明
+1. 在第一个输入框中输入您想要提取的信息。
+2. 在第二个输入框中输入您想要提取信息的源网址。
+3. 在第三个输入框中输入您的 OpenAI API 密钥。
+4. 点击“抓取”按钮开始抓取过程。
 """)

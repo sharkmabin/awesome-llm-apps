@@ -15,7 +15,7 @@ export function ExampleLayout({ chatContent, appContent }: ExampleLayoutProps) {
   useFrontendTool({
     name: "enableAppMode",
     description:
-      "Enable app mode, make sure its open when interacting with todos.",
+      "启用应用模式，确保与待办事项交互时它是打开的。",
     handler: async () => {
       setMode("app");
     },
@@ -23,7 +23,7 @@ export function ExampleLayout({ chatContent, appContent }: ExampleLayoutProps) {
 
   useFrontendTool({
     name: "enableChatMode",
-    description: "Enable chat mode",
+    description: "启用聊天模式",
     handler: async () => {
       setMode("chat");
     },

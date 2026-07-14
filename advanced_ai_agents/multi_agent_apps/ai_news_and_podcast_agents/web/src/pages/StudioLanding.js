@@ -122,7 +122,7 @@ const StudioLanding = () => {
                   {/* Border */}
                   <div className="absolute inset-0 rounded-full border border-gray-700 bg-gradient-to-r from-gray-800 to-gray-900"></div>
                </div>
-               <h1 className="text-lg font-semibold text-white">AI Podcast Studio</h1>
+               <h1 className="text-lg font-semibold text-white">AI 播客工作室</h1>
             </div>
          </div>
          <div
@@ -154,7 +154,7 @@ const StudioLanding = () => {
                   <div className="absolute inset-0 border-2 border-emerald-500/30 rounded-full"></div>
                </div>
                <h1 className="text-2xl font-bold text-white mb-3 text-center">
-                  Welcome to AI Podcast Studio
+                  欢迎使用 AI 播客工作室
                </h1>
                <p className="text-gray-300 mb-8 text-center">
                   Create professional podcasts from your trusted sources with AI assistance. Choose
@@ -228,7 +228,7 @@ const StudioLanding = () => {
                   )}
                </button>
                <div className="mt-8 space-y-2">
-                  <p className="text-xs text-gray-400 mb-2">With AI Podcast Studio you can:</p>
+                  <p className="text-xs text-gray-400 mb-2">使用 AI 播客工作室，您可以：</p>
                   <div className="flex items-start">
                      <div className="h-5 w-5 rounded-full bg-emerald-900/50 border border-emerald-800/50 flex items-center justify-center flex-shrink-0 mt-0.5">
                         <svg
@@ -244,7 +244,7 @@ const StudioLanding = () => {
                         </svg>
                      </div>
                      <p className="ml-3 text-sm text-gray-300">
-                        Generate podcast scripts on any topic
+                        为任何主题生成播客脚本
                      </p>
                   </div>
                   <div className="flex items-start">
@@ -278,7 +278,7 @@ const StudioLanding = () => {
                         </svg>
                      </div>
                      <p className="ml-3 text-sm text-gray-300">
-                        Generate professional voice narration
+                        生成专业语音旁白
                      </p>
                   </div>
                </div>

@@ -68,8 +68,8 @@ if __name__ == "__main__":
         messages = ["My name is Alice", "What's my name?", "I love pizza", "What do I love?"]
         
         for msg in messages:
-            print(f"\nUser: {msg}")
+            print(f"\n用户: {msg}")
             response = await chat(user_id, msg)
-            print(f"Assistant: {response}")
+            print(f"助手: {response}")
     
     asyncio.run(test()) 

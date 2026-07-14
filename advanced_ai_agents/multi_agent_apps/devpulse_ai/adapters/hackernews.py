@@ -58,9 +58,9 @@ def fetch_hackernews_stories(limit: int = 5) -> List[Dict[str, Any]]:
             signals.append(signal)
             
     except httpx.HTTPError as e:
-        print(f"[HackerNews Adapter] HTTP error: {e}")
+        print(f"[HackerNews 适配器] HTTP 错误: {e}")
     except Exception as e:
-        print(f"[HackerNews Adapter] Error: {e}")
+        print(f"[HackerNews 适配器] 错误: {e}")
     
     return signals
 
@@ -69,4 +69,4 @@ if __name__ == "__main__":
     # Quick test
     results = fetch_hackernews_stories(limit=3)
     for r in results:
-        print(f"- {r['title']}: {r['metadata']['points']} points")
+        print(f"- {r['title']}: {r['metadata']['points']} 分")

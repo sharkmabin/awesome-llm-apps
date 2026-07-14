@@ -9,22 +9,22 @@ from db.connection import db_connection, execute_query
 
 def initialize_faiss_index(dimension=1536, index_path=None, index_type="hnsw", n_list=100):
     if index_path and os.path.exists(index_path):
-        print(f"Loading existing FAISS index from {index_path}")
+        print(f"正在从 {index_path} 加载现有的 FAISS 索引")
         try:
             index = faiss.read_index(index_path)
-            print(f"Loaded index with {index.ntotal} vectors")
+            print(f"已加载包含 {index.ntotal} 个向量的索引")
             return index
         except Exception as e:
-            print(f"Error loading FAISS index: {str(e)}")
-            print("Creating a new index instead")
-    print(f"Creating new FAISS index with dimension {dimension}, type: {index_type}")
+            print(f"加载 FAISS 索引时出错: {str(e)}")
+            print("正在创建新的索引")
+    print(f"正在创建维度为 {dimension}、类型为 {index_type} 的新 FAISS 索引")
     if index_type == "flat":
         return faiss.IndexFlatL2(dimension)
 
     elif index_type == "ivfflat":
         quantizer = faiss.IndexFlatL2(dimension)
         index = faiss.IndexIVFFlat(quantizer, dimension, n_list)
-        print("Training IVF index with random vectors...")
+        print("使用随机向量训练 IVF 索引...")
         train_size = max(10000, n_list * 10)
         train_vectors = np.random.random((train_size, dimension)).astype(np.float32)
         index.train(train_vectors)
@@ -35,7 +35,7 @@ def initialize_faiss_index(dimension=1536, index_path=None, index_type="hnsw", n
         m = 16
         bits = 8
         index = faiss.IndexIVFPQ(quantizer, dimension, n_list, m, bits)
-        print("Training IVF-PQ index with random vectors...")
+        print("使用随机向量训练 IVF-PQ 索引...")
         train_size = max(10000, n_list * 10)
         train_vectors = np.random.random((train_size, dimension)).astype(np.float32)
         index.train(train_vectors)
@@ -49,10 +49,10 @@ def initialize_faiss_index(dimension=1536, index_path=None, index_type="hnsw", n
         index.hnsw.efSearch = 64
         return index
     else:
-        print(f"Unknown index type '{index_type}', falling back to IVF Flat")
+        print(f"未知的索引类型 '{index_type}'，回退到 IVF Flat")
         quantizer = faiss.IndexFlatL2(dimension)
         index = faiss.IndexIVFFlat(quantizer, dimension, n_list)
-        print("Training IVF index with random vectors...")
+        print("使用随机向量训练 IVF 索引...")
         train_size = max(10000, n_list * 10)
         train_vectors = np.random.random((train_size, dimension)).astype(np.float32)
         index.train(train_vectors)
@@ -67,10 +67,10 @@ def save_faiss_index(index, index_path):
         temp_path = f"{index_path}.tmp"
         faiss.write_index(index, temp_path)
         os.replace(temp_path, index_path)
-        print(f"FAISS index saved to {index_path}")
+        print(f"FAISS 索引已保存到 {index_path}")
         return True
     except Exception as e:
-        print(f"Error saving FAISS index: {str(e)}")
+        print(f"保存 FAISS 索引时出错: {str(e)}")
         return False
 
 
@@ -79,18 +79,18 @@ def save_id_mapping(id_map, mapping_path):
         mapping_dir = os.path.dirname(mapping_path)
         os.makedirs(mapping_dir, exist_ok=True)
         np.save(mapping_path, np.array(id_map))
-        print(f"ID mapping saved to {mapping_path}")
+        print(f"ID映射已保存到{mapping_path}")
         return True
     except Exception as e:
-        print(f"Error saving ID mapping: {str(e)}")
+        print(f"保存 ID 映射时出错: {str(e)}")
         try:
-            print("Trying alternative save method...")
+            print("正在尝试替代保存方法...")
             simple_path = os.path.join(mapping_dir, "article_id_map.npy")
             np.save(simple_path, np.array(id_map))
-            print(f"ID mapping saved to {simple_path} (alternative path)")
+            print(f"ID映射已保存到{simple_path}（替代路径）")
             return True
         except Exception as e:
-            print(f"Alternative save method also failed: {str(e)}")
+            print(f"备用保存方法也失败了：{str(e)}")
             return False
 
 
@@ -99,7 +99,7 @@ def load_id_mapping(mapping_path):
         try:
             return np.load(mapping_path).tolist()
         except Exception as e:
-            print(f"Error loading ID mapping: {str(e)}")
+            print(f"加载 ID 映射时出错: {str(e)}")
     return []
 
 
@@ -141,13 +141,13 @@ def add_embeddings_to_index(embeddings_data, faiss_index, id_map):
             embedding = np.frombuffer(embedding_blob, dtype=np.float32)
 
             if embedding.shape[0] != faiss_index.d:
-                print(f"Embedding dimension mismatch: expected {faiss_index.d}, got {embedding.shape[0]}")
+                print(f"嵌入维度不匹配：期望 {faiss_index.d}，得到 {embedding.shape[0]}")
                 continue
             embeddings.append(embedding)
             article_ids.append(data["article_id"])
             embedding_ids.append(data["id"])
         except Exception as e:
-            print(f"Error processing embedding {data['id']}: {str(e)}")
+            print(f"处理嵌入 {data['id']} 时出错: {str(e)}")
     if not embeddings:
         return 0, []
     try:
@@ -155,10 +155,10 @@ def add_embeddings_to_index(embeddings_data, faiss_index, id_map):
         faiss_index.add(embeddings_array)
         for article_id in article_ids:
             id_map.append(article_id)
-        print(f"Added {len(embeddings)} embeddings to FAISS index")
+        print(f"已将{len(embeddings)}嵌入添加到FAISS索引")
         return len(embeddings), embedding_ids
     except Exception as e:
-        print(f"Error adding embeddings to FAISS index: {str(e)}")
+        print(f"向 FAISS 索引添加嵌入时出错：{str(e)}")
         return 0, []
 
 
@@ -184,16 +184,16 @@ def process_embeddings_for_indexing(
         table_exists = cursor.fetchone() is not None
 
         if not table_exists:
-            print("article_embeddings table does not exist. Please run embedding_processor first.")
+            print("article_embeddings 表不存在。请先运行 embedding_processor。")
             return {"processed": 0, "added": 0, "errors": 0, "total_vectors": 0, "status": "table_missing"}
     sample_query = """
     SELECT embedding FROM article_embeddings LIMIT 1
     """
     sample = execute_query(tracking_db_path, sample_query, fetch=True, fetch_one=True)
     if not sample:
-        print("No embeddings found in the database")
+        print("数据库中未找到嵌入向量")
         default_dimension = 1536
-        print(f"Using default dimension: {default_dimension}")
+        print(f"使用默认尺寸：{default_dimension}")
 
         faiss_index = initialize_faiss_index(
             dimension=default_dimension, index_path=index_path if os.path.exists(index_path) else None, index_type=index_type, n_list=n_list
@@ -206,18 +206,18 @@ def process_embeddings_for_indexing(
             "status": "no_embeddings",
         }
     embedding_dimension = len(np.frombuffer(sample["embedding"], dtype=np.float32))
-    print(f"Detected embedding dimension: {embedding_dimension}")
+    print(f"检测到的嵌入维度: {embedding_dimension}")
     faiss_index = initialize_faiss_index(dimension=embedding_dimension, index_path=index_path, index_type=index_type, n_list=n_list)
     embeddings_data = get_embeddings_not_in_index(tracking_db_path, limit=batch_size)
     if not embeddings_data:
-        print("No new embeddings to add to the index")
+        print("索引中无新嵌入需要添加")
         return {"processed": 0, "added": 0, "errors": 0, "total_vectors": faiss_index.ntotal, "status": "no_new_embeddings"}
     added_count, embedding_ids = add_embeddings_to_index(embeddings_data, faiss_index, id_map)
     if added_count > 0:
         save_faiss_index(faiss_index, index_path)
         save_id_mapping(id_map, mapping_path)
         marked_count = mark_embeddings_as_indexed(tracking_db_path, embedding_ids)
-        print(f"Marked {marked_count} embeddings as indexed in the database")
+        print(f"已在数据库中标记 {marked_count} 嵌入为已索引")
     stats = {
         "processed": len(embeddings_data),
         "added": added_count,
@@ -243,7 +243,7 @@ def process_in_batches(
         tracking_db_path = get_tracking_db_path()
     total_stats = {"processed": 0, "added": 0, "errors": 0, "index_type": index_type}
     for i in range(total_batches):
-        print(f"\nProcessing batch {i + 1}/{total_batches}")
+        print(f"\n处理批次 {i + 1}/{total_batches}")
         batch_stats = process_embeddings_for_indexing(
             tracking_db_path=tracking_db_path,
             index_path=index_path,
@@ -258,31 +258,31 @@ def process_in_batches(
         if "total_vectors" in batch_stats:
             total_stats["total_vectors"] = batch_stats["total_vectors"]
         if batch_stats["processed"] == 0:
-            print("No more embeddings to process")
+            print("无更多嵌入需要处理")
             break
         if i < total_batches - 1:
-            print(f"Waiting {delay_between_batches} seconds before next batch...")
+            print(f"等待 {delay_between_batches} 秒后进行下一批...")
             time.sleep(delay_between_batches)
     return total_stats
 
 
 def print_stats(stats):
-    print("\nFAISS Indexing Statistics:")
-    print(f"Total embeddings processed: {stats['processed']}")
-    print(f"Successfully added to index: {stats['added']}")
-    print(f"Errors: {stats['errors']}")
+    print("\nFAISS 索引统计信息：")
+    print(f"已处理总嵌入数：{stats['processed']}")
+    print(f"已成功添加到索引: {stats['added']}")
+    print(f"错误：{stats['errors']}")
     if "total_vectors" in stats:
-        print(f"Total vectors in index: {stats['total_vectors']}")
+        print(f"索引中向量总数: {stats['total_vectors']}")
     if "index_type" in stats:
-        print(f"Index type: {stats['index_type']}")
+        print(f"索引类型：{stats['index_type']}")
         if stats["index_type"] == "flat":
-            print("Index performance: Most accurate but slowest for large datasets")
+            print("索引性能：最准确但大型数据集搜索最慢")
         elif stats["index_type"] == "ivfflat":
-            print("Index performance: Good balance of accuracy and speed")
+            print("索引性能：准确性和速度的良好平衡")
         elif stats["index_type"] == "ivfpq":
-            print("Index performance: Memory efficient, good for very large datasets")
+            print("索引性能：内存高效，适合超大数据集")
         elif stats["index_type"] == "hnsw":
-            print("Index performance: Excellent search speed with good accuracy")
+            print("索引性能：优秀搜索速度与良好准确性")
 
 
 def parse_arguments():

@@ -16,35 +16,35 @@ analysis_agent = Agent(
 async def multi_step_workflow_trace():
     """Demonstrates grouping multiple agent runs in a single trace"""
     
-    print("=== Multi-Step Workflow Trace ===")
+    print("=== 多步骤工作流追踪 ===")
     
     # Create custom trace that groups multiple operations
     with trace("Research and Analysis Workflow") as workflow_trace:
-        print("Starting research phase...")
+        print("开始研究阶段...")
         
         # Step 1: Research
         research_result = await Runner.run(
             research_agent,
             "What are the key benefits of artificial intelligence in healthcare?"
         )
-        print(f"Research complete: {len(research_result.final_output)} characters")
+        print(f"研究完成: {len(research_result.final_output)} 个字符")
         
         # Step 2: Analysis  
         analysis_result = await Runner.run(
             analysis_agent,
             f"Analyze this research and identify the top 3 benefits: {research_result.final_output}"
         )
-        print(f"Analysis complete: {len(analysis_result.final_output)} characters")
+        print(f"分析完成：{len(analysis_result.final_output)} 个字符")
         
         # Step 3: Summary
         summary_result = await Runner.run(
             analysis_agent,
             f"Create a brief executive summary of these findings: {analysis_result.final_output}"
         )
-        print(f"Summary complete: {len(summary_result.final_output)} characters")
+        print(f"摘要完成: {len(summary_result.final_output)} 个字符")
     
-    print(f"Workflow trace created: {workflow_trace.trace_id}")
-    print("All three agent runs are grouped in a single trace!")
+    print(f"工作流追踪已创建：{workflow_trace.trace_id}")
+    print("所有三个智能体运行被分组在单个追踪中！")
     
     return research_result, analysis_result, summary_result
 
@@ -52,13 +52,13 @@ async def multi_step_workflow_trace():
 async def custom_spans_demo():
     """Shows how to add custom spans for monitoring business logic"""
     
-    print("\n=== Custom Spans Demo ===")
+    print("\n=== 自定义跨度演示 ===")
     
     with trace("Document Processing Workflow") as doc_trace:
         
         # Custom span for data preparation
         with custom_span("Data Preparation") as prep_span:
-            print("Preparing data...")
+            print("正在准备数据...")
             # Simulate data processing
             await asyncio.sleep(0.1)
             prep_span.add_event("Data loaded", {"records": 100})
@@ -66,7 +66,7 @@ async def custom_spans_demo():
             
         # Custom span for agent processing
         with custom_span("AI Processing") as ai_span:
-            print("Processing with AI...")
+            print("正在使用 AI 处理...")
             result = await Runner.run(
                 research_agent,
                 "Summarize the importance of data quality in AI systems."
@@ -78,13 +78,13 @@ async def custom_spans_demo():
             
         # Custom span for post-processing
         with custom_span("Post Processing") as post_span:
-            print("Post-processing results...")
+            print("正在后处理结果...")
             await asyncio.sleep(0.1)
             post_span.add_event("Results formatted", {"format": "text"})
             post_span.add_event("Quality check passed", {"score": 0.95})
     
-    print(f"Document processing trace: {doc_trace.trace_id}")
-    print("Custom spans provide detailed workflow visibility!")
+    print(f"文档处理追踪：{doc_trace.trace_id}")
+    print("自定义跨度提供详细的流程可见性！")
     
     return result
 
@@ -92,12 +92,12 @@ async def custom_spans_demo():
 async def hierarchical_spans():
     """Demonstrates nested spans for complex workflows"""
     
-    print("\n=== Hierarchical Spans ===")
+    print("\n=== 层次化跨度 ===")
     
     with trace("E-commerce Order Processing") as order_trace:
         
         with custom_span("Order Validation") as validation_span:
-            print("Validating order...")
+            print("正在验证订单...")
             
             # Nested span for inventory check
             with custom_span("Inventory Check") as inventory_span:
@@ -112,7 +112,7 @@ async def hierarchical_spans():
             validation_span.add_event("Order validated", {"order_id": "ORD-12345"})
         
         with custom_span("AI Recommendation Generation") as rec_span:
-            print("Generating recommendations...")
+            print("生成推荐...")
             result = await Runner.run(
                 research_agent,
                 "What are good complementary products for a wireless headset purchase?"
@@ -123,12 +123,12 @@ async def hierarchical_spans():
             })
         
         with custom_span("Order Completion") as completion_span:
-            print("Completing order...")
+            print("正在处理订单...")
             completion_span.add_event("Shipping scheduled", {"tracking": "TRK-789"})
             completion_span.add_event("Email sent", {"type": "confirmation"})
     
-    print(f"E-commerce order trace: {order_trace.trace_id}")
-    print("Hierarchical spans show detailed operation breakdown!")
+    print(f"电子商务订单追踪：{order_trace.trace_id}")
+    print("层次化跨度显示详细的操作分解！")
     
     return result
 
@@ -136,7 +136,7 @@ async def hierarchical_spans():
 async def trace_metadata_demo():
     """Shows how to use trace metadata and grouping"""
     
-    print("\n=== Trace Metadata and Grouping ===")
+    print("\n=== 跟踪元数据和分组 ===")
     
     # Create multiple traces with shared group ID
     conversation_id = "conv_12345"
@@ -165,15 +165,15 @@ async def trace_metadata_demo():
         )
         trace2.add_event("Follow-up completed", {"recommendations_provided": True})
     
-    print(f"Conversation traces: {trace1.trace_id}, {trace2.trace_id}")
-    print(f"Grouped under conversation: {conversation_id}")
-    print("Metadata helps organize and filter traces in dashboard!")
+    print(f"对话追踪: {trace1.trace_id}, {trace2.trace_id}")
+    print(f"分组在对话下: {conversation_id}")
+    print("元数据有助于在仪表板中组织和筛选追踪记录！")
     
     return result1, result2
 
 # Main execution
 async def main():
-    print("🎨 OpenAI Agents SDK - Custom Tracing")
+    print("🎨 OpenAI Agents SDK - 自定义追踪")
     print("=" * 50)
     
     await multi_step_workflow_trace()
@@ -181,8 +181,8 @@ async def main():
     await hierarchical_spans()
     await trace_metadata_demo()
     
-    print("\n✅ Custom tracing tutorial complete!")
-    print("Check the OpenAI Traces dashboard to see your custom workflow visualizations")
+    print("\n✅ 自定义追踪教程完成！")
+    print("查看 OpenAI Traces 仪表板以查看您的自定义工作流可视化")
 
 if __name__ == "__main__":
     asyncio.run(main())

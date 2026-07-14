@@ -37,7 +37,7 @@ export default function Header() {
                 className="flex items-center gap-2 text-sm font-medium text-muted-foreground hover:text-foreground transition-colors"
               >
                 <Luggage className="w-4 h-4" />
-                My Plans
+                我的计划
               </Link>
             </nav>
           </div>
@@ -48,25 +48,25 @@ export default function Header() {
             ) : session?.user ? (
               <div className="flex items-center gap-4">
                 <div className="text-sm">
-                  <span className="text-muted-foreground">Welcome, </span>
+                  <span className="text-muted-foreground">欢迎， </span>
                   <span className="font-medium">
                     {session.user.name || session.user.email}
                   </span>
                 </div>
                 <Button variant="outline" size="sm" onClick={handleLogout}>
-                  Logout
+                  退出登录
                 </Button>
               </div>
             ) : (
               <div className="flex items-center gap-3">
                 <Link href="/auth">
                   <Button variant="outline" size="sm">
-                    Sign In
+                    登录
                   </Button>
                 </Link>
                 <Link href="/plan">
                   <Button className="bg-primary hover:bg-primary/90">
-                    Get Started
+                    开始使用
                   </Button>
                 </Link>
               </div>

@@ -57,7 +57,7 @@ async def upload_video(
     """Upload and process a video. Extracts frames and embeds each one."""
     data = await file.read()
     if len(data) > 100 * 1024 * 1024:  # 100MB limit
-        raise HTTPException(400, "Video too large (100MB max)")
+        raise HTTPException(400, "视频过大（最大100MB）")
 
     # Save video
     video_path = uploads_dir / f"{file.filename}"
@@ -85,7 +85,7 @@ async def find_moment(
     try:
         moments = store.find_moment(data, mime, top_k=top_k, video_id=video_id)
     except Exception as e:
-        raise HTTPException(500, f"Embedding error: {str(e)}")
+        raise HTTPException(500, f"嵌入错误：{str(e)}")
 
     # Add descriptions for top moments
     for m in moments[:3]:
@@ -139,7 +139,7 @@ async def list_videos():
 async def delete_video(video_id: str):
     ok = store.delete_video(video_id)
     if not ok:
-        raise HTTPException(404, "Video not found")
+        raise HTTPException(404, "未找到视频")
     return {"deleted": video_id}
 
 

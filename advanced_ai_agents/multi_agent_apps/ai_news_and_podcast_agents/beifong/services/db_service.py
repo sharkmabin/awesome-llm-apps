@@ -10,7 +10,7 @@ from db.config import get_db_path
 def db_connection(db_path: str):
     """Context manager for database connections."""
     if not os.path.exists(db_path):
-        raise HTTPException(status_code=404, detail=f"Database {db_path} not found. Initialize the database first.")
+        raise HTTPException(status_code=404, detail=f"未找到数据库 {db_path}。请先初始化数据库。")
     conn = sqlite3.connect(db_path)
     conn.row_factory = sqlite3.Row
     try:
@@ -51,7 +51,7 @@ class DatabaseService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Database error: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"数据库错误: {str(e)}")
 
     async def execute_write_many(self, query: str, params_list: List[Tuple]) -> int:
         """Execute multiple write operations in a single transaction."""
@@ -64,7 +64,7 @@ class DatabaseService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Database error: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"数据库错误: {str(e)}")
 
 
 

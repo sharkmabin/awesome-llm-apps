@@ -10,43 +10,43 @@ from agno.tools.e2b import E2BTools
 from agno.tools.firecrawl import FirecrawlTools
 
 st.set_page_config(
-    page_title="Life Insurance Coverage Advisor",
+    page_title="人寿保险覆盖顾问",
     page_icon="🛡️",
     layout="centered",
 )
 
-st.title("🛡️ Life Insurance Coverage Advisor")
+st.title("🛡️ 寿险覆盖顾问")
 st.caption(
-    "Prototype Streamlit app powered by Agno Agents, OpenAI GPT-5, E2B sandboxed code execution, and Firecrawl search."
+    "由 Agno Agents、OpenAI GPT-5、E2B 沙盒代码执行和 Firecrawl 搜索驱动的原型 Streamlit 应用。"
 )
 
 # -----------------------------------------------------------------------------
 # Sidebar configuration for API keys
 # -----------------------------------------------------------------------------
 with st.sidebar:
-    st.header("API Keys")
-    st.write("All keys stay local in your browser session.")
+    st.header("API 密钥")
+    st.write("所有密钥在浏览器会话中保持本地")
     openai_api_key = st.text_input(
-        "OpenAI API Key",
+        "OpenAI API 密钥",
         type="password",
         key="openai_api_key",
         help="Create one at https://platform.openai.com/api-keys",
     )
     firecrawl_api_key = st.text_input(
-        "Firecrawl API Key",
+        "Firecrawl API 密钥",
         type="password",
         key="firecrawl_api_key",
         help="Create one at https://www.firecrawl.dev/app/api-keys",
     )
     e2b_api_key = st.text_input(
-        "E2B API Key",
+        "E2B API 密钥",
         type="password",
         key="e2b_api_key",
         help="Create one at https://e2b.dev",
     )
     st.markdown("---")
     st.caption(
-        "The agent uses E2B for deterministic coverage math and Firecrawl for fresh term-life product research."
+        "该智能体使用 E2B 进行确定性覆盖率计算，使用 Firecrawl 进行最新的寿险产品研究。"
     )
 
 # -----------------------------------------------------------------------------
@@ -204,14 +204,14 @@ def get_agent(openai_key: str, firecrawl_key: str, e2b_key: str) -> Optional[Age
 # -----------------------------------------------------------------------------
 # User input form
 # -----------------------------------------------------------------------------
-st.subheader("Tell us about yourself")
+st.subheader("告诉我们关于你自己的信息")
 
 with st.form("coverage_form"):
     col1, col2 = st.columns(2)
     with col1:
         age = st.number_input("Age", min_value=18, max_value=85, value=35)
         annual_income = st.number_input(
-            "Annual Income",
+            "年收入",
             min_value=0.0,
             value=85000.0,
             step=1000.0,
@@ -224,25 +224,25 @@ with st.form("coverage_form"):
             step=1,
         )
         location = st.text_input(
-            "Country / State",
+            "国家 / 州",
             value="United States",
-            help="Used to localize recommended insurers.",
+            help="用于本地化推荐的保险公司。",
         )
     with col2:
         total_debt = st.number_input(
-            "Total Outstanding Debt (incl. mortgage)",
+            "待付债务总额（含房贷）",
             min_value=0.0,
             value=200000.0,
             step=5000.0,
         )
         savings = st.number_input(
-            "Savings & Investments available to dependents",
+            "可供依赖人使用的储蓄与投资",
             min_value=0.0,
             value=50000.0,
             step=5000.0,
         )
         existing_cover = st.number_input(
-            "Existing Life Insurance",
+            "现有人寿保险",
             min_value=0.0,
             value=100000.0,
             step=5000.0,
@@ -254,10 +254,10 @@ with st.form("coverage_form"):
         )
 
     income_replacement_years = st.selectbox(
-        "Income Replacement Horizon",
+        "收入替代期限",
         options=[5, 10, 15],
         index=1,
-        help="Number of years your income should be replaced for dependents.",
+        help="您的收入应为依赖者替换的年数。",
     )
 
     submitted = st.form_submit_button("Generate Coverage & Options")
@@ -282,9 +282,9 @@ def render_recommendations(result: Dict[str, Any], profile: Dict[str, Any]) -> N
     coverage_currency = result.get("coverage_currency", currency)
     coverage_amount = safe_number(result.get("coverage_amount", 0))
 
-    st.subheader("Recommended Coverage")
+    st.subheader("推荐覆盖范围")
     st.metric(
-        label="Total Coverage Needed",
+        label="总需覆盖量",
         value=format_currency(coverage_amount, coverage_currency),
     )
 
@@ -292,7 +292,7 @@ def render_recommendations(result: Dict[str, Any], profile: Dict[str, Any]) -> N
     real_rate = parse_percentage(assumptions.get("real_discount_rate", "2%"))
     local_breakdown = compute_local_breakdown(profile, real_rate)
 
-    st.subheader("Calculation Inputs")
+    st.subheader("计算输入")
     st.table(
         {
             "Input": [
@@ -314,7 +314,7 @@ def render_recommendations(result: Dict[str, Any], profile: Dict[str, Any]) -> N
         }
     )
 
-    st.subheader("Step-by-step Coverage Math")
+    st.subheader("逐步覆盖数学")
     step_rows = [
         ("Annuity factor", f"{local_breakdown['annuity_factor']:.3f}"),
         ("Discounted income replacement", format_currency(local_breakdown["discounted_income"], coverage_currency)),
@@ -327,16 +327,16 @@ def render_recommendations(result: Dict[str, Any], profile: Dict[str, Any]) -> N
     st.table({"Step": [s for s, _ in step_rows], "Amount": [a for _, a in step_rows]})
 
     breakdown = result.get("breakdown", {})
-    with st.expander("How this number was calculated", expanded=True):
+    with st.expander("此数字的计算方式", expanded=True):
         st.markdown(
-            f"- Income replacement value: {format_currency(safe_number(breakdown.get('income_replacement')), coverage_currency)}"
+            f"- 收入替代价值：{format_currency(safe_number(breakdown.get('income_replacement')), coverage_currency)}"
         )
         st.markdown(
-            f"- Debt obligations: {format_currency(safe_number(breakdown.get('debt_obligations')), coverage_currency)}"
+            f"- 债务义务: {format_currency(safe_number(breakdown.get('debt_obligations')), coverage_currency)}"
         )
         assets_offset = safe_number(breakdown.get("assets_offset"))
         st.markdown(
-            f"- Assets & existing cover offset: {format_currency(assets_offset, coverage_currency)}"
+            f"- 资产与现有封面偏移: {format_currency(assets_offset, coverage_currency)}"
         )
         methodology = breakdown.get("methodology")
         if methodology:
@@ -344,7 +344,7 @@ def render_recommendations(result: Dict[str, Any], profile: Dict[str, Any]) -> N
 
     recommendations = result.get("recommendations", [])
     if recommendations:
-        st.subheader("Top Term Life Options")
+        st.subheader("顶级定期寿险选项")
         for idx, option in enumerate(recommendations, start=1):
             with st.container():
                 name = option.get("name", "Unnamed Product")
@@ -352,13 +352,13 @@ def render_recommendations(result: Dict[str, Any], profile: Dict[str, Any]) -> N
                 st.markdown(f"**{idx}. {name}** — {summary}")
                 link = option.get("link")
                 if link:
-                    st.markdown(f"[View details]({link})")
+                    st.markdown(f"[查看详情]({link})")
                 source = option.get("source")
                 if source:
-                    st.caption(f"Source: {source}")
+                    st.caption(f"源: {source}")
                 st.markdown("---")
 
-    with st.expander("Model assumptions"):
+    with st.expander("模型假设"):
         st.write(
             {
                 "Income replacement years": assumptions.get(
@@ -372,20 +372,20 @@ def render_recommendations(result: Dict[str, Any], profile: Dict[str, Any]) -> N
     if result.get("research_notes"):
         st.caption(result["research_notes"])
     if result.get("timestamp"):
-        st.caption(f"Generated: {result['timestamp']}")
+        st.caption(f"已生成: {result['timestamp']}")
 
-    with st.expander("Agent response JSON"):
+    with st.expander("智能体响应 JSON"):
         st.json(result)
 
 
 if submitted:
     if not all([openai_api_key, firecrawl_api_key, e2b_api_key]):
-        st.error("Please configure OpenAI, Firecrawl, and E2B API keys in the sidebar.")
+        st.error("请在侧边栏中配置 OpenAI、Firecrawl 和 E2B API 密钥")
         st.stop()
 
     advisor_agent = get_agent(openai_api_key, firecrawl_api_key, e2b_api_key)
     if not advisor_agent:
-        st.error("Unable to initialize the advisor. Double-check API keys.")
+        st.error("无法初始化顾问。请仔细检查API密钥。")
         st.stop()
 
     client_profile = build_client_profile()
@@ -394,21 +394,21 @@ if submitted:
         f"Client profile JSON: {json.dumps(client_profile)}"
     )
 
-    with st.spinner("Consulting advisor agent..."):
+    with st.spinner("正在咨询顾问智能体…"):
         response = advisor_agent.run(user_prompt, stream=False)
 
     parsed = extract_json(response.content if response else "")
     if not parsed:
-        st.error("The agent returned an unexpected response. Enable debug below to inspect raw output.")
-        with st.expander("Raw agent output"):
+        st.error("智能体返回了意外的响应。请启用下面的调试功能来检查原始输出。")
+        with st.expander("原始智能体输出"):
             st.write(response.content if response else "<empty>")
     else:
         render_recommendations(parsed, client_profile)
-        with st.expander("Agent debug"):
+        with st.expander("智能体调试"):
             st.write(response.content)
 
 st.divider()
 st.caption(
-    "This prototype is for educational use only and does not provide licensed financial advice. "
-    "Verify all recommendations with a qualified professional and the insurers listed."
+    "此原型仅供教育使用，不提供许可的财务建议。 "
+    "请与合格的专业人士和列出的保险公司核实所有建议。"
 )

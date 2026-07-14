@@ -27,7 +27,7 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
             const langResponse = await api.podcastConfigs.getLanguageCodes();
             setLanguageCodes(langResponse.data || []);
          } catch (err) {
-            setError('Failed to load options for TTS engines and languages');
+            setError('加载 TTS 引擎和语言选项失败');
          } finally {
             setLoadingOptions(false);
          }
@@ -101,7 +101,7 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
          )}
          <div>
             <label htmlFor="name" className="block text-sm font-medium text-gray-300 mb-1">
-               Configuration Name <span className="text-red-400">*</span>
+               配置名称 <span className="text-red-400">*</span>
             </label>
             <input
                type="text"
@@ -110,12 +110,12 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
                onChange={e => setName(e.target.value)}
                required
                className="w-full px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
-               placeholder="Daily Tech News Podcast"
+               placeholder="每日科技新闻播客"
             />
          </div>
          <div>
             <label htmlFor="description" className="block text-sm font-medium text-gray-300 mb-1">
-               Description
+               描述
             </label>
             <textarea
                id="description"
@@ -123,12 +123,12 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
                onChange={e => setDescription(e.target.value)}
                rows="2"
                className="w-full px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
-               placeholder="Daily podcast covering the latest in technology news"
+               placeholder="涵盖最新科技新闻的每日播客"
             />
          </div>
          <div>
             <label htmlFor="prompt" className="block text-sm font-medium text-gray-300 mb-1">
-               Search Prompt <span className="text-red-400">*</span>
+               搜索提示 <span className="text-red-400">*</span>
             </label>
             <textarea
                id="prompt"
@@ -137,10 +137,10 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
                rows="3"
                required
                className="w-full px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
-               placeholder="Latest tech news about AI, cloud computing, and cybersecurity"
+               placeholder="关于人工智能、云计算和网络安全的最新技术新闻"
             />
             <p className="mt-1 text-xs text-gray-400">
-               This prompt is used to search for relevant articles to include in the podcast.
+               此提示用于搜索相关文章以包含在播客中。
             </p>
          </div>
          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -149,7 +149,7 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
                   htmlFor="timeRangeHours"
                   className="block text-sm font-medium text-gray-300 mb-1"
                >
-                  Time Range (hours)
+                  时间范围（小时）
                </label>
                <input
                   type="number"
@@ -161,7 +161,7 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
                   className="w-full px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
                />
                <p className="mt-1 text-xs text-gray-400">
-                  How far back to look for articles (1-168 hours)
+                  查找文章的时间范围（1-168小时）
                </p>
             </div>
             <div>
@@ -169,7 +169,7 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
                   htmlFor="limitArticles"
                   className="block text-sm font-medium text-gray-300 mb-1"
                >
-                  Article Limit
+                  文章限制
                </label>
                <input
                   type="number"
@@ -181,14 +181,14 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
                   className="w-full px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
                />
                <p className="mt-1 text-xs text-gray-400">
-                  Maximum number of articles to include (5-50)
+                  要包含的文章最大数量（5-50）
                </p>
             </div>
          </div>
          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div>
                <label htmlFor="ttsEngine" className="block text-sm font-medium text-gray-300 mb-1">
-                  TTS Engine
+                  TTS 引擎
                </label>
                <select
                   id="ttsEngine"
@@ -239,7 +239,7 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
                htmlFor="podcastScriptPrompt"
                className="block text-sm font-medium text-gray-300 mb-1"
             >
-               Custom Podcast Script Prompt <span className="text-gray-500">(optional)</span>
+               自定义播客脚本提示 <span className="text-gray-500">（可选）</span>
             </label>
             <textarea
                id="podcastScriptPrompt"
@@ -247,16 +247,15 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
                onChange={e => setPodcastScriptPrompt(e.target.value)}
                rows="4"
                className="w-full px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
-               placeholder="Custom prompt to guide the podcast script generation. Leave empty to use default."
+               placeholder="用于指导播客脚本生成的自定义提示。留空以使用默认设置。"
             />
             <p className="mt-1 text-xs text-gray-400">
-               Advanced: Custom prompt to override the default podcast script generation
-               instructions.
+               高级：自定义提示以覆盖默认播客脚本生成说明。
             </p>
          </div>
          <div>
             <label htmlFor="imagePrompt" className="block text-sm font-medium text-gray-300 mb-1">
-               Custom Image Prompt <span className="text-gray-500">(optional)</span>
+               自定义图像提示 <span className="text-gray-500">（可选）</span>
             </label>
             <textarea
                id="imagePrompt"
@@ -264,10 +263,10 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
                onChange={e => setImagePrompt(e.target.value)}
                rows="2"
                className="w-full px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
-               placeholder="Custom prompt for the podcast banner image generation. Leave empty to use default."
+               placeholder="用于生成播客横幅图像的自定义提示。留空以使用默认设置。"
             />
             <p className="mt-1 text-xs text-gray-400">
-               Advanced: Custom prompt to override the default podcast banner image generation.
+               高级：自定义提示以覆盖默认播客横幅图像生成。
             </p>
          </div>
          <div className="flex items-center">
@@ -279,7 +278,7 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
                className="h-4 w-4 text-emerald-600 bg-gray-900 border-gray-700 rounded focus:ring-emerald-500 focus:ring-offset-gray-900"
             />
             <label htmlFor="isActive" className="ml-2 block text-sm text-gray-300">
-               Active (will be processed by podcast generator)
+               活跃（将由播客生成器处理）
             </label>
          </div>
          <div className="flex justify-end space-x-3 pt-4">
@@ -288,7 +287,7 @@ const PodcastConfigForm = ({ config = null, onSubmit, onCancel }) => {
                onClick={onCancel}
                className="px-4 py-2 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-gray-300 rounded-sm shadow-sm focus:outline-none focus:ring-2 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-gray-900 text-sm transition-colors duration-200"
             >
-               Cancel
+               取消
             </button>
             <button
                type="submit"

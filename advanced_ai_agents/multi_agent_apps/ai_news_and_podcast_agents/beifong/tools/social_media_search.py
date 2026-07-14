@@ -30,7 +30,7 @@ def social_media_search(agent: Agent, topic: str, limit: int = 10) -> str:
     Returns:
         Search results matching agent's expected format
     """
-    print(f"Social Media News Search: {topic}")
+    print(f"社交媒体新闻搜索: {topic}")
     try:
         days_back: int = 7
         date_from = (datetime.now() - timedelta(days=days_back)).isoformat()
@@ -89,7 +89,7 @@ def social_media_trending_search(agent: Agent, limit: int = 10) -> str:
     Returns:
         Trending positive news posts
     """
-    print(f"Social Media Trending Search: {limit}")
+    print(f"社交媒体趋势搜索: {limit}")
     days_back = 3
     try:
         date_from = (datetime.now() - timedelta(days=days_back)).isoformat()

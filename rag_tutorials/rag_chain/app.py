@@ -45,7 +45,7 @@ def add_to_db(uploaded_files):
         None"""
     # Check if files are uploaded
     if not uploaded_files:
-        st.error("No files uploaded!")
+        st.error("未上传文件！")
         return
 
     for uploaded_file in uploaded_files:
@@ -149,16 +149,16 @@ def main():
     Returns:
         None"""
     st.set_page_config(page_title="PharmaQuery", page_icon=":microscope:")
-    st.header("Pharmaceutical Insight Retrieval System")
+    st.header("药品洞察检索系统")
 
     query = st.text_area(
-        ":bulb: Enter your query about the Pharmaceutical Industry:",
-        placeholder="e.g., What are the AI applications in drug discovery?"
+        ":bulb: 输入关于制药行业的查询:",
+        placeholder="例如，人工智能在药物发现中的应用有哪些？"
     )
 
-    if st.button("Submit"):
+    if st.button("提交"):
         if not query:
-            st.warning("Please ask a question")
+            st.warning("请提出问题")
         
         else:
             with st.spinner("Thinking..."):
@@ -166,35 +166,35 @@ def main():
                 st.write(result)
 
     with st.sidebar:
-        st.title("API Keys")
-        gemini_api_key = st.text_input("Enter your Gemini API key:", type="password")
+        st.title("API 密钥")
+        gemini_api_key = st.text_input("输入您的 Gemini API 密钥：", type="password")
 
         if st.button("Enter"):
             if gemini_api_key:
                 st.session_state.gemini_api_key = gemini_api_key
-                st.success("API key saved!")
+                st.success("API 密钥已保存！")
 
             else:
-                st.warning("Please enter your Gemini API key to proceed.")
+                st.warning("请输入您的 Gemini API 密钥以继续。")
     
     with st.sidebar:
         st.markdown("---")
-        pdf_docs = st.file_uploader("Upload your research documents related to Pharmaceutical Sciences (Optional) :memo:",
+        pdf_docs = st.file_uploader("上传与制药科学相关的研究文档（可选） :memo:",
                                     type=["pdf"],
                                     accept_multiple_files=True
         )
         
-        if st.button("Submit & Process"):
+        if st.button("提交并处理"):
             if not pdf_docs:
-                st.warning("Please upload the file")
+                st.warning("请上传文件")
 
             else:
-                with st.spinner("Processing your documents..."):
+                with st.spinner("正在处理您的文档..."):
                     add_to_db(pdf_docs)
-                    st.success(":file_folder: Documents successfully added to the database!")
+                    st.success(":file_folder: 文档已成功添加到数据库！")
 
     # Sidebar Footer
-    st.sidebar.write("Built with ❤️ by [Charan](https://www.linkedin.com/in/codewithcharan/)")
+    st.sidebar.write("由 [Charan](https://www.linkedin.com/in/codewithcharan/) 用心构建")
              
 if __name__ == "__main__":
     main()

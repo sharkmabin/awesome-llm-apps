@@ -7,47 +7,47 @@ from agno.run.agent import RunOutput
 from agno.tools.mcp import MCPTools
 from mcp import StdioServerParameters
 
-st.set_page_config(page_title="🐙 GitHub MCP Agent", page_icon="🐙", layout="wide")
+st.set_page_config(page_title="🐙 GitHub MCP智能体", page_icon="🐙", layout="wide")
 
-st.markdown("<h1 class='main-header'>🐙 GitHub MCP Agent</h1>", unsafe_allow_html=True)
-st.markdown("Explore GitHub repositories with natural language using the Model Context Protocol")
+st.markdown("<h1 class='main-header'>🐙 GitHub MCP 代理</h1>", unsafe_allow_html=True)
+st.markdown("使用模型上下文协议通过自然语言探索 GitHub 仓库")
 
 with st.sidebar:
-    st.header("🔑 Authentication")
+    st.header("🔑 身份验证")
     
-    openai_key = st.text_input("OpenAI API Key", type="password",
-                              help="Required for the AI agent to interpret queries and format results")
+    openai_key = st.text_input("OpenAI API 密钥", type="password",
+                              help="AI智能体解释查询和格式化结果所需")
     if openai_key:
         os.environ["OPENAI_API_KEY"] = openai_key
     
-    github_token = st.text_input("GitHub Token", type="password", 
+    github_token = st.text_input("GitHub令牌", type="password", 
                                 help="Create a token with repo scope at github.com/settings/tokens")
     if github_token:
         os.environ["GITHUB_TOKEN"] = github_token
     
     st.markdown("---")
-    st.markdown("### Example Queries")
+    st.markdown("### 示例查询")
     
     st.markdown("**Issues**")
-    st.markdown("- Show me issues by label")
-    st.markdown("- What issues are being actively discussed?")
+    st.markdown("- 按标签显示问题")
+    st.markdown("- 正在讨论哪些问题？")
     
-    st.markdown("**Pull Requests**")
-    st.markdown("- What PRs need review?")
-    st.markdown("- Show me recent merged PRs")
+    st.markdown("**拉取请求**")
+    st.markdown("- 哪些 PR 需要评审？")
+    st.markdown("- 显示最近合并的 PR")
     
     st.markdown("**Repository**")
-    st.markdown("- Show repository health metrics")
-    st.markdown("- Show repository activity patterns")
+    st.markdown("- 显示仓库健康指标")
+    st.markdown("- 显示仓库活动模式")
     
     st.markdown("---")
-    st.caption("Note: Always specify the repository in your query if not already selected in the main input.")
+    st.caption("注意：如果尚未在主输入中选择仓库，请在查询中始终指定仓库。")
 
 col1, col2 = st.columns([3, 1])
 with col1:
-    repo = st.text_input("Repository", value="Shubhamsaboo/awesome-llm-apps", help="Format: owner/repo")
+    repo = st.text_input("Repository", value="Shubhamsaboo/awesome-llm-apps", help="格式：所有者/仓库")
 with col2:
-    query_type = st.selectbox("Query Type", [
+    query_type = st.selectbox("查询类型", [
         "Issues", "Pull Requests", "Repository Activity", "Custom"
     ])
 
@@ -60,8 +60,8 @@ elif query_type == "Repository Activity":
 else:
     query_template = ""
 
-query = st.text_area("Your Query", value=query_template, 
-                     placeholder="What would you like to know about this repository?")
+query = st.text_area("您的查询", value=query_template, 
+                     placeholder="您想了解这个代码库的什么信息？")
 
 async def run_github_agent(message):
     if not os.getenv("GITHUB_TOKEN"):
@@ -108,15 +108,15 @@ async def run_github_agent(message):
     except Exception as e:
         return f"Error: {str(e)}"
 
-if st.button("🚀 Run Query", type="primary", use_container_width=True):
+if st.button("🚀 运行查询", type="primary", use_container_width=True):
     if not openai_key:
-        st.error("Please enter your OpenAI API key in the sidebar")
+        st.error("请在侧边栏中输入您的 OpenAI API 密钥")
     elif not github_token:
-        st.error("Please enter your GitHub token in the sidebar")
+        st.error("请在侧边栏中输入您的 GitHub 令牌")
     elif not query:
-        st.error("Please enter a query")
+        st.error("请输入查询")
     else:
-        with st.spinner("Analyzing GitHub repository..."):
+        with st.spinner("正在分析 GitHub 仓库..."):
             if repo and repo not in query:
                 full_query = f"{query} in {repo}"
             else:
@@ -124,26 +124,26 @@ if st.button("🚀 Run Query", type="primary", use_container_width=True):
                 
             result = asyncio.run(run_github_agent(full_query))
         
-        st.markdown("### Results")
+        st.markdown("### 结果")
         st.markdown(result)
 
 if 'result' not in locals():
     st.markdown(
         """<div class='info-box'>
-        <h4>How to use this app:</h4>
+        <h4>如何使用此应用：</h4>
         <ol>
-            <li>Enter your <strong>OpenAI API key</strong> in the sidebar (powers the AI agent)</li>
-            <li>Enter your <strong>GitHub token</strong> in the sidebar</li>
-            <li>Specify a repository (e.g., Shubhamsaboo/awesome-llm-apps)</li>
-            <li>Select a query type or write your own</li>
-            <li>Click 'Run Query' to see results</li>
+            <li>在侧边栏中输入您的 <strong>OpenAI API 密钥</strong>（用于驱动 AI 智能体）</li>
+            <li>在侧边栏中输入您的 <strong>GitHub 令牌</strong></li>
+            <li>指定一个仓库（例如，Shubhamsaboo/awesome-llm-apps）</li>
+            <li>选择一个查询类型或编写您自己的查询</li>
+            <li>点击“运行查询”以查看结果</li>
         </ol>
-        <p><strong>How it works:</strong></p>
+        <p><strong>工作原理：</strong></p>
         <ul>
-            <li>Uses the official GitHub MCP server via Docker for real-time access to GitHub API</li>
-            <li>AI Agent (powered by OpenAI) interprets your queries and calls appropriate GitHub APIs</li>
-            <li>Results are formatted in readable markdown with insights and links</li>
-            <li>Queries work best when focused on specific aspects like issues, PRs, or repository info</li>
+            <li>通过 Docker 使用官方 GitHub MCP 服务器，实时访问 GitHub API</li>
+            <li>AI 智能体（由 OpenAI 驱动）解释您的查询并调用相应的 GitHub API</li>
+            <li>结果以可读的 markdown 格式呈现，包含见解和链接</li>
+            <li>查询在聚焦于特定方面（如问题、拉取请求或仓库信息）时效果最佳</li>
         </ul>
         </div>""", 
         unsafe_allow_html=True

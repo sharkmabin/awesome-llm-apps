@@ -14,11 +14,9 @@ export function ToolCallPreview() {
   return (
     <div className="flex flex-col gap-3">
       <div>
-        <h2 className="text-sm font-semibold text-slate-900">Test MCP Tools</h2>
+        <h2 className="text-sm font-semibold text-slate-900">测试 MCP 工具</h2>
         <p className="mt-1 text-xs leading-relaxed text-slate-500">
-          Use the chat to trigger tool calls. This panel gives you starter
-          prompts while the conversation thread shows actual tool invocations
-          and results.
+          使用聊天触发工具调用。此面板为您提供启动提示，而对话线程则显示实际的工具调用和结果。
         </p>
       </div>
 

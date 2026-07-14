@@ -1,44 +1,45 @@
-# Conversation Management
+# 对话管理
 
-Demonstrates manual conversation threading with `to_input_list()` and automatic management with Sessions.
+演示使用 `to_input_list()` 进行手动对话线程管理，以及使用 会话 进行自动管理。
 
-## 🎯 What This Demonstrates
+## 🎯 本示例演示内容
 
-- **Manual Threading**: Using `result.to_input_list()` for conversation history
-- **Automatic Sessions**: Using `SQLiteSession` for memory management
-- **Conversation Context**: Maintaining state across multiple turns
-- **Thread Management**: Different approaches to conversation flow
+- **手动线程管理**：使用 `result.to_input_list()` 管理对话历史
+- **自动会话**：使用 `SQLiteSession` 进行记忆管理
+- **对话上下文**：在多轮对话中保持状态
+- **线程管理**：对话流程的不同处理方式
 
-## 🚀 Quick Start
+## 🚀 快速开始
 
-1. **Install OpenAI Agents SDK**:
+1. **安装 OpenAI Agents SDK**：
    ```bash
    pip install openai-agents
    ```
 
-2. **Set up environment**:
+2. **设置环境**：
    ```bash
    cp ../env.example .env
    # Edit .env and add your OpenAI API key
+   默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
    ```
 
-3. **Run the agent**:
+3. **运行智能体**：
    ```python
    import asyncio
-   from agent import manual_conversation_example, session_conversation_example
-   
+   from agent import manual_conversation_example, 会话_conversation_example
+
    # Test manual conversation management
    asyncio.run(manual_conversation_example())
    ```
 
-## 💡 Key Concepts
+## 💡 关键概念
 
-- **to_input_list()**: Manual conversation history management
-- **SQLiteSession**: Automatic conversation persistence
-- **Context Preservation**: Maintaining conversation state
-- **Session Storage**: In-memory vs persistent storage
+- **to_input_list()**：手动管理对话历史
+- **SQLiteSession**：自动持久化对话
+- **上下文保留**：保持对话状态
+- **会话存储**：内存存储与持久化存储
 
-## 🔗 Next Steps
+## 🔗 后续步骤
 
-- [Execution Methods](../4_1_execution_methods/README.md) - Basic execution patterns
-- [Streaming Events](../4_4_streaming_events/) - Real-time processing
+- [Execution Methods](../4_1_execution_methods/README.md) - 基础执行模式
+- [Streaming Events](../4_4_streaming_events/) - 实时处理

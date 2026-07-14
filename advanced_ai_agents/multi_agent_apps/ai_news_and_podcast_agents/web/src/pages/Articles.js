@@ -53,7 +53,7 @@ const Articles = () => {
             setHasNext(data.has_next || false);
             setHasPrev(data.has_prev || false);
          } catch (err) {
-            setError(`Failed to fetch articles: ${err.message}`);
+            setError(`获取文章失败：${err.message}`);
             console.error('Error fetching articles:', err);
          } finally {
             setLoading(false);
@@ -120,7 +120,7 @@ const Articles = () => {
                      <div className="absolute inset-0 bg-emerald-500 opacity-30 blur-md rounded-full"></div>
                   </div>
                </div>
-               <h1 className="text-2xl font-medium text-gray-100 ml-10">Latest Articles</h1>
+               <h1 className="text-2xl font-medium text-gray-100 ml-10">最新文章</h1>
             </div>
             <div className="flex items-center space-x-2">
                <div className="relative flex-grow">
@@ -128,7 +128,7 @@ const Articles = () => {
                      type="text"
                      value={searchQuery}
                      onChange={e => setSearchQuery(e.target.value)}
-                     placeholder="Search articles..."
+                     placeholder="搜索文章..."
                      className="w-full pl-10 pr-4 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 text-gray-300"
                   />
                   <div className="absolute left-3 top-2.5 text-gray-500">
@@ -152,7 +152,7 @@ const Articles = () => {
                   onClick={() => setIsFilterOpen(!isFilterOpen)}
                   className="flex items-center justify-center p-2 bg-gradient-to-r from-gray-800 to-gray-900 border border-gray-700 rounded-sm shadow-sm hover:border-gray-600 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors duration-200"
                   aria-expanded={isFilterOpen}
-                  aria-label="Toggle filters"
+                  aria-label="切换过滤器"
                >
                   <svg
                      xmlns="http://www.w3.org/2000/svg"
@@ -190,7 +190,7 @@ const Articles = () => {
                            htmlFor="dateFrom"
                            className="block text-sm font-medium text-gray-300 mb-1"
                         >
-                           From Date
+                           开始日期
                         </label>
                         <input
                            type="date"
@@ -205,7 +205,7 @@ const Articles = () => {
                            htmlFor="dateTo"
                            className="block text-sm font-medium text-gray-300 mb-1"
                         >
-                           To Date
+                           结束日期
                         </label>
                         <input
                            type="date"
@@ -221,14 +221,14 @@ const Articles = () => {
                         type="submit"
                         className="flex-1 px-4 py-2 bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-600 hover:to-emerald-700 text-white rounded-sm hover:shadow-md hover:shadow-emerald-900/50 focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:ring-offset-2 text-sm font-medium transition-all duration-300"
                      >
-                        Apply Filters
+                        应用筛选器
                      </button>
                      <button
                         type="button"
                         onClick={handleResetFilters}
                         className="flex-1 px-4 py-2 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-gray-300 rounded-sm hover:shadow-md focus:outline-none focus:ring-1 focus:ring-gray-500 focus:ring-offset-2 text-sm font-medium transition-all duration-300"
                      >
-                        Reset
+                        重置
                      </button>
                   </div>
                </form>
@@ -236,7 +236,7 @@ const Articles = () => {
          )}
          {(selectedSource || dateFrom || dateTo) && (
             <div className="flex flex-wrap items-center gap-2 mb-4">
-               <span className="text-sm text-gray-400 font-medium">Active filters:</span>
+               <span className="text-sm text-gray-400 font-medium">活动筛选器:</span>
                {selectedSource && (
                   <span className="inline-flex items-center px-2 py-1 rounded-sm text-xs font-medium bg-gradient-to-r from-gray-900 to-gray-800 text-gray-300 border border-gray-700">
                      Source: {selectedSource}
@@ -266,7 +266,7 @@ const Articles = () => {
                      <button
                         onClick={() => setDateFrom('')}
                         className="ml-1.5 text-emerald-500 hover:text-emerald-200 transition-colors duration-200"
-                        aria-label="Remove date from filter"
+                        aria-label="从筛选器中移除日期"
                      >
                         <svg
                            xmlns="http://www.w3.org/2000/svg"
@@ -290,7 +290,7 @@ const Articles = () => {
                      <button
                         onClick={() => setDateTo('')}
                         className="ml-1.5 text-emerald-500 hover:text-emerald-200 transition-colors duration-200"
-                        aria-label="Remove date to filter"
+                        aria-label="从筛选器中移除日期"
                      >
                         <svg
                            xmlns="http://www.w3.org/2000/svg"
@@ -352,8 +352,8 @@ const Articles = () => {
                      d="M19 20H5a2 2 0 01-2-2V6a2 2 0 012-2h10a2 2 0 012 2v1m2 13a2 2 0 01-2-2V7m2 13a2 2 0 002-2V9a2 2 0 00-2-2h-2m-4-3H9M7 16h6M7 8h6v4H7V8z"
                   />
                </svg>
-               <p className="text-lg text-gray-300 font-medium">No articles found</p>
-               <p className="text-gray-400 mt-1">Try adjusting your filters or search query</p>
+               <p className="text-lg text-gray-300 font-medium">未找到文章</p>
+               <p className="text-gray-400 mt-1">尝试调整您的过滤器或搜索查询</p>
             </div>
          ) : (
             <div className="grid grid-cols-1 gap-4">
@@ -451,7 +451,7 @@ const Articles = () => {
                                           : ''
                                     } transition-colors duration-200`}
                                  >
-                                    Read more
+                                    了解更多
                                  </span>
                               </div>
                            </div>
@@ -465,7 +465,7 @@ const Articles = () => {
             <div className="mt-6 flex items-center justify-between bg-gradient-to-r from-gray-800 to-gray-900 p-3 rounded-sm border-t border-gray-700">
                <div className="flex items-center text-xs text-gray-400">
                   Showing <span className="font-medium text-gray-300 px-1">{articles.length}</span>{' '}
-                  of <span className="font-medium text-gray-300 px-1">{totalItems}</span> results
+                  of <span className="font-medium text-gray-300 px-1">{totalItems}</span> 结果
                </div>
                <div className="hidden sm:flex sm:flex-1 sm:items-center sm:justify-end">
                   <nav
@@ -533,7 +533,7 @@ const Articles = () => {
                               : 'bg-gradient-to-b from-gray-800 to-gray-900 text-gray-600 border border-gray-700 cursor-not-allowed opacity-70'
                         } transition-colors duration-200`}
                      >
-                        <span className="sr-only">Next</span>
+                        <span className="sr-only">下一步</span>
                         <svg
                            className="h-5 w-5"
                            xmlns="http://www.w3.org/2000/svg"
@@ -599,7 +599,7 @@ const Articles = () => {
                            : 'bg-gradient-to-b from-gray-800 to-gray-900 text-gray-500 border border-gray-700 cursor-not-allowed'
                      } transition-colors duration-200`}
                   >
-                     Next
+                     下一步
                   </button>
                </div>
             </div>

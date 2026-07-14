@@ -19,7 +19,7 @@ warnings.filterwarnings("ignore", category=UserWarning, module="pydantic")
 pattern = re.compile(r"```python\n(.*?)\n```", re.DOTALL)
 
 def code_interpret(e2b_code_interpreter: Sandbox, code: str) -> Optional[List[Any]]:
-    with st.spinner('Executing code in E2B sandbox...'):
+    with st.spinner('在 E2B 沙箱中执行代码...'):
         stdout_capture = io.StringIO()
         stderr_capture = io.StringIO()
 
@@ -29,15 +29,15 @@ def code_interpret(e2b_code_interpreter: Sandbox, code: str) -> Optional[List[An
                 exec = e2b_code_interpreter.run_code(code)
 
         if stderr_capture.getvalue():
-            print("[Code Interpreter Warnings/Errors]", file=sys.stderr)
+            print("[代码解释器 警告/错误]", file=sys.stderr)
             print(stderr_capture.getvalue(), file=sys.stderr)
 
         if stdout_capture.getvalue():
-            print("[Code Interpreter Output]", file=sys.stdout)
+            print("[代码解释器 输出]", file=sys.stdout)
             print(stdout_capture.getvalue(), file=sys.stdout)
 
         if exec.error:
-            print(f"[Code Interpreter ERROR] {exec.error}", file=sys.stderr)
+            print(f"[代码解释器 错误] {exec.error}", file=sys.stderr)
             return None
         return exec.results
 
@@ -59,7 +59,7 @@ IMPORTANT: Always use the dataset path variable '{dataset_path}' in your code wh
         {"role": "user", "content": user_message},
     ]
 
-    with st.spinner('Getting response from Together AI LLM model...'):
+    with st.spinner('正在从Together AI LLM模型获取响应...'):
         client = Together(api_key=st.session_state.together_api_key)
         response = client.chat.completions.create(
             model=st.session_state.model_name,
@@ -73,7 +73,7 @@ IMPORTANT: Always use the dataset path variable '{dataset_path}' in your code wh
             code_interpreter_results = code_interpret(e2b_code_interpreter, python_code)
             return code_interpreter_results, response_message.content
         else:
-            st.warning(f"Failed to match any Python code in model's response")
+            st.warning(f"模型响应中未匹配到任何 Python 代码")
             return None, response_message.content
 
 def upload_dataset(code_interpreter: Sandbox, uploaded_file) -> str:
@@ -83,14 +83,14 @@ def upload_dataset(code_interpreter: Sandbox, uploaded_file) -> str:
         code_interpreter.files.write(dataset_path, uploaded_file)
         return dataset_path
     except Exception as error:
-        st.error(f"Error during file upload: {error}")
+        st.error(f"文件上传时出错: {error}")
         raise error
 
 
 def main():
     """Main Streamlit application."""
-    st.title("📊 AI Data Visualization Agent")
-    st.write("Upload your dataset and ask questions about it!")
+    st.title("📊 AI 数据可视化智能体")
+    st.write("上传数据集并提出相关问题！")
 
     # Initialize session state variables
     if 'together_api_key' not in st.session_state:
@@ -101,13 +101,13 @@ def main():
         st.session_state.model_name = ''
 
     with st.sidebar:
-        st.header("API Keys and Model Configuration")
-        st.session_state.together_api_key = st.sidebar.text_input("Together AI API Key", type="password")
-        st.sidebar.info("💡 Everyone gets a free $1 credit by Together AI - AI Acceleration Cloud platform")
-        st.sidebar.markdown("[Get Together AI API Key](https://api.together.ai/signin)")
+        st.header("API 密钥和模型配置")
+        st.session_state.together_api_key = st.sidebar.text_input("Together AI API 密钥", type="password")
+        st.sidebar.info("💡 Together AI - AI 加速云平台为每个人提供免费的 $1 信用额度")
+        st.sidebar.markdown("[获取 Together AI API 密钥](https://api.together.ai/signin)")
         
-        st.session_state.e2b_api_key = st.sidebar.text_input("Enter E2B API Key", type="password")
-        st.sidebar.markdown("[Get E2B API Key](https://e2b.dev/docs/legacy/getting-started/api-key)")
+        st.session_state.e2b_api_key = st.sidebar.text_input("输入 E2B API 密钥", type="password")
+        st.sidebar.markdown("[获取 E2B API 密钥](https://e2b.dev/docs/legacy/getting-started/api-key)")
         
         # Add model selection dropdown
         model_options = {
@@ -123,25 +123,25 @@ def main():
         )
         st.session_state.model_name = model_options[st.session_state.model_name]
 
-    uploaded_file = st.file_uploader("Choose a CSV file", type="csv")
+    uploaded_file = st.file_uploader("选择CSV文件", type="csv")
     
     if uploaded_file is not None:
         # Display dataset with toggle
         df = pd.read_csv(uploaded_file)
-        st.write("Dataset:")
-        show_full = st.checkbox("Show full dataset")
+        st.write("数据集：")
+        show_full = st.checkbox("显示完整数据集")
         if show_full:
             st.dataframe(df)
         else:
-            st.write("Preview (first 5 rows):")
+            st.write("预览（前5行）：")
             st.dataframe(df.head())
         # Query input
-        query = st.text_area("What would you like to know about your data?",
+        query = st.text_area("您想了解您的数据的什么信息？",
                             "Can you compare the average cost for two people between different categories?")
         
         if st.button("Analyze"):
             if not st.session_state.together_api_key or not st.session_state.e2b_api_key:
-                st.error("Please enter both API keys in the sidebar.")
+                st.error("请在侧边栏中填写两个API密钥")
             else:
                 with Sandbox(api_key=st.session_state.e2b_api_key) as code_interpreter:
                     # Upload the dataset
@@ -151,7 +151,7 @@ def main():
                     code_results, llm_response = chat_with_llm(code_interpreter, query, dataset_path)
                     
                     # Display LLM's text response
-                    st.write("AI Response:")
+                    st.write("AI响应：")
                     st.write(llm_response)
                     
                     # Display results/visualizations

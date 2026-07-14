@@ -45,7 +45,7 @@ class CustomZoomTool(ZoomTool):
             return str(self.access_token)
 
         except requests.RequestException as e:
-            logger.error(f"Error fetching access token: {e}")
+            logger.error(f"获取访问令牌时出错: {e}")
             return ""
 
     def _set_parent_token(self, token: str) -> None:
@@ -102,7 +102,7 @@ def init_session_state() -> None:
 def create_resume_analyzer() -> Agent:
     """Creates and returns a resume analysis agent."""
     if not st.session_state.openai_api_key:
-        st.error("Please enter your OpenAI API key first.")
+        st.error("请先输入您的 OpenAI API 密钥。")
         return None
 
     return Agent(
@@ -183,7 +183,7 @@ def extract_text_from_pdf(pdf_file) -> str:
             text += page.extract_text()
         return text
     except Exception as e:
-        st.error(f"Error extracting PDF text: {str(e)}")
+        st.error(f"提取 PDF 文本时出错: {str(e)}")
         return ""
 
 
@@ -219,16 +219,16 @@ def analyze_resume(
 
         assistant_message = next((msg.content for msg in response.messages if msg.role == 'assistant'), None)
         if not assistant_message:
-            raise ValueError("No assistant message found in response.")
+            raise ValueError("在响应中未找到助手消息。")
 
         result = json.loads(assistant_message.strip())
         if not isinstance(result, dict) or not all(k in result for k in ["selected", "feedback"]):
-            raise ValueError("Invalid response format")
+            raise ValueError("响应格式无效")
 
         return result["selected"], result["feedback"]
 
     except (json.JSONDecodeError, ValueError) as e:
-        st.error(f"Error processing response: {str(e)}")
+        st.error(f"处理响应时出错: {str(e)}")
         return False, f"Error analyzing resume: {str(e)}"
 
 
@@ -308,34 +308,34 @@ def schedule_interview(scheduler: Agent, candidate_email: str, email_agent: Agen
             """
         )
         
-        st.success("Interview scheduled successfully! Check your email for details.")
+        st.success("面试已成功安排！请检查您的邮箱以获取详细信息。")
         
     except Exception as e:
-        logger.error(f"Error scheduling interview: {str(e)}")
-        st.error("Unable to schedule interview. Please try again.")
+        logger.error(f"安排面试时出错: {str(e)}")
+        st.error("无法安排面试。请重试。")
 
 
 def main() -> None:
-    st.title("AI Recruitment System")
+    st.title("AI招聘系统")
 
     init_session_state()
     with st.sidebar:
         st.header("Configuration")
         
         # OpenAI Configuration
-        st.subheader("OpenAI Settings")
-        api_key = st.text_input("OpenAI API Key", type="password", value=st.session_state.openai_api_key, help="Get your API key from platform.openai.com")
+        st.subheader("OpenAI 设置")
+        api_key = st.text_input("OpenAI API 密钥", type="password", value=st.session_state.openai_api_key, help="从 platform.openai.com 获取您的API密钥")
         if api_key: st.session_state.openai_api_key = api_key
 
-        st.subheader("Zoom Settings")
-        zoom_account_id = st.text_input("Zoom Account ID", type="password", value=st.session_state.zoom_account_id)
-        zoom_client_id = st.text_input("Zoom Client ID", type="password", value=st.session_state.zoom_client_id)
-        zoom_client_secret = st.text_input("Zoom Client Secret", type="password", value=st.session_state.zoom_client_secret)
+        st.subheader("Zoom 设置")
+        zoom_account_id = st.text_input("Zoom 账户 ID", type="password", value=st.session_state.zoom_account_id)
+        zoom_client_id = st.text_input("Zoom 客户端 ID", type="password", value=st.session_state.zoom_client_id)
+        zoom_client_secret = st.text_input("Zoom 客户端密钥", type="password", value=st.session_state.zoom_client_secret)
         
-        st.subheader("Email Settings")
-        email_sender = st.text_input("Sender Email", value=st.session_state.email_sender, help="Email address to send from")
-        email_passkey = st.text_input("Email App Password", type="password", value=st.session_state.email_passkey, help="App-specific password for email")
-        company_name = st.text_input("Company Name", value=st.session_state.company_name, help="Name to use in email communications")
+        st.subheader("邮件设置")
+        email_sender = st.text_input("发送者邮箱", value=st.session_state.email_sender, help="发送邮件的邮箱地址")
+        email_passkey = st.text_input("邮箱应用密码", type="password", value=st.session_state.email_passkey, help="用于电子邮件的应用特定密码")
+        company_name = st.text_input("公司名称", value=st.session_state.company_name, help="邮件通信中使用的名称")
 
         if zoom_account_id: st.session_state.zoom_account_id = zoom_account_id
         if zoom_client_id: st.session_state.zoom_client_id = zoom_client_id
@@ -351,18 +351,18 @@ def main() -> None:
 
     missing_configs = [k for k, v in required_configs.items() if not v]
     if missing_configs:
-        st.warning(f"Please configure the following in the sidebar: {', '.join(missing_configs)}")
+        st.warning(f"请在侧边栏中配置以下内容：{', '.join(missing_configs)}")
         return
 
     if not st.session_state.openai_api_key:
-        st.warning("Please enter your OpenAI API key in the sidebar to continue.")
+        st.warning("请在侧边栏中输入您的 OpenAI API 密钥以继续。")
         return
 
     role = st.selectbox("Select the role you're applying for:", ["ai_ml_engineer", "frontend_engineer", "backend_engineer"])
-    with st.expander("View Required Skills", expanded=True): st.markdown(ROLE_REQUIREMENTS[role])
+    with st.expander("查看所需技能", expanded=True): st.markdown(ROLE_REQUIREMENTS[role])
 
     # Add a "New Application" button before the resume upload
-    if st.button("📝 New Application"):
+    if st.button("📝 新应用程序"):
         # Clear only the application-related states
         keys_to_clear = ['resume_text', 'analysis_complete', 'is_selected', 'candidate_email', 'current_pdf']
         for key in keys_to_clear:
@@ -370,7 +370,7 @@ def main() -> None:
                 st.session_state[key] = None if key == 'current_pdf' else ""
         st.rerun()
 
-    resume_file = st.file_uploader("Upload your resume (PDF)", type=["pdf"], key="resume_uploader")
+    resume_file = st.file_uploader("上传简历 (PDF)", type=["pdf"], key="resume_uploader")
     if resume_file is not None and resume_file != st.session_state.get('current_pdf'):
         st.session_state.current_pdf = resume_file
         st.session_state.resume_text = ""
@@ -379,7 +379,7 @@ def main() -> None:
         st.rerun()
 
     if resume_file:
-        st.subheader("Uploaded Resume")
+        st.subheader("已上传简历")
         col1, col2 = st.columns([4, 1])
         
         with col1:
@@ -392,20 +392,20 @@ def main() -> None:
             finally: os.unlink(tmp_file_path)
         
         with col2:
-            st.download_button(label="📥 Download", data=resume_file, file_name=resume_file.name, mime="application/pdf")
+            st.download_button(label="📥 下载", data=resume_file, file_name=resume_file.name, mime="application/pdf")
         # Process the resume text
         if not st.session_state.resume_text:
-            with st.spinner("Processing your resume..."):
+            with st.spinner("正在处理您的简历..."):
                 resume_text = extract_text_from_pdf(resume_file)
                 if resume_text:
                     st.session_state.resume_text = resume_text
-                    st.success("Resume processed successfully!")
+                    st.success("恢复处理成功！")
                 else:
-                    st.error("Could not process the PDF. Please try again.")
+                    st.error("无法处理 PDF。请重试。")
 
     # Email input with session state
     email = st.text_input(
-        "Candidate's email address",
+        "候选人邮箱地址",
         value=st.session_state.candidate_email,
         key="email_input"
     )
@@ -413,31 +413,31 @@ def main() -> None:
 
     # Analysis and next steps
     if st.session_state.resume_text and email and not st.session_state.analysis_complete:
-        if st.button("Analyze Resume"):
-            with st.spinner("Analyzing your resume..."):
+        if st.button("分析简历"):
+            with st.spinner("正在分析您的简历..."):
                 resume_analyzer = create_resume_analyzer()
                 email_agent = create_email_agent()  # Create email agent here
                 
                 if resume_analyzer and email_agent:
-                    print("DEBUG: Starting resume analysis")
+                    print("调试：开始简历分析")
                     is_selected, feedback = analyze_resume(
                         st.session_state.resume_text,
                         role,
                         resume_analyzer
                     )
-                    print(f"DEBUG: Analysis complete - Selected: {is_selected}, Feedback: {feedback}")
+                    print(f"调试：分析完成 - 已选择：{is_selected}，反馈：{feedback}")
 
                     if is_selected:
-                        st.success("Congratulations! Your skills match our requirements.")
+                        st.success("恭喜！您的技能符合我们的要求。")
                         st.session_state.analysis_complete = True
                         st.session_state.is_selected = True
                         st.rerun()
                     else:
-                        st.warning("Unfortunately, your skills don't match our requirements.")
-                        st.write(f"Feedback: {feedback}")
+                        st.warning("很遗憾，您的技能不符合我们的要求。")
+                        st.write(f"反馈：{feedback}")
                         
                         # Send rejection email
-                        with st.spinner("Sending feedback email..."):
+                        with st.spinner("正在发送反馈邮件..."):
                             try:
                                 send_rejection_email(
                                     email_agent=email_agent,
@@ -445,74 +445,74 @@ def main() -> None:
                                     role=role,
                                     feedback=feedback
                                 )
-                                st.info("We've sent you an email with detailed feedback.")
+                                st.info("我们已向您发送包含详细反馈的邮件。")
                             except Exception as e:
-                                logger.error(f"Error sending rejection email: {e}")
-                                st.error("Could not send feedback email. Please try again.")
+                                logger.error(f"发送拒绝邮件时出错: {e}")
+                                st.error("无法发送反馈邮件。请重试。")
 
     if st.session_state.get('analysis_complete') and st.session_state.get('is_selected', False):
-        st.success("Congratulations! Your skills match our requirements.")
-        st.info("Click 'Proceed with Application' to continue with the interview process.")
+        st.success("恭喜！您的技能符合我们的要求。")
+        st.info("点击“继续申请”以继续面试流程。")
         
-        if st.button("Proceed with Application", key="proceed_button"):
-            print("DEBUG: Proceed button clicked")  # Debug
-            with st.spinner("🔄 Processing your application..."):
+        if st.button("继续申请", key="proceed_button"):
+            print("调试：点击继续按钮")  # Debug
+            with st.spinner("🔄 正在处理您的申请..."):
                 try:
-                    print("DEBUG: Creating email agent")  # Debug
+                    print("调试：正在创建邮件智能体")  # Debug
                     email_agent = create_email_agent()
-                    print(f"DEBUG: Email agent created: {email_agent}")  # Debug
+                    print(f"调试：邮件智能体已创建：{email_agent}")  # Debug
                     
-                    print("DEBUG: Creating scheduler agent")  # Debug
+                    print("调试：正在创建调度智能体")  # Debug
                     scheduler_agent = create_scheduler_agent()
-                    print(f"DEBUG: Scheduler agent created: {scheduler_agent}")  # Debug
+                    print(f"调试：创建调度智能体：{scheduler_agent}")  # Debug
 
                     # 3. Send selection email
-                    with st.status("📧 Sending confirmation email...", expanded=True) as status:
-                        print(f"DEBUG: Attempting to send email to {st.session_state.candidate_email}")  # Debug
+                    with st.status("📧 正在发送确认邮件...", expanded=True) as status:
+                        print(f"调试：正在尝试向 {st.session_state.candidate_email} 发送邮件")  # Debug
                         send_selection_email(
                             email_agent,
                             st.session_state.candidate_email,
                             role
                         )
-                        print("DEBUG: Email sent successfully")  # Debug
+                        print("调试：邮件发送成功")  # Debug
                         status.update(label="✅ Confirmation email sent!")
 
                     # 4. Schedule interview
-                    with st.status("📅 Scheduling interview...", expanded=True) as status:
-                        print("DEBUG: Attempting to schedule interview")  # Debug
+                    with st.status("📅 正在安排面试...", expanded=True) as status:
+                        print("调试：正在尝试安排面试")  # Debug
                         schedule_interview(
                             scheduler_agent,
                             st.session_state.candidate_email,
                             email_agent,
                             role
                         )
-                        print("DEBUG: Interview scheduled successfully")  # Debug
+                        print("调试：面试安排成功")  # Debug
                         status.update(label="✅ Interview scheduled!")
 
-                    print("DEBUG: All processes completed successfully")  # Debug
+                    print("调试：所有进程已成功完成")  # Debug
                     st.success("""
-                        🎉 Application Successfully Processed!
+                        🎉 申请已成功处理！
                         
-                        Please check your email for:
-                        1. Selection confirmation ✅
-                        2. Interview details with Zoom link 🔗
+                        请检查您的邮箱以获取：
+                        1. 选择确认 ✅
+                        2. 带 Zoom 链接的面试详情 🔗
                         
-                        Next steps:
-                        1. Review the role requirements
-                        2. Prepare for your technical interview
-                        3. Join the interview 5 minutes early
+                        下一步：
+                        1. 查看职位要求
+                        2. 为技术面试做准备
+                        3. 面试前5分钟加入会议
                     """)
 
                 except Exception as e:
-                    print(f"DEBUG: Error occurred: {str(e)}")  # Debug
-                    print(f"DEBUG: Error type: {type(e)}")  # Debug
+                    print(f"调试：发生错误：{str(e)}")  # Debug
+                    print(f"调试：错误类型：{type(e)}")  # Debug
                     import traceback
-                    print(f"DEBUG: Full traceback: {traceback.format_exc()}")  # Debug
-                    st.error(f"An error occurred: {str(e)}")
-                    st.error("Please try again or contact support.")
+                    print(f"调试：完整回溯：{traceback.format_exc()}")  # Debug
+                    st.error(f"发生错误: {str(e)}")
+                    st.error("请重试或联系支持")
 
     # Reset button
-    if st.sidebar.button("Reset Application"):
+    if st.sidebar.button("重置应用程序"):
         for key in st.session_state.keys():
             if key != 'openai_api_key':
                 del st.session_state[key]

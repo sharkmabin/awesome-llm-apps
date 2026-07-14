@@ -748,15 +748,15 @@ def check_business_registration(name: str, state: str = "IL") -> str:
 # ── Streamlit App ─────────────────────────────────────────────────────────────
 
 st.set_page_config(
-    page_title="Surelock Homes — AI Fraud Investigation Agent",
+    page_title="Surelock Homes — AI欺诈调查智能体",
     page_icon="🔍",
     layout="wide",
 )
 
-st.title("🔍 AI Fraud Investigation Agent")
+st.title("🔍 AI 欺诈调查智能体")
 st.caption(
-    "Autonomous childcare provider fraud investigation using public licensing records, "
-    "Cook County property data, Google Maps, and Claude via OpenRouter."
+    "使用公开许可记录、"
+    "库克县财产数据、谷歌地图和Claude通过OpenRouter进行自主儿童看护提供者欺诈调查。"
 )
 
 # ── Sidebar ───────────────────────────────────────────────────────────────────
@@ -764,14 +764,14 @@ with st.sidebar:
     st.header("Configuration")
 
     openrouter_key = st.text_input(
-        "OpenRouter API Key",
+        "OpenRouter API 密钥",
         type="password",
-        help="Get one at openrouter.ai — free tier available",
+        help="在openrouter.ai上获取——提供免费套餐",
     )
     google_key = st.text_input(
-        "Google Maps API Key",
+        "Google Maps API 密钥",
         type="password",
-        help="Needs Geocoding, Places, and Street View APIs enabled. Optional — skips visual analysis if omitted.",
+        help="需要启用地理编码、地点和街景API。可选——如果省略则跳过视觉分析。",
     )
     model_id = st.selectbox(
         "Model",
@@ -783,7 +783,7 @@ with st.sidebar:
             "openai/gpt-4o",
         ],
         index=0,
-        help="Claude Sonnet is a good balance of speed and quality",
+        help="Claude Sonnet在速度和质量之间取得了良好平衡",
     )
     _COOK_COUNTY_ZIPS = [
         "60623",  # Little Village / North Lawndale
@@ -798,14 +798,14 @@ with st.sidebar:
         "60624",  # Garfield Park
     ]
     zip_code = st.selectbox(
-        "ZIP Code (Cook County, IL)",
+        "邮编（库克县，伊利诺伊州）",
         options=_COOK_COUNTY_ZIPS,
         index=_COOK_COUNTY_ZIPS.index("60623"),
-        help="Property data is available for Cook County ZIPs only",
+        help="属性数据仅适用于库克县邮编",
     )
 
     investigate_btn = st.button(
-        "🔍 Start Investigation",
+        "🔍 开始调查",
         type="primary",
         disabled=not openrouter_key,
         use_container_width=True,
@@ -813,45 +813,45 @@ with st.sidebar:
 
     st.divider()
     st.markdown(
-        "**About:** This is a demo of [Surelock Homes](https://github.com/oso95/Surelock-Homes), "
-        "an open-source autonomous fraud investigation system for subsidized childcare."
+        "**关于:** 这是 [Surelock Homes](https://github.com/oso95/Surelock-Homes) 的演示，"
+        "一个用于补贴儿童看护的开源自主欺诈调查系统。"
     )
     st.markdown(
-        "**Scope:** Illinois only. Detects physical impossibility and anomalies in licensing records. "
-        "Does **not** detect attendance fraud (requires non-public CCAP billing data)."
+        "**范围:** 仅伊利诺伊州。检测许可记录中的物理不可能性和异常。"
+        "不会检测出勤欺诈（需要非公开的 CCAP 计费数据）。"
     )
 
 # ── Main Investigation Area ───────────────────────────────────────────────────
 if not investigate_btn:
     st.info(
-        "Enter your OpenRouter API key in the sidebar and click **Start Investigation** to begin. "
-        "The agent will search for licensed childcare providers in the ZIP code, "
-        "cross-reference property records, and narrate its findings in real time."
+        "在侧边栏中输入您的 OpenRouter API 密钥，然后点击 **开始调查** 来开始。"
+        "智能体将搜索该邮政编码的持牌托儿服务提供者，"
+        "交叉参考财产记录，并实时叙述其发现。"
     )
-    with st.expander("How it works"):
+    with st.expander("工作原理"):
         st.markdown("""
-**The agent uses 7 investigation tools:**
+**该智能体使用7种调查工具：**
 
-| Tool | Source |
+| 工具 | 数据源 |
 |------|--------|
-| `search_childcare_providers` | Illinois DCFS licensing database |
-| `get_property_data` | Cook County Assessor (Socrata open data) |
-| `calculate_max_capacity` | IL DCFS Part 407 building code math |
-| `get_street_view` | Google Street View API |
-| `get_places_info` | Google Places API |
-| `geocode_address` | Google Maps Geocoding API |
-| `check_business_registration` | IL Secretary of State |
+| `search_childcare_providers` | 伊利诺伊州DCFS许可数据库 |
+| `get_property_data` | 库克县评估员（Socrata开放数据） |
+| `calculate_max_capacity` | 伊利诺伊州DCFS第407部分建筑规范计算 |
+| `get_street_view` | Google街景API |
+| `get_places_info` | Google地点API |
+| `geocode_address` | Google地图地理编码API |
+| `check_business_registration` | 伊利诺伊州州务卿 |
 
-**What it looks for:**
-- Licensed capacity exceeding physical building size (mathematical impossibility)
-- Addresses where Google shows a different business or closed building
-- Multiple providers sharing one address
-- Providers with no Google presence, reviews, or business registration
-- Geographic clusters that seem non-random
+**它查找的内容：**
+- 许可容量超过物理建筑规模（数学上的不可能性）
+- Google显示不同业务或已关闭建筑的地址
+- 多个提供商共享一个地址
+- 没有Google存在、评价或业务注册的提供商
+- 看起来非随机的地理集群
 
-**What it cannot detect:**
-- Attendance fraud (billing for children who didn't attend)
-- Any fraud requiring non-public CCAP billing records
+**它无法检测到：**
+- 出勤欺诈（为未出席的儿童开具账单）
+- 任何需要非公开CCAP账单记录的欺诈行为
         """)
 
 elif investigate_btn and openrouter_key:
@@ -867,8 +867,8 @@ elif investigate_btn and openrouter_key:
         f"Narrate your full investigation."
     )
 
-    st.markdown(f"### Investigation: ZIP {zip_code}")
-    st.markdown(f"*Model: `{model_id}`*")
+    st.markdown(f"### 调查：ZIP {zip_code}")
+    st.markdown(f"*模型: `{model_id}`*")
     st.divider()
 
     # Build agent
@@ -898,7 +898,7 @@ elif investigate_btn and openrouter_key:
             compress_tool_results=True,  # Auto-compresses large tool responses to prevent context overflow
         )
     except Exception as exc:
-        st.error(f"Failed to initialize agent: {exc}")
+        st.error(f"初始化智能体失败: {exc}")
         st.stop()
 
     # Stream the investigation
@@ -906,7 +906,7 @@ elif investigate_btn and openrouter_key:
     parts: list = []
 
     try:
-        with st.spinner("Investigation in progress..."):
+        with st.spinner("调查进行中..."):
             for chunk in agent.run(query, stream=True):
                 content = getattr(chunk, "content", None)
                 if content:
@@ -914,12 +914,12 @@ elif investigate_btn and openrouter_key:
                     narration_area.markdown("".join(parts))
         full_text = "".join(parts)
 
-        st.success("Investigation complete.")
+        st.success("调查完成")
 
         # Display any Street View images collected during the investigation
         sv_cache: dict = st.session_state.get("street_view_cache", {})
         if sv_cache:
-            st.markdown("### Street View Images")
+            st.markdown("### 街景图像")
             for addr, frames in sv_cache.items():
                 st.markdown(f"**{addr}**")
                 cols = st.columns(min(len(frames), 4))
@@ -928,8 +928,8 @@ elif investigate_btn and openrouter_key:
             st.session_state.pop("street_view_cache", None)
 
     except Exception as exc:
-        st.error(f"Investigation error: {exc}")
+        st.error(f"调查错误: {exc}")
         partial = "".join(parts)
         if partial:
-            st.markdown("**Partial results:**")
+            st.markdown("**部分结果:**")
             st.markdown(partial)

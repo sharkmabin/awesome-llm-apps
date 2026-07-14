@@ -12,12 +12,12 @@ async def manual_conversation_example():
     
     # First turn
     result = await Runner.run(root_agent, "My name is Alice and I live in San Francisco.")
-    print(f"Turn 1: {result.final_output}")
+    print(f"第1次转弯: {result.final_output}")
     
     # Second turn - manually pass conversation history
     new_input = result.to_input_list() + [{"role": "user", "content": "What city do I live in?"}]
     result = await Runner.run(root_agent, new_input)
-    print(f"Turn 2: {result.final_output}")
+    print(f"第2次转弯: {result.final_output}")
     
     return result
 
@@ -30,10 +30,10 @@ async def session_conversation_example():
     
     # First turn
     result = await Runner.run(root_agent, "I'm a software developer working on AI projects.", session=session)
-    print(f"Session Turn 1: {result.final_output}")
+    print(f"会话轮次 1: {result.final_output}")
     
     # Second turn - session automatically remembers context
     result = await Runner.run(root_agent, "What kind of work do I do?", session=session)
-    print(f"Session Turn 2: {result.final_output}")
+    print(f"会话轮次 2: {result.final_output}")
     
     return result

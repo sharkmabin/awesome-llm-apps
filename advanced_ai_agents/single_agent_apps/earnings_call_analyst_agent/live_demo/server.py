@@ -118,7 +118,7 @@ async def create_session(request: SessionRequest, background_tasks: BackgroundTa
 async def get_session(session_id: str) -> dict[str, Any]:
     runtime = sessions.get(session_id)
     if not runtime:
-        raise HTTPException(status_code=404, detail="Unknown analysis session.")
+        raise HTTPException(status_code=404, detail="未知的分析会话。")
     payload: dict[str, Any] = {
         "session_id": runtime.session_id,
         "status": runtime.status,
@@ -157,7 +157,7 @@ async def _run_session(session_id: str) -> None:
             )
             transcript_source = "adk_audio"
         if not transcript:
-            raise RuntimeError("This video did not return usable transcript segments.")
+            raise RuntimeError("该视频未返回可用的字幕段落。")
         chunks = chunk_transcript(transcript, window_seconds=42)
 
         await _set_status(runtime, "research", 45, "Building company research pack")

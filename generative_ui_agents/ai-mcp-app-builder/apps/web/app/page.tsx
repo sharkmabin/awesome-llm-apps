@@ -112,7 +112,7 @@ function TopBar() {
     <nav className="mx-auto mb-3 flex w-full max-w-[1800px] shrink-0 items-center justify-between gap-3">
       <div className="flex min-w-0 flex-1 items-center gap-2 sm:gap-3">
         <span className="shrink-0 text-sm font-semibold leading-none tracking-tight text-slate-900 sm:text-base">
-          MCP App builder
+          MCP 应用构建器
         </span>
         <span
           className="hidden h-4 w-px shrink-0 bg-slate-200 sm:block"
@@ -120,14 +120,14 @@ function TopBar() {
         />
         <div className="flex min-w-0 items-center gap-1.5 sm:gap-2">
           <span className="shrink-0 text-[10px] font-medium text-slate-500 sm:text-xs">
-            Powered by
+            技术支持
           </span>
           <a
             href={logoUrl}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-w-0 shrink rounded-md outline-offset-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-slate-400"
-            aria-label="CopilotKit — open GitHub repository"
+            aria-label="CopilotKit — 打开 GitHub 仓库"
           >
             <Image
               src={copilotKitLogo}
@@ -155,8 +155,8 @@ function TopBar() {
           href={secondaryUrl}
           target="_blank"
           rel="noopener noreferrer"
-          title="View source on GitHub"
-          aria-label="View source on GitHub"
+          title="在 GitHub 上查看源码"
+          aria-label="在 GitHub 上查看源码"
           className="inline-flex h-8 w-8 items-center justify-center rounded-full border border-slate-200 bg-white/90 text-slate-600 shadow-sm transition hover:border-slate-300 hover:bg-slate-50 hover:text-slate-900 sm:h-9 sm:w-9"
         >
           <GitHubIcon className="h-[18px] w-[18px] sm:h-5 sm:w-5" />
@@ -339,7 +339,7 @@ function StudioView({
         </ul>
 
         {!loading && mergedTools.length === 0 && (
-          <EmptyState message="No tools yet. Add an MCP server or ask the agent to build one." />
+          <EmptyState message="暂无工具。添加一个 MCP 服务器或要求智能体构建一个。" />
         )}
       </section>
     </>

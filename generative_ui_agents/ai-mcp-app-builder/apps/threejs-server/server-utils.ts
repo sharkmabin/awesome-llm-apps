@@ -47,7 +47,7 @@ export async function startServer(
       if (!res.headersSent) {
         res.status(500).json({
           jsonrpc: "2.0",
-          error: { code: -32603, message: "Internal server error" },
+          error: { code: -32603, message: "内部服务器错误" },
           id: null,
         });
       }

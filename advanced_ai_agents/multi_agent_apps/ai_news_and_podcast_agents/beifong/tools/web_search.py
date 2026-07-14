@@ -38,7 +38,7 @@ def run_browser_search(agent: Agent, instruction: str) -> str:
     Returns:
         The results of the browser search
     """
-    print("Browser Search Input:", instruction)
+    print("浏览器搜索输入：", instruction)
     try:
         controller = Controller(output_model=WebSearchResults)
         session_id = agent.session_id

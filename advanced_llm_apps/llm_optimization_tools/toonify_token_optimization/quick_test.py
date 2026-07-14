@@ -10,7 +10,7 @@ from toon import encode, decode
 def quick_test():
     """Quick demonstration of Toonify savings."""
     
-    print("🎯 TOONIFY QUICK TEST")
+    print("🎯 TOONIFY快速测试")
     print("=" * 60)
     
     # Sample data: Product catalog
@@ -36,25 +36,25 @@ def quick_test():
     reduction = ((json_size - toon_size) / json_size) * 100
     
     # Display results
-    print(f"\n📄 JSON ({json_size} bytes):")
+    print(f"\n📄 JSON（{json_size} 字节）：")
     print(json_str)
     
-    print(f"\n🎯 TOON ({toon_size} bytes):")
+    print(f"\n🎯 TOON ({toon_size} 字节):")
     print(toon_str)
     
-    print(f"\n💰 Size Reduction: {reduction:.1f}%")
-    print(f"   Saved: {json_size - toon_size} bytes")
+    print(f"\n💰 大小减少：{reduction:.1f}%")
+    print(f"   已保存: {json_size - toon_size} 字节")
     
     # Verify roundtrip
     decoded = decode(toon_str)
     if decoded == products:
-        print("\n✅ Roundtrip verification: PASSED")
+        print("\n✅ 往返验证：通过")
     else:
-        print("\n❌ Roundtrip verification: FAILED")
+        print("\n❌ 往返验证：失败")
         return False
     
     print("\n" + "=" * 60)
-    print("✨ Installation verified! Run toonify_demo.py for full demo.")
+    print("✨ 安装验证成功！运行 toonify_demo.py 查看完整演示。")
     print("=" * 60)
     
     return True
@@ -65,10 +65,10 @@ if __name__ == "__main__":
         success = quick_test()
         exit(0 if success else 1)
     except ImportError as e:
-        print(f"\n❌ Error: {e}")
-        print("\n💡 Install dependencies with: pip install -r requirements.txt")
+        print(f"\n❌ 错误：{e}")
+        print("\n💡 使用以下命令安装依赖: pip install -r requirements.txt")
         exit(1)
     except Exception as e:
-        print(f"\n❌ Unexpected error: {e}")
+        print(f"\n❌ 意外错误：{e}")
         exit(1)
 

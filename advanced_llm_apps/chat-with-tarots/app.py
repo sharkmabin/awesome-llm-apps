@@ -13,15 +13,15 @@ csv_file_path = 'data/tarots.csv'
 try:
     # Read CSV file
     df = pd.read_csv(csv_file_path, sep=';', encoding='latin1')
-    print(f"CSV dataset loaded successfully: {csv_file_path}. Number of rows: {len(df)}")
+    print(f"CSV数据集加载成功：{csv_file_path}。行数：{len(df)}")
     
     # Clean and normalize column names
     df.columns = df.columns.str.strip().str.lower()
     
     # Debug: Show column details
-    print("\nDetails after cleanup:")
+    print("\n清理后的详细信息：")
     for col in df.columns:
-        print(f"Column: '{col}' (length: {len(col)})")
+        print(f"列：'{col}'（长度：{len(col)}）")
     
     # Define required columns (in lowercase)
     required_columns = ['card', 'upright', 'reversed', 'symbolism']
@@ -32,8 +32,8 @@ try:
     
     if missing_columns:
         raise ValueError(
-            f"Missing columns in CSV file: {', '.join(missing_columns)}\n"
-            f"Available columns: {', '.join(available_columns)}"
+            f"CSV 文件中缺少列：{', '.join(missing_columns)}\n"
+            f"可用列：{', '.join(available_columns)}"
         )
     
     # Create card meanings dictionary with cleaned data
@@ -46,16 +46,16 @@ try:
             'symbolism': str(row['symbolism']).strip() if pd.notna(row['symbolism']) else ''
         }
     
-    print(f"\nKnowledge base created with {len(card_meanings)} cards, meanings and symbolisms.")
+    print(f"\n知识库已创建，包含 {len(card_meanings)} 张卡片、含义和象征意义。")
     
 except FileNotFoundError:
-    print(f"Error: CSV File not found: {csv_file_path}")
+    print(f"错误：未找到CSV文件：{csv_file_path}")
     raise
 except ValueError as e:
-    print(f"Validation Error: {str(e)}")
+    print(f"验证错误：{str(e)}")
     raise
 except Exception as e:
-    print(f"Unexpected error: {str(e)}")
+    print(f"意外错误: {str(e)}")
     raise
 
 
@@ -70,7 +70,7 @@ Pay attention to these aspects:
 - Be mystical and provide information on the interpretation related to the symbolism of the cards, based on the specific column: {symbolism}.
 - At the end of the reading, always offer advice to improve or address the situation. Also, base it on your knowledge of psychology.
 """)
-print("\nPrompt Template 'prompt_analysis' defined.")
+print("\n提示模板 'prompt_analysis' 已定义。")
 
 # --- Create the LangChain Chain ---
 analyzer = (
@@ -86,26 +86,26 @@ analyzer = (
 
 # --- Frontend Streamlit ---
 st.set_page_config(
-    page_title="🔮 Interactive Tarot Reading",
+    page_title="🔮 互动塔罗占卜",
     page_icon="🃏",
     layout="wide",
     initial_sidebar_state="expanded"
 )
-st.title("🔮 Interactive Tarot Reading")
-st.markdown("Welcome to your personalized tarot consultation!")
+st.title("🔮 互动塔罗占卜")
+st.markdown("欢迎来到您的个性化塔罗占卜！")
 st.markdown("---")
 
-num_cards = st.selectbox("🃏 Select the number of cards for your spread (3 for a more focused answer, 7 for a more general overview).)", [3, 5, 7])
-context_question = st.text_area("✍️ Please enter your context or your question here. You can speak in natural language.", height=100)
+num_cards = st.selectbox("🃏 请选择您的占卜卡数量（3张用于更聚焦的答案，7张用于更全面的概述）", [3, 5, 7])
+context_question = st.text_area("✍️ 请在此输入您的上下文或问题。您可以使用自然语言表达。", height=100)
 
-if st.button("✨ Light your path: Draw and Analyze the Cards."):
+if st.button("✨ 点亮你的道路：绘制并分析卡片。"):
     if not context_question:
-        st.warning("For a more precise reading, please enter your context or question.")
+        st.warning("为了更精确的读取，请输入您的上下文或问题。")
     else:
         try:
             card_names_in_dataset = df['card'].unique().tolist()
             drawn_cards_list = hf.generate_random_draw(num_cards, card_names_in_dataset)
-            st.subheader("✨ Your Cards Revealed:")
+            st.subheader("✨ 你的卡片揭示了：")
             st.markdown("---")
 
             cols = st.columns(len(drawn_cards_list))
@@ -123,17 +123,17 @@ if st.button("✨ Light your path: Draw and Analyze the Cards."):
                             img = img.rotate(180)
                         st.image(img, caption=caption, width=150)
                     except FileNotFoundError:
-                        st.info(f"Symbol: {card_info['name']} {reversed_label} (Image not found at {image_path})")
+                        st.info(f"符号：{card_info['name']} {reversed_label}（图像未在 {image_path} 找到）")
 
             st.markdown("---")
-            with st.spinner("🔮 Unveiling the meanings..."):
+            with st.spinner("🔮 揭示含义..."):
                 analysis_result = analyzer.invoke({"cards": drawn_cards_list, "context": context_question})
-                st.subheader("📜 The Interpretation:")
+                st.subheader("📜 解释：")
                 st.write(analysis_result.content)
 
         except Exception as e:
-            st.error(f"An error has occurred: {e}")
-            st.error(f"Error details: {e}")
+            st.error(f"发生错误: {e}")
+            st.error(f"错误详情: {e}")
 
 st.markdown("---")
-st.info("Remember, the cards offer insights and reflections; your future is in your hands.")
+st.info("记住，卡片提供洞察和反思；你的未来掌握在自己手中。")

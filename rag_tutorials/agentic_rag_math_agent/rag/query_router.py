@@ -43,8 +43,8 @@ def query_kb(question: str):
     matched_text = node.get_text()
     similarity = node.score or 0.0
 
-    print(f"🔍 Matched Score: {similarity}")
-    print(f"🧠 Matched Content: {matched_text}")
+    print(f"🔍 匹配得分：{similarity}")
+    print(f"🧠 匹配内容: {matched_text}")
 
     return matched_text, similarity
 
@@ -84,7 +84,7 @@ Only include valid math steps — do not guess or make up answers.
 
 
 def answer_math_question(question: str):
-    print(f"🔍 Query: {question}")
+    print(f"🔍 查询：{question}")
 
     if not input_validator.forward(question):
         return "⚠️ This assistant only answers math-related academic questions."
@@ -94,10 +94,10 @@ def answer_math_question(question: str):
 
     try:
         kb_answer, similarity = query_kb(question)
-        print("🧪 KB raw answer:", kb_answer)
+        print("🧪 知识库原始答案:", kb_answer)
 
         if similarity > 0.:
-            print("✅ High similarity KB match, using GPT for step-by-step explanation...")
+            print("✅ 高相似度知识库匹配，使用 GPT 进行逐步解释...")
 
             prompt = f"""
 You are a helpful math tutor.
@@ -122,19 +122,19 @@ Use the KB content as your only source. Do not guess or recalculate.
             answer = llm.complete(prompt).text
             from_kb = True
         else:
-            raise ValueError("Low similarity match or empty")
+            raise ValueError("低相似度匹配或为空")
 
     except Exception as e:
-        print("⚠️ Using Web fallback because:", e)
+        print("⚠️ 使用网页回退方案，因为：", e)
         web_content = query_web(question)
         answer = explain_with_openai(question, web_content)
         from_kb = False
 
-    print(f"📦 Answer Source: {'KB' if from_kb else 'Web'}")
+    print(f"📦 答案来源: {'KB' if from_kb else 'Web'}")
 
     # Final Output Guardrail Check
     if not output_validator.forward(question, answer):
-        print("⚠️ Final answer failed validation — retrying with web content...")
+        print("⚠️ 最终答案验证失败——正在使用网页内容重试...")
 
         web_content = query_web(question)
         answer = explain_with_openai(question, web_content)
@@ -160,4 +160,4 @@ Given that c = 3×10⁸ m/s and e = 1.6×10⁻¹⁹ C, Planck's constant (in Js)
 (D) 6.8×10⁻³⁴
 """
     answer = answer_math_question(question)
-    print("\n🧠 Final Answer:\n", answer)
+    print("\n🧠 最终答案:\n", answer)

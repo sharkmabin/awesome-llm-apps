@@ -3,8 +3,8 @@ import streamlit as st
 from scrapegraphai.graphs import SmartScraperGraph
 
 # Set up the Streamlit app
-st.title("Web Scrapping AI Agent 🕵️‍♂️")
-st.caption("This app allows you to scrape a website using Llama 3.2")
+st.title("网页抓取 AI 智能体 🕵️‍♂️")
+st.caption("该应用程序允许您使用 Llama 3.2 抓取网站")
 
 # Set up the configuration for the SmartScraperGraph
 graph_config = {
@@ -21,9 +21,9 @@ graph_config = {
     "verbose": True,
 }
 # Get the URL of the website to scrape
-url = st.text_input("Enter the URL of the website you want to scrape")
+url = st.text_input("输入要抓取的网站 URL")
 # Get the user prompt
-user_prompt = st.text_input("What you want the AI agent to scrape from the website?")
+user_prompt = st.text_input("您希望AI智能体从网站上抓取什么内容？")
 
 # Create a SmartScraperGraph object
 smart_scraper_graph = SmartScraperGraph(

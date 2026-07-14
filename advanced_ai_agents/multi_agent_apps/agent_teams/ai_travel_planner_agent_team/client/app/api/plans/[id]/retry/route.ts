@@ -21,7 +21,7 @@ export async function POST(
       return NextResponse.json(
         {
           success: false,
-          message: 'Trip plan not found'
+          message: '未找到行程计划'
         },
         { status: 404 }
       );
@@ -96,7 +96,7 @@ export async function POST(
       return NextResponse.json(
         {
           success: false,
-          message: 'Failed to retry trip planning'
+          message: '重试行程规划失败'
         },
         { status: 500 }
       );
@@ -108,7 +108,7 @@ export async function POST(
     return NextResponse.json(
       {
         success: true,
-        message: 'Trip planning retry triggered successfully',
+        message: '行程规划重试已成功触发',
         response: responseData
       },
       { status: 200 }
@@ -132,7 +132,7 @@ export async function POST(
     return NextResponse.json(
       {
         success: false,
-        message: 'Failed to retry trip plan'
+        message: '重试行程计划失败'
       },
       { status: 500 }
     );

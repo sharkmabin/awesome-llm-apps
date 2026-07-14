@@ -1,76 +1,77 @@
-# AI Game Design Agent Team 🎮
+# AI 游戏设计智能体团队 🎮
 
-### 🎓 FREE Step-by-Step Tutorial 
-**👉 [Click here to follow our complete step-by-step tutorial](https://www.theunwindai.com/p/build-an-ai-game-design-agent-team) and learn how to build this from scratch with detailed code walkthroughs, explanations, and best practices.**
+### 🎓 免费分步教程
+**👉 [点击这里查看完整分步教程](https://www.theunwindai.com/p/build-an-ai-game-design-agent-team)，通过详细代码讲解、说明和最佳实践，学习如何从零构建这个项目。**
 
-The AI Game Design Agent Team is a collaborative game design system powered by [AG2](https://github.com/ag2ai/ag2?tab=readme-ov-file)(formerly AutoGen)'s AI Agent framework. This app generates comprehensive game concepts through the coordination of multiple specialized AI agents, each focusing on different aspects of game design based on user inputs such as game type, target audience, art style, and technical requirements. This is built on AG2's new swarm feature run through initiate_chat() method.
+AI Game Design Agent Team 是一个协作式游戏设计系统，由 [AG2](https://github.com/ag2ai/ag2?tab=readme-ov-file)（原 AutoGen）的 AI Agent framework 驱动。该应用通过协调多个专业 AI 智能体来生成完整游戏概念，每个智能体都会根据游戏类型、目标受众、美术风格和技术要求等用户输入，专注于游戏设计的不同方面。本项目基于 AG2 的新 swarm 功能，并通过 initiate_chat() 方法运行。
 
-## Features
+## 功能
 
-- **Specialized Game Design Agent Team**
+- **专业游戏设计智能体团队**
 
-  - 🎭 **Story Agent**: Specializes in narrative design and world-building, including character development, plot arcs, dialogue writing, and lore creation
-  - 🎮 **Gameplay Agent**: Focuses on game mechanics and systems design, including player progression, combat systems, resource management, and balancing
-  - 🎨 **Visuals Agent**: Handles art direction and audio design, covering UI/UX, character/environment art style, sound effects, and music composition
-  - ⚙️ **Tech Agent**: Provides technical architecture and implementation guidance, including engine selection, optimization strategies, networking requirements, and development roadmap
-  - 🎯 **Task Agent**: Coordinates between all specialized agents and ensures cohesive integration of different game aspects
+  - 🎭 **Story Agent**：专注叙事设计和世界观构建，包括角色发展、剧情弧线、对白写作和背景设定创建
+  - 🎮 **Gameplay Agent**：关注游戏机制和系统设计，包括玩家成长、战斗系统、资源管理和平衡
+  - 🎨 **Visuals Agent**：处理美术指导和音频设计，涵盖 UI/UX、角色/环境美术风格、音效和音乐创作
+  - ⚙️ **Tech Agent**：提供技术架构和实现指导，包括引擎选择、优化策略、联网需求和开发路线图
+  - 🎯 **Task Agent**：协调所有专业智能体，并确保不同游戏方面连贯整合
 
-- **Comprehensive Game Design Outputs**:
+- **综合游戏设计输出**：
 
-  - Detailed narrative and world-building elements
-  - Core gameplay mechanics and systems
-  - Visual and audio direction
-  - Technical specifications and requirements
-  - Development timeline and budget considerations
-  - Coherent game design from the team.
+  - 详细叙事和世界观构建元素
+  - 核心玩法机制和系统
+  - 视觉和音频方向
+  - 技术规格和需求
+  - 开发时间线和预算考量
+  - 团队产出的连贯游戏设计
 
-- **Customizable Input Parameters**:
+- **可自定义输入参数**：
 
-  - Game type and target audience
-  - Art style and visual preferences
-  - Platform requirements
-  - Development constraints (time, budget)
-  - Core mechanics and gameplay features
+  - 游戏类型和目标受众
+  - 美术风格和视觉偏好
+  - 平台需求
+  - 开发约束（时间、预算）
+  - 核心机制和玩法特性
 
-- **Interactive Results**:
-  - Quick show of game design ideas from each agent
-  - Detailed results are presented in expandable sections for easy navigation and reference
+- **交互式结果**：
+  - 快速展示每个智能体的游戏设计想法
+  - 详细结果以可展开区域呈现，便于导航和参考
 
-## How to Run
+## 如何运行
 
-Follow these steps to set up and run the application:
+按以下步骤设置并运行应用：
 
-1. **Clone the Repository**:
+1. **克隆仓库**：
 
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd advanced_ai_agents/multi_agent_apps/agent_teams/ai_game_design_agent_team
    ```
 
-2. **Install Dependencies**:
+2. **安装依赖**：
 
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Set Up OpenAI API Key**:
+3. **设置 OpenAI API Key**：
+   - 默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
 
-   - Obtain an OpenAI API key from [OpenAI's platform](https://platform.openai.com)
-   - You'll input this key in the app's sidebar when running
+   - 从 [OpenAI's platform](https://platform.openai.com) 获取 OpenAI API key
+   - 运行时你会在应用侧边栏输入这个 key
 
-4. **Run the Streamlit App**:
+4. **运行 Streamlit 应用**：
    ```bash
    streamlit run game_design_agent_team.py
    ```
 
-## Usage
+## 使用方法
 
-1. Enter your OpenAI API key in the sidebar
-2. Fill in the game details:
-   - Background vibe and setting
-   - Game type and target audience
-   - Visual style preferences
-   - Technical requirements
-   - Development constraints
-3. Click "Generate Game Concept" to receive comprehensive design documentation from all agents
-4. Review the outputs in the expandable sections for each aspect of game design
+1. 在侧边栏输入你的 OpenAI API key
+2. 填写游戏详情：
+   - 背景氛围和设定
+   - 游戏类型和目标受众
+   - 视觉风格偏好
+   - 技术需求
+   - 开发约束
+3. 点击 "Generate Game Concept"，接收来自所有智能体的综合设计文档
+4. 在可展开区域中审查游戏设计各方面的输出

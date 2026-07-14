@@ -96,7 +96,7 @@ def _save_podcast_to_database_sync(session_state: dict) -> tuple[bool, str, int]
         session_state["podcast_id"] = podcast_id
         return True, f"Podcast successfully saved with ID: {podcast_id}", podcast_id
     except Exception as e:
-        print(f"Error saving podcast to database: {e}")
+        print(f"保存播客到数据库时出错: {e}")
         return False, f"Error saving podcast to database: {str(e)}", None
 
 
@@ -169,7 +169,7 @@ def toggle_podcast_generated(session_state: dict, status: bool = False) -> str:
                 else:
                     return f"Podcast generated, but there was an issue with saving: {message}"
             except Exception as e:
-                print(f"Error saving podcast to database: {e}")
+                print(f"保存播客到数据库时出错: {e}")
                 return f"Podcast generated, but there was an error saving it to the database: {str(e)}"
     else:
         session_state["podcast_generated"] = status

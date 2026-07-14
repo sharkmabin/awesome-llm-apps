@@ -478,7 +478,7 @@ const workspaceTools: Record<string, unknown> = {
 
   read_file: {
     description:
-      "Read a file from the active E2B workspace. Path is relative to workspace root " +
+      "从活动的 E2B 工作区读取文件。路径相对于工作区根目录 " +
       "(/home/user/workspace). Use this to inspect existing code before editing.",
     parameters: z.object({
       workspaceId: z
@@ -501,7 +501,7 @@ const workspaceTools: Record<string, unknown> = {
 
   write_file: {
     description:
-      "Write (create or overwrite) a file in the active E2B workspace. " +
+      "在活动的 E2B 工作区中写入（创建或覆盖）文件。" +
       "Parent directories are created automatically. Path is relative to workspace root.",
     parameters: z.object({
       workspaceId: z.string().describe("Sandbox ID"),
@@ -528,7 +528,7 @@ const workspaceTools: Record<string, unknown> = {
 
   edit_file: {
     description:
-      "Targeted search-and-replace in a workspace file. Supports multiple edits in one call. " +
+      "支持在一次调用中进行多次编辑。" +
       "Each search string must match exactly (including whitespace/newlines). " +
       "Edits are applied sequentially. Prefer this over write_file for small changes.",
     parameters: z.object({
@@ -571,7 +571,7 @@ const workspaceTools: Record<string, unknown> = {
 
   exec: {
     description:
-      "Run a shell command in the workspace root of the active E2B sandbox. " +
+      "在活动 E2B 沙箱的工作区根目录中运行 shell 命令。" +
       "Use background=true for long-running processes. " +
       "Note: fuser and lsof are NOT available — use ss for port lookups.",
     parameters: z.object({
@@ -616,7 +616,7 @@ const workspaceTools: Record<string, unknown> = {
 
   restart_server: {
     description:
-      "Kill the running MCP server on port 3109, rebuild all widgets, restart, " +
+      "终止端口 3109 上运行的 MCP 服务器，重建所有小部件，然后重启， " +
       "and poll until healthy. Returns tools/list on success or build logs on failure. " +
       "Call this after writing/editing any tool or widget file.",
     parameters: z.object({
@@ -666,7 +666,7 @@ const workspaceTools: Record<string, unknown> = {
   },
 
   get_workspace_info: {
-    description: "Get current status and endpoint of the active E2B sandbox.",
+    description: "获取活动 E2B 沙盒的当前状态和端点。",
     parameters: z.object({
       workspaceId: z.string().describe("Sandbox ID"),
     }),
@@ -678,7 +678,7 @@ const workspaceTools: Record<string, unknown> = {
 
   download_workspace: {
     description:
-      "Package the current workspace as a .tar.gz archive (excludes node_modules/dist) and return a signed download URL. " +
+      "将当前工作区打包为.tar.gz存档（排除node_modules/dist），并返回签名的下载URL。" +
       "Present the URL to the user so they can download their MCP server.",
     parameters: z.object({
       workspaceId: z.string().describe("Sandbox ID"),
@@ -718,7 +718,7 @@ import { MCPServer, text, widget } from "mcp-use/server";
 import { z } from "zod";
 export function register(server: MCPServer) {
   server.tool(
-    { name: "tool-name", description: "What it does",
+    { name: "tool-name", description: "它的功能",
       schema: z.object({ param: z.string().describe("desc") }),
       widget: { name: "widget-folder-name", invoking: "Loading…", invoked: "Done" },
       _meta: {
@@ -735,10 +735,10 @@ Always add _meta["ui/previewData"] to widget tools — object shape must match t
 import { McpUseProvider, useWidget, type WidgetMetadata } from "mcp-use/react";
 import React from "react";
 import "../styles.css";
-export const widgetMetadata: WidgetMetadata = { description: "What it shows", metadata: { prefersBorder: false } };
+export const widgetMetadata: WidgetMetadata = { description: "它显示的内容", metadata: { prefersBorder: false } };
 const W: React.FC = () => {
   const { props, isPending } = useWidget<{ param: string }>();
-  if (isPending) return <McpUseProvider><div className="p-6 animate-pulse">Loading…</div></McpUseProvider>;
+  if (isPending) return <McpUseProvider><div className="p-6 animate-pulse">正在加载…</div></McpUseProvider>;
   return (<McpUseProvider><div className="rounded-2xl border border-default bg-surface-elevated p-6">{/* UI */}</div></McpUseProvider>);
 };
 export default W;
@@ -901,7 +901,7 @@ export const POST = async (req: NextRequest) => {
     console.error("[mastra-agent] Error:", error);
     return new Response(
       JSON.stringify({
-        error: error instanceof Error ? error.message : "Internal server error",
+        error: error instanceof Error ? error.message : "内部服务器错误",
       }),
       {
         status: 500,

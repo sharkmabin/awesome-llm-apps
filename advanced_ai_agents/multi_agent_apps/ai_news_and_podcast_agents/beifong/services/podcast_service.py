@@ -92,7 +92,7 @@ class PodcastService:
                 "has_prev": has_prev,
             }
         except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Error loading podcasts: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"加载播客错误: {str(e)}")
 
     async def get_podcast(self, podcast_id: int) -> Optional[Dict[str, Any]]:
         """Get a specific podcast by ID without content."""
@@ -105,7 +105,7 @@ class PodcastService:
             """
             podcast = await podcasts_db.execute_query(query, (podcast_id,), fetch=True, fetch_one=True)
             if not podcast:
-                raise HTTPException(status_code=404, detail="Podcast not found")
+                raise HTTPException(status_code=404, detail="未找到播客")
             podcast["audio_generated"] = bool(podcast.get("audio_generated", 0))
             if podcast.get("banner_img_path"):
                 podcast["banner_img"] = podcast.get("banner_img_path")
@@ -137,7 +137,7 @@ class PodcastService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error loading podcast: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"加载播客时出错：{str(e)}")
 
     async def get_podcast_by_identifier(self, identifier: str) -> Optional[Dict[str, Any]]:
         """Get a specific podcast by string identifier (which is actually the ID)."""
@@ -145,12 +145,12 @@ class PodcastService:
             try:
                 podcast_id = int(identifier)
             except ValueError:
-                raise HTTPException(status_code=404, detail="Invalid podcast identifier")
+                raise HTTPException(status_code=404, detail="播客标识符无效")
             return await self.get_podcast(podcast_id)
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error loading podcast: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"加载播客时出错：{str(e)}")
 
     async def get_podcast_content(self, podcast_id: int) -> Dict[str, Any]:
         """Get the content of a specific podcast."""
@@ -160,17 +160,17 @@ class PodcastService:
             """
             result = await podcasts_db.execute_query(query, (podcast_id,), fetch=True, fetch_one=True)
             if not result or not result.get("content_json"):
-                raise HTTPException(status_code=404, detail="Podcast content not found")
+                raise HTTPException(status_code=404, detail="未找到播客内容")
             try:
                 content = json.loads(result["content_json"])
                 return content
             except json.JSONDecodeError:
-                raise HTTPException(status_code=500, detail="Invalid podcast content format")
+                raise HTTPException(status_code=500, detail="播客内容格式无效")
 
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error loading podcast content: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"加载播客内容错误: {str(e)}")
 
     async def get_podcast_audio_url(self, podcast: Dict[str, Any]) -> Optional[str]:
         """Get the URL for the podcast audio file if available."""
@@ -229,14 +229,14 @@ class PodcastService:
             podcast_id = await podcasts_db.execute_query(query, params)
             return await self.get_podcast(podcast_id)
         except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Error creating podcast: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"创建播客时出错: {str(e)}")
 
     async def update_podcast(self, podcast_id: int, podcast_data: Dict[str, Any]) -> Dict[str, Any]:
         """Update podcast metadata and content."""
         try:
             existing = await self.get_podcast(podcast_id)
             if not existing:
-                raise HTTPException(status_code=404, detail="Podcast not found")
+                raise HTTPException(status_code=404, detail="未找到播客")
             fields = []
             params = []
             if "title" in podcast_data:
@@ -278,14 +278,14 @@ class PodcastService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error updating podcast: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"更新播客时出错: {str(e)}")
 
     async def delete_podcast(self, podcast_id: int, delete_assets: bool = False) -> bool:
         """Delete a podcast from the database."""
         try:
             existing = await self.get_podcast(podcast_id)
             if not existing:
-                raise HTTPException(status_code=404, detail="Podcast not found")
+                raise HTTPException(status_code=404, detail="未找到播客")
             query = "DELETE FROM podcasts WHERE id = ?"
             result = await podcasts_db.execute_query(query, (podcast_id,))
             if delete_assets:
@@ -301,7 +301,7 @@ class PodcastService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error deleting podcast: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"删除播客时出错: {str(e)}")
 
     async def upload_podcast_audio(self, podcast_id: int, file: UploadFile) -> Dict[str, Any]:
         """Upload an audio file for a podcast."""
@@ -322,7 +322,7 @@ class PodcastService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error uploading audio: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"上传音频时出错: {str(e)}")
 
     async def upload_podcast_banner(self, podcast_id: int, file: UploadFile) -> Dict[str, Any]:
         """Upload a banner image for a podcast."""
@@ -343,7 +343,7 @@ class PodcastService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error uploading banner: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"上传横幅时出错: {str(e)}")
 
 
 podcast_service = PodcastService()

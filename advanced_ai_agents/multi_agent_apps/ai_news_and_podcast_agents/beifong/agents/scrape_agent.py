@@ -134,7 +134,7 @@ def scrape_agent_run(
     Returns:
         Response status
     """
-    print("Scrape Agent Input:", query)
+    print("刮取智能体输入：", query)
     session_id = agent.session_id
     from services.internal_session_service import SessionService
 

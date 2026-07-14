@@ -34,7 +34,7 @@ const Filters = ({
                         value={filters.platform}
                         onChange={e => handleFilterChange('platform', e.target.value)}
                      >
-                        <option value="">All Platforms</option>
+                        <option value="">所有平台</option>
                         {platforms.map(platform => (
                            <option key={platform} value={platform}>
                               {platform.charAt(0).toUpperCase() + platform.slice(1)}
@@ -55,7 +55,7 @@ const Filters = ({
                         value={filters.sentiment}
                         onChange={e => handleFilterChange('sentiment', e.target.value)}
                      >
-                        <option value="">All Sentiments</option>
+                        <option value="">所有情感</option>
                         {sentiments.map(sentiment => (
                            <option key={sentiment} value={sentiment}>
                               {sentiment.charAt(0).toUpperCase() + sentiment.slice(1)}
@@ -76,7 +76,7 @@ const Filters = ({
                         value={filters.category}
                         onChange={e => handleFilterChange('category', e.target.value)}
                      >
-                        <option value="">All Categories</option>
+                        <option value="">所有分类</option>
                         {categories.map(category => (
                            <option key={category} value={category}>
                               {category.charAt(0).toUpperCase() + category.slice(1)}
@@ -90,7 +90,7 @@ const Filters = ({
                            htmlFor="dateFrom"
                            className="block text-xs font-medium text-gray-300 mb-1"
                         >
-                           From Date
+                           开始日期
                         </label>
                         <input
                            type="date"
@@ -105,7 +105,7 @@ const Filters = ({
                            htmlFor="dateTo"
                            className="block text-xs font-medium text-gray-300 mb-1"
                         >
-                           To Date
+                           结束日期
                         </label>
                         <input
                            type="date"
@@ -121,14 +121,14 @@ const Filters = ({
                         type="submit"
                         className="flex-1 px-4 py-1.5 bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-600 hover:to-emerald-700 text-white rounded-sm hover:shadow-md hover:shadow-emerald-900/50 focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:ring-offset-2 focus:ring-offset-gray-900 text-xs font-medium transition-all duration-300"
                      >
-                        Apply Filters
+                        应用筛选器
                      </button>
                      <button
                         type="button"
                         onClick={resetFilters}
                         className="flex-1 px-4 py-1.5 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-gray-300 rounded-sm hover:shadow-md focus:outline-none focus:ring-1 focus:ring-gray-500 focus:ring-offset-2 focus:ring-offset-gray-900 text-xs font-medium transition-all duration-300 border border-gray-700"
                      >
-                        Reset
+                        重置
                      </button>
                   </div>
                </form>
@@ -140,7 +140,7 @@ const Filters = ({
             filters.dateFrom ||
             filters.dateTo) && (
             <div className="flex flex-wrap items-center gap-2 mb-4">
-               <span className="text-xs text-gray-400 font-medium">Active filters:</span>
+               <span className="text-xs text-gray-400 font-medium">活动筛选器:</span>
                {filters.platform && (
                   <span className="inline-flex items-center px-2 py-1 rounded-sm text-xs font-medium bg-gradient-to-r from-gray-900 to-gray-800 text-gray-300 border border-gray-700">
                      Platform: {filters.platform}
@@ -216,7 +216,7 @@ const Filters = ({
                      <button
                         onClick={() => handleFilterChange('dateFrom', '')}
                         className="ml-1.5 text-emerald-500 hover:text-emerald-200 transition-colors duration-200"
-                        aria-label="Remove date from filter"
+                        aria-label="从筛选器中移除日期"
                      >
                         <svg
                            xmlns="http://www.w3.org/2000/svg"
@@ -239,7 +239,7 @@ const Filters = ({
                      <button
                         onClick={() => handleFilterChange('dateTo', '')}
                         className="ml-1.5 text-emerald-500 hover:text-emerald-200 transition-colors duration-200"
-                        aria-label="Remove date to filter"
+                        aria-label="从筛选器中移除日期"
                      >
                         <svg
                            xmlns="http://www.w3.org/2000/svg"

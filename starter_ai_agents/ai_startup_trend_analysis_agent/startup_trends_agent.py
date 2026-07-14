@@ -6,17 +6,17 @@ from agno.models.google import Gemini
 from agno.tools.newspaper4k import Newspaper4kTools
 
 # Setting up Streamlit app
-st.title("AI Startup Trend Analysis Agent 📈")
-st.caption("Get the latest trend analysis and startup opportunities based on your topic of interest in a click!.")
+st.title("AI初创企业趋势分析智能体 📈")
+st.caption("一键获取您感兴趣话题的最新趋势分析和创业机会！")
 
-topic = st.text_input("Enter the area of interest for your Startup:")
-google_api_key = st.sidebar.text_input("Enter Google API Key", type="password")
+topic = st.text_input("输入您初创企业的兴趣领域：")
+google_api_key = st.sidebar.text_input("输入 Google API 密钥", type="password")
 
-if st.button("Generate Analysis"):
+if st.button("生成分析"):
     if not google_api_key:
-        st.warning("Please enter the required API key.")
+        st.warning("请输入所需的 API 密钥。")
     else:
-        with st.spinner("Processing your request..."):
+        with st.spinner("正在处理您的请求..."):
             try:
                 # Initialize Gemini model
                 gemini_model = Gemini(id="gemini-2.5-flash", api_key=google_api_key)
@@ -69,10 +69,10 @@ if st.button("Generate Analysis"):
                 # st.subheader("News Summaries")
                 # # st.write(summaries)
 
-                st.subheader("Trend Analysis and Potential Startup Opportunities")
+                st.subheader("趋势分析与潜在创业机会")
                 st.write(analysis)
 
             except Exception as e:
-                st.error(f"An error occurred: {e}")
+                st.error(f"发生错误: {e}")
 else:
-    st.info("Enter the topic and API keys, then click 'Generate Analysis' to start.")
+    st.info("输入主题和 API 密钥，然后点击“生成分析”开始。")

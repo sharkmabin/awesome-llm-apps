@@ -36,9 +36,9 @@ const FinalPresentation = ({
                   </svg>
                </div>
                <div>
-                  <h1 className="text-md font-medium text-gray-100">Your Podcast is Ready!</h1>
+                  <h1 className="text-md font-medium text-gray-100">您的播客已准备就绪！</h1>
                   <p className="text-xs text-gray-400">
-                     All podcast assets have been generated and are ready to use
+                     所有播客资源均已生成并准备使用
                   </p>
                </div>
             </div>
@@ -94,7 +94,7 @@ const FinalPresentation = ({
                         {audioUrl && (
                            <div className="mt-1 mb-3">
                               <p className="text-xs font-medium text-gray-400 uppercase tracking-wider mb-1">
-                                 Podcast Audio
+                                 播客音频
                               </p>
                               <audio
                                  className="w-full h-8"
@@ -124,7 +124,7 @@ const FinalPresentation = ({
                               d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                            />
                         </svg>
-                        View Script
+                        查看脚本
                      </button>
                   </div>
                   {recordingUrl && (
@@ -138,12 +138,12 @@ const FinalPresentation = ({
                               >
                                  <path d="M2 6a2 2 0 012-2h12a2 2 0 012 2v8a2 2 0 01-2 2H4a2 2 0 01-2-2V6zm4.555 2.168A1 1 0 006 9v2a1 1 0 001.555.832l3-1.5a1 1 0 000-1.664l-3-1.5z" />
                               </svg>
-                             Browser Use Recording
+                             浏览器使用记录
                            </h2>
                         </div>
                         <div className="p-3">
                            <p className="text-xs text-gray-400 mb-2">
-                            Agents browser use recording
+                            智能体浏览器使用记录
                            </p>
                            <div className="aspect-video rounded-sm overflow-hidden border border-gray-700 bg-black">
                               <video
@@ -172,13 +172,12 @@ const FinalPresentation = ({
                         </div>
                         <div className="ml-2.5 flex-1">
                            <p className="text-xs text-emerald-300">
-                              Your podcast has been saved to the podcast library. You can now access
-                              it from the
+                              您的播客已保存到播客库中。现在您可以从
                               <Link
                                  to="/podcasts"
                                  className="font-medium text-emerald-400 hover:text-emerald-300 underline ml-1"
                               >
-                                 Podcasts page
+                                 播客页面
                               </Link>
                            </p>
                            <div className="mt-1.5">
@@ -205,7 +204,7 @@ const FinalPresentation = ({
                                        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"
                                     />
                                  </svg>
-                                 View in Podcast Library
+                                 在播客库中查看
                               </Link>
                            </div>
                         </div>
@@ -213,7 +212,7 @@ const FinalPresentation = ({
                   )}
                   <div className="bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded-md shadow-md">
                      <div className="p-2.5 border-b border-gray-700 bg-gradient-to-r from-gray-900 to-gray-800">
-                        <h2 className="text-xs font-medium text-white">Quick Actions</h2>
+                        <h2 className="text-xs font-medium text-white">快速操作</h2>
                      </div>
                      <div className="p-3 grid grid-cols-2 gap-2">
                         <Link
@@ -233,7 +232,7 @@ const FinalPresentation = ({
                                  d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"
                               />
                            </svg>
-                           Browse Podcasts
+                           浏览播客
                         </Link>
                         <button
                            onClick={onNewPodcast}
@@ -250,7 +249,7 @@ const FinalPresentation = ({
                                  clipRule="evenodd"
                               />
                            </svg>
-                           New Podcast
+                           新播客
                         </button>
                         {audioUrl && (
                            <a
@@ -271,7 +270,7 @@ const FinalPresentation = ({
                                     d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
                                  />
                               </svg>
-                              Download Audio
+                              下载音频
                            </a>
                         )}
                         <button
@@ -291,18 +290,17 @@ const FinalPresentation = ({
                                  d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"
                               />
                            </svg>
-                           View Script
+                           查看脚本
                         </button>
                      </div>
                   </div>
                   <div className="bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded-md shadow-md">
                      <div className="p-2.5 border-b border-gray-700 bg-gradient-to-r from-gray-900 to-gray-800">
-                        <h2 className="text-xs font-medium text-white">What's Next?</h2>
+                        <h2 className="text-xs font-medium text-white">下一步是什么？</h2>
                      </div>
                      <div className="p-3">
                         <p className="text-xs text-gray-300 mb-2">
-                           Your podcast has been successfully created! Here are some things you can
-                           do now:
+                           您的播客已成功创建！现在您可以进行以下操作：
                         </p>
                         <div className="space-y-2">
                            <div className="flex items-start">
@@ -322,10 +320,10 @@ const FinalPresentation = ({
                               </div>
                               <div>
                                  <h3 className="text-xs font-medium text-white">
-                                    Browse Your Podcast
+                                    浏览播客
                                  </h3>
                                  <p className="text-xs text-gray-400 text-xs">
-                                    View your podcast in the library.
+                                    在库中查看您的播客。
                                  </p>
                               </div>
                            </div>
@@ -348,7 +346,7 @@ const FinalPresentation = ({
                                     Create Another Podcast
                                  </h3>
                                  <p className="text-xs text-gray-400 text-xs">
-                                    Start a new podcast on a different topic.
+                                    开启关于不同话题的新播客。
                                  </p>
                               </div>
                            </div>
@@ -367,9 +365,9 @@ const FinalPresentation = ({
                                  </svg>
                               </div>
                               <div>
-                                 <h3 className="text-xs font-medium text-white">Download Assets</h3>
+                                 <h3 className="text-xs font-medium text-white">下载资源</h3>
                                  <p className="text-xs text-gray-400 text-xs">
-                                    Download the audio or script for other platforms.
+                                    下载音频或脚本以用于其他平台。
                                  </p>
                               </div>
                            </div>
@@ -383,7 +381,7 @@ const FinalPresentation = ({
             <div className="fixed inset-0 bg-black/80 flex items-center justify-center z-50 p-4">
                <div className="bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded-md max-w-4xl w-full max-h-[90vh] flex flex-col shadow-2xl animate-fadeIn">
                   <div className="p-3 border-b border-gray-700 bg-gradient-to-r from-gray-900 to-gray-800 flex items-center justify-between">
-                     <h3 className="text-sm font-medium text-white">Podcast Script</h3>
+                     <h3 className="text-sm font-medium text-white">播客脚本</h3>
                      <button
                         onClick={onToggleScriptModal}
                         className="text-gray-400 hover:text-white transition-colors"
@@ -409,7 +407,7 @@ const FinalPresentation = ({
                         onClick={onToggleScriptModal}
                         className="bg-gray-800 hover:bg-gray-700 text-gray-200 px-3 py-1.5 rounded-sm border border-gray-700 text-xs"
                      >
-                        Close
+                        关闭
                      </button>
                   </div>
                </div>

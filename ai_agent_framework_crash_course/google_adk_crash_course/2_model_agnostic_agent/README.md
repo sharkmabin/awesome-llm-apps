@@ -1,23 +1,23 @@
-# 🎯 Tutorial 2: Model-Agnostic Agent
+# 🎯 教程 2：模型无关 智能体
 
-Learn how to create agents that work with **different AI models** using OpenRouter. This example shows how ADK can use OpenAI and Anthropic models through separate agent implementations.
+学习如何使用 OpenRouter 创建可与**不同 AI 模型**配合工作的 智能体。本示例展示 ADK 如何通过独立的 智能体 实现使用 OpenAI 和 Anthropic 模型。
 
-## 🎯 What You'll Learn
+## 🎯 你将学到什么
 
-- **OpenRouter Integration**: Use one API key for multiple model providers
-- **Separate Agent Implementations**: Compare different models side-by-side
-- **Tool Integration**: Add simple tools to your agents
-- **Root Agent Pattern**: Proper ADK agent naming convention
+- **OpenRouter 集成**：用一个 API key 访问多个模型提供商
+- **独立 智能体 实现**：并排比较不同模型
+- **工具集成**：为你的 智能体 添加简单工具
+- **Root 智能体 模式**：正确的 ADK 智能体 命名约定
 
-## 🧠 Core Concept: One API, Many Models
+## 🧠 核心概念：一个 API，多种模型
 
-[OpenRouter](https://openrouter.ai/) provides a unified API to access multiple AI models:
-- ✅ **Single API Key**: Access OpenAI and Anthropic with one key
-- ✅ **Easy Comparison**: Run different agents to compare responses
-- ✅ **Cost Effective**: Pay-per-use pricing
-- ✅ **No Vendor Lock-in**: Switch providers anytime
+[OpenRouter](https://openrouter.ai/) 提供统一 API，用于访问多个 AI 模型：
+- ✅ **单一 API Key**：用一个 key 访问 OpenAI 和 Anthropic
+- ✅ **易于比较**：运行不同 智能体 来比较响应
+- ✅ **成本可控**：按使用量付费
+- ✅ **无供应商锁定**：可随时切换提供商
 
-## 📁 Project Structure
+## 📁 项目结构
 
 ```
 2_model_agnostic_agent/
@@ -29,62 +29,62 @@ Learn how to create agents that work with **different AI models** using OpenRout
     └── agent.py                    # Agent implementation
 ```
 
-## 🔧 Available Agents
+## 🔧 可用 智能体
 
-### **OpenAI Agent** (`2_1_openai_adk_agent/`)
-- **Model**: GPT-4 via OpenRouter
-- **Agent Name**: `root_agent` (required by ADK)
-- **Features**: Fun fact tool with OpenAI personality
+### **OpenAI 智能体** (`2_1_openai_adk_agent/`)
+- **Model**：通过 OpenRouter 使用 GPT-4
+- **智能体 Name**：`root_agent`（ADK 要求）
+- **Features**：带 OpenAI 风格的趣闻工具
 
-### **Anthropic Agent** (`2_2_anthropic_adk_agent/`)
-- **Model**: Claude 4 Sonnet via OpenRouter
-- **Agent Name**: `root_agent` (required by ADK)
-- **Features**: Fun fact tool with Claude personality
+### **Anthropic 智能体** (`2_2_anthropic_adk_agent/`)
+- **Model**：通过 OpenRouter 使用 Claude 4 Sonnet
+- **智能体 Name**：`root_agent`（ADK 要求）
+- **Features**：带 Claude 风格的趣闻工具
 
-## 🛠️ Setup & Usage
+## 🛠️ 设置与使用
 
-### 1. **Get OpenRouter API Key**
-- Visit: [https://openrouter.ai/keys](https://openrouter.ai/keys)
-- Sign up and get your API key
+### 1. **获取 OpenRouter API Key**
+- 访问：[https://openrouter.ai/keys](https://openrouter.ai/keys)
+- 注册并获取你的 API key
 
-### 2. **Set Environment Variable**
-Create a `.env` file in each agent folder:
+### 2. **设置环境变量**
+在每个 智能体 文件夹中创建 `.env` 文件：
 
-**In `2_1_openai_adk_agent/.env`:**
+**在 `2_1_openai_adk_agent/.env` 中：**
 ```bash
 OPENROUTER_API_KEY=your_openrouter_api_key_here
 ```
 
-**In `2_2_anthropic_adk_agent/.env`:**
+**在 `2_2_anthropic_adk_agent/.env` 中：**
 ```bash
 OPENROUTER_API_KEY=your_openrouter_api_key_here
 ```
 
-### 3. **Install Dependencies**
+### 3. **安装依赖**
 ```bash
 # From the 2_model_agnostic_agent directory
 pip install -r requirements.txt
 ```
 
-### 4. **Test OpenAI Agent**
+### 4. **测试 OpenAI 智能体**
 ```bash
 adk web
 ```
-Then select the 2_1_openai_adk_agent in the ADK web UI
-- Try asking: "Tell me a fun fact!"
-- Notice the OpenAI GPT-4 response style
+然后在 ADK web UI 中选择 2_1_openai_adk_agent
+- 尝试提问："Tell me a fun fact!"
+- 观察 OpenAI GPT-4 的响应风格
 
-### 5. **Test Anthropic Agent**
+### 5. **测试 Anthropic 智能体**
 ```bash
 adk web
 ```
-Then select the 2_2_anthropic_adk_agent in the ADK web UI
-- Try asking: "Tell me a fun fact!"
-- Compare with the GPT-4 response style
+然后在 ADK web UI 中选择 2_2_anthropic_adk_agent
+- 尝试提问："Tell me a fun fact!"
+- 与 GPT-4 的响应风格进行比较
 
-## 💡 Key Code Pattern
+## 💡 关键代码模式
 
-Each agent follows the same pattern:
+每个 智能体 都遵循相同模式：
 
 ```python
 from google.adk.agents import Agent
@@ -107,32 +107,32 @@ root_agent = Agent(
 )
 ```
 
-## 🎯 Learning Objectives
+## 🎯 学习目标
 
-By the end of this tutorial, you'll understand:
-- ✅ How to use OpenRouter with ADK
-- ✅ How to create separate agents for different models
-- ✅ How to compare responses from different AI providers
-- ✅ How to properly structure ADK agents with `root_agent`
+完成本教程后，你将理解：
+- ✅ 如何在 ADK 中使用 OpenRouter
+- ✅ 如何为不同模型创建独立 智能体
+- ✅ 如何比较不同 AI 提供商的响应
+- ✅ 如何使用 `root_agent` 正确组织 ADK 智能体
 
-## 🔄 Comparing Models
+## 🔄 比较模型
 
-1. **Run the OpenAI agent** and ask questions
-2. **Run the Anthropic agent** with the same questions
-3. **Notice differences** in response style and approach
-4. **Experiment** with different types of prompts
+1. **运行 OpenAI 智能体** 并提问
+2. **用相同问题运行 Anthropic 智能体**
+3. **观察差异**，包括响应风格和处理方式
+4. **尝试**不同类型的 prompt
 
-## 💰 Cost Information
+## 💰 成本信息
 
-- OpenRouter charges per token usage
-- GPT-4o: More expensive but very capable
-- Claude 4 Sonnet: Balanced cost and performance
-- You can set spending limits in your OpenRouter dashboard
-- Free tier available for testing
+- OpenRouter 按 token 使用量收费
+- GPT-4o：价格更高，但能力很强
+- Claude 4 Sonnet：成本与性能较为均衡
+- 你可以在 OpenRouter dashboard 中设置花费上限
+- 可使用免费层进行测试
 
-## 🚨 Important Notes
+## 🚨 重要说明
 
-- **Root Agent**: Each agent must be named `root_agent` for ADK to recognize it
-- **Environment Variables**: Each folder needs its own `.env` file
-- **API Key**: The same OpenRouter key works for both agents
-- **Comparison**: Run agents separately to compare model behaviors
+- **Root 智能体**：每个 智能体 都必须命名为 `root_agent`，ADK 才能识别
+- **环境变量**：每个文件夹都需要自己的 `.env` 文件
+- **API Key**：同一个 OpenRouter key 可用于两个 智能体
+- **比较**：分别运行 智能体，以比较模型行为

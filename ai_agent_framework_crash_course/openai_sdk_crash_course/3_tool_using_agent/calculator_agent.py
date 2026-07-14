@@ -133,7 +133,7 @@ calculator_agent = Agent(
 
 def demonstrate_calculator():
     """Demonstrate the calculator agent with various examples"""
-    print("🎯 OpenAI Agents SDK - Tutorial 3: Calculator Agent")
+    print("🎯 OpenAI Agents SDK - 教程 3：计算器智能体")
     print("=" * 60)
     print()
     
@@ -148,14 +148,14 @@ def demonstrate_calculator():
     ]
     
     for i, question in enumerate(test_cases, 1):
-        print(f"=== Calculation {i} ===")
-        print(f"Question: {question}")
+        print(f"=== 计算 {i} ===")
+        print(f"问题: {question}")
         
         try:
             result = Runner.run_sync(calculator_agent, question)
-            print(f"Answer: {result.final_output}")
+            print(f"答案: {result.final_output}")
         except Exception as e:
-            print(f"❌ Error: {e}")
+            print(f"❌ 错误: {e}")
         
         print()
         print("-" * 40)
@@ -163,16 +163,16 @@ def demonstrate_calculator():
 
 def interactive_mode():
     """Interactive calculator mode"""
-    print("=== Interactive Calculator ===")
-    print("Ask me to perform any mathematical calculation!")
-    print("Type 'quit' to exit.")
+    print("=== 交互式计算器 ===")
+    print("让我执行任何数学计算！")
+    print("输入 'quit' 退出。")
     print()
     
     while True:
-        question = input("Math Question: ").strip()
+        question = input("数学问题： ").strip()
         
         if question.lower() in ['quit', 'exit', 'bye']:
-            print("Goodbye!")
+            print("再见！")
             break
         
         if not question:
@@ -180,18 +180,18 @@ def interactive_mode():
         
         try:
             result = Runner.run_sync(calculator_agent, question)
-            print(f"📊 Answer: {result.final_output}")
+            print(f"📊 回答: {result.final_output}")
             print()
         except Exception as e:
-            print(f"❌ Error: {e}")
+            print(f"❌ 错误: {e}")
             print()
 
 def main():
     """Main function"""
     # Check API key
     if not os.getenv("OPENAI_API_KEY"):
-        print("❌ Error: OPENAI_API_KEY not found in environment variables")
-        print("Please create a .env file with your OpenAI API key")
+        print("❌ 错误: 在环境变量中未找到 OPENAI_API_KEY")
+        print("请创建一个包含OpenAI API密钥的.env文件")
         return
     
     try:
@@ -202,7 +202,7 @@ def main():
         interactive_mode()
         
     except Exception as e:
-        print(f"❌ Error: {e}")
+        print(f"❌ 错误: {e}")
 
 if __name__ == "__main__":
     main()

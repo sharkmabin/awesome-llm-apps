@@ -3,10 +3,10 @@ import { Calendar, ChevronDown, RefreshCw } from 'lucide-react';
 
 const DateRangeFilter = ({ onDateRangeChange, initialDateRange }) => {
    const presets = [
-      { label: 'Last 7 days', days: 7 },
-      { label: 'Last 30 days', days: 30 },
-      { label: 'Last 90 days', days: 90 },
-      { label: 'Year to date', value: 'ytd' },
+      { label: '最近 7 天', days: 7 },
+      { label: '最近 30 天', days: 30 },
+      { label: '最近90天', days: 90 },
+      { label: '今年至今', value: 'ytd' },
       { label: 'Custom', value: 'custom' },
    ];
    const [selectedPreset, setSelectedPreset] = useState(presets[0]);
@@ -121,7 +121,7 @@ const DateRangeFilter = ({ onDateRangeChange, initialDateRange }) => {
          <div className="flex items-center justify-between">
             <div className="flex items-center">
                <Calendar className="h-5 w-5 text-emerald-500 mr-2" />
-               <span className="text-sm font-medium text-gray-300">Date Range</span>
+               <span className="text-sm font-medium text-gray-300">日期范围</span>
             </div>
             <div className="relative ml-4 flex-1">
                <button
@@ -129,7 +129,7 @@ const DateRangeFilter = ({ onDateRangeChange, initialDateRange }) => {
                   className="w-full sm:w-auto flex items-center justify-between bg-gradient-to-r from-gray-900 to-gray-800 hover:from-gray-800 hover:to-gray-700 text-gray-300 px-3 py-2 rounded-sm text-sm border border-gray-700 transition-colors"
                >
                   <span className="flex items-center">
-                     {!isCustom ? selectedPreset.label : 'Custom Range'}
+                     {!isCustom ? selectedPreset.label : '自定义范围'}
                      {isCustom && (
                         <span className="ml-2 text-xs text-gray-400">
                            ({formatDateForDisplay(customRange.startDate)} -{' '}
@@ -159,12 +159,12 @@ const DateRangeFilter = ({ onDateRangeChange, initialDateRange }) => {
                         </div>
                         <div className="border-t border-gray-700 pt-3">
                            <div className="text-xs font-medium text-gray-400 mb-2">
-                              Custom Range
+                              自定义范围
                            </div>
                            <div className="grid grid-cols-2 gap-2">
                               <div>
                                  <label className="text-xs text-gray-500 block mb-1">
-                                    Start Date
+                                    开始日期
                                  </label>
                                  <input
                                     type="date"
@@ -176,7 +176,7 @@ const DateRangeFilter = ({ onDateRangeChange, initialDateRange }) => {
                               </div>
                               <div>
                                  <label className="text-xs text-gray-500 block mb-1">
-                                    End Date
+                                    结束日期
                                  </label>
                                  <input
                                     type="date"
@@ -191,7 +191,7 @@ const DateRangeFilter = ({ onDateRangeChange, initialDateRange }) => {
                               onClick={applyCustomRange}
                               className="mt-3 w-full bg-emerald-700 hover:bg-emerald-600 text-emerald-100 py-1.5 px-3 rounded-sm text-xs font-medium transition-colors"
                            >
-                              Apply Custom Range
+                              应用自定义范围
                            </button>
                         </div>
                      </div>
@@ -201,7 +201,7 @@ const DateRangeFilter = ({ onDateRangeChange, initialDateRange }) => {
 
             <button
                className="ml-2 p-2 bg-gray-900 hover:bg-gray-800 rounded-sm border border-gray-700 text-gray-400 hover:text-emerald-400 transition-colors"
-               title="Refresh data"
+               title="刷新数据"
                onClick={handleRefresh}
             >
                <RefreshCw className="h-4 w-4" />

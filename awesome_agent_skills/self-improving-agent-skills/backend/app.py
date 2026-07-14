@@ -91,7 +91,7 @@ def create_session_from_files(skill_files: dict, file_list: list) -> dict:
             skill_md = content
             break
     if not skill_md:
-        raise HTTPException(status_code=400, detail="No SKILL.md found")
+        raise HTTPException(status_code=400, detail="未找到 SKILL.md")
     metadata = parse_skill_frontmatter(skill_md)
     session_id = str(uuid.uuid4())
     sessions[session_id] = {
@@ -125,10 +125,10 @@ def _is_safe_path(name: str) -> bool:
 async def upload_skill(file: UploadFile = File(...)):
     """Accept zip file or multiple files, extract, return file list + parsed SKILL.md metadata"""
     if not file.filename.endswith(".zip"):
-        raise HTTPException(status_code=400, detail="Only .zip files are accepted")
+        raise HTTPException(status_code=400, detail="仅接受 .zip 文件")
     content = await file.read()
     if len(content) > MAX_UPLOAD_SIZE:
-        raise HTTPException(status_code=413, detail=f"Upload exceeds {MAX_UPLOAD_SIZE // (1024*1024)}MB limit")
+        raise HTTPException(status_code=413, detail=f"上传超过 {MAX_UPLOAD_SIZE // (1024*1024)}MB 限制")
     try:
         with zipfile.ZipFile(io.BytesIO(content)) as zf:
             skill_files = {}
@@ -137,17 +137,17 @@ async def upload_skill(file: UploadFile = File(...)):
                 if name.endswith("/") or name.startswith("__MACOSX") or "/.DS_Store" in name or name.endswith(".DS_Store"):
                     continue
                 if not _is_safe_path(name):
-                    logger.warning(f"Skipping unsafe zip entry: {name}")
+                    logger.warning(f"跳过不安全的 zip 条目: {name}")
                     continue
                 if not _is_allowed_file(name):
-                    logger.info(f"Skipping non-text file: {name}")
+                    logger.info(f"跳过非文本文件: {name}")
                     continue
                 raw = zf.read(name)
                 if len(raw) > MAX_FILE_SIZE:
-                    logger.warning(f"Skipping oversized file: {name} ({len(raw)} bytes)")
+                    logger.warning(f"跳过过大文件: {name} ({len(raw)} 字节)")
                     continue
                 if len(file_list) >= MAX_FILE_COUNT:
-                    logger.warning("Max file count reached, skipping remaining entries")
+                    logger.warning("已达到最大文件数量，跳过剩余条目")
                     break
                 file_content = raw.decode("utf-8", errors="ignore")
                 skill_files[name] = file_content
@@ -162,19 +162,19 @@ async def upload_skill(file: UploadFile = File(...)):
 
             return create_session_from_files(skill_files, file_list)
     except zipfile.BadZipFile:
-        raise HTTPException(status_code=400, detail="Invalid zip file")
+        raise HTTPException(status_code=400, detail="无效的zip文件")
     except HTTPException:
         raise
     except Exception as e:
-        logger.error(f"Upload error: {traceback.format_exc()}")
-        raise HTTPException(status_code=500, detail="Error processing file")
+        logger.error(f"上传错误：{traceback.format_exc()}")
+        raise HTTPException(status_code=500, detail="处理文件时出错")
 
 
 @app.post("/api/upload-files")
 async def upload_files(files: List[UploadFile] = File(...)):
     """Accept multiple files (folder upload via webkitdirectory)"""
     if len(files) > MAX_FILE_COUNT:
-        raise HTTPException(status_code=413, detail=f"Too many files (max {MAX_FILE_COUNT})")
+        raise HTTPException(status_code=413, detail=f"文件过多（最大 {MAX_FILE_COUNT} 个）")
     skill_files = {}
     file_list = []
     total_size = 0
@@ -183,17 +183,17 @@ async def upload_files(files: List[UploadFile] = File(...)):
             continue
         name = f.filename or "unknown"
         if not _is_safe_path(name):
-            logger.warning(f"Skipping unsafe path: {name}")
+            logger.warning(f"跳过不安全路径: {name}")
             continue
         if not _is_allowed_file(name):
-            logger.info(f"Skipping non-text file: {name}")
+            logger.info(f"跳过非文本文件: {name}")
             continue
         content = await f.read()
         total_size += len(content)
         if total_size > MAX_UPLOAD_SIZE:
-            raise HTTPException(status_code=413, detail=f"Total upload exceeds {MAX_UPLOAD_SIZE // (1024*1024)}MB limit")
+            raise HTTPException(status_code=413, detail=f"上传总大小超过 {MAX_UPLOAD_SIZE // (1024*1024)}MB 限制")
         if len(content) > MAX_FILE_SIZE:
-            logger.warning(f"Skipping oversized file: {name} ({len(content)} bytes)")
+            logger.warning(f"跳过过大文件: {name} ({len(content)} 字节)")
             continue
         skill_files[name] = content.decode("utf-8", errors="ignore")
         file_list.append(name)
@@ -212,7 +212,7 @@ async def upload_files(files: List[UploadFile] = File(...)):
 async def analyze_skill(request: AnalyzeRequest):
     """Generate scenarios + evals using Gemini"""
     if request.session_id not in sessions:
-        raise HTTPException(status_code=404, detail="Session not found")
+        raise HTTPException(status_code=404, detail="会话未找到")
     session = sessions[request.session_id]
     try:
         optimizer = SkillOptimizer(api_key=request.gemini_api_key)
@@ -222,8 +222,8 @@ async def analyze_skill(request: AnalyzeRequest):
         session["status"] = "analyzed"
         return {"scenarios": analysis["scenarios"], "evals": analysis["evals"]}
     except Exception as e:
-        logger.error(f"Analysis error: {traceback.format_exc()}")
-        raise HTTPException(status_code=500, detail="Analysis failed. Check your API key and try again.")
+        logger.error(f"分析错误：{traceback.format_exc()}")
+        raise HTTPException(status_code=500, detail="分析失败。请检查您的 API 密钥后重试。")
 
 
 @app.post("/api/regenerate")
@@ -237,7 +237,7 @@ async def regenerate_config(request: RegenerateRequest):
 async def update_config(config: SessionConfig):
     """Save user's selected/edited scenarios + evals"""
     if config.session_id not in sessions:
-        raise HTTPException(status_code=404, detail="Session not found")
+        raise HTTPException(status_code=404, detail="会话未找到")
     session = sessions[config.session_id]
     session["scenarios"] = config.scenarios
     session["evals"] = config.evals
@@ -249,7 +249,7 @@ async def update_config(config: SessionConfig):
 async def stream_progress(session_id: str):
     """SSE endpoint streaming optimization progress"""
     if session_id not in sessions:
-        raise HTTPException(status_code=404, detail="Session not found")
+        raise HTTPException(status_code=404, detail="会话未找到")
     session = sessions[session_id]
 
     async def event_generator():
@@ -279,12 +279,12 @@ async def stream_progress(session_id: str):
 async def start_optimization(session_id: str, request: StartRequest):
     """Start optimization in background task"""
     if session_id not in sessions:
-        raise HTTPException(status_code=404, detail="Session not found")
+        raise HTTPException(status_code=404, detail="会话未找到")
     session = sessions[session_id]
     if not session.get("scenarios") or not session.get("evals"):
-        raise HTTPException(status_code=400, detail="Must configure scenarios and evals first")
+        raise HTTPException(status_code=400, detail="必须先配置场景和评估")
     if session.get("status") == "running":
-        raise HTTPException(status_code=400, detail="Optimization already running")
+        raise HTTPException(status_code=400, detail="优化已在运行中")
 
     session["status"] = "running"
     session["stop_requested"] = False
@@ -293,11 +293,11 @@ async def start_optimization(session_id: str, request: StartRequest):
     gemini_key = request.gemini_api_key
 
     async def run_optimization():
-        logger.info(f"Starting optimization for session {session_id}")
+        logger.info(f"正在为会话 {session_id} 启动优化")
         optimizer = SkillOptimizer(api_key=gemini_key)
 
         async def callback(event):
-            logger.info(f"Callback event: {event['type']}")
+            logger.info(f"回调事件: {event['type']}")
             if "event_queue" in session:
                 await session["event_queue"].put(event)
             if event["type"] == "baseline":
@@ -356,7 +356,7 @@ async def start_optimization(session_id: str, request: StartRequest):
                 max_rounds=request.max_rounds,
                 callback=callback,
             )
-            logger.info(f"Optimization complete: {result['baseline_score']}% -> {result['final_score']}%")
+            logger.info(f"优化完成：{result['baseline_score']}% -> {result['final_score']}%")
             # Don't overwrite final_result if callback already set it with transformed data
             if not session.get("final_result"):
                 ml = result.get("mutation_log", [])
@@ -385,7 +385,7 @@ async def start_optimization(session_id: str, request: StartRequest):
             session["current_skill_md"] = result["improved_skill_md"]
             session["status"] = "complete"
         except Exception as e:
-            logger.error(f"Optimization error: {traceback.format_exc()}")
+            logger.error(f"优化错误：{traceback.format_exc()}")
             session["status"] = "error"
             session["error"] = str(e)
             if "event_queue" in session:
@@ -400,7 +400,7 @@ async def start_optimization(session_id: str, request: StartRequest):
 async def stop_optimization(session_id: str):
     """Stop optimization"""
     if session_id not in sessions:
-        raise HTTPException(status_code=404, detail="Session not found")
+        raise HTTPException(status_code=404, detail="会话未找到")
     session = sessions[session_id]
     session["stop_requested"] = True
     session["status"] = "stopped"
@@ -413,10 +413,10 @@ async def stop_optimization(session_id: str):
 async def download_skill(session_id: str):
     """Download improved skill as zip"""
     if session_id not in sessions:
-        raise HTTPException(status_code=404, detail="Session not found")
+        raise HTTPException(status_code=404, detail="会话未找到")
     session = sessions[session_id]
     if not session.get("current_skill_md"):
-        raise HTTPException(status_code=400, detail="No improved skill available")
+        raise HTTPException(status_code=400, detail="无可用技能提升")
     temp_dir = tempfile.mkdtemp()
     zip_path = os.path.join(temp_dir, "improved_skill.zip")
     try:
@@ -465,13 +465,13 @@ async def list_examples():
 async def load_example(example_name: str):
     """Load an example skill as if it were uploaded"""
     if not re.fullmatch(r"[a-zA-Z0-9_-]+", example_name):
-        raise HTTPException(status_code=400, detail="Invalid example name")
+        raise HTTPException(status_code=400, detail="示例名称无效")
     examples_dir = os.path.realpath(os.path.join(os.path.dirname(__file__), "..", ".."))
     skill_dir = os.path.realpath(os.path.join(examples_dir, example_name))
     if not skill_dir.startswith(examples_dir + os.sep):
-        raise HTTPException(status_code=400, detail="Invalid example name")
+        raise HTTPException(status_code=400, detail="示例名称无效")
     if not os.path.isdir(skill_dir):
-        raise HTTPException(status_code=404, detail="Example skill not found")
+        raise HTTPException(status_code=404, detail="未找到示例技能")
     skill_files = {}
     file_list = []
     for root, dirs, files in os.walk(skill_dir):
@@ -490,7 +490,7 @@ async def load_example(example_name: str):
 async def get_status(session_id: str):
     """Poll-based status endpoint. Returns all experiments so far."""
     if session_id not in sessions:
-        raise HTTPException(status_code=404, detail="Session not found")
+        raise HTTPException(status_code=404, detail="会话未找到")
     session = sessions[session_id]
     return {
         "status": session.get("status", "unknown"),
@@ -518,7 +518,7 @@ async def _cleanup_expired_sessions():
         for sid in expired:
             del sessions[sid]
         if expired:
-            logger.info(f"Cleaned up {len(expired)} expired session(s)")
+            logger.info(f"已清理 {len(expired)} 个过期会话")
 
 
 @app.on_event("startup")

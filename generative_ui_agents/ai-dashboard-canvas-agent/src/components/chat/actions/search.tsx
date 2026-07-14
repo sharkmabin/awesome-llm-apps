@@ -6,7 +6,7 @@ export const useSearchActions = () => {
   useCopilotAction({
     name: "SearchAgent",
     available: "disabled",
-    description: "Search the internet for the query.",
+    description: "在互联网上搜索该查询",
     render: ({ args, status }) => {
       const { request } = args;
       return (

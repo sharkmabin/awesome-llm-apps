@@ -239,7 +239,7 @@ def fetch_hn_front_page(timeout_seconds: int = 15) -> list[Story]:
         with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
             markup = response.read().decode("utf-8", errors="replace")
     except urllib.error.URLError as exc:
-        raise RuntimeError(f"Could not fetch Hacker News: {exc}") from exc
+        raise RuntimeError(f"无法获取 Hacker News：{exc}") from exc
 
     parser = HNFrontPageParser()
     parser.feed(markup)

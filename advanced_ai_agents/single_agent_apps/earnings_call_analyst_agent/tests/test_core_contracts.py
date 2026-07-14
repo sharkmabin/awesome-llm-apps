@@ -173,7 +173,7 @@ def test_research_pack_handles_null_ticker_from_identity(monkeypatch):
 
 def test_load_transcript_falls_back_to_audio_transcription(monkeypatch):
     def captions_fail(_video_id):
-        raise RuntimeError("Subtitles are disabled for this video")
+        raise RuntimeError("此视频的字幕已禁用")
 
     monkeypatch.setattr("earnings_call_analyst_agent.youtube_ingest.fetch_transcript", captions_fail)
     monkeypatch.setattr(

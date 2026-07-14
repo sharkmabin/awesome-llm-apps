@@ -40,7 +40,7 @@ export const Charts = ({ state, setState }: ChartsProps) => {
   const handleAddChart = () => {
     const newChart: Chart = {
       type: "line",
-      title: "New Chart",
+      title: "新图表",
       x: "x",
       y: "y",
       data: [],
@@ -56,15 +56,15 @@ export const Charts = ({ state, setState }: ChartsProps) => {
     <Card className="shadow-none border-none pt-4 m-0 bg-transparent">
       <CardHeader className="flex flex-row items-center justify-between p-0 m-0">
         <div className="flex items-center gap-2">
-          <CardTitle className="text-xl">Your charts</CardTitle>
+          <CardTitle className="text-xl">您的图表</CardTitle>
         </div>
         <Button
           size="sm"
           variant="suggestion"
           onClick={handleAddChart}
-          title="Add chart"
+          title="添加图表"
         >
-          <Plus className="size-4 mr-1" /> Add Chart
+          <Plus className="size-4 mr-1" /> 添加图表
         </Button>
       </CardHeader>
       <CardContent className="p-0 m-0">

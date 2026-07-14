@@ -383,7 +383,7 @@ async def run_claim_workflow(
     ):
         event_count += 1
     if event_count == 0:
-        raise RuntimeError("ADK workflow completed without emitting any events.")
+        raise RuntimeError("ADK 工作流在未发出任何事件的情况下完成。")
 
     session = await _await_if_needed(
         session_service.get_session(

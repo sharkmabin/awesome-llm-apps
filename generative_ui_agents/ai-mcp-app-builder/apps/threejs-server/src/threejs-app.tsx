@@ -197,7 +197,7 @@ export default function ThreeJSApp({
     setError(null);
     const width = containerRef.current.offsetWidth || 800;
     executeThreeCode(code, canvasRef.current, width, height).catch((e) =>
-      setError(e instanceof Error ? e.message : "Unknown error"),
+      setError(e instanceof Error ? e.message : "未知错误"),
     );
   }, [code, height]);
 

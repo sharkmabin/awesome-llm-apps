@@ -11,7 +11,7 @@ interface PinnedMetricsProps {
 const CreateDefaultMetric = (): Metric => {
   return {
     id: `metric_${Math.floor(Math.random() * 100000)}`,
-    title: "New Metric",
+    title: "新指标",
     value: "0",
     hint: "",
     icon: "custom" as const,
@@ -22,7 +22,7 @@ export const PinnedMetrics = ({ state, setState }: PinnedMetricsProps) => {
   return (
     <>
       <div className="flex items-center justify-between">
-        <h2 className="text-lg font-bold">Pinned metrics</h2>
+        <h2 className="text-lg font-bold">固定指标</h2>
         <Button
           size="sm"
           variant="suggestion"
@@ -37,7 +37,7 @@ export const PinnedMetrics = ({ state, setState }: PinnedMetricsProps) => {
             }));
           }}
         >
-          <Plus className="size-4 mr-1" /> Add Metric
+          <Plus className="size-4 mr-1" /> 添加指标
         </Button>
       </div>
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">

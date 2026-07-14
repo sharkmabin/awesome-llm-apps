@@ -339,12 +339,12 @@ export default function TripDetailsPage() {
         console.log("Setting trip state:", tripDetails);
         setTrip(tripDetails);
       } else {
-        setError("Trip plan not found");
+        setError("未找到行程计划");
       }
     } catch (err) {
       console.error("Error fetching trip details:", err);
       setError(
-        `Failed to fetch trip details: ${
+        `获取行程详情失败：${
           err instanceof Error ? err.message : "Unknown error"
         }`
       );
@@ -377,7 +377,7 @@ export default function TripDetailsPage() {
     } catch (err) {
       console.error("Error retrying trip plan:", err);
       setError(
-        `Failed to retry trip plan: ${
+        `重试行程计划失败: ${
           err instanceof Error ? err.message : "Unknown error"
         }`
       );
@@ -416,9 +416,9 @@ export default function TripDetailsPage() {
     return (
       <div className="container mx-auto p-4 flex flex-col items-center justify-center min-h-[calc(100vh-10rem)]">
         <Loader2 size={48} className="animate-spin text-primary mb-4" />
-        <h1 className="text-2xl font-semibold mb-2">Loading Trip Details</h1>
+        <h1 className="text-2xl font-semibold mb-2">正在加载行程详情</h1>
         <p className="text-muted-foreground text-center">
-          Fetching your trip plan...
+          正在获取您的行程计划...
         </p>
       </div>
     );
@@ -429,13 +429,13 @@ export default function TripDetailsPage() {
     return (
       <div className="container mx-auto p-4 flex flex-col items-center justify-center min-h-[calc(100vh-10rem)]">
         <Landmark size={64} className="text-muted-foreground mb-4" />
-        <h1 className="text-2xl font-semibold mb-2">Trip Not Found</h1>
+        <h1 className="text-2xl font-semibold mb-2">未找到行程</h1>
         <p className="text-muted-foreground text-center">
           {error ||
             "The trip you are looking for does not exist or could not be loaded."}
         </p>
         <Link href="/plans" className="mt-4 text-primary hover:underline">
-          Go to your trip plans
+          前往您的行程计划
         </Link>
       </div>
     );
@@ -473,7 +473,7 @@ export default function TripDetailsPage() {
       {/* Trip Input Details Section */}
       <section className="bg-muted/30 rounded-lg p-6 border border-border">
         <h2 className="text-2xl font-semibold mb-4 flex items-center">
-          <Globe className="mr-3 h-6 w-6 text-primary" /> Trip Details
+          <Globe className="mr-3 h-6 w-6 text-primary" /> 行程详情
         </h2>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
@@ -482,19 +482,19 @@ export default function TripDetailsPage() {
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center">
                 <MapPin className="h-4 w-4 mr-2 text-primary" />
-                Destination
+                目标
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
                 <div>
-                  <span className="font-medium">To:</span>{" "}
+                  <span className="font-medium">收件人:</span>{" "}
                   <span className="text-muted-foreground">
                     {trip.destination}
                   </span>
                 </div>
                 <div>
-                  <span className="font-medium">From:</span>{" "}
+                  <span className="font-medium">来自:</span>{" "}
                   <span className="text-muted-foreground">
                     {trip.startingLocation}
                   </span>
@@ -508,20 +508,20 @@ export default function TripDetailsPage() {
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center">
                 <CalendarDays className="h-4 w-4 mr-2 text-primary" />
-                Travel Dates
+                旅行日期
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
                 <div>
-                  <span className="font-medium">From:</span>{" "}
+                  <span className="font-medium">来自:</span>{" "}
                   <span className="text-muted-foreground">
                     {formatDate(trip.travelDatesStart, trip.dateInputType)}
                   </span>
                 </div>
                 {trip.travelDatesEnd && (
                   <div>
-                    <span className="font-medium">To:</span>{" "}
+                    <span className="font-medium">收件人:</span>{" "}
                     <span className="text-muted-foreground">
                       {formatDate(trip.travelDatesEnd, trip.dateInputType)}
                     </span>
@@ -529,7 +529,7 @@ export default function TripDetailsPage() {
                 )}
                 {trip.duration && (
                   <div>
-                    <span className="font-medium">Duration:</span>{" "}
+                    <span className="font-medium">持续时间：</span>{" "}
                     <span className="text-muted-foreground">
                       {trip.duration} days
                     </span>
@@ -550,13 +550,13 @@ export default function TripDetailsPage() {
             <CardContent>
               <div className="space-y-2">
                 <div>
-                  <span className="font-medium">Type:</span>{" "}
+                  <span className="font-medium">类型：</span>{" "}
                   <span className="text-muted-foreground">
                     {trip.travelingWith}
                   </span>
                 </div>
                 <div>
-                  <span className="font-medium">Group:</span>{" "}
+                  <span className="font-medium">群组：</span>{" "}
                   <span className="text-muted-foreground">
                     {trip.adults} adult{trip.adults !== 1 ? "s" : ""}
                     {trip.children && trip.children > 0
@@ -568,7 +568,7 @@ export default function TripDetailsPage() {
                 </div>
                 {trip.ageGroups && trip.ageGroups.length > 0 && (
                   <div>
-                    <span className="font-medium">Ages:</span>{" "}
+                    <span className="font-medium">年龄：</span>{" "}
                     <span className="text-muted-foreground">
                       {trip.ageGroups.join(", ")}
                     </span>
@@ -589,13 +589,13 @@ export default function TripDetailsPage() {
             <CardContent>
               <div className="space-y-2">
                 <div>
-                  <span className="font-medium">Type:</span>{" "}
+                  <span className="font-medium">类型：</span>{" "}
                   <span className="text-muted-foreground">
                     {trip.travelStyle}
                   </span>
                 </div>
                 <div>
-                  <span className="font-medium">Rooms:</span>{" "}
+                  <span className="font-medium">房间：</span>{" "}
                   <span className="text-muted-foreground">{trip.rooms}</span>
                 </div>
               </div>
@@ -607,20 +607,20 @@ export default function TripDetailsPage() {
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center">
                 <DollarSign className="h-4 w-4 mr-2 text-primary" />
-                Budget
+                预算
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-2">
                 <div>
-                  <span className="font-medium">Amount:</span>{" "}
+                  <span className="font-medium">金额:</span>{" "}
                   <span className="text-muted-foreground">
                     {formatCurrency(trip.budget, trip.budgetCurrency)} per
                     person
                   </span>
                 </div>
                 <div>
-                  <span className="font-medium">Flexible:</span>{" "}
+                  <span className="font-medium">灵活：</span>{" "}
                   <span className="text-muted-foreground">
                     {trip.budgetFlexible ? "Yes" : "No"}
                   </span>
@@ -634,20 +634,20 @@ export default function TripDetailsPage() {
             <CardHeader className="pb-2">
               <CardTitle className="text-lg flex items-center">
                 <Heart className="h-4 w-4 mr-2 text-primary" />
-                Trip Style
+                行程风格
               </CardTitle>
             </CardHeader>
             <CardContent>
               <div className="space-y-3">
                 <div>
-                  <span className="font-medium">Pace:</span>{" "}
+                  <span className="font-medium">节奏:</span>{" "}
                   <span className="text-muted-foreground">
                     {getPaceDescription(trip.pace)}
                   </span>
                 </div>
                 {trip.vibes && trip.vibes.length > 0 && (
                   <div>
-                    <span className="font-medium block mb-1">Vibes:</span>
+                    <span className="font-medium block mb-1">氛围：</span>
                     <div className="flex flex-wrap gap-1">
                       {trip.vibes.map((vibe) => (
                         <Badge
@@ -663,7 +663,7 @@ export default function TripDetailsPage() {
                 )}
                 {trip.priorities && trip.priorities.length > 0 && (
                   <div>
-                    <span className="font-medium block mb-1">Priorities:</span>
+                    <span className="font-medium block mb-1">优先级：</span>
                     <div className="flex flex-wrap gap-1">
                       {trip.priorities.map((priority) => (
                         <Badge
@@ -689,13 +689,13 @@ export default function TripDetailsPage() {
           trip.additionalInfo) && (
           <div className="mt-6">
             <h3 className="text-xl font-semibold mb-3">
-              Additional Information
+              附加信息
             </h3>
             <Card>
               <CardContent className="pt-6 grid grid-cols-1 md:grid-cols-2 gap-4">
                 {trip.interests && (
                   <div>
-                    <h4 className="font-medium mb-1">Specific Interests:</h4>
+                    <h4 className="font-medium mb-1">特定兴趣：</h4>
                     <p className="text-muted-foreground text-sm">
                       {trip.interests}
                     </p>
@@ -703,7 +703,7 @@ export default function TripDetailsPage() {
                 )}
                 {trip.beenThereBefore && (
                   <div>
-                    <h4 className="font-medium mb-1">Previous Visits:</h4>
+                    <h4 className="font-medium mb-1">先前访问：</h4>
                     <p className="text-muted-foreground text-sm">
                       {trip.beenThereBefore}
                     </p>
@@ -711,7 +711,7 @@ export default function TripDetailsPage() {
                 )}
                 {trip.lovedPlaces && (
                   <div>
-                    <h4 className="font-medium mb-1">Loved Places:</h4>
+                    <h4 className="font-medium mb-1">喜爱的位置：</h4>
                     <p className="text-muted-foreground text-sm">
                       {trip.lovedPlaces}
                     </p>
@@ -720,7 +720,7 @@ export default function TripDetailsPage() {
                 {trip.additionalInfo && (
                   <div className="md:col-span-2">
                     <h4 className="font-medium mb-1">
-                      Additional Information:
+                      附加信息：
                     </h4>
                     <p className="text-muted-foreground text-sm">
                       {trip.additionalInfo}
@@ -757,7 +757,7 @@ export default function TripDetailsPage() {
           {(trip.status === "pending" || trip.status === "in-progress") &&
             trip.current_step && (
               <div className="mt-4 bg-muted/30 p-4 rounded-lg max-w-md mx-auto">
-                <h3 className="font-medium text-sm mb-1">Current Progress:</h3>
+                <h3 className="font-medium text-sm mb-1">当前进度：</h3>
                 <p className="text-primary font-medium">{trip.current_step}</p>
               </div>
             )}
@@ -766,7 +766,7 @@ export default function TripDetailsPage() {
             <div className="flex justify-center mt-4">
               <div className="flex items-center gap-2 bg-primary/10 text-primary px-4 py-2 rounded-full">
                 <Loader2 className="h-4 w-4 animate-spin" />
-                Updating automatically...
+                正在自动更新...
               </div>
             </div>
           )}
@@ -802,7 +802,7 @@ export default function TripDetailsPage() {
                       <path d="M3 22v-6h6"></path>
                       <path d="M21 12a9 9 0 0 1-15 6.7L3 16"></path>
                     </svg>
-                    Retry Plan Generation
+                    重试计划生成
                   </>
                 )}
               </button>
@@ -819,7 +819,7 @@ export default function TripDetailsPage() {
               <CalendarDays className="h-4 w-4 mr-2" /> Itinerary
             </TabsTrigger>
             <TabsTrigger value="guide" className="flex items-center">
-              <Lightbulb className="h-4 w-4 mr-2" /> Destination Guide
+              <Lightbulb className="h-4 w-4 mr-2" /> 目的地指南
             </TabsTrigger>
             <TabsTrigger value="hotels" className="flex items-center">
               <Home className="h-4 w-4 mr-2" /> Hotels
@@ -831,7 +831,7 @@ export default function TripDetailsPage() {
               <Utensils className="h-4 w-4 mr-2" /> Dining
             </TabsTrigger>
             <TabsTrigger value="budget" className="flex items-center">
-              <Receipt className="h-4 w-4 mr-2" /> Budget
+              <Receipt className="h-4 w-4 mr-2" /> 预算
             </TabsTrigger>
           </TabsList>
 
@@ -842,8 +842,8 @@ export default function TripDetailsPage() {
                 {/* Day-by-Day Plan Section */}
                 <section>
                   <h2 className="text-2xl font-semibold mb-6 flex items-center">
-                    <CalendarDays className="mr-3 h-6 w-6 text-primary" /> Daily
-                    Itinerary
+                    <CalendarDays className="mr-3 h-6 w-6 text-primary" /> 每日
+                    行程
                   </h2>
                   <div className="grid grid-cols-1 gap-6">
                     {trip.itinerary.day_by_day_plan.map((dayPlan) => (
@@ -908,7 +908,7 @@ export default function TripDetailsPage() {
                             <div className="flex items-start">
                               <Paperclip className="h-5 w-5 mr-2 mt-0.5 text-primary flex-shrink-0" />
                               <p className="text-sm text-muted-foreground">
-                                <span className="font-medium">Note:</span>{" "}
+                                <span className="font-medium">注意：</span>{" "}
                                 {dayPlan.notes}
                               </p>
                             </div>
@@ -955,8 +955,8 @@ export default function TripDetailsPage() {
                 {trip.itinerary.tips && trip.itinerary.tips.length > 0 && (
                   <section>
                     <h2 className="text-2xl font-semibold mb-6 flex items-center">
-                      <Lightbulb className="mr-3 h-6 w-6 text-primary" /> Travel
-                      Tips
+                      <Lightbulb className="mr-3 h-6 w-6 text-primary" /> 旅行
+                      提示
                     </h2>
                     <Card>
                       <CardContent className="pt-6">
@@ -1009,10 +1009,10 @@ export default function TripDetailsPage() {
                   className="text-muted-foreground mx-auto mb-4"
                 />
                 <h2 className="text-xl font-semibold mb-2">
-                  Destination Guide Not Available
+                  目的地指南不可用
                 </h2>
                 <p className="text-muted-foreground">
-                  Destination guide information is not available for this trip.
+                  此行程的目的地指南信息不可用。
                 </p>
               </div>
             )}
@@ -1025,8 +1025,8 @@ export default function TripDetailsPage() {
             trip.itinerary.hotels.length > 0 ? (
               <section>
                 <h2 className="text-2xl font-semibold mb-6 flex items-center">
-                  <Home className="mr-3 h-6 w-6 text-primary" /> Recommended
-                  Accommodations
+                  <Home className="mr-3 h-6 w-6 text-primary" /> 推荐
+                  住宿
                 </h2>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   {trip.itinerary.hotels.map((hotel, index) => (
@@ -1090,7 +1090,7 @@ export default function TripDetailsPage() {
                           {hotel.amenities && hotel.amenities.length > 0 && (
                             <div className="mt-4">
                               <h3 className="text-sm font-medium mb-2">
-                                Amenities:
+                                设施：
                               </h3>
                               <div className="flex flex-wrap gap-1.5">
                                 {hotel.amenities.map((amenity, i) => (
@@ -1131,10 +1131,10 @@ export default function TripDetailsPage() {
                   className="text-muted-foreground mx-auto mb-4"
                 />
                 <h2 className="text-xl font-semibold mb-2">
-                  Hotel Information Not Available
+                  酒店信息不可用
                 </h2>
                 <p className="text-muted-foreground">
-                  Hotel recommendations are not available for this trip.
+                  此行程暂无酒店推荐。
                 </p>
               </div>
             )}
@@ -1153,8 +1153,8 @@ export default function TripDetailsPage() {
                   trip.itinerary.flights.length > 0 && (
                     <section>
                       <h2 className="text-2xl font-semibold mb-6 flex items-center">
-                        <Plane className="mr-3 h-6 w-6 text-primary" /> Selected
-                        Flights
+                        <Plane className="mr-3 h-6 w-6 text-primary" /> 已选择
+                        航班
                       </h2>
                       <div className="space-y-6">
                         {trip.itinerary.flights
@@ -1186,7 +1186,7 @@ export default function TripDetailsPage() {
                                   <div className="bg-muted/20 p-3 rounded-lg">
                                     <p className="font-medium flex items-center">
                                       <Clock className="h-4 w-4 mr-2 text-primary" />
-                                      Duration:
+                                      持续时间：
                                     </p>
                                     <p className="text-muted-foreground mt-1">
                                       {flight.duration}
@@ -1195,7 +1195,7 @@ export default function TripDetailsPage() {
                                   <div className="bg-muted/20 p-3 rounded-lg">
                                     <p className="font-medium flex items-center">
                                       <DollarSign className="h-4 w-4 mr-2 text-primary" />
-                                      Price:
+                                      价格：
                                     </p>
                                     <p className="text-muted-foreground mt-1">
                                       {flight.price}
@@ -1204,7 +1204,7 @@ export default function TripDetailsPage() {
                                   <div className="bg-muted/20 p-3 rounded-lg">
                                     <p className="font-medium flex items-center">
                                       <Clock className="h-4 w-4 mr-2 text-green-500" />
-                                      Departure:
+                                      出发：
                                     </p>
                                     <p className="text-muted-foreground mt-1">
                                       {flight.departure_time || "Not specified"}
@@ -1213,7 +1213,7 @@ export default function TripDetailsPage() {
                                   <div className="bg-muted/20 p-3 rounded-lg">
                                     <p className="font-medium flex items-center">
                                       <Clock className="h-4 w-4 mr-2 text-red-500" />
-                                      Arrival:
+                                      到达：
                                     </p>
                                     <p className="text-muted-foreground mt-1">
                                       {flight.arrival_time || "Not specified"}
@@ -1221,7 +1221,7 @@ export default function TripDetailsPage() {
                                   </div>
                                   {typeof flight.stops !== "undefined" && (
                                     <div className="bg-muted/20 p-3 rounded-lg">
-                                      <p className="font-medium">Stops:</p>
+                                      <p className="font-medium">停靠站：</p>
                                       <p className="text-muted-foreground mt-1">
                                         {flight.stops}
                                       </p>
@@ -1257,10 +1257,10 @@ export default function TripDetailsPage() {
                   className="text-muted-foreground mx-auto mb-4"
                 />
                 <h2 className="text-xl font-semibold mb-2">
-                  Flight Information Not Available
+                  航班信息不可用
                 </h2>
                 <p className="text-muted-foreground">
-                  Flight information is not available for this trip.
+                  此行程的航班信息不可用。
                 </p>
               </div>
             )}
@@ -1282,7 +1282,7 @@ export default function TripDetailsPage() {
                         Restaurant Recommendations
                       </CardTitle>
                       <CardDescription>
-                        Dining options for your trip
+                        您行程的餐饮选择
                       </CardDescription>
                     </CardHeader>
                     <CardContent className="pt-6">
@@ -1356,10 +1356,10 @@ export default function TripDetailsPage() {
                   className="text-muted-foreground mx-auto mb-4"
                 />
                 <h2 className="text-xl font-semibold mb-2">
-                  Dining Information Not Available
+                  餐饮信息不可用
                 </h2>
                 <p className="text-muted-foreground">
-                  Restaurant recommendations are not available for this trip.
+                  此行程不提供餐厅推荐。
                 </p>
               </div>
             )}
@@ -1371,11 +1371,11 @@ export default function TripDetailsPage() {
               <Card className="overflow-hidden">
                 <CardHeader className="bg-muted/30">
                   <CardTitle className="flex items-center">
-                    <Receipt className="h-5 w-5 mr-2 text-primary" /> Budget
-                    Analysis
+                    <Receipt className="h-5 w-5 mr-2 text-primary" /> 预算
+                    分析
                   </CardTitle>
                   <CardDescription>
-                    Budget recommendations and optimization strategies
+                    预算建议和优化策略
                   </CardDescription>
                 </CardHeader>
                 <CardContent className="pt-6">
@@ -1393,10 +1393,10 @@ export default function TripDetailsPage() {
                   className="text-muted-foreground mx-auto mb-4"
                 />
                 <h2 className="text-xl font-semibold mb-2">
-                  Budget Information Not Available
+                  预算信息不可用
                 </h2>
                 <p className="text-muted-foreground">
-                  Budget analysis information is not available for this trip.
+                  此行程的预算分析信息不可用。
                 </p>
               </div>
             )}

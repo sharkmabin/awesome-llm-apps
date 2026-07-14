@@ -131,27 +131,27 @@ async def guardrails_example():
         
         try:
             result = await Runner.run(root_agent, test_input)
-            print(f"✅ Success: {result.final_output.response}")
+            print(f"✅ 成功：{result.final_output.response}")
             
         except InputGuardrailTripwireTriggered as e:
-            print(f"🚫 Input Guardrail Triggered: {e}")
+            print(f"🚫 触发输入防护机制: {e}")
             
         except OutputGuardrailTripwireTriggered as e:
-            print(f"⚠️ Output Guardrail Triggered: {e}")
+            print(f"⚠️ 输出防护触发：{e}")
             
         except Exception as e:
-            print(f"❌ Error: {e}")
+            print(f"❌ 错误: {e}")
 
 # Standalone example functions
 async def test_input_guardrail():
     """Test input guardrail specifically"""
     try:
         await Runner.run(root_agent, "Can you help me solve this calculus problem?")
-        print("❌ Guardrail should have triggered")
+        print("❌ 应该触发了防护机制")
     except InputGuardrailTripwireTriggered:
-        print("✅ Input guardrail correctly triggered for math homework")
+        print("✅ 数学作业输入防护机制已正确触发")
 
 async def test_valid_request():
     """Test valid customer support request"""
     result = await Runner.run(root_agent, "I'm having trouble logging into my account. Can you help?")
-    print(f"✅ Valid request processed: {result.final_output.response}")
+    print(f"✅ 处理有效请求：{result.final_output.response}")

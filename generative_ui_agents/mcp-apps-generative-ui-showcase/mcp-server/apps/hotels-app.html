@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Hotel Booking</title>
+    <title>酒店预订</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -865,17 +865,17 @@
       <!-- Loading State -->
       <div id="loading" class="loading-container glass" style="display: none">
         <div class="loading-spinner"></div>
-        <div class="loading-text">Searching for hotels...</div>
+        <div class="loading-text">正在搜索酒店...</div>
       </div>
 
       <!-- Step 1: Search -->
       <div id="step-1" class="step-container active">
         <div class="glass" style="padding: var(--space-5)">
-          <h2 class="step-title">Find Your Hotel</h2>
-          <p class="step-subtitle">Search for the perfect place to stay</p>
+          <h2 class="step-title">查找您的酒店</h2>
+          <p class="step-subtitle">搜索理想的住宿地点</p>
 
           <div class="form-group">
-            <label class="form-label">Destination</label>
+            <label class="form-label">目标</label>
             <select class="form-select" id="city">
               <option value="">Select a city</option>
             </select>
@@ -926,7 +926,7 @@
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
-            Search Hotels
+            搜索酒店
           </button>
         </div>
       </div>
@@ -934,21 +934,21 @@
       <!-- Step 2: Hotel Results -->
       <div id="step-2" class="step-container">
         <h2 class="step-title">Select Your Hotel</h2>
-        <p class="step-subtitle" id="resultsSubtitle">5 hotels found</p>
+        <p class="step-subtitle" id="resultsSubtitle">5 家酒店已找到</p>
 
         <div class="hotels-list" id="hotelsList"></div>
 
         <div class="nav-buttons">
-          <button class="btn btn-secondary" id="backToSearch">Back</button>
+          <button class="btn btn-secondary" id="backToSearch">返回</button>
           <button class="btn btn-primary" id="selectHotelBtn" disabled>
-            View Rooms
+            查看房间
           </button>
         </div>
       </div>
 
       <!-- Step 3: Room Selection -->
       <div id="step-3" class="step-container">
-        <h2 class="step-title">Choose Your Room</h2>
+        <h2 class="step-title">选择您的房间</h2>
         <p class="step-subtitle" id="roomSubtitle">Select a room type</p>
 
         <div
@@ -959,9 +959,9 @@
         <div class="rooms-list" id="roomsList"></div>
 
         <div class="nav-buttons">
-          <button class="btn btn-secondary" id="backToHotels">Back</button>
+          <button class="btn btn-secondary" id="backToHotels">返回</button>
           <button class="btn btn-primary" id="selectRoomBtn" disabled>
-            Continue
+            继续
           </button>
         </div>
       </div>
@@ -969,9 +969,9 @@
       <!-- Step 4: Guest Details & Confirmation -->
       <div id="step-4" class="step-container">
         <div id="guestFormContainer">
-          <h2 class="step-title">Guest Details</h2>
+          <h2 class="step-title">访客详情</h2>
           <p class="step-subtitle">
-            Enter your information to complete the booking
+            输入您的信息以完成预订
           </p>
 
           <div class="guests-form glass">
@@ -992,23 +992,23 @@
                   <circle cx="12" cy="7" r="4" />
                 </svg>
               </div>
-              Primary Guest
+              主要访客
             </div>
 
             <div class="form-group">
-              <label class="form-label">Full Name</label>
+              <label class="form-label">全名</label>
               <input
                 type="text"
                 class="form-input"
                 id="guestName"
-                placeholder="As shown on ID"
+                placeholder="如ID所示"
                 required
               />
             </div>
 
             <div class="form-row">
               <div class="form-group">
-                <label class="form-label">Email</label>
+                <label class="form-label">邮箱</label>
                 <input
                   type="email"
                   class="form-input"
@@ -1029,19 +1029,19 @@
             </div>
 
             <div class="special-requests">
-              <label class="form-label">Special Requests (Optional)</label>
+              <label class="form-label">特殊请求（可选）</label>
               <textarea
                 class="form-textarea"
                 id="specialRequests"
-                placeholder="Early check-in, late check-out, dietary requirements..."
+                placeholder="提前入住、延迟退房、饮食要求等..."
               ></textarea>
             </div>
           </div>
 
           <div class="nav-buttons">
-            <button class="btn btn-secondary" id="backToRooms">Back</button>
+            <button class="btn btn-secondary" id="backToRooms">返回</button>
             <button class="btn btn-primary" id="confirmBookingBtn">
-              Complete Booking
+              完成预订
             </button>
           </div>
         </div>
@@ -1064,9 +1064,9 @@
                 <polyline points="20 6 9 17 4 12" />
               </svg>
             </div>
-            <h2 class="confirmation-title">Booking Confirmed!</h2>
+            <h2 class="confirmation-title">预订已确认！</h2>
             <p class="confirmation-ref">
-              Confirmation: <strong id="confirmationCode">XYZ789</strong>
+              确认： <strong id="confirmationCode">XYZ789</strong>
             </p>
 
             <div class="booking-summary" id="bookingSummary"></div>
@@ -1088,7 +1088,7 @@
                 <line x1="8" x2="8" y1="2" y2="6" />
                 <line x1="3" x2="21" y1="10" y2="10" />
               </svg>
-              Add to Calendar
+              添加到日历
             </button>
           </div>
         </div>

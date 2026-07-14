@@ -3,11 +3,11 @@ import streamlit as st
 from scrapegraphai.graphs import SmartScraperGraph
 
 # Set up the Streamlit app
-st.title("Web Scrapping AI Agent 🕵️‍♂️")
-st.caption("This app allows you to scrape a website using OpenAI API")
+st.title("网页抓取 AI 智能体 🕵️‍♂️")
+st.caption("该应用程序允许您使用 OpenAI API 抓取网站")
 
 # Get OpenAI API key from user
-openai_access_token = st.text_input("OpenAI API Key", type="password")
+openai_access_token = st.text_input("OpenAI API 密钥", type="password")
 
 if openai_access_token:
     model = st.radio(
@@ -22,9 +22,9 @@ if openai_access_token:
         },
     }
     # Get the URL of the website to scrape
-    url = st.text_input("Enter the URL of the website you want to scrape")
+    url = st.text_input("输入要抓取的网站 URL")
     # Get the user prompt
-    user_prompt = st.text_input("What you want the AI agent to scrae from the website?")
+    user_prompt = st.text_input("您希望AI智能体从网站上抓取什么内容？")
     
     # Create a SmartScraperGraph object
     smart_scraper_graph = SmartScraperGraph(

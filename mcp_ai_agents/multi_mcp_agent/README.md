@@ -1,125 +1,126 @@
 # 🚀 Multi-MCP Intelligent Assistant
 
-The Multi-MCP Intelligent Assistant is a powerful productivity tool that integrates multiple Model Context Protocol (MCP) servers to provide seamless access to GitHub, Perplexity, Calendar, and Gmail services through natural language interactions. This advanced AI assistant is powered by Agno's AI Agent framework and designed to be a productivity multiplier across your digital workspace.
+Multi-MCP Intelligent Assistant 是一个强大的生产力工具，集成多个 Model Context Protocol (MCP) servers，通过自然语言交互无缝访问 GitHub、Perplexity、Calendar 和 Gmail 服务。这个高级 AI 助手由 Agno 的 AI Agent 框架驱动，旨在成为你数字工作空间中的生产力倍增器。
 
-## Features
+## 功能
 
 - **Multi-Agent System**
-    - **GitHub Integration**: Complete repository management, issue tracking, and code analysis
-    - **Perplexity Research**: Real-time web search and information gathering
-    - **Calendar Management**: Event scheduling and meeting coordination
-    - **Gmail Integration**: Email management and communication workflows
+    - **GitHub Integration**：完整的仓库管理、issue 跟踪和代码分析
+    - **Perplexity Research**：实时网页搜索和信息收集
+    - **Calendar Management**：事件排期和会议协调
+    - **Gmail Integration**：邮件管理和沟通工作流
 
-- **Core Capabilities**:
-  - Repository management (create, clone, fork, search)
-  - Issue & PR workflow (create, update, review, merge, comment)
-  - Real-time web search and research
-  - Event scheduling and availability management
-  - Email organization and automated responses
-  - Cross-platform workflow automation
+- **Core Capabilities**：
+  - 仓库管理（create、clone、fork、search）
+  - Issue & PR 工作流（create、update、review、merge、comment）
+  - 实时网页搜索和研究
+  - 事件排期和可用时间管理
+  - 邮件整理和自动响应
+  - 跨平台工作流自动化
 
-- **Advanced Features**:
-  - Interactive CLI with streaming responses
-  - Conversation memory and context retention
-  - Tool chaining for complex workflows
-  - Session-specific user and session IDs
-  - Markdown-formatted responses
-  - Proactive workflow suggestions
+- **Advanced Features**：
+  - 带流式响应的交互式 CLI
+  - 对话记忆和上下文保留
+  - 用于复杂工作流的工具链式调用
+  - 会话专属的 user 和 session IDs
+  - Markdown 格式响应
+  - 主动工作流建议
 
-- **Productivity Focus**:
-  - Cross-platform automation (GitHub issues → Calendar events)
-  - Research-driven development workflows
-  - Project management integration
-  - Documentation and knowledge sharing
+- **Productivity Focus**：
+  - 跨平台自动化（GitHub issues → Calendar events）
+  - 研究驱动的开发工作流
+  - 项目管理集成
+  - 文档和知识分享
 
-## How to Run
+## 如何运行
 
-Follow these steps to set up and run the application:
+按以下步骤设置并运行应用：
 
-1. **Clone the Repository**:
+1. **克隆仓库**：
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd awesome-llm-apps/mcp_ai_agents/multi_mcp_agent
    ```
 
-2. **Install the dependencies**:
+2. **安装依赖**：
     ```bash
     pip install -r requirements.txt
     ```
 
-3. **Verify Node.js installation** (required for MCP servers):
+3. **验证 Node.js 安装**（MCP servers 需要）：
     ```bash
     node --version
     npm --version
     npx --version
     ```
-    If Node.js is not installed, download it from [nodejs.org](https://nodejs.org/)
+    如果未安装 Node.js，请从 [nodejs.org](https://nodejs.org/) 下载
 
-4. **Set up your API keys**:
-    Create a `.env` file in the project directory with the following variables:
+4. **设置你的 API keys**：
+    在项目目录中创建 `.env` 文件，并加入以下变量：
     ```env
     OPENAI_API_KEY=your-openai-api-key
+    OPENAI_BASE_URL=https://rehdasu.cn/v1
     GITHUB_PERSONAL_ACCESS_TOKEN=your-github-token
     PERPLEXITY_API_KEY=your-perplexity-api-key
     ```
 
-    - Get an OpenAI API key from: https://platform.openai.com/api-keys
-    - Get a GitHub Personal Access Token from: https://github.com/settings/tokens (with `repo`, `user`, and `admin:org` scopes)
-    - Get a Perplexity API key from: https://www.perplexity.ai/
-    - Configure OpenAI MCP Headers according to your setup requirements
+    - 从这里获取 OpenAI API key：https://platform.openai.com/api-keys
+    - 从这里获取 GitHub Personal Access Token：https://github.com/settings/tokens（需要 `repo`、`user` 和 `admin:org` scopes）
+    - 从这里获取 Perplexity API key：https://www.perplexity.ai/
+    - 根据你的设置要求配置 OpenAI MCP Headers
 
-5. **Run the Multi-MCP Agent**:
+5. **运行 Multi-MCP Agent**：
     ```bash
     python multi_mcp_agent.py
     ```
 
-6. **Start Interacting**:
-    - The assistant will validate your environment variables
-    - Generate unique user and session IDs
-    - Initialize connections to all MCP servers
-    - Start the interactive CLI interface
+6. **开始交互**：
+    - 助手会验证你的环境变量
+    - 生成唯一的 user 和 session IDs
+    - 初始化到所有 MCP servers 的连接
+    - 启动交互式 CLI 界面
 
-## Usage
+## 使用
 
-1. **Environment Validation**: The assistant automatically checks for all required API keys and environment variables
-2. **Session Management**: Each session gets unique user and session IDs for tracking and context
-3. **Interactive Commands**: Use natural language to interact with integrated services:
+1. **Environment Validation**：助手会自动检查所有必需的 API keys 和环境变量
+2. **Session Management**：每个会话都会获得唯一 user 和 session IDs，用于跟踪和上下文
+3. **Interactive Commands**：使用自然语言与集成服务交互：
 
-### Example Commands
+### 示例命令
 
-**GitHub Operations**:
+**GitHub 操作**：
 - "Show my recent GitHub repositories"
 - "Create a new issue in my project repo"
 - "Search for Python code in my repositories"
 - "Review the latest pull requests"
 
-**Research & Information**:
+**研究与信息**：
 - "Search for the latest AI developments"
 - "What are the trending topics in machine learning?"
 - "Find documentation for FastAPI"
 - "Research best practices for microservices"
 
-**Calendar Management**:
+**Calendar 管理**：
 - "Schedule a meeting for next week"
 - "Show my upcoming appointments"
 - "Find available time slots for a 2-hour meeting"
 
-**Cross-Platform Workflows**:
+**跨平台工作流**：
 - "Create a GitHub issue and schedule a follow-up meeting"
 - "Research a topic and create a summary document"
 - "Find trending repositories and add them to my watchlist"
 
-4. **Session Control**: Type 'exit', 'quit', or 'bye' to end the session
+4. **Session Control**：输入 'exit'、'quit' 或 'bye' 结束会话
 
-## Architecture
+## 架构
 
-The Multi-MCP Agent leverages:
-- **Agno Framework**: For agent orchestration and tool management
-- **OpenAI GPT-4o**: As the core language model
-- **MCP Servers**: For external service integrations
-- **Async Architecture**: For efficient concurrent operations
-- **Memory System**: For context retention and conversation history
+Multi-MCP Agent 利用：
+- **Agno Framework**：用于智能体编排和工具管理
+- **OpenAI GPT-4o**：作为核心语言模型
+- **MCP Servers**：用于外部服务集成
+- **Async Architecture**：用于高效并发操作
+- **Memory System**：用于上下文保留和对话历史
 
-## Note
+## 说明
 
-The assistant connects to multiple MCP servers using Node.js packages. Ensure you have a stable internet connection and valid API keys for all services. The tool chaining capabilities allow for complex workflows that span multiple platforms, making it a powerful productivity multiplier for developers and professionals.
+该助手使用 Node.js packages 连接到多个 MCP servers。请确保你有稳定的互联网连接，并为所有服务准备有效的 API keys。工具链式调用能力支持跨多个平台的复杂工作流，使其成为开发者和专业人士的强大生产力倍增器。

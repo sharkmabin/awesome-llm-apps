@@ -42,7 +42,7 @@ class Tree:
                         informative_nodes.extend(text_nodes)
                         scrollable_nodes.extend(scroll_nodes)
                 except Exception as e:
-                    print(f"Error processing node {future_to_node[future].Name}: {e}")
+                    print(f"处理节点 {future_to_node[future].Name} 时出错: {e}")
         return interactive_nodes,informative_nodes,scrollable_nodes
 
     def get_nodes(self, node: Control) -> tuple[list[TreeElementNode],list[TextElementNode],list[ScrollElementNode]]:

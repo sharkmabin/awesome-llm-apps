@@ -3,73 +3,73 @@ import asyncio
 from agent import iterate_spec_until_acceptance
 
 
-st.set_page_config(page_title="Loop Agent Demo", page_icon=":repeat:", layout="wide")
+st.set_page_config(page_title="循环智能体演示", page_icon=":repeat:", layout="wide")
 
-st.title("🔁 Iterative Plan Refiner with Gemini 3 Flash(Loop Agent)")
+st.title("🔁 带 Gemini 3 Flash 的迭代计划优化器(循环智能体)")
 st.markdown(
     """
-This demo runs a LoopAgent that repeatedly executes sub-agents to iteratively refine a plan.
+此演示运行一个 LoopAgent，该 agent 会重复执行子智能体以迭代优化计划。
 
-Loop characteristics:
-- Executes its sub-agents sequentially in a loop
-- Terminates when the session's `accepted` flag is set or after the target iterations
-- Shares the same session state across iterations, so counters/flags persist
-    """
+Loop 特性：
+- 按顺序在循环中执行其子智能体
+- 当会话的 `accepted` 标志被设置或达到目标迭代次数时终止
+- 在迭代之间共享相同的会话状态，因此计数器/标志会持续存在
+"""
 )
 
 user_id = "demo_loop_user"
 
-st.header("Run an iterative refinement")
+st.header("运行迭代优化")
 topic = st.text_area(
     "Topic",
     value="AI-powered customer support platform launch plan",
     height=100,
-    placeholder="What plan/topic should be refined iteratively?",
+    placeholder="应该迭代优化的计划/话题？",
 )
 
 col_a, col_b = st.columns([1, 1])
 with col_a:
     target_iterations = st.number_input(
-        "Target iterations (early stop possible)", min_value=1, max_value=20, value=3, step=1
+        "目标迭代次数（可能提前停止）", min_value=1, max_value=20, value=3, step=1
     )
 with col_b:
     st.caption(
-        "Set a reasonable number of iterations. The loop may stop earlier if the session state flag `accepted` becomes True."
+        "设置合理的迭代次数。如果会话状态标志 `accepted` 变为 True，则循环可能会提前停止。"
     )
 
-if st.button("Run Loop Refinement", type="primary"):
+if st.button("运行循环优化", type="primary"):
     if topic.strip():
-        st.info("Refining plan in a loop…")
-        with st.spinner("Working…"):
+        st.info("在循环中优化计划…")
+        with st.spinner("正在处理…"):
             try:
                 results = asyncio.run(
                     iterate_spec_until_acceptance(user_id, topic, int(target_iterations))
                 )
-                st.success("Loop finished")
+                st.success("循环完成")
 
-                st.subheader("Final Refined Plan")
+                st.subheader("最终优化计划")
                 st.write(results.get("final_plan", ""))
 
-                st.subheader("Run Metadata")
+                st.subheader("运行元数据")
                 st.write({
                     "iterations": results.get("iterations"),
                     "stopped_reason": results.get("stopped_reason"),
                 })
             except Exception as e:
-                st.error(f"Error: {e}")
+                st.error(f"错误: {e}")
     else:
-        st.error("Please enter a topic")
+        st.error("请输入主题")
 
 with st.sidebar:
-    st.header("How it works")
+    st.header("工作原理")
     st.markdown(
         """
-        - Uses `LoopAgent` with 3 sub-agents:
-          1) `plan_refiner` (LLM) refines the plan
-          2) `increment_iteration` updates the iteration counter in session state
-          3) `check_completion` escalates when done (accepted flag or target reached)
-        - The same `InvocationContext` and session state are reused every iteration
-        - The loop stops if `accepted` is True or the `target_iterations` is reached.
+        - 使用 `LoopAgent` 和 3 个子智能体:
+          1) `plan_refiner` (LLM) 优化计划
+          2) `increment_iteration` 更新会话状态中的迭代计数器
+          3) `check_completion` 完成时升级（接受标志或达到目标）
+        - 每次迭代重复使用相同的 `InvocationContext` 和会话状态
+        - 如果 `accepted` 为 True 或达到 `target_iterations` 则停止循环。
         """
     )
 

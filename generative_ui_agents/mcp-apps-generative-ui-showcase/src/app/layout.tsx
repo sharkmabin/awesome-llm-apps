@@ -14,8 +14,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "AI Fitness Coach - MCP Apps Demo",
-  description: "Interactive workout demo built with CopilotKit and MCP Apps",
+  title: "AI 健身教练 - MCP 应用演示",
+  description: "使用CopilotKit和MCP应用构建的交互式锻炼演示",
 };
 
 export default function RootLayout({

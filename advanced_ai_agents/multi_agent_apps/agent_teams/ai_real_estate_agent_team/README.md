@@ -1,51 +1,51 @@
-# 🏠 AI Real Estate Agent Team
+# 🏠 AI 房地产智能体团队
 
-### 🎓 FREE Step-by-Step Tutorial 
-**👉 [Click here to follow our complete step-by-step tutorial](https://www.theunwindai.com/p/build-an-ai-real-estate-agent-team) and learn how to build this AI SEO Audit Team from scratch with detailed code walkthroughs, explanations, and best practices.**
+### 🎓 免费分步教程
+**👉 [点击这里查看完整分步教程](https://www.theunwindai.com/p/build-an-ai-real-estate-agent-team)，通过详细代码讲解、说明和最佳实践，学习如何从零构建这个 AI SEO Audit Team。**
 
-The **AI Real Estate Agent Team** is a sophisticated property search and analysis platform powered by specialized AI agents with Firecrawl's extract endpoint. This application provides comprehensive real estate insights, market analysis, and property recommendations using advanced web scraping and AI-powered search capabilities.
+**AI Real Estate Agent Team** 是一个高级房产搜索与分析平台，由专业 AI 智能体和 Firecrawl 的 extract endpoint 驱动。该应用使用先进的 Web 抓取和 AI 搜索能力，提供全面的房地产洞察、市场分析和房产推荐。
 
-## Features
+## 功能
 
-- **Multi-Agent Analysis System**
-    - **Property Search Agent**: Finds properties using direct Firecrawl integration
-    - **Market Analysis Agent**: Provides concise market trends and neighborhood insights
-    - **Property Valuation Agent**: Gives brief property valuations and investment analysis
+- **多智能体分析系统**
+    - **Property Search Agent**：使用直接 Firecrawl 集成查找房产
+    - **Market Analysis Agent**：提供简明市场趋势和社区洞察
+    - **Property Valuation Agent**：给出简要房产估值和投资分析
 
-- **Multi-Platform Property Search**:
-  - **Zillow**: Largest real estate marketplace with comprehensive listings
-  - **Realtor.com**: Official site of the National Association of Realtors
-  - **Trulia**: Neighborhood-focused real estate search
-  - **Homes.com**: Comprehensive property search platform
+- **多平台房产搜索**：
+  - **Zillow**：拥有全面房源的最大房地产市场
+  - **Realtor.com**：National Association of Realtors 官方网站
+  - **Trulia**：专注社区的房地产搜索
+  - **Homes.com**：综合房产搜索平台
 
-- **Advanced Property Analysis**:
-  - Detailed property information extraction (address, price, bedrooms, bathrooms, sqft)
-  - Property features and amenities analysis
-  - Listing URLs and agent contact information
-  - Clickable property links for easy navigation
+- **高级房产分析**：
+  - 提取详细房产信息（地址、价格、卧室数、浴室数、sqft）
+  - 分析房产特征和设施
+  - 房源 URL 和经纪人联系信息
+  - 可点击房产链接，便于导航
 
-- **Comprehensive Market Insights**:
-  - Current market conditions (buyer's/seller's market)
-  - Price trends and market direction
-  - Neighborhood analysis with key insights
-  - Investment potential assessment
-  - Strategic recommendations
+- **全面市场洞察**：
+  - 当前市场状况（买方/卖方市场）
+  - 价格趋势和市场方向
+  - 带关键洞察的社区分析
+  - 投资潜力评估
+  - 战略建议
 
-- **Sequential Manual Execution**:
-  - Optimized for speed and reliability
-  - Direct data flow between agents
-  - Manual coordination for better control
-  - Reduced overhead and improved performance
+- **顺序手动执行**：
+  - 针对速度和可靠性优化
+  - 智能体之间直接传递数据流
+  - 手动协调以获得更好控制
+  - 降低开销并提升性能
 
-- **Interactive UI Features**:
-  - Real-time agent progression tracking
-  - Progress indicators for each search phase
-  - Downloadable analysis reports
-  - Timing information for performance monitoring
+- **交互式 UI 功能**：
+  - 实时跟踪智能体进度
+  - 每个搜索阶段的进度指示器
+  - 可下载分析报告
+  - 用于性能监控的耗时信息
 
-## Requirements
+## 要求
 
-The application requires the following Python libraries:
+该应用需要以下 Python 库：
 
 - `agno`
 - `streamlit`
@@ -53,127 +53,127 @@ The application requires the following Python libraries:
 - `python-dotenv`
 - `pydantic`
 
-You'll also need API keys for:
-- **Cloud Version**: Google AI (Gemini) + Firecrawl
-- **Local Version**: Firecrawl only (uses Ollama locally)
+你还需要以下 API keys：
+- **Cloud Version**：Google AI (Gemini) + Firecrawl
+- **Local Version**：仅 Firecrawl（本地使用 Ollama）
 
-## How to Run
+## 如何运行
 
-Follow these steps to set up and run the application:
+按照以下步骤设置并运行应用：
 
 ### **API Version (Gemini 2.5 Flash)**
 
-1. **Clone the Repository**:
+1. **克隆仓库**：
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd advanced_ai_agents/multi_agent_apps/agent_teams/ai_real_estate_agent_team
    ```
 
-2. **Install the dependencies**:
+2. **安装依赖**：
     ```bash
     pip install -r requirements.txt
     ```
 
-3. **Set up your API keys**:
-    - Get a Google AI API key from: https://aistudio.google.com/app/apikey
-    - Get a Firecrawl API key from: [Firecrawl website](https://firecrawl.dev)
+3. **设置你的 API keys**：
+    - 从这里获取 Google AI API key：https://aistudio.google.com/app/apikey
+    - 从 [Firecrawl website](https://firecrawl.dev) 获取 Firecrawl API key
 
-4. **Run the Streamlit app**:
+4. **运行 Streamlit 应用**：
     ```bash
     streamlit run real_estate_agent_team.py
     ```
 
 ### **Local Version (Ollama)**
 
-1. **Install Ollama**:
+1. **安装 Ollama**：
    ```bash
    #Pull the model: make sure to have a device that has more than 16GB RAM to run this model locally!
-   ollama pull gpt-oss:20b  
+   ollama pull gpt-oss:20b
    ```
 
-2. **Install the dependencies**:
+2. **安装依赖**：
     ```bash
     pip install -r requirements.txt
     ```
 
-3. **Set up your API key**:
-    - Get a Firecrawl API key from: [Firecrawl website](https://firecrawl.dev)
+3. **设置你的 API key**：
+    - 从 [Firecrawl website](https://firecrawl.dev) 获取 Firecrawl API key
 
-4. **Run the local Streamlit app**:
+4. **运行本地 Streamlit 应用**：
     ```bash
     streamlit run local_ai_real_estate_agent_team.py
     ```
 
-## Usage
+## 使用方法
 
 ### **Cloud Version**
 
-1. Enter your API keys in the sidebar:
+1. 在侧边栏输入你的 API keys：
    - Google AI API Key
    - Firecrawl API Key
 
-2. Select real estate websites to search from:
+2. 选择要搜索的房地产网站：
    - Zillow
    - Realtor.com
    - Trulia
    - Homes.com
 
-3. Configure your property requirements:
-   - Location (city, state)
-   - Budget range
-   - Property details (type, bedrooms, bathrooms, sqft)
-   - Special features and timeline
+3. 配置你的房产需求：
+   - 位置（城市、州）
+   - 预算范围
+   - 房产详情（类型、卧室数、浴室数、sqft）
+   - 特殊特征和时间线
 
-4. Click "Start Property Analysis" to generate:
-   - Property listings with details
-   - Market analysis and trends
-   - Property valuations and recommendations
+4. 点击 "Start Property Analysis" 以生成：
+   - 带详情的房源列表
+   - 市场分析和趋势
+   - 房产估值和推荐
 
 ### **Local Version**
 
-1. Enter your Firecrawl API key in the sidebar
-2. Ensure Ollama is running with `gpt-oss:20b` model
-3. Follow the same property configuration steps as cloud version
-4. Get the same comprehensive analysis with local AI processing
+1. 在侧边栏输入你的 Firecrawl API key
+2. 确保 Ollama 正在运行 `gpt-oss:20b` 模型
+3. 按照与云版本相同的房产配置步骤操作
+4. 使用本地 AI 处理获得同样全面的分析
 
-## Agent Workflow
+## 智能体工作流
 
 ### **Property Search Agent**
-- Uses direct Firecrawl integration to search real estate websites
-- Focuses on properties matching user criteria
-- Extracts structured property data with all details
-- Organizes results with clickable listing URLs
+- 使用直接 Firecrawl 集成搜索房地产网站
+- 聚焦匹配用户条件的房产
+- 提取包含所有详情的结构化房产数据
+- 使用可点击房源 URL 组织结果
 
 ### **Market Analysis Agent**
-- **Market Condition**: Buyer's/seller's market, price trends
-- **Key Neighborhoods**: Brief overview of areas where properties are located
-- **Investment Outlook**: 2-3 key points about investment potential
-- **Format**: Concise bullet points under 100 words per section
+- **市场状况**：买方/卖方市场、价格趋势
+- **关键社区**：房产所在区域的简要概览
+- **投资前景**：关于投资潜力的 2-3 个关键点
+- **格式**：每个章节控制在 100 词以内的简明要点
 
 ### **Property Valuation Agent**
-- **Value Assessment**: Fair price, over/under priced analysis
-- **Investment Potential**: High/Medium/Low with brief reasoning
-- **Key Recommendation**: One actionable insight per property
-- **Format**: Brief assessments under 50 words per property
+- **价值评估**：公平价格、价格过高/过低分析
+- **投资潜力**：High/Medium/Low，并附简要理由
+- **关键建议**：每个房产一个可执行洞察
+- **格式**：每个房产 50 词以内的简要评估
 
-## Technical Architecture
+## 技术架构
 
-### **Data Sources**:
-- **Firecrawl Extract API**: Structured property data extraction
-- **Pydantic Schemas**: Structured data validation and formatting
+### **数据源**：
+- **Firecrawl Extract API**：结构化房产数据提取
+- **Pydantic Schemas**：结构化数据校验和格式化
 
-### **AI Framework**:
-- **Cloud Version**: Agno Framework with Google Gemini 2.5 Flash
-- **Local Version**: Agno Framework with Ollama gpt-oss:20b
-- **Streamlit**: Interactive web application interface
+### **AI 框架**：
+- **Cloud Version**：结合 Google Gemini 2.5 Flash 的 Agno Framework
+- **Local Version**：结合 Ollama gpt-oss:20b 的 Agno Framework
+- **Streamlit**：交互式 Web 应用界面
 
-### **Performance Features**:
-- **Sequential Execution**: Manual coordination for optimal performance
-- **Progress Tracking**: Real-time updates on analysis progress
-- **Error Recovery**: Graceful handling of extraction failures
-- **Direct Integration**: Bypasses tool wrappers for faster execution
+### **性能特性**：
+- **顺序执行**：手动协调以获得最佳性能
+- **进度跟踪**：实时更新分析进度
+- **错误恢复**：优雅处理提取失败
+- **直接集成**：绕过工具包装器以加快执行速度
 
-## File Structure
+## 文件结构
 
 ```
 ai_real_estate_agent_team/
@@ -184,31 +184,30 @@ ai_real_estate_agent_team/
 └── .env                               # Environment variables (create this)
 ```
 
-## API Requirements
+## API 要求
 
 ### **Cloud Version**
 
 #### **Google AI API**
-- **Model**: Gemini 2.5 Flash
-- **Usage**: Multi-agent analysis and property insights
-- **Rate Limits**: Standard Google AI rate limits apply
+- **Model**：Gemini 2.5 Flash
+- **Usage**：多智能体分析和房产洞察
+- **Rate Limits**：适用标准 Google AI 速率限制
 
 #### **Firecrawl API**
-- **Endpoint**: Extract API for structured data
-- **Usage**: Property listing extraction from real estate websites
-- **Rate Limits**: Firecrawl standard rate limits
+- **Endpoint**：用于结构化数据的 Extract API
+- **Usage**：从房地产网站提取房源
+- **Rate Limits**：Firecrawl 标准速率限制
 
 ### **Local Version**
 
 #### **Firecrawl API**
-- **Endpoint**: Extract API for structured data
-- **Usage**: Property listing extraction from real estate websites
-- **Rate Limits**: Firecrawl standard rate limits
+- **Endpoint**：用于结构化数据的 Extract API
+- **Usage**：从房地产网站提取房源
+- **Rate Limits**：Firecrawl 标准速率限制
 
 #### **Ollama (Local)**
-- **Model**: gpt-oss:20b
-- **Usage**: All AI processing locally
-- **Requirements**: ~16GB RAM recommended
-- **No API costs**: Completely local processing
-
+- **Model**：gpt-oss:20b
+- **Usage**：所有 AI 处理均在本地完成
+- **Requirements**：建议约 16GB RAM
+- **No API costs**：完全本地处理
 

@@ -5,7 +5,7 @@ export function Header() {
         <span className="text-lg p-2">🪁</span>
       </div>
       <span className="text-base font-medium text-foreground">
-        ADK Dashboard Agent
+        ADK 仪表板智能体
       </span>
     </div>
   );

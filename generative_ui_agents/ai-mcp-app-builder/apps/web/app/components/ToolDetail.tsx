@@ -74,7 +74,7 @@ export function ToolDetailContent({
   const tabs: { key: DetailTab; label: string }[] = [
     { key: "preview", label: "Preview" },
     { key: "parameters", label: "Parameters" },
-    { key: "data", label: "Preview data" },
+    { key: "data", label: "预览数据" },
     { key: "json", label: "JSON" },
     ...(tool.htmlSource ? [{ key: "ui" as const, label: "Source" }] : []),
     { key: "schema", label: "Schema" },
@@ -84,7 +84,7 @@ export function ToolDetailContent({
     <div className="flex min-h-0 flex-1 flex-col gap-3">
       <nav
         className="-mx-1 flex gap-1 overflow-x-auto overscroll-x-contain px-1 pb-1 [scrollbar-width:thin]"
-        aria-label="Tool detail sections"
+        aria-label="工具详情部分"
       >
         {tabs.map((t) => (
           <button
@@ -145,7 +145,7 @@ export function ToolDetailContent({
                       </code>
                       {required.includes(name) && (
                         <span className="text-[9px] font-medium text-amber-700">
-                          required
+                          必填
                         </span>
                       )}
                       <span className="text-slate-500">
@@ -179,7 +179,7 @@ export function ToolDetailContent({
             {tool.hasUI && tool.uiResourceUri && (
               <div className="rounded-lg border border-slate-100 bg-slate-50/80 px-2.5 py-2">
                 <p className="mb-0.5 text-[9px] font-semibold uppercase tracking-wide text-slate-400">
-                  UI resource
+                  用户界面资源
                 </p>
                 <code className="break-all text-[10px] text-slate-600">
                   {tool.uiResourceUri}
@@ -195,7 +195,7 @@ export function ToolDetailContent({
 
             <div className="flex flex-col gap-1.5">
               <p className="text-[10px] font-semibold uppercase tracking-wide text-slate-400">
-                Try in chat
+                在聊天中尝试
               </p>
               <div className="flex flex-col gap-1 sm:flex-row sm:flex-wrap">
                 {tryPrompts.map((p) => (
@@ -223,7 +223,7 @@ export function ToolDetailContent({
                   </code>
                   {required.includes(name) && (
                     <span className="rounded bg-amber-100 px-1 py-0.5 text-[9px] font-semibold text-amber-700">
-                      required
+                      必填
                     </span>
                   )}
                   <span className="rounded bg-slate-200/70 px-1 py-0.5 text-[9px] font-medium text-slate-500">
@@ -237,7 +237,7 @@ export function ToolDetailContent({
                 </div>
               ))
             ) : (
-              <p className="text-xs text-slate-400">No parameters</p>
+              <p className="text-xs text-slate-400">无参数</p>
             )}
           </div>
         )}
@@ -261,14 +261,14 @@ export function ToolDetailContent({
                 onClick={() => onPreviewDataChange({})}
                 className="rounded-lg border border-slate-200 px-2 py-1 text-[10px] font-medium text-slate-500 hover:border-slate-300"
               >
-                Clear
+                清除
               </button>
               <button
                 type="button"
                 onClick={savePreviewData}
                 className="rounded-lg bg-slate-900 px-2.5 py-1 text-[10px] font-semibold text-white hover:bg-slate-800"
               >
-                Save
+                保存
               </button>
             </div>
           </div>
@@ -333,7 +333,7 @@ export function ToolDetailModal({
       <button
         type="button"
         className="absolute inset-0 bg-slate-900/50 backdrop-blur-[2px] transition-opacity"
-        aria-label="Close dialog"
+        aria-label="关闭对话框"
         onClick={onClose}
       />
 
@@ -359,7 +359,7 @@ export function ToolDetailModal({
             type="button"
             onClick={onClose}
             className="shrink-0 rounded-lg border border-slate-200 bg-white p-2 text-slate-500 hover:bg-slate-50 hover:text-slate-900"
-            aria-label="Close"
+            aria-label="关闭"
           >
             <svg
               className="h-4 w-4"

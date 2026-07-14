@@ -10,7 +10,7 @@ const inputSchema = z.object({
 export const config: ApiRouteConfig = {
   type: 'api',
   name: 'ChatApi',
-  description: 'Send a message to the AI chatbot',
+  description: '向AI聊天机器人发送消息',
   path: '/chat',
   method: 'POST',
   emits: ['chat-message'],

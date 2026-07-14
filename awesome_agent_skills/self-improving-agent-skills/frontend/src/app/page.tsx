@@ -55,10 +55,10 @@ export default function Home() {
       <div className="max-w-7xl mx-auto">
         <div className="text-center mb-12">
           <h1 className="text-5xl font-bold mb-4">
-            <span className="gradient-text">Self-Improving</span> Agent Skills
+            <span className="gradient-text">Self-Improving</span> 智能体技能
           </h1>
           <p className="text-zinc-400 dark:text-zinc-400 text-zinc-600 text-lg">
-            Powered by Google ADK multi-agent system and Gemini
+            由 Google ADK 多智能体系统和 Gemini 驱动
           </p>
           <div className="flex items-center justify-center gap-2 mt-3">
             <span className="px-3 py-1 bg-blue-500/10 text-blue-400 dark:text-blue-400 text-blue-600 rounded-full text-xs font-medium border border-blue-500/20">Google ADK</span>

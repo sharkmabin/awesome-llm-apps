@@ -4,8 +4,8 @@ import "@copilotkit/react-ui/styles.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "🎮 AI Negotiation Battle Simulator",
-  description: "Watch AI agents battle it out in epic negotiations!",
+  title: "🎮 AI 谈判战斗模拟器",
+  description: "观看 AI 智能体在史诗般的谈判中对决！",
 };
 
 export default function RootLayout({

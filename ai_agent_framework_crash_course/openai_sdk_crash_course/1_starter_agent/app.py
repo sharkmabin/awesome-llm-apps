@@ -16,18 +16,18 @@ load_dotenv()
 
 # Page configuration
 st.set_page_config(
-    page_title="Personal Assistant Agent",
+    page_title="个人助理智能体",
     page_icon="🎯",
     layout="wide"
 )
 
 # Title and description
-st.title("🎯 Personal Assistant Agent")
-st.markdown("**Tutorial 1**: Your first OpenAI agent with different execution methods")
+st.title("🎯 个人助手智能体")
+st.markdown("**教程 1**: 使用不同执行方法的第一个 OpenAI 智能体")
 
 # Check API key
 if not os.getenv("OPENAI_API_KEY"):
-    st.error("❌ OPENAI_API_KEY not found. Please create a .env file with your OpenAI API key.")
+    st.error("❌ 未找到 OPENAI_API_KEY。请创建一个包含 OpenAI API 密钥的 .env 文件。")
     st.stop()
 
 # Create the agent
@@ -57,24 +57,24 @@ def create_agent():
 agent = create_agent()
 
 # Sidebar with execution method selection
-st.sidebar.title("Execution Methods")
+st.sidebar.title("执行方法")
 execution_method = st.sidebar.selectbox(
-    "Choose execution method:",
+    "选择执行方法：",
     ["Synchronous", "Asynchronous", "Streaming"]
 )
 
 st.sidebar.markdown("---")
-st.sidebar.markdown("### About Execution Methods")
+st.sidebar.markdown("### 关于执行方法")
 
 if execution_method == "Synchronous":
-    st.sidebar.info("**Synchronous**: Blocks until response is complete. Simple and straightforward.")
+    st.sidebar.info("**同步**: 阻塞直到响应完成。简单直接。")
 elif execution_method == "Asynchronous":
-    st.sidebar.info("**Asynchronous**: Non-blocking execution. Good for concurrent operations.")
+    st.sidebar.info("**异步**: 非阻塞执行。适用于并发操作。")
 else:
-    st.sidebar.info("**Streaming**: Real-time response streaming. Great for long responses.")
+    st.sidebar.info("**流式传输**: 实时响应流式传输。适用于长响应。")
 
 # Main chat interface
-st.markdown("### Chat Interface")
+st.markdown("### 聊天界面")
 
 # Initialize chat history
 if "messages" not in st.session_state:
@@ -86,7 +86,7 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
 
 # Chat input
-if prompt := st.chat_input("Ask your personal assistant anything..."):
+if prompt := st.chat_input("向您的个人助手提问任何问题..."):
     # Add user message to chat history
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
@@ -102,7 +102,7 @@ if prompt := st.chat_input("Ask your personal assistant anything..."):
                     st.markdown(response)
             
             elif execution_method == "Asynchronous":
-                with st.spinner("Processing asynchronously..."):
+                with st.spinner("正在异步处理..."):
                     async def get_async_response():
                         result = await Runner.run(agent, prompt)
                         return result.final_output
@@ -135,13 +135,13 @@ if prompt := st.chat_input("Ask your personal assistant anything..."):
             st.session_state.messages.append({"role": "assistant", "content": error_msg})
 
 # Clear chat button
-if st.sidebar.button("Clear Chat History"):
+if st.sidebar.button("清空聊天记录"):
     st.session_state.messages = []
     st.rerun()
 
 # Example prompts
 st.sidebar.markdown("---")
-st.sidebar.markdown("### Example Prompts")
+st.sidebar.markdown("### 示例提示")
 
 example_prompts = [
     "What are 3 productivity tips for remote work?",
@@ -160,13 +160,13 @@ for prompt in example_prompts:
 # Footer with tutorial information
 st.markdown("---")
 st.markdown("""
-### 📚 Tutorial Information
+### 📚 教程信息
 
-This is **Tutorial 1** of the OpenAI Agents SDK crash course. You're learning:
-- ✅ Basic agent creation with the Agent class
-- ✅ Different execution methods (sync, async, streaming)  
-- ✅ Agent configuration with instructions
-- ✅ Interactive web interfaces with Streamlit
+这是 OpenAI Agents SDK 入门课程的 **教程 1**。您将学习：
+- ✅ 使用 Agent 类创建基本智能体
+- ✅ 不同的执行方式（同步、异步、流式）  
+- ✅ 使用指令配置智能体
+- ✅ 使用 Streamlit 创建交互式网页界面
 
-**Next**: Try [Tutorial 2: Structured Output Agent](../2_structured_output_agent/) to learn about type-safe responses.
+**下一步**：尝试 [教程 2: 结构化输出智能体](../2_structured_output_agent/) 来学习类型安全的响应。
 """)

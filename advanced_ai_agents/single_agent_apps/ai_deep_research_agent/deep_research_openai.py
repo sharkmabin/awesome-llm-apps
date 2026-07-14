@@ -8,7 +8,7 @@ from agents.tool import function_tool
 
 # Set page configuration
 st.set_page_config(
-    page_title="OpenAI Deep Research Agent",
+    page_title="OpenAI 深度研究智能体",
     page_icon="📘",
     layout="wide"
 )
@@ -21,14 +21,14 @@ if "firecrawl_api_key" not in st.session_state:
 
 # Sidebar for API keys
 with st.sidebar:
-    st.title("API Configuration")
+    st.title("API 配置")
     openai_api_key = st.text_input(
-        "OpenAI API Key", 
+        "OpenAI API 密钥", 
         value=st.session_state.openai_api_key,
         type="password"
     )
     firecrawl_api_key = st.text_input(
-        "Firecrawl API Key", 
+        "Firecrawl API 密钥", 
         value=st.session_state.firecrawl_api_key,
         type="password"
     )
@@ -40,11 +40,11 @@ with st.sidebar:
         st.session_state.firecrawl_api_key = firecrawl_api_key
 
 # Main content
-st.title("📘 OpenAI Deep Research Agent")
-st.markdown("This OpenAI Agent from the OpenAI Agents SDK performs deep research on any topic using Firecrawl")
+st.title("📘 OpenAI 深度研究智能体")
+st.markdown("这个来自 OpenAI Agents SDK 的 OpenAI 智能体使用 Firecrawl 进行深度研究")
 
 # Research topic input
-research_topic = st.text_input("Enter your research topic:", placeholder="e.g., Latest developments in AI")
+research_topic = st.text_input("输入您的研究主题：", placeholder="例如，AI的最新发展")
 
 # Keep the original deep_research tool
 @function_tool
@@ -68,7 +68,7 @@ async def deep_research(query: str, max_depth: int, time_limit: int, max_urls: i
             st.write(f"[{activity['type']}] {activity['message']}")
         
         # Run deep research
-        with st.spinner("Performing deep research..."):
+        with st.spinner("正在进行深度研究..."):
             results = firecrawl_app.deep_research(
                 query=query,
                 params=params,
@@ -82,7 +82,7 @@ async def deep_research(query: str, max_depth: int, time_limit: int, max_urls: i
             "sources": results['data']['sources']
         }
     except Exception as e:
-        st.error(f"Deep research error: {str(e)}")
+        st.error(f"深度研究错误：{str(e)}")
         return {"error": str(e), "success": False}
 
 # Keep the original agents
@@ -126,16 +126,16 @@ elaboration_agent = Agent(
 async def run_research_process(topic: str):
     """Run the complete research process."""
     # Step 1: Initial Research
-    with st.spinner("Conducting initial research..."):
+    with st.spinner("正在进行初步研究..."):
         research_result = await Runner.run(research_agent, topic)
         initial_report = research_result.final_output
     
     # Display initial report in an expander
-    with st.expander("View Initial Research Report"):
+    with st.expander("查看初始研究报告"):
         st.markdown(initial_report)
     
     # Step 2: Enhance the report
-    with st.spinner("Enhancing the report with additional information..."):
+    with st.spinner("正在使用额外信息增强报告..."):
         elaboration_input = f"""
         RESEARCH TOPIC: {topic}
         
@@ -152,11 +152,11 @@ async def run_research_process(topic: str):
     return enhanced_report
 
 # Main research process
-if st.button("Start Research", disabled=not (openai_api_key and firecrawl_api_key and research_topic)):
+if st.button("开始研究", disabled=not (openai_api_key and firecrawl_api_key and research_topic)):
     if not openai_api_key or not firecrawl_api_key:
-        st.warning("Please enter both API keys in the sidebar.")
+        st.warning("请在侧边栏中填写两个API密钥")
     elif not research_topic:
-        st.warning("Please enter a research topic.")
+        st.warning("请输入研究主题。")
     else:
         try:
             # Create placeholder for the final report
@@ -171,15 +171,15 @@ if st.button("Start Research", disabled=not (openai_api_key and firecrawl_api_ke
             
             # Add download button
             st.download_button(
-                "Download Report",
+                "下载报告",
                 enhanced_report,
                 file_name=f"{research_topic.replace(' ', '_')}_report.md",
                 mime="text/markdown"
             )
             
         except Exception as e:
-            st.error(f"An error occurred: {str(e)}")
+            st.error(f"发生错误: {str(e)}")
 
 # Footer
 st.markdown("---")
-st.markdown("Powered by OpenAI Agents SDK and Firecrawl") 
+st.markdown("由 OpenAI Agents SDK 和 Firecrawl 驱动") 

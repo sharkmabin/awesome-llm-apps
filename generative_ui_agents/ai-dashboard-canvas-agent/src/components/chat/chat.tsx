@@ -22,19 +22,19 @@ export function Chat({ className }: ChatProps) {
           }}
           suggestions={[
             {
-              title: "Pizza sales",
+              title: "披萨销售",
               message:
-                "Please rebuild the dashboard to help me keep track of the current trends in the Pizza industry.",
+                "请重新构建仪表板以帮助我跟踪披萨行业的当前趋势。",
             },
             {
-              title: "AI growth",
+              title: "AI 增长",
               message:
-                "Please rebuild the dashboard to help me keep track of the current trends in the AI industry.",
+                "请重新构建仪表板以帮助我跟踪人工智能行业的当前趋势。",
             },
             {
-              title: "Music trends",
+              title: "音乐趋势",
               message:
-                "Please rebuild the dashboard to help me keep track of the current trends in the Music industry.",
+                "请重新构建仪表板以帮助我跟踪音乐行业的当前趋势。",
             },
           ]}
           Input={SidebarInput}

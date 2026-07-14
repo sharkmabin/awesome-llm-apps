@@ -16,20 +16,20 @@ if "move_history" not in st.session_state:
 if "max_turns" not in st.session_state:
     st.session_state.max_turns = 5
 
-st.sidebar.title("Chess Agent Configuration")
-openai_api_key = st.sidebar.text_input("Enter your OpenAI API key:", type="password")
+st.sidebar.title("国际象棋智能体配置")
+openai_api_key = st.sidebar.text_input("输入您的 OpenAI API 密钥：", type="password")
 if openai_api_key:
     st.session_state.openai_api_key = openai_api_key
-    st.sidebar.success("API key saved!")
+    st.sidebar.success("API 密钥已保存！")
 
 st.sidebar.info("""
-For a complete chess game with potential checkmate, it would take max_turns > 200 approximately.
-However, this will consume significant API credits and a lot of time.
-For demo purposes, using 5-10 turns is recommended.
+要完成一个可能的将死棋局，大约需要超过200步。
+然而，这将消耗大量的API积分和时间。
+出于演示目的，建议使用5-10步。
 """)
 
 max_turns_input = st.sidebar.number_input(
-    "Enter the number of turns (max_turns):",
+    "输入回合数（max_turns）：",
     min_value=1,
     max_value=1000,
     value=st.session_state.max_turns,
@@ -38,9 +38,9 @@ max_turns_input = st.sidebar.number_input(
 
 if max_turns_input:
     st.session_state.max_turns = max_turns_input
-    st.sidebar.success(f"Max turns of total chess moves set to {st.session_state.max_turns}!")
+    st.sidebar.success(f"总棋步最大回合数设置为 {st.session_state.max_turns}！")
 
-st.title("Chess with AutoGen Agents")
+st.title("与 AutoGen 智能体下棋")
 
 def available_moves() -> str:
     available_moves = [str(move) for move in st.session_state.board.legal_moves]
@@ -190,30 +190,30 @@ if st.session_state.openai_api_key:
         )
 
         st.info("""
-This chess game is played between two AG2 AI agents:
-- **Agent White**: A GPT-4o-mini powered chess player controlling white pieces
-- **Agent Black**: A GPT-4o-mini powered chess player controlling black pieces
+这个国际象棋游戏由两个 AG2 AI 智能体对战：
+- **白方智能体**：由 GPT-4o-mini 驱动的国际象棋玩家，控制白子
+- **黑方智能体**：由 GPT-4o-mini 驱动的国际象棋玩家，控制黑子
 
-The game is managed by a **Game Master** that:
-- Validates all moves
-- Updates the chess board
-- Manages turn-taking between players
-- Provides legal move information
+游戏由一个 **游戏主持人** 管理：
+- 验证所有移动
+- 更新棋盘
+- 管理玩家轮流
+- 提供合法移动信息
 """)
 
         initial_board_svg = chess.svg.board(st.session_state.board, size=300)
-        st.subheader("Initial Board")
+        st.subheader("初始面板")
         st.image(initial_board_svg)
 
-        if st.button("Start Game"):
+        if st.button("开始游戏"):
             st.session_state.board.reset()
             st.session_state.made_move = False
             st.session_state.move_history = []
             st.session_state.board_svg = chess.svg.board(st.session_state.board, size=300)
-            st.info("The AI agents will now play against each other. Each agent will analyze the board, " 
-                   "request legal moves from the Game Master (proxy agent), and make strategic decisions.")
-            st.success("You can view the interaction between the agents in the terminal output, after the turns between agents end, you get view all the chess board moves displayed below!")
-            st.write("Game started! White's turn.")
+            st.info("AI 智能体现在将相互对战。每个智能体将分析棋盘，" 
+                   "向游戏管理员（智能体）请求合法走法，并做出战略决策。")
+            st.success("您可以在终端输出中查看智能体之间的交互，智能体回合结束后，您可以看到下面显示的所有棋盘移动！")
+            st.write("游戏已开始！白方回合。")
 
             chat_result = agent_black.initiate_chat(
                 recipient=agent_white, 
@@ -224,7 +224,7 @@ The game is managed by a **Game Master** that:
             st.markdown(chat_result.summary)
 
             # Display the move history (boards for each move)
-            st.subheader("Move History")
+            st.subheader("移动历史")
             for i, move_svg in enumerate(st.session_state.move_history):
                 # Determine which agent made the move
                 if i % 2 == 0:
@@ -232,18 +232,18 @@ The game is managed by a **Game Master** that:
                 else:
                     move_by = "Agent Black"  # Odd-indexed moves are by Black
                 
-                st.write(f"Move {i + 1} by {move_by}")
+                st.write(f"将 {i + 1} 移动 {move_by}")
                 st.image(move_svg)
 
-        if st.button("Reset Game"):
+        if st.button("重置游戏"):
             st.session_state.board.reset()
             st.session_state.made_move = False
             st.session_state.move_history = []
             st.session_state.board_svg = None
-            st.write("Game reset! Click 'Start Game' to begin a new game.")
+            st.write("游戏已重置！点击'开始游戏'开始新游戏。")
 
     except Exception as e:
-        st.error(f"An error occurred: {e}. Please check your API key and try again.")
+        st.error(f"发生错误: {e}。请检查您的 API 密钥后重试。")
 
 else:
-    st.warning("Please enter your OpenAI API key in the sidebar to start the game.")
+    st.warning("请在侧边栏中输入您的 OpenAI API 密钥以开始游戏。")

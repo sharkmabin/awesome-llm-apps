@@ -134,7 +134,7 @@ const UserSentimentCard = ({ userSentiment = [], loading = false }) => {
                      <Users size={14} className="text-emerald-400" />
                   </div>
                   <div>
-                     <h3 className="text-sm font-semibold text-white">Users Sentiment</h3>
+                     <h3 className="text-sm font-semibold text-white">用户情感</h3>
                   </div>
                </div>
                <div className="px-2 py-1 bg-gray-800/60 rounded-full border border-gray-700/50">
@@ -149,7 +149,7 @@ const UserSentimentCard = ({ userSentiment = [], loading = false }) => {
             ) : sortedUsers.length === 0 ? (
                <div className="flex flex-col items-center justify-center py-6 text-gray-400">
                   <Users size={24} className="mb-2 opacity-50" />
-                  <p className="text-sm font-medium">No user data</p>
+                  <p className="text-sm font-medium">暂无用户数据</p>
                </div>
             ) : (
                <div className="space-y-2 max-h-64 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-gray-800">
@@ -226,7 +226,7 @@ const TrendingTopicsCard = ({ trendingTopics = [], loading = false }) => {
                      <TrendingUp size={14} className="text-emerald-400" />
                   </div>
                   <div>
-                     <h3 className="text-sm font-semibold text-white">Topics Sentiment</h3>
+                     <h3 className="text-sm font-semibold text-white">话题情感</h3>
                   </div>
                </div>
                <div className="px-2 py-1 bg-gray-800/60 rounded-full border border-gray-700/50">
@@ -241,7 +241,7 @@ const TrendingTopicsCard = ({ trendingTopics = [], loading = false }) => {
             ) : sortedTopics.length === 0 ? (
                <div className="flex flex-col items-center justify-center py-6 text-gray-400">
                   <TrendingUp size={24} className="mb-2 opacity-50" />
-                  <p className="text-sm font-medium">No trending topics</p>
+                  <p className="text-sm font-medium">暂无热门话题</p>
                </div>
             ) : (
                <div className="space-y-2 max-h-64 overflow-y-auto scrollbar-thin scrollbar-thumb-gray-700 scrollbar-track-gray-800">

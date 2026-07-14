@@ -13,7 +13,7 @@ TEXT_TO_SPEECH_MODEL = "gpt-4o-mini-tts"
 
 def create_silence_audio(silence_duration: float, sampling_rate: int) -> np.ndarray:
     if sampling_rate <= 0:
-        print(f"WARNING: Invalid sampling rate ({sampling_rate}) for silence generation")
+        print(f"警告：静音生成的采样率无效（{sampling_rate}）")
         return np.zeros(0, dtype=np.float32)
     return np.zeros(int(sampling_rate * silence_duration), dtype=np.float32)
 
@@ -42,7 +42,7 @@ def text_to_speech_openai(
     model: str = TEXT_TO_SPEECH_MODEL,
 ) -> Optional[Tuple[np.ndarray, int]]:
     if not text.strip():
-        print("WARNING: Empty text provided, skipping TTS generation")
+        print("警告：提供了空文本，跳过 TTS 生成")
         return None
     voice_map = voice_map or DEFAULT_VOICE_MAP
     voice = voice_map.get(speaker_id)
@@ -51,9 +51,9 @@ def text_to_speech_openai(
             voice = OPENAI_VOICES[speaker_id]
         else:
             voice = next(iter(voice_map.values()), "alloy")
-        print(f"WARNING: No voice mapping for speaker {speaker_id}, using {voice}")
+        print(f"警告：发音人 {speaker_id} 没有语音映射，使用 {voice}")
     try:
-        print(f"INFO: Generating TTS for speaker {speaker_id} using voice '{voice}'")
+        print(f"INFO: 为发音人 {speaker_id} 生成 TTS，使用声音 '{voice}'")
         response = client.audio.speech.create(
             model=model,
             voice=voice,
@@ -62,9 +62,9 @@ def text_to_speech_openai(
         )
         audio_data = response.content
         if not audio_data:
-            print("ERROR: OpenAI TTS returned empty response")
+            print("错误：OpenAI TTS 返回空响应")
             return None
-        print(f"INFO: Received {len(audio_data)} bytes from OpenAI TTS")
+        print(f"INFO: 从 OpenAI TTS 接收 {len(audio_data)} 字节数据")
         with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as temp_file:
             temp_path = temp_file.name
             temp_file.write(audio_data)
@@ -83,15 +83,15 @@ def text_to_speech_openai(
             os.unlink(temp_path)
             return samples, frame_rate
         except ImportError:
-            print("WARNING: Pydub not available, falling back to soundfile")
+            print("警告：未找到 Pydub，回退到 soundfile")
         except Exception as e:
-            print(f"ERROR: Pydub processing failed: {e}")
+            print(f"错误：Pydub 处理失败：{e}")
         try:
             audio_np, samplerate = sf.read(temp_path)
             os.unlink(temp_path)
             return audio_np, samplerate
         except Exception as e:
-            print(f"ERROR: Failed to process audio with soundfile: {e}")
+            print(f"错误：使用 soundfile 处理音频失败：{e}")
             try:
                 from pydub import AudioSegment
 
@@ -103,13 +103,13 @@ def text_to_speech_openai(
                 os.unlink(wav_path)
                 return audio_np, samplerate
             except Exception as e:
-                print(f"ERROR: All audio processing methods failed: {e}")
+                print(f"错误：所有音频处理方法都失败了：{e}")
         if os.path.exists(temp_path):
             os.unlink(temp_path)
         return None
 
     except Exception as e:
-        print(f"ERROR: OpenAI TTS API error: {e}")
+        print(f"错误：OpenAI TTS API 错误：{e}")
         import traceback
 
         traceback.print_exc()
@@ -130,12 +130,12 @@ def create_podcast(
         if not api_key:
             api_key = load_api_key()
             if not api_key:
-                print("ERROR: No OpenAI API key provided")
+                print("错误：未提供 OpenAI API 密钥")
                 return None
         client = OpenAI(api_key=api_key)
-        print("INFO: OpenAI client initialized")
+        print("INFO: OpenAI 客户端已初始化")
     except Exception as e:
-        print(f"ERROR: Failed to initialize OpenAI client: {e}")
+        print(f"错误：OpenAI 客户端初始化失败：{e}")
         return None
     output_path = os.path.abspath(output_path)
     os.makedirs(os.path.dirname(output_path), exist_ok=True)
@@ -144,11 +144,11 @@ def create_podcast(
     model_to_use = model
     if model == "tts-1" and lang_code == "en":
         model_to_use = "tts-1-hd"
-        print(f"INFO: Using high-definition TTS model for English: {model_to_use}")
+        print(f"INFO: 正在使用高清TTS模型进行英语合成: {model_to_use}")
     generated_segments = []
     sampling_rate_detected = None
     entries = script.entries if hasattr(script, "entries") else script
-    print(f"INFO: Processing {len(entries)} script entries")
+    print(f"INFO: 正在处理 {len(entries)} 个脚本条目")
     for i, entry in enumerate(entries):
         if hasattr(entry, "speaker"):
             speaker_id = entry.speaker
@@ -156,7 +156,7 @@ def create_podcast(
         else:
             speaker_id = entry["speaker"]
             entry_text = entry["text"]
-        print(f"INFO: Processing entry {i + 1}/{len(entries)}: Speaker {speaker_id}")
+        print(f"INFO: 正在处理条目 {i + 1}/{len(entries)}: 发音人 {speaker_id}")
         result = text_to_speech_openai(
             client=client,
             text=entry_text,
@@ -168,43 +168,43 @@ def create_podcast(
             segment_audio, segment_rate = result
             if sampling_rate_detected is None:
                 sampling_rate_detected = segment_rate
-                print(f"INFO: Using sample rate: {sampling_rate_detected} Hz")
+                print(f"INFO: 正在使用采样率: {sampling_rate_detected} Hz")
             elif sampling_rate_detected != segment_rate:
-                print(f"WARNING: Sample rate mismatch: {sampling_rate_detected} vs {segment_rate}")
+                print(f"警告：采样率不匹配：{sampling_rate_detected} vs {segment_rate}")
                 try:
                     import librosa
 
                     segment_audio = librosa.resample(segment_audio, orig_sr=segment_rate, target_sr=sampling_rate_detected)
-                    print(f"INFO: Resampled to {sampling_rate_detected} Hz")
+                    print(f"INFO: 重采样至 {sampling_rate_detected} Hz")
                 except ImportError:
                     sampling_rate_detected = segment_rate
-                    print(f"WARNING: Librosa not available for resampling, using {segment_rate} Hz")
+                    print(f"警告：Librosa 不可用于重采样，使用 {segment_rate} Hz")
                 except Exception as e:
-                    print(f"ERROR: Resampling failed: {e}")
+                    print(f"错误：重采样失败：{e}")
             generated_segments.append(segment_audio)
         else:
-            print(f"WARNING: Failed to generate audio for entry {i + 1}")
+            print(f"警告：为条目 {i + 1} 生成音频失败")
     if not generated_segments:
-        print("ERROR: No audio segments were generated")
+        print("错误：未生成音频片段")
         return None
     if sampling_rate_detected is None:
-        print("ERROR: Could not determine sample rate")
+        print("错误：无法确定采样率")
         return None
-    print(f"INFO: Combining {len(generated_segments)} audio segments")
+    print(f"INFO: 正在合并 {len(generated_segments)} 个音频片段")
     full_audio = combine_audio_segments(generated_segments, silence_duration, sampling_rate_detected)
     if full_audio.size == 0:
-        print("ERROR: Combined audio is empty")
+        print("错误：合并的音频为空")
         return None
-    print(f"INFO: Writing audio to {output_path}")
+    print(f"INFO: 正在将音频写入 {output_path}")
     try:
         sf.write(output_path, full_audio, sampling_rate_detected)
     except Exception as e:
-        print(f"ERROR: Failed to write audio file: {e}")
+        print(f"错误：写入音频文件失败：{e}")
         return None
     if os.path.exists(output_path):
         file_size = os.path.getsize(output_path)
-        print(f"INFO: Audio file created: {output_path} ({file_size / 1024:.1f} KB)")
+        print(f"INFO: 音频文件已创建：{output_path} ({file_size / 1024:.1f} KB)")
         return output_path
     else:
-        print(f"ERROR: Failed to create audio file at {output_path}")
+        print(f"错误：在{output_path}创建音频文件失败")
         return None

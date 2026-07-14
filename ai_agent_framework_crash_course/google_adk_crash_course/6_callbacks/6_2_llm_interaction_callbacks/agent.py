@@ -36,9 +36,9 @@ def before_model_callback(callback_context: CallbackContext, llm_request) -> Opt
                 if prompt_text != "unknown":
                     break
     
-    print(f"🤖 LLM Request to {model}")
-    print(f"⏰ Request time: {request_time.strftime('%H:%M:%S')}")
-    print(f"📋 Agent: {agent_name}")
+    print(f"🤖 向{model}发送LLM请求")
+    print(f"⏰ 请求时间: {request_time.strftime('%H:%M:%S')}")
+    print(f"📋 智能体: {agent_name}")
     print()  # Add spacing
     
     # Store request info in state for after callback
@@ -74,15 +74,15 @@ def after_model_callback(callback_context: CallbackContext, llm_response) -> Opt
     else:
         duration_seconds = 0
     
-    print(f"📝 LLM Response from {model}")
-    print(f"⏱️ Duration: {duration_seconds:.2f}s")
-    print(f"🔢 Tokens: {tokens}")
+    print(f"📝 来自 {model} 的大语言模型响应")
+    print(f"⏱️ 持续时间：{duration_seconds:.2f}秒")
+    print(f"🔢 标记数：{tokens}")
     
     # Calculate estimated cost for Gemini 3 Flash
     # Pricing: $2.50 per 1M output tokens (including thinking tokens)
     cost_per_1k_output = 0.0025  # $2.50 per 1M = $0.0025 per 1K
     estimated_cost = (tokens / 1000) * cost_per_1k_output
-    print(f"💰 Estimated cost: ${estimated_cost:.4f}")
+    print(f"💰 预估成本: ${estimated_cost:.4f}")
     print()  # Add spacing
     
     # Return None to use the original response
@@ -160,7 +160,7 @@ if __name__ == "__main__":
     import asyncio
     
     # Test the agent
-    print("🧪 Testing LLM Interaction Callbacks")
+    print("🧪 测试大语言模型交互回调")
     print("=" * 50)
     
     test_messages = [
@@ -171,9 +171,9 @@ if __name__ == "__main__":
     
     async def test_agent():
         for message in test_messages:
-            print(f"\n🤖 User: {message}")
+            print(f"\n🤖 用户: {message}")
             response = await run_agent(message)
-            print(f"🤖 Agent: {response}")
+            print(f"🤖 智能体：{response}")
             print("-" * 50)
     
     asyncio.run(test_agent()) 

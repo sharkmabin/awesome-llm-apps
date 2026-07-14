@@ -296,24 +296,24 @@ async def create_agent():
     return agent
 
 def main():
-    st.set_page_config(page_title="AI Meal Planning Agent", page_icon="🍽️", layout="wide")
+    st.set_page_config(page_title="AI 餐食计划智能体", page_icon="🍽️", layout="wide")
     
-    st.title("🍽️ AI Meal Planning Agent")
-    st.markdown("*Your intelligent companion for recipes, nutrition, and meal planning*")
+    st.title("🍽️ AI 餐食规划智能体")
+    st.markdown("*您智能的食谱、营养和膳食计划伙伴*")
     
     if not OPENAI_API_KEY:
-        st.error("Please add OPENAI_API_KEY to your .env file")
+        st.error("请在 .env 文件中添加 OPENAI_API_KEY")
         st.stop()
     
     # Initialize agent
     if "agent" not in st.session_state:
-        with st.spinner("Initializing agent..."):
+        with st.spinner("正在初始化智能体..."):
             try:
                 loop = asyncio.new_event_loop()
                 asyncio.set_event_loop(loop)
                 st.session_state.agent = loop.run_until_complete(create_agent())
             except Exception as e:
-                st.error(f"Failed to initialize agent: {e}")
+                st.error(f"初始化智能体失败: {e}")
                 st.stop()
     
     # Initialize messages
@@ -343,7 +343,7 @@ What would you like to explore? 🍽️"""
             st.markdown(message["content"])
     
     # Chat input
-    if user_input := st.chat_input("Ask about recipes, nutrition, meal planning, or costs..."):
+    if user_input := st.chat_input("询问食谱、营养、膳食计划或成本..."):
         st.session_state.messages.append({"role": "user", "content": user_input})
         
         with st.chat_message("user"):

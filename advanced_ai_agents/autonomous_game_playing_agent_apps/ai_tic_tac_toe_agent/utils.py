@@ -165,7 +165,7 @@ def create_mini_board_html(
 def display_move_history():
     """Display the move history with mini boards in two columns"""
     st.markdown(
-        '<h3 style="margin-bottom: 30px;">📜 Game History</h3>',
+        '<h3 style="margin-bottom: 30px;">📜 游戏历史</h3>',
         unsafe_allow_html=True,
     )
     history_container = st.empty()

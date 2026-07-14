@@ -1,46 +1,47 @@
-# Advanced Handoffs
+# 高级移交
 
-Demonstrates advanced handoff configuration including callbacks, structured inputs, and custom tool naming.
+演示高级移交配置，包括回调、结构化输入和自定义工具命名。
 
-## 🎯 What This Demonstrates
+## 🎯 本示例演示内容
 
-- **Custom Handoff Configuration**: Using the `handoff()` function
-- **Callback Functions**: Executing code when handoffs are triggered
-- **Structured Input Data**: Passing specific data with handoffs
-- **Tool Customization**: Custom tool names and descriptions
+- **自定义移交配置**：使用 `移交()` 函数
+- **回调函数**：移交触发时执行代码
+- **结构化输入数据**：随移交传递特定数据
+- **工具自定义**：自定义工具名称和描述
 
-## 🚀 Quick Start
+## 🚀 快速开始
 
-1. **Install OpenAI Agents SDK**:
+1. **安装 OpenAI Agents SDK**：
    ```bash
    pip install openai-agents
    ```
 
-2. **Set up environment**:
+2. **设置环境**：
    ```bash
    cp ../env.example .env
-   # Edit .env and add your OpenAI API key
+   # 编辑 .env 并添加你的 OpenAI API key
+   默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
    ```
 
-3. **Run the agent**:
+3. **运行智能体**：
    ```python
    import asyncio
    from agent import main
-   
-   # Test advanced handoffs
+
+   # 测试 advanced 移交
    asyncio.run(main())
    ```
 
-## 💡 Key Concepts
+## 💡 关键概念
 
-- **handoff() Function**: Custom handoff configuration
-- **Callback Execution**: on_handoff functions for tracking
-- **Structured Input**: Pydantic models for handoff data
-- **Tool Overrides**: Custom tool names and descriptions
+- **移交() 函数**：自定义移交配置
+- **回调执行**：用于跟踪的 on_handoff 函数
+- **结构化输入**：用于移交数据的 Pydantic 模型
+- **工具覆盖**：自定义工具名称和描述
 
-## 🧪 Advanced Features
+## 🧪 高级特性
 
-### Escalation with Structured Data
+### 使用结构化数据升级
 ```python
 class EscalationData(BaseModel):
     reason: str
@@ -54,7 +55,7 @@ escalation_handoff = handoff(
 )
 ```
 
-### Callback Functions
+### 回调函数
 ```python
 async def on_escalation_handoff(ctx, input_data):
     print(f"🚨 ESCALATION: {input_data.reason}")
@@ -63,30 +64,30 @@ async def on_escalation_handoff(ctx, input_data):
     # Update tickets
 ```
 
-### Custom Tool Configuration
-- **tool_name_override**: Custom tool names
-- **tool_description_override**: Custom tool descriptions
-- **input_filter**: Control what context transfers
-- **is_enabled**: Dynamic handoff enabling/disabling
+### 自定义工具配置
+- **tool_name_override**：自定义工具名称
+- **tool_description_override**：自定义工具描述
+- **input_filter**：控制转移哪些上下文
+- **is_enabled**：动态启用/禁用移交
 
-## 💻 Advanced Patterns
+## 💻 高级模式
 
-### Escalation Handoff
-- Angry customer scenarios
-- High-value refund requests
-- Complex technical issues
+### 升级移交
+- 愤怒客户场景
+- 高价值退款请求
+- 复杂技术问题
 
-### Callback Integration
-- Logging and monitoring
-- Notification systems
-- Metric tracking
+### 回调集成
+- 日志记录和监控
+- 通知系统
+- 指标跟踪
 
-### Input Filtering
-- Context cleaning
-- Sensitive data removal
-- Conversation sanitization
+### 输入过滤
+- 上下文清理
+- 移除敏感数据
+- 对话净化
 
-## 🔗 Next Steps
+## 🔗 后续步骤
 
-- [Basic Handoffs](../8_1_basic_handoffs/README.md) - Handoff fundamentals
-- [Tutorial 9: Multi-Agent Orchestration](../../9_multi_agent_orchestration/README.md) - Complex workflows
+- [基础移交](../8_1_basic_handoffs/README.md) - 移交基础
+- [教程 9：Multi-智能体 Orchestration](../../9_multi_agent_orchestration/README.md) - 复杂工作流

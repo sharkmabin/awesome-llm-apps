@@ -4,18 +4,18 @@ export function useInitialSuggestions() {
   useConfigureSuggestions({
     suggestions: [
       {
-        title: "Make a dashboard",
-        message: "Generate a simple dashboard with a title, menu and 2 chart columns.",
+        title: "创建仪表板",
+        message: "生成一个包含标题、菜单和 2 列图表的简单仪表板。",
       },
       {
-        title: "Research report",
+        title: "研究报告",
         message:
-          "Research the best pizza in San Francisco and make a report about it with the data you find.",
+          "研究旧金山最好的披萨并根据你找到的数据制作一份报告",
       },
       {
         title: "Mixed-media",
         message:
-          "Get creative and use your components to give me a mixed-media fairy-tale of your choosing.",
+          "发挥创意，使用你的组件为我创作一个你选择的混合媒体童话故事。",
       },
     ],
     available: "before-first-message",

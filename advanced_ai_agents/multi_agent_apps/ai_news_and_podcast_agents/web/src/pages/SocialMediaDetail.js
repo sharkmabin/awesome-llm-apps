@@ -26,7 +26,7 @@ const SocialMediaDetail = () => {
          }
       } catch (error) {
          console.error('Error fetching post:', error);
-         setError('Failed to load social media post');
+         setError('加载社交媒体帖子失败');
       } finally {
          setLoading(false);
       }
@@ -103,7 +103,7 @@ const SocialMediaDetail = () => {
                         d="M10 19l-7-7m0 0l7-7m-7 7h18"
                      />
                   </svg>
-                  Back
+                  返回
                </Link>
                <div className="h-10 w-10 text-emerald-500 mr-4 relative">
                   <svg viewBox="0 0 24 24" fill="none" className="absolute">
@@ -140,7 +140,7 @@ const SocialMediaDetail = () => {
                   <div className="absolute inset-0 bg-emerald-500 opacity-30 blur-md rounded-full"></div>
                </div>
                <h1 className="text-2xl font-medium text-gray-100 relative">
-                  Social Media Post
+                  社交媒体帖子
                   <div className="h-0.5 w-full bg-gradient-to-r from-transparent via-emerald-500 to-transparent mt-1 opacity-60"></div>
                </h1>
             </div>
@@ -344,14 +344,14 @@ const SocialMediaDetail = () => {
                                     d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"
                                  />
                               </svg>
-                              View Original Post
+                              查看原始帖子
                            </a>
                         </div>
                      )}
                   </div>
                   {post.extra_data && Object.keys(post.extra_data).length > 0 && (
                      <div className="bg-gradient-to-br from-gray-800 to-gray-900 border border-gray-700 rounded-md p-4">
-                        <h3 className="text-lg font-semibold text-white mb-3">Additional Data</h3>
+                        <h3 className="text-lg font-semibold text-white mb-3">附加数据</h3>
                         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
                            {Object.entries(post.extra_data).map(([key, value]) => {
                               if (value === null || value === undefined || value === '')
@@ -391,7 +391,7 @@ const SocialMediaDetail = () => {
                               d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"
                            />
                         </svg>
-                        Post Information
+                        帖子信息
                      </h3>
                      <div className="space-y-2">
                         <div className="flex justify-between py-2 border-b border-gray-700">
@@ -401,25 +401,25 @@ const SocialMediaDetail = () => {
                            </span>
                         </div>
                         <div className="flex justify-between py-2 border-b border-gray-700">
-                           <span className="text-gray-400">Date Posted</span>
+                           <span className="text-gray-400">发布日期</span>
                            <span className="text-white font-medium">
                               {formatDate(post.post_datetime)}
                            </span>
                         </div>
                         <div className="flex justify-between py-2 border-b border-gray-700">
-                           <span className="text-gray-400">First Seen</span>
+                           <span className="text-gray-400">首次出现</span>
                            <span className="text-white font-medium">
                               {formatDate(post.first_seen_timestamp)}
                            </span>
                         </div>
                         <div className="flex justify-between py-2 border-b border-gray-700">
-                           <span className="text-gray-400">Last Updated</span>
+                           <span className="text-gray-400">上次更新</span>
                            <span className="text-white font-medium">
                               {formatDate(post.last_updated_timestamp)}
                            </span>
                         </div>
                         <div className="flex justify-between py-2 border-b border-gray-700">
-                           <span className="text-gray-400">Total Engagement</span>
+                           <span className="text-gray-400">总参与度</span>
                            <span className="text-white font-medium">
                               {post.total_engagement ||
                                  post.comments_count +
@@ -431,7 +431,7 @@ const SocialMediaDetail = () => {
                            </span>
                         </div>
                         <div className="flex justify-between py-2">
-                           <span className="text-gray-400">Post ID</span>
+                           <span className="text-gray-400">帖子 ID</span>
                            <span className="text-white font-medium">{post.post_id}</span>
                         </div>
                      </div>
@@ -452,7 +452,7 @@ const SocialMediaDetail = () => {
                                  d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"
                               />
                            </svg>
-                           More from This Author
+                           该作者的更多内容
                         </h3>
                         <div className="space-y-3">
                            {relatedPosts.map(relatedPost => (
@@ -552,9 +552,9 @@ const SocialMediaDetail = () => {
                      />
                   </svg>
                </div>
-               <h3 className="text-xl font-semibold text-gray-300 mb-2">Post not found</h3>
+               <h3 className="text-xl font-semibold text-gray-300 mb-2">未找到帖子</h3>
                <p className="text-gray-400 mb-4">
-                  The post you're looking for doesn't exist or has been removed.
+                  您查找的文章不存在或已被删除。
                </p>
                <Link
                   to="/social-media"
@@ -573,7 +573,7 @@ const SocialMediaDetail = () => {
                         d="M10 19l-7-7m0 0l7-7m-7 7h18"
                      />
                   </svg>
-                  Back to Social Media
+                  返回社交媒体
                </Link>
             </div>
          )}

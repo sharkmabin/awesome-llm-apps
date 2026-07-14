@@ -40,7 +40,7 @@ class RAGPipeline:
         response = requests.post(self.RAGIE_UPLOAD_URL, json=payload, headers=headers)
         
         if not response.ok:
-            raise Exception(f"Document upload failed: {response.status_code} {response.reason}")
+            raise Exception(f"文档上传失败：{response.status_code} {response.reason}")
             
         return response.json()
     
@@ -67,7 +67,7 @@ class RAGPipeline:
         )
         
         if not response.ok:
-            raise Exception(f"Retrieval failed: {response.status_code} {response.reason}")
+            raise Exception(f"检索失败：{response.status_code} {response.reason}")
             
         data = response.json()
         return [chunk["text"] for chunk in data["scored_chunks"]]
@@ -121,41 +121,41 @@ def main():
     st.set_page_config(page_title="RAG-as-a-Service", layout="wide")
     initialize_session_state()
     
-    st.title(":linked_paperclips: RAG-as-a-Service")
+    st.title(":linked_paperclips: RAG即服务")
     
     # API Keys Section
-    with st.expander("🔑 API Keys Configuration", expanded=not st.session_state.api_keys_submitted):
+    with st.expander("🔑 API 密钥配置", expanded=not st.session_state.api_keys_submitted):
         col1, col2 = st.columns(2)
         with col1:
-            ragie_key = st.text_input("Ragie API Key", type="password", key="ragie_key")
+            ragie_key = st.text_input("Ragie API 密钥", type="password", key="ragie_key")
         with col2:
-            anthropic_key = st.text_input("Anthropic API Key", type="password", key="anthropic_key")
+            anthropic_key = st.text_input("Anthropic API 密钥", type="password", key="anthropic_key")
         
-        if st.button("Submit API Keys"):
+        if st.button("提交 API 密钥"):
             if ragie_key and anthropic_key:
                 try:
                     st.session_state.pipeline = RAGPipeline(ragie_key, anthropic_key)
                     st.session_state.api_keys_submitted = True
-                    st.success("API keys configured successfully!")
+                    st.success("API 密钥配置成功！")
                 except Exception as e:
-                    st.error(f"Error configuring API keys: {str(e)}")
+                    st.error(f"配置API密钥时出错: {str(e)}")
             else:
-                st.error("Please provide both API keys.")
+                st.error("请提供两个 API 密钥。")
     
     # Document Upload Section
     if st.session_state.api_keys_submitted:
-        st.markdown("### 📄 Document Upload")
-        doc_url = st.text_input("Enter document URL")
-        doc_name = st.text_input("Document name (optional)")
+        st.markdown("### 📄 文档上传")
+        doc_url = st.text_input("输入文档网址")
+        doc_name = st.text_input("文档名称（可选）")
         
         col1, col2 = st.columns([1, 3])
         with col1:
-            upload_mode = st.selectbox("Upload mode", ["fast", "accurate"])
+            upload_mode = st.selectbox("上传模式", ["fast", "accurate"])
         
-        if st.button("Upload Document"):
+        if st.button("上传文档"):
             if doc_url:
                 try:
-                    with st.spinner("Uploading document..."):
+                    with st.spinner("正在上传文档..."):
                         st.session_state.pipeline.upload_document(
                             url=doc_url,
                             name=doc_name if doc_name else None,
@@ -163,28 +163,28 @@ def main():
                         )
                         time.sleep(5)  # Wait for indexing
                         st.session_state.document_uploaded = True
-                        st.success("Document uploaded and indexed successfully!")
+                        st.success("文档上传并索引成功！")
                 except Exception as e:
-                    st.error(f"Error uploading document: {str(e)}")
+                    st.error(f"上传文档时出错: {str(e)}")
             else:
-                st.error("Please provide a document URL.")
+                st.error("请提供文档 URL。")
     
     # Query Section
     if st.session_state.document_uploaded:
-        st.markdown("### 🔍 Query Document")
-        query = st.text_input("Enter your query")
+        st.markdown("### 🔍 查询文档")
+        query = st.text_input("输入您的查询")
         
-        if st.button("Generate Response"):
+        if st.button("生成响应"):
             if query:
                 try:
-                    with st.spinner("Generating response..."):
+                    with st.spinner("正在生成响应..."):
                         response = st.session_state.pipeline.process_query(query)
-                        st.markdown("### Response:")
+                        st.markdown("### 响应:")
                         st.markdown(response)
                 except Exception as e:
-                    st.error(f"Error generating response: {str(e)}")
+                    st.error(f"生成响应时出错：{str(e)}")
             else:
-                st.error("Please enter a query.")
+                st.error("请输入查询。")
 
 if __name__ == "__main__":
     main()

@@ -58,7 +58,7 @@ const SourceIcon = ({ url }) => {
    return (
       <img
          src={iconUrl}
-         alt="Source icon"
+         alt="源图标"
          className="w-2.5 h-2.5 object-contain transition-transform duration-200 group-hover:scale-110"
       />
    );
@@ -153,7 +153,7 @@ const ScriptConfirmation = ({
                               <FileText className="w-3 h-3 text-emerald-400" />
                            </div>
                            <div>
-                              <h3 className="text-sm font-semibold text-white">Script Preview</h3>
+                              <h3 className="text-sm font-semibold text-white">脚本预览</h3>
                            </div>
                         </div>
                         <button
@@ -162,7 +162,7 @@ const ScriptConfirmation = ({
                            className="group flex items-center gap-1 px-2 py-1 bg-gradient-to-r from-gray-700 to-gray-600 hover:from-gray-600 hover:to-gray-500 text-white text-[10px] font-medium rounded-md transition-all duration-200 hover:scale-105 border border-gray-600/30 disabled:opacity-50 disabled:cursor-not-allowed"
                         >
                            <Eye className="w-2.5 h-2.5 group-hover:scale-110 transition-transform" />
-                           View Full
+                           查看完整版
                         </button>
                      </div>
                      <div className="flex items-center gap-3 mt-1 ml-8">
@@ -215,7 +215,7 @@ const ScriptConfirmation = ({
                                  onClick={() => !isProcessing && onToggleModal()}
                               >
                                  <Sparkles className="w-3 h-3" />
-                                 Click to expand full script...
+                                 点击展开完整脚本...
                               </div>
                            </div>
                         </div>
@@ -255,7 +255,7 @@ const ScriptConfirmation = ({
                         ) : (
                            <>
                               <Check className="w-4 h-4 group-hover:scale-110 transition-transform" />
-                              <span>Approve Script</span>
+                              <span>批准脚本</span>
                            </>
                         )}
                      </button>
@@ -277,7 +277,7 @@ const ScriptConfirmation = ({
                   <div className="px-3 sm:px-4 py-3 border-b border-gray-700/30 flex items-center justify-between flex-shrink-0">
                      <div className="min-w-0 flex-1">
                         <h3 className="text-base sm:text-lg font-semibold text-white truncate">
-                           Complete Script
+                           完整脚本
                         </h3>
                         {hasStructuredScript && scriptData.title && (
                            <p className="text-xs sm:text-sm text-gray-400 mt-0.5 truncate">
@@ -400,7 +400,7 @@ const ScriptConfirmation = ({
                                           </div>
                                        ) : (
                                           <div className="text-gray-400 italic text-xs sm:text-sm">
-                                             No dialog for this section
+                                             此部分无对话框
                                           </div>
                                        )}
                                     </div>
@@ -409,7 +409,7 @@ const ScriptConfirmation = ({
                                     <div className="mt-4 sm:mt-6 pt-3 sm:pt-4 border-t border-gray-700/30">
                                        <h3 className="text-sm sm:text-base font-semibold text-white mb-2 sm:mb-3 flex items-center gap-2">
                                           <Globe className="w-3 h-3 sm:w-4 sm:h-4" />
-                                          Sources
+                                          来源
                                        </h3>
                                        <div className="space-y-2">
                                           {scriptData.sources.map((source, index) => (
@@ -467,7 +467,7 @@ const ScriptConfirmation = ({
                         ) : (
                            <>
                               <Check className="w-3 h-3 sm:w-4 sm:h-4" />
-                              Approve Script
+                              批准脚本
                            </>
                         )}
                      </button>

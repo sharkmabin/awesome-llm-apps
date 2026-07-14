@@ -21,7 +21,7 @@ CLIENT_BUILD_PATH = os.environ.get(
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
-    print("Starting up application...")
+    print("正在启动应用程序...")
     os.makedirs("databases", exist_ok=True)
     os.makedirs("browsers", exist_ok=True)
     os.makedirs("podcasts/audio", exist_ok=True)
@@ -29,11 +29,11 @@ async def lifespan(app: FastAPI):
     os.makedirs("podcasts/recordings", exist_ok=True)
     await init_databases()
     if not os.path.exists(CLIENT_BUILD_PATH):
-        print(f"WARNING: React client build path not found: {CLIENT_BUILD_PATH}")
-    print("Application startup complete!")
+        print(f"警告：未找到 React 客户端构建路径：{CLIENT_BUILD_PATH}")
+    print("应用程序启动完成！")
     yield
-    print("Shutting down application...")
-    print("Shutdown complete")
+    print("正在关闭应用程序...")
+    print("关闭完成")
 
 
 app = FastAPI(title="Beifong API", description="Beifong API", version="1.0.0", lifespan=lifespan)

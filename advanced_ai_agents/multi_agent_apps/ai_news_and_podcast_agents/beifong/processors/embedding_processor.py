@@ -38,9 +38,9 @@ def create_embedding_table(tracking_db_path):
             ON article_embeddings(in_faiss_index)
             """)
             conn.commit()
-            print("Article embeddings table created successfully.")
+            print("文章嵌入表创建成功。")
         else:
-            print("Article embeddings table already exists.")
+            print("文章嵌入表已存在。")
 
 
 def get_articles_without_embeddings(tracking_db_path, limit=20):
@@ -78,12 +78,12 @@ def mark_articles_as_processing(tracking_db_path, article_ids):
                 conn.commit()
                 return cursor.rowcount
             else:
-                print("Note: embedding_status column doesn't exist in crawled_articles table.")
-                print("Skipping article marking step (this is non-critical).")
+                print("注意：embedding_status 列在 crawled_articles 表中不存在。")
+                print("跳过文章标记步骤（此步骤非关键）。")
                 return len(article_ids)
     except Exception as e:
-        print(f"Error marking articles as processing: {str(e)}")
-        print("Continuing without marking articles (this is non-critical).")
+        print(f"标记文章为处理中错误: {str(e)}")
+        print("无文章标记继续（此操作非关键）")
         return 0
 
 
@@ -92,7 +92,7 @@ def generate_embedding(client, text, model=EMBEDDING_MODEL):
         response = client.embeddings.create(input=text, model=model)
         return response.data[0].embedding, model
     except Exception as e:
-        print(f"Error generating embedding: {str(e)}")
+        print(f"生成嵌入向量时出错: {str(e)}")
         return None, None
 
 
@@ -118,10 +118,10 @@ def store_embedding(tracking_db_path, article_id, embedding, model):
         execute_query(tracking_db_path, query, params)
         return True
     except sqlite3.IntegrityError:
-        print(f"Warning: Embedding already exists for article {article_id}")
+        print(f"警告：文章 {article_id} 的嵌入已存在")
         return False
     except Exception as e:
-        print(f"Error storing embedding: {str(e)}")
+        print(f"存储嵌入向量时出错: {str(e)}")
         return False
 
 
@@ -129,12 +129,12 @@ def process_articles_for_embedding(tracking_db_path=None, openai_api_key=None, b
     if tracking_db_path is None:
         tracking_db_path = get_tracking_db_path()
     if openai_api_key is None:
-        raise ValueError("OpenAI API key is required")
+        raise ValueError("需要 OpenAI API 密钥")
     create_embedding_table(tracking_db_path)
     client = OpenAI(api_key=openai_api_key)
     articles = get_articles_without_embeddings(tracking_db_path, limit=batch_size)
     if not articles:
-        print("No articles found that need embeddings")
+        print("未找到需要嵌入的文章")
         return {"total_articles": 0, "success_count": 0, "failed_count": 0}
     article_ids = [article["id"] for article in articles]
     mark_articles_as_processing(tracking_db_path, article_ids)
@@ -142,22 +142,22 @@ def process_articles_for_embedding(tracking_db_path=None, openai_api_key=None, b
     for i, article in enumerate(articles):
         article_id = article["id"]
         try:
-            print(f"[{i + 1}/{len(articles)}] Generating embedding for article {article_id}: {article['title']}")
+            print(f"[{i + 1}/{len(articles)}] 正在为文章 {article_id} 生成嵌入：{article['title']}")
             text = prepare_article_text(article)
             embedding, model = generate_embedding(client, text)
             if embedding:
                 success = store_embedding(tracking_db_path, article_id, embedding, model)
                 if success:
-                    print(f"Successfully stored embedding for article {article_id}")
+                    print(f"成功存储文章 {article_id} 的嵌入向量")
                     stats["success_count"] += 1
                 else:
-                    print(f"Failed to store embedding for article {article_id}")
+                    print(f"存储文章 {article_id} 的嵌入失败")
                     stats["failed_count"] += 1
             else:
-                print(f"Failed to generate embedding for article {article_id}")
+                print(f"为文章 {article_id} 生成嵌入失败")
                 stats["failed_count"] += 1
         except Exception as e:
-            print(f"Error processing article {article_id}: {str(e)}")
+            print(f"处理文章 {article_id} 时出错: {str(e)}")
             stats["failed_count"] += 1
         if i < len(articles) - 1:
             delay = random.uniform(delay_range[0], delay_range[1])
@@ -166,10 +166,10 @@ def process_articles_for_embedding(tracking_db_path=None, openai_api_key=None, b
 
 
 def print_stats(stats):
-    print("\nEmbedding Generation Statistics:")
-    print(f"Total articles processed: {stats['total_articles']}")
-    print(f"Successfully embedded: {stats['success_count']}")
-    print(f"Failed: {stats['failed_count']}")
+    print("\n嵌入生成统计信息：")
+    print(f"已处理文章总数: {stats['total_articles']}")
+    print(f"成功嵌入：{stats['success_count']}")
+    print(f"失败：{stats['failed_count']}")
 
 
 def parse_arguments():
@@ -194,10 +194,10 @@ def process_in_batches(
     if tracking_db_path is None:
         tracking_db_path = get_tracking_db_path()
     if openai_api_key is None:
-        raise ValueError("OpenAI API key is required")
+        raise ValueError("需要 OpenAI API 密钥")
     total_stats = {"total_articles": 0, "success_count": 0, "failed_count": 0}
     for i in range(total_batches):
-        print(f"\nProcessing batch {i + 1}/{total_batches}")
+        print(f"\n处理批次 {i + 1}/{total_batches}")
         batch_stats = process_articles_for_embedding(
             tracking_db_path=tracking_db_path,
             openai_api_key=openai_api_key,
@@ -207,10 +207,10 @@ def process_in_batches(
         total_stats["success_count"] += batch_stats["success_count"]
         total_stats["failed_count"] += batch_stats["failed_count"]
         if batch_stats["total_articles"] == 0:
-            print("No more articles to process")
+            print("无更多文章可处理")
             break
         if i < total_batches - 1:
-            print(f"Waiting {delay_between_batches} seconds before next batch...")
+            print(f"等待 {delay_between_batches} 秒后进行下一批...")
             time.sleep(delay_between_batches)
     return total_stats
 
@@ -219,7 +219,7 @@ if __name__ == "__main__":
     args = parse_arguments()
     api_key = args.api_key or load_api_key()
     if not api_key:
-        print("Error: No OpenAI API key provided. Please provide via --api_key or set OPENAI_API_KEY in .env file")
+        print("错误：未提供 OpenAI API 密钥。请通过 --api_key 提供或在 .env 文件中设置 OPENAI_API_KEY")
         exit(1)
     stats = process_in_batches(
         openai_api_key=api_key,

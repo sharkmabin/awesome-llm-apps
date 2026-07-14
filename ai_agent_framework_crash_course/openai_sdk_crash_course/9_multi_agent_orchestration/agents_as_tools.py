@@ -98,7 +98,7 @@ content_orchestrator = Agent(
 async def basic_content_workflow():
     """Demonstrates basic orchestration using agents as tools"""
     
-    print("=== Basic Content Creation Workflow ===")
+    print("=== 基本内容创作工作流 ===")
     
     result = await Runner.run(
         content_orchestrator,
@@ -106,7 +106,7 @@ async def basic_content_workflow():
         I need it to be professional and well-researched, suitable for a business audience."""
     )
     
-    print(f"Final article: {result.final_output}")
+    print(f"最终文章: {result.final_output}")
     
     return result
 
@@ -114,7 +114,7 @@ async def basic_content_workflow():
 async def custom_workflow_example():
     """Shows orchestrator handling specific workflow requirements"""
     
-    print("\n=== Custom Workflow with Specific Requirements ===")
+    print("\n=== 具体需求的自定义工作流 ===")
     
     result = await Runner.run(
         content_orchestrator,
@@ -128,7 +128,7 @@ async def custom_workflow_example():
         Please go through the full research -> write -> edit process."""
     )
     
-    print(f"Technical blog post: {result.final_output}")
+    print(f"技术博客文章: {result.final_output}")
     
     return result
 
@@ -136,31 +136,31 @@ async def custom_workflow_example():
 async def direct_orchestration_comparison():
     """Compares agents-as-tools vs direct orchestration"""
     
-    print("\n=== Direct Orchestration (Manual) ===")
+    print("\n=== 直接编排（手动） ===")
     topic = "The future of remote work"
     
     # Manual orchestration - calling agents directly
-    print("Step 1: Research...")
+    print("步骤 1: 研究...")
     research_result = await Runner.run(
         research_agent,
         f"Research trends and predictions about: {topic}"
     )
     
-    print("Step 2: Writing...")
+    print("步骤 2: 编写...")
     writing_result = await Runner.run(
         writing_agent,
         f"Write a professional article based on this research: {research_result.final_output}"
     )
     
-    print("Step 3: Editing...")
+    print("步骤 3: 编辑...")
     editing_result = await Runner.run(
         editing_agent,
         f"Edit and improve this article: {writing_result.final_output}"
     )
     
-    print(f"Manual orchestration result: {editing_result.final_output}")
+    print(f"手动编排结果: {editing_result.final_output}")
     
-    print("\n=== Agents-as-Tools Orchestration (Automatic) ===")
+    print("\n=== 智能体作为工具编排（自动） ===")
     
     # Automatic orchestration using orchestrator agent
     orchestrated_result = await Runner.run(
@@ -168,7 +168,7 @@ async def direct_orchestration_comparison():
         f"Create a professional article about: {topic}. Go through research, writing, and editing."
     )
     
-    print(f"Automatic orchestration result: {orchestrated_result.final_output}")
+    print(f"自动编排结果：{orchestrated_result.final_output}")
     
     return editing_result, orchestrated_result
 
@@ -176,7 +176,7 @@ async def direct_orchestration_comparison():
 async def advanced_orchestrator_example():
     """Shows more sophisticated orchestration logic"""
     
-    print("\n=== Advanced Orchestrator with Conditional Logic ===")
+    print("\n=== 带条件逻辑的高级编排器 ===")
     
     # Create advanced orchestrator with conditional workflows
     advanced_orchestrator = Agent(
@@ -209,16 +209,16 @@ async def advanced_orchestrator_example():
     ]
     
     for i, request in enumerate(requests, 1):
-        print(f"\nRequest {i}: {request}")
+        print(f"\n请求 {i}：{request}")
         result = await Runner.run(advanced_orchestrator, request)
-        print(f"Result: {result.final_output}")
+        print(f"结果: {result.final_output}")
         print("-" * 50)
     
     return requests
 
 # Main execution
 async def main():
-    print("🔧 OpenAI Agents SDK - Agents as Tools Orchestration")
+    print("🔧 OpenAI Agents SDK - 智能体作为工具编排")
     print("=" * 60)
     
     await basic_content_workflow()
@@ -226,8 +226,8 @@ async def main():
     await direct_orchestration_comparison()
     await advanced_orchestrator_example()
     
-    print("\n✅ Agents as tools tutorial complete!")
-    print("Agents as tools enable sophisticated workflow orchestration with intelligent coordination")
+    print("\n✅ 智能体作为工具教程完成！")
+    print("将智能体作为工具使用，可以实现智能协调的复杂工作流编排")
 
 if __name__ == "__main__":
     asyncio.run(main())

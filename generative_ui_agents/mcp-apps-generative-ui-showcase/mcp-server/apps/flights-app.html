@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Airline Booking</title>
+    <title>航空公司预订</title>
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -903,15 +903,15 @@
       <!-- Loading State -->
       <div id="loading" class="loading-container glass" style="display: none">
         <div class="loading-spinner"></div>
-        <div class="loading-text">Searching for flights...</div>
+        <div class="loading-text">正在搜索航班...</div>
       </div>
 
       <!-- Step 1: Search -->
       <div id="step-1" class="step-container active">
         <div class="glass" style="padding: var(--space-5)">
-          <h2 class="step-title">Find Your Flight</h2>
+          <h2 class="step-title">查找您的航班</h2>
           <p class="step-subtitle">
-            Search for the best flights to your destination
+            搜索前往目的地的最佳航班
           </p>
 
           <div class="form-row">
@@ -931,7 +931,7 @@
 
           <div class="form-row">
             <div class="form-group">
-              <label class="form-label">Departure Date</label>
+              <label class="form-label">出发日期</label>
               <input type="date" class="form-input" id="departureDate" />
             </div>
             <div class="form-group">
@@ -947,11 +947,11 @@
           </div>
 
           <div class="form-group">
-            <label class="form-label">Cabin Class</label>
+            <label class="form-label">舱位等级</label>
             <select class="form-select" id="cabinClass">
               <option value="economy">Economy</option>
               <option value="business">Business</option>
-              <option value="first">First Class</option>
+              <option value="first">一类</option>
             </select>
           </div>
 
@@ -970,7 +970,7 @@
               <circle cx="11" cy="11" r="8" />
               <path d="m21 21-4.3-4.3" />
             </svg>
-            Search Flights
+            搜索航班
           </button>
         </div>
       </div>
@@ -978,21 +978,21 @@
       <!-- Step 2: Flight Results -->
       <div id="step-2" class="step-container">
         <h2 class="step-title">Select Your Flight</h2>
-        <p class="step-subtitle" id="resultsSubtitle">5 flights found</p>
+        <p class="step-subtitle" id="resultsSubtitle">5 个航班已找到</p>
 
         <div class="flights-list" id="flightsList"></div>
 
         <div class="nav-buttons">
-          <button class="btn btn-secondary" id="backToSearch">Back</button>
+          <button class="btn btn-secondary" id="backToSearch">返回</button>
           <button class="btn btn-primary" id="selectFlightBtn" disabled>
-            Continue
+            继续
           </button>
         </div>
       </div>
 
       <!-- Step 3: Seat Selection -->
       <div id="step-3" class="step-container">
-        <h2 class="step-title">Choose Your Seats</h2>
+        <h2 class="step-title">选择您的座位</h2>
         <p class="step-subtitle" id="seatSubtitle">
           Select seats for 2 passengers
         </p>
@@ -1000,7 +1000,7 @@
         <div class="seat-map-container glass" style="padding: var(--space-4)">
           <div class="seat-map-header">
             <div class="seats-selected">
-              Selected: <strong id="selectedSeatsText">0 of 2</strong>
+              已选择： <strong id="selectedSeatsText">0 of 2</strong>
             </div>
           </div>
 
@@ -1023,24 +1023,24 @@
         </div>
 
         <div class="nav-buttons">
-          <button class="btn btn-secondary" id="backToFlights">Back</button>
+          <button class="btn btn-secondary" id="backToFlights">返回</button>
           <button class="btn btn-primary" id="confirmSeatsBtn" disabled>
-            Continue
+            继续
           </button>
         </div>
       </div>
 
       <!-- Step 4: Passenger Details -->
       <div id="step-4" class="step-container">
-        <h2 class="step-title">Passenger Details</h2>
-        <p class="step-subtitle">Enter information for all passengers</p>
+        <h2 class="step-title">乘客信息</h2>
+        <p class="step-subtitle">输入所有乘客的信息</p>
 
         <div class="passengers-list" id="passengersList"></div>
 
         <div class="nav-buttons">
-          <button class="btn btn-secondary" id="backToSeats">Back</button>
+          <button class="btn btn-secondary" id="backToSeats">返回</button>
           <button class="btn btn-primary" id="confirmBookingBtn">
-            Complete Booking
+            完成预订
           </button>
         </div>
       </div>
@@ -1063,9 +1063,9 @@
               <polyline points="20 6 9 17 4 12" />
             </svg>
           </div>
-          <h2 class="confirmation-title">Booking Confirmed!</h2>
+          <h2 class="confirmation-title">预订已确认！</h2>
           <p class="confirmation-ref">
-            Confirmation: <strong id="confirmationCode">ABC123</strong>
+            确认： <strong id="confirmationCode">ABC123</strong>
           </p>
 
           <div class="booking-summary" id="bookingSummary"></div>
@@ -1087,7 +1087,7 @@
               <line x1="8" x2="8" y1="2" y2="6" />
               <line x1="3" x2="21" y1="10" y2="10" />
             </svg>
-            Add to Calendar
+            添加到日历
           </button>
         </div>
       </div>

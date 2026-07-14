@@ -95,7 +95,7 @@ class Agent:
         self.agent_state.initialize_state(messages=messages)
         while True:
             if self.agent_step.is_last_step():
-                logger.info("Reached maximum number of steps, stopping execution.")
+                logger.info("达到最大步骤数，停止执行。")
                 return AgentResult(is_done=False, content=None, error="Maximum steps reached.")
             self.reason()
             if self.agent_state.is_done():
@@ -103,6 +103,6 @@ class Agent:
                 return AgentResult(is_done=True, content=self.agent_state.result, error=None)
             self.action()
             if self.agent_state.consecutive_failures >= 3:
-                logger.warning("Consecutive failures exceeded limit, stopping execution.")
+                logger.warning("连续失败超出限制，停止执行。")
                 return AgentResult(is_done=False, content=None, error="Consecutive failures exceeded limit.")
             self.agent_step.increment_step()        

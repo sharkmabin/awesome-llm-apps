@@ -52,22 +52,22 @@ def generate_podcast_from_prompt_v2(
     os.makedirs(output_dir, exist_ok=True)
     images_dir = os.path.join(output_dir, "images")
     os.makedirs(images_dir, exist_ok=True)
-    print(f"Starting enhanced podcast generation for prompt: {prompt}")
+    print(f"正在为提示词：{prompt} 启动增强播客生成")
     try:
         search_results = search_agent_run(prompt)
         if not search_results:
-            print(f"WARNING: No search results found for prompt: {prompt}")
+            print(f"警告：未找到提示词 {prompt} 的搜索结果")
             return {"error": "No search results found"}
-        print(f"Found {len(search_results)} search results")
+        print(f"找到 {len(search_results)} 个搜索结果")
         if debug:
-            print("Search results:", json.dumps(search_results[:2], indent=2))
+            print("搜索结果：", json.dumps(search_results[:2], indent=2))
     except Exception as e:
-        print(f"ERROR: Search agent failed: {e}")
+        print(f"错误：搜索智能体失败：{e}")
         return {"error": f"Search agent failed: {str(e)}"}
     try:
         scraped_results = scrape_agent_run(prompt, search_results)
         if not scraped_results:
-            print("WARNING: No content could be scraped")
+            print("警告：无法抓取内容")
             return {"error": "No content could be scraped"}
         confirmed_results = []
         for result in scraped_results:
@@ -75,28 +75,28 @@ def generate_podcast_from_prompt_v2(
                 result["confirmed"] = True
                 confirmed_results.append(result)
         if not confirmed_results:
-            print("WARNING: No high-quality content available after scraping")
+            print("警告：抓取后无高质量内容可用")
             return {"error": "No high-quality content available"}
-        print(f"Successfully scraped {len(confirmed_results)} high-quality articles")
+        print(f"成功抓取 {len(confirmed_results)} 篇高质量文章")
         if debug:
-            print("Sample scraped content:", confirmed_results[0].get("full_text", "")[:200])
+            print("抓取的示例内容：", confirmed_results[0].get("full_text", "")[:200])
     except Exception as e:
-        print(f"ERROR: Scrape agent failed: {e}")
+        print(f"错误：抓取智能体失败：{e}")
         return {"error": f"Scrape agent failed: {str(e)}"}
     try:
         language_name = get_language_name(language_code)
         podcast_data = script_agent_run(query=prompt, search_results=confirmed_results, language_name=language_name)
         if not podcast_data or not isinstance(podcast_data, dict):
-            print("ERROR: Failed to generate podcast script")
+            print("错误：播客脚本生成失败")
             return {"error": "Failed to generate podcast script"}
         if not podcast_data.get("sections"):
-            print("ERROR: Generated podcast script is missing required sections")
+            print("错误：生成的播客脚本缺少必要部分")
             return {"error": "Invalid podcast script structure"}
-        print(f"Generated script with {len(podcast_data['sections'])} sections")
+        print(f"生成的脚本包含 {len(podcast_data['sections'])} 个部分")
         if debug:
-            print("Script title:", podcast_data.get("title", "No title"))
+            print("脚本标题：", podcast_data.get("title", "No title"))
     except Exception as e:
-        print(f"ERROR: Script agent failed: {e}")
+        print(f"错误：脚本智能体失败：{e}")
         return {"error": f"Script agent failed: {str(e)}"}
     banner_filenames = []
     banner_url = None
@@ -106,11 +106,11 @@ def generate_podcast_from_prompt_v2(
         if image_result and image_result.get("banner_images"):
             banner_filenames = image_result["banner_images"]
             banner_url = image_result.get("banner_url")
-            print(f"Generated {len(banner_filenames)} banner images")
+            print(f"已生成 {len(banner_filenames)} 个横幅图像")
         else:
-            print("WARNING: No images were generated")
+            print("警告：未生成图像")
     except Exception as e:
-        print(f"ERROR: Image generation failed: {e}")
+        print(f"错误：图像生成失败：{e}")
     audio_filename = None
     full_audio_path = None
     try:
@@ -133,12 +133,12 @@ def generate_podcast_from_prompt_v2(
             language_code=language_code,
         )
         if full_audio_path:
-            print(f"Generated podcast audio: {full_audio_path}")
+            print(f"生成的播客音频: {full_audio_path}")
         else:
-            print("ERROR: Failed to generate audio")
+            print("错误：音频生成失败")
             audio_filename = None
     except Exception as e:
-        print(f"ERROR: Error generating audio: {e}")
+        print(f"错误：生成音频时出错：{e}")
         import traceback
 
         traceback.print_exc()
@@ -155,12 +155,12 @@ def generate_podcast_from_prompt_v2(
         }
         success, message, podcast_id = _save_podcast_to_database_sync(session_state)
         if success:
-            print(f"Stored podcast data with ID: {podcast_id}")
+            print(f"已存储ID为：{podcast_id} 的播客数据")
         else:
-            print(f"ERROR: Failed to save to database: {message}")
+            print(f"错误：保存到数据库失败：{message}")
             podcast_id = 0
     except Exception as e:
-        print(f"ERROR: Error storing podcast data: {e}")
+        print(f"错误：存储播客数据时出错：{e}")
         podcast_id = 0
     if audio_filename:
         frontend_audio_path = os.path.join(output_dir, audio_filename).replace("\\", "/")
@@ -207,7 +207,7 @@ def generate_podcast_from_config_v2(
         tasks_db_path = get_tasks_db_path()
     config = get_podcast_config(tasks_db_path, config_id)
     if not config:
-        print(f"ERROR: Podcast configuration not found: {config_id}")
+        print(f"错误：未找到播客配置：{config_id}")
         return {"error": f"Podcast configuration not found: {config_id}"}
     prompt = config.get("prompt", "")
     time_range_hours = config.get("time_range_hours", 24)
@@ -216,12 +216,12 @@ def generate_podcast_from_config_v2(
     language_code = config.get("language_code", "en")
     podcast_script_prompt = config.get("podcast_script_prompt")
     image_prompt = config.get("image_prompt")
-    print(f"Generating podcast with enhanced config: {config.get('name', 'Unnamed')}")
-    print(f"Prompt: {prompt}")
-    print(f"Time range: {time_range_hours} hours")
-    print(f"Limit: {limit_articles} articles")
-    print(f"TTS Engine: {tts_engine}")
-    print(f"Language: {language_code}")
+    print(f"正在生成配置增强的播客：{config.get('name', 'Unnamed')}")
+    print(f"提示：{prompt}")
+    print(f"时间范围：{time_range_hours} 小时")
+    print(f"限制：{limit_articles} 篇文章")
+    print(f"TTS引擎：{tts_engine}")
+    print(f"语言：{language_code}")
     return generate_podcast_from_prompt_v2(
         prompt=prompt,
         openai_api_key=openai_api_key,
@@ -252,15 +252,15 @@ def process_all_active_configs_v2(
         tasks_db_path = get_tasks_db_path()
     configs = get_all_podcast_configs(tasks_db_path, active_only=True)
     if not configs:
-        print("WARNING: No active podcast configurations found")
+        print("警告：未找到活跃的播客配置")
         return [{"error": "No active podcast configurations found"}]
     results = []
     total_configs = len(configs)
-    print(f"Processing {total_configs} active podcast configurations with enhanced pipeline...")
+    print(f"正在使用增强管道处理{total_configs}个活跃播客配置...")
     for i, config in enumerate(configs, 1):
         config_id = config["id"]
         config_name = config["name"]
-        print(f"\n[{i}/{total_configs}] Processing podcast configuration {config_id}: {config_name}")
+        print(f"\n[{i}/{total_configs}] 处理播客配置 {config_id}: {config_name}")
         try:
             result = generate_podcast_from_config_v2(
                 config_id=config_id,
@@ -276,14 +276,14 @@ def process_all_active_configs_v2(
             results.append(result)
             if "error" not in result:
                 stats = result.get("processing_stats", {})
-                print(f"Success - Podcast ID: {result.get('podcast_id', 'Unknown')}")
-                print(f"Sources: {stats.get('confirmed_results', 0)} articles processed")
-                print(f"Images: {stats.get('images_generated', 0)} generated")
-                print(f"Audio: {'Yes' if stats.get('audio_generated') else 'No'}")
+                print(f"成功 - 播客 ID: {result.get('podcast_id', 'Unknown')}")
+                print(f"源: {stats.get('confirmed_results', 0)} 篇文章已处理")
+                print(f"图像: {stats.get('images_generated', 0)} 生成")
+                print(f"音频：{'Yes' if stats.get('audio_generated') else 'No'}")
             else:
-                print(f"Failed: {result['error']}")
+                print(f"失败：{result['error']}")
         except Exception as e:
-            print(f"ERROR: Error generating podcast for config {config_id}: {e}")
+            print(f"错误：为配置{config_id}生成播客时出错：{e}")
             results.append({"config_id": config_id, "config_name": config_name, "error": str(e)})
     return results
 
@@ -292,11 +292,11 @@ def main():
     openai_api_key = load_api_key()
     tasks_db_path = get_tasks_db_path()
     if not openai_api_key:
-        print("ERROR: No OpenAI API key provided. Please set OPENAI_API_KEY environment variable.")
+        print("错误：未提供 OpenAI API 密钥。请设置 OPENAI_API_KEY 环境变量。")
         return 1
     output_dir = PODCAST_ASSETS_DIR
     debug = False
-    print("Starting Enhanced Agent-Based Podcast Generation System")
+    print("正在启动增强型基于智能体的播客生成系统")
     print("=" * 60)
     results = process_all_active_configs_v2(
         openai_api_key=openai_api_key,
@@ -305,7 +305,7 @@ def main():
         debug=debug,
     )
     print("\n" + "=" * 60)
-    print("PODCAST GENERATION RESULTS SUMMARY")
+    print("播客生成结果摘要")
     print("=" * 60)
     successful = 0
     failed = 0
@@ -313,18 +313,18 @@ def main():
         config_id = result.get("config_id", "Unknown")
         config_name = result.get("config_name", "Unknown")
         if "error" in result:
-            print(f"Config {config_id} ({config_name}): {result['error']}")
+            print(f"配置 {config_id} ({config_name}): {result['error']}")
             failed += 1
         else:
             podcast_id = result.get("podcast_id", "Unknown")
             stats = result.get("processing_stats", {})
-            print(f"Config {config_id} ({config_name}): Success")
-            print(f"Podcast ID: {podcast_id}")
-            print(f"Sources: {stats.get('confirmed_results', 0)} articles")
-            print(f"Images: {stats.get('images_generated', 0)} generated")
+            print(f"配置 {config_id} ({config_name}): 成功")
+            print(f"播客 ID：{podcast_id}")
+            print(f"源: {stats.get('confirmed_results', 0)} 篇文章")
+            print(f"图像: {stats.get('images_generated', 0)} 生成")
             successful += 1
     print("=" * 60)
-    print(f"FINAL STATS: {successful} successful, {failed} failed out of {len(results)} total")
+    print(f"最终统计：{successful} 个成功，{failed} 个失败，共 {len(results)} 个")
     print("=" * 60)
     return 0
 

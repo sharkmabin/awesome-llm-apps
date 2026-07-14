@@ -66,9 +66,9 @@ def fetch_huggingface_models(limit: int = 5) -> List[Dict[str, Any]]:
             signals.append(signal)
             
     except httpx.HTTPError as e:
-        print(f"[HuggingFace Adapter] HTTP error: {e}")
+        print(f"[HuggingFace 适配器] HTTP 错误: {e}")
     except Exception as e:
-        print(f"[HuggingFace Adapter] Error: {e}")
+        print(f"[HuggingFace 适配器] 错误: {e}")
     
     return signals
 
@@ -77,4 +77,4 @@ if __name__ == "__main__":
     # Quick test
     results = fetch_huggingface_models(limit=3)
     for r in results:
-        print(f"- {r['title']}: {r['metadata']['likes']} likes")
+        print(f"- {r['title']}: {r['metadata']['likes']} 个赞")

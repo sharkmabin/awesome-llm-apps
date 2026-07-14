@@ -48,7 +48,7 @@ class PlaywrightScraper:
         results = []
         try:
             for i, url in enumerate(urls):
-                print(f"Scraping {i+1}/{len(urls)}")
+                print(f"正在刮取 {i+1}/{len(urls)}")
                 result = self._scrape_single_url(page, url)
                 results.append(result)
                 if i < len(urls) - 1:
@@ -68,7 +68,7 @@ class PlaywrightScraper:
                 return self._parse_with_newspaper(url, final_url)
             except Exception as e:
                 if attempt < max_retries:
-                    print(f"Retry {attempt + 1} for {url}")
+                    print(f"重试 {attempt + 1} 用于 {url}")
                     time.sleep(2**attempt)
                     continue
                 else:

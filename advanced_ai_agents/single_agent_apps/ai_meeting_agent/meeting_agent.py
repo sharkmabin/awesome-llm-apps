@@ -5,13 +5,13 @@ from crewai_tools import SerperDevTool
 import os
 
 # Streamlit app setup
-st.set_page_config(page_title="AI Meeting Agent 📝", layout="wide")
-st.title("AI Meeting Preparation Agent 📝")
+st.set_page_config(page_title="AI 会议智能体 📝", layout="wide")
+st.title("AI 会议准备智能体 📝")
 
 # Sidebar for API keys
-st.sidebar.header("API Keys")
-anthropic_api_key = st.sidebar.text_input("Anthropic API Key", type="password")
-serper_api_key = st.sidebar.text_input("Serper API Key", type="password")
+st.sidebar.header("API 密钥")
+anthropic_api_key = st.sidebar.text_input("Anthropic API 密钥", type="password")
+serper_api_key = st.sidebar.text_input("Serper API 密钥", type="password")
 
 # Check if all API keys are set
 if anthropic_api_key and serper_api_key:
@@ -23,11 +23,11 @@ if anthropic_api_key and serper_api_key:
     search_tool = SerperDevTool()
 
     # Input fields
-    company_name = st.text_input("Enter the company name:")
-    meeting_objective = st.text_input("Enter the meeting objective:")
-    attendees = st.text_area("Enter the attendees and their roles (one per line):")
-    meeting_duration = st.number_input("Enter the meeting duration (in minutes):", min_value=15, max_value=180, value=60, step=15)
-    focus_areas = st.text_input("Enter any specific areas of focus or concerns:")
+    company_name = st.text_input("输入公司名称：")
+    meeting_objective = st.text_input("输入会议目标：")
+    attendees = st.text_area("输入与会者及其角色（每行一个）：")
+    meeting_duration = st.number_input("输入会议时长（以分钟为单位）：", min_value=15, max_value=180, value=60, step=15)
+    focus_areas = st.text_input("输入任何特定的关注领域或担忧：")
 
     # Define the agents
     context_analyzer = Agent(
@@ -163,24 +163,24 @@ if anthropic_api_key and serper_api_key:
     )
 
     # Run the crew when the user clicks the button
-    if st.button("Prepare Meeting"):
-        with st.spinner("AI agents are preparing your meeting..."):
+    if st.button("准备会议"):
+        with st.spinner("AI 智能体正在为您准备会议..."):
             result = meeting_prep_crew.kickoff()        
         st.markdown(result)
 
     st.sidebar.markdown("""
-    ## How to use this app:
-    1. Enter your API keys in the sidebar.
-    2. Provide the requested information about the meeting.
-    3. Click 'Prepare Meeting' to generate your comprehensive meeting preparation package.
+    ## 如何使用此应用程序：
+    1. 在侧边栏中输入您的API密钥。
+    2. 提供关于会议所需的信息。
+    3. 点击'准备会议'以生成全面的会议准备包。
 
-    The AI agents will work together to:
-    - Analyze the meeting context and company background
-    - Provide industry insights and trends
-    - Develop a tailored meeting strategy and agenda
-    - Create an executive brief with key talking points
+    AI智能体将协同工作以：
+    - 分析会议背景和公司背景
+    - 提供行业洞察和趋势
+    - 制定量身定制的会议策略和议程
+    - 创建包含关键要点的执行摘要
 
-    This process may take a few minutes. Please be patient!
+    此过程可能需要几分钟时间。请耐心等待！
     """)
 else:
-    st.warning("Please enter all API keys in the sidebar before proceeding.")
+    st.warning("请在侧边栏中输入所有 API 密钥后再继续。")

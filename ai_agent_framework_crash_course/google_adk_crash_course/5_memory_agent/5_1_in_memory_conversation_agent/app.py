@@ -3,11 +3,11 @@ import asyncio
 from agent import chat
 
 # Page configuration
-st.set_page_config(page_title="In-Memory Agent", page_icon="🧠")
+st.set_page_config(page_title="内存智能体", page_icon="🧠")
 
 # Title
-st.title("🧠 In-Memory Conversation Agent")
-st.markdown("Simple demo of `InMemorySessionService` - agent remembers conversations within a session.")
+st.title("🧠 内存对话智能体")
+st.markdown("`InMemorySessionService` 的简单演示 - 智能体记住会话内的对话。")
 
 # Initialize chat history
 if "messages" not in st.session_state:
@@ -19,7 +19,7 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
 
 # Chat input
-if prompt := st.chat_input("Say something..."):
+if prompt := st.chat_input("说点什么..."):
     # Add user message
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
@@ -35,18 +35,18 @@ if prompt := st.chat_input("Say something..."):
     st.session_state.messages.append({"role": "assistant", "content": response})
 
 # Clear button
-if st.button("Clear Chat"):
+if st.button("清空聊天"):
     st.session_state.messages = []
     st.rerun()
 
 # Sidebar info
 with st.sidebar:
-    st.header("ℹ️ How it works")
+    st.header("ℹ️ 工作原理")
     st.markdown("""
-    1. **Session Creation**: Creates session for user
-    2. **State Storage**: Saves conversation history
-    3. **Memory Retrieval**: Uses previous context
-    4. **Temporary**: Lost when app restarts
+    1. **会话创建**：为用户创建会话
+    2. **状态存储**：保存对话历史
+    3. **记忆检索**：使用之前的上下文
+    4. **临时性**：应用重启时丢失
     
-    **Test**: Tell it your name, then ask "What's my name?"
+    **测试**：告诉它你的名字，然后问 "你叫我什么名字？"
     """) 

@@ -79,7 +79,7 @@ export function BarChart({ title, description, data }: BarChartProps) {
         </CardHeader>
         <CardContent>
           <p className="text-[var(--muted-foreground)] text-center py-8 text-sm">
-            No data available
+            无数据可用
           </p>
         </CardContent>
       </Card>

@@ -1,14 +1,14 @@
 # ⚰️ Project Graveyard
 
-**Every developer has the folder. Twenty-something dead projects, each one abandoned for reasons nobody wrote down. You don't open it, because it has nothing nice to say.**
+**每个开发者都有那个文件夹。二十来个已死项目，每个都因为没人写下来的理由被遗弃。你不会打开它，因为它不会说什么好听的话。**
 
-This skill opens it. It reads the git history of every abandoned project on your machine and answers three questions you've never had answers to:
+这个技能会打开它。它读取你机器上每个废弃项目的 git 历史，并回答三个你从未得到答案的问题：
 
-**Why did each one die?** Not vibes — evidence. The last commits touch Stripe files: it died at the payments wall. 78% of all changes were config: it spent its life setting up webpack and never met its own idea. Another repo's first commit lands three days after this one's last: the killer gets named.
+**每个项目为什么死了？** 不是感觉，而是证据。最后几次 commit 触碰了 Stripe 文件：它死在支付墙前。78% 的所有改动都是配置：它一生都在设置 webpack，从未真正遇见自己的想法。另一个 repo 的第一次 commit 出现在这个项目最后一次 commit 的三天后：凶手会被点名。
 
-**What's your pattern?** Across the whole graveyard: your projects die at day 19. Four of six were abandoned within 48 hours of starting something new. You have never once quit from too little ambition.
+**你的模式是什么？** 放眼整个墓地：你的项目死在第 19 天。六个里有四个是在你开始新东西后的 48 小时内被遗弃。你从来不是因为野心太小而放弃。
 
-**Which one still has a pulse?** Somewhere in that folder is a project that's 90% done — built, documented, and never shipped. This finds it, checks what got easier since it died, writes the handful of steps between it and a URL — and your agent starts on step one.
+**哪一个还有脉搏？** 那个文件夹的某处有一个已经完成 90% 的项目：构建好了、文档写了，但从未发布。它会找到那个项目，检查它死后哪些事情变得更容易，写出它距离一个 URL 之间仅剩的几个步骤，然后你的智能体从第一步开始。
 
 ```
           .--------.
@@ -53,7 +53,7 @@ tab-sensei · 84/100
   to ship: needs deploy config
 ```
 
-A representative scan (the projects are invented; the verdicts are exactly what the classifiers produce). Your agent turns it into the actual product — the funeral:
+一次代表性扫描（项目是虚构的；结论正是 classifiers 会产生的内容）。你的智能体会把它变成真正的产物：葬礼：
 
 > ## ⚰️ Your graveyard — 7 dead, ~9 months of your life
 >
@@ -69,41 +69,41 @@ A representative scan (the projects are invented; the verdicts are exactly what 
 >
 > **🩺 Strongest pulse: `tab-sensei` (84/100).** What got easier since May: the extension API that stalled you now has an official types package. Three steps to the store. Step 1 takes 20 minutes — **want me to start right now?**
 
-Yours will hurt more.
+你的会更痛。
 
-## What it actually detects
+## 它实际检测什么
 
-Cause of death, read from the git history — not guessed:
+死亡原因，从 git 历史中读取，而不是猜测：
 
-| Cause | How it knows |
+| 原因 | 它如何知道 |
 |---|---|
-| **shiny object** | Another repo you own had its first commit within days of this one's last. The killer is named. |
-| **deploy fear** | README done, 20+ commits, real code, zero deploy config. It worked. It never shipped. |
-| **payments / auth wall** | The final commits before death touch stripe/billing or oauth/login code. |
-| **boilerplate wall** | 60%+ of all file changes were config files. It died configuring, never met its problem. |
-| **rewrite spiral** | Multiple rewrite/migrate commits — it kept being rebuilt instead of finished. |
-| **scope explosion** | 100+ files, no deploy config. It grew instead of shipping. |
-| **slow fade** | Commit gaps stretched until they stopped. No wall, no killer — it drifted. |
+| **shiny object** | 你拥有的另一个 repo 在这个项目最后一次 commit 后几天内出现了第一次 commit。凶手会被点名。 |
+| **deploy fear** | README 完成、20+ commits、有真实代码、零部署配置。它能跑，但从未发布。 |
+| **payments / auth wall** | 死亡前最后几次 commit 触碰了 stripe/billing 或 oauth/login 代码。 |
+| **boilerplate wall** | 60%+ 的文件改动都是配置文件。它死于配置，从未遇见自己的问题。 |
+| **rewrite spiral** | 多次 rewrite/migrate commits：它不断被重建，而不是被完成。 |
+| **scope explosion** | 100+ 文件，无部署配置。它一直膨胀，而不是发布。 |
+| **slow fade** | Commit 间隔不断拉长，直到停止。没有墙，没有凶手，只是渐渐漂走。 |
 
-The census also separates what *isn't* dead: **finished** projects (deployed + pushed + documented — silent because they're done, not abandoned) and **unversioned** folders (a `package.json` but no git — died before their first commit; no history, no autopsy).
+统计也会分离出那些*没有死*的东西：**finished** projects（已部署 + 已推送 + 已记录文档，沉默是因为完成了，而不是被遗弃）和 **unversioned** folders（有 `package.json` 但没有 git，死在第一次 commit 之前；没有历史，也就没有尸检）。
 
-Then it ranks the dead by **pulse** — how close each one is to actually shipping — and this is where the agent takes over from the script:
+然后它会按 **pulse** 对死项目排序，即每个项目距离真正发布有多近，而这正是智能体从脚本手中接管的地方：
 
-- **The autopsy interview** — for ambiguous deaths, it asks you what actually happened and corrects the record: git evidence marked *(forensic)*, your answers marked *(confirmed)*.
-- **The world-check** — before prescribing a dig, it searches what changed since the project died: the API that now has an SDK, the model that's 20x cheaper, or the three funded products that shipped your idea while it slept.
-- **The resurrection** — a ≤7-step plan ending at *shipped*, and the agent offers to start on step 1 right now.
-- **Relapse watch** — resurrections get recorded (`--state` + `--mark-resurrected`); every later scan reports whether the patient is holding or going silent again. No tool follows up on its own prescription. This one does.
-- **Necromancer mode** — tell your agent to build something new and it checks the graveyard first; there's a decent chance you already built 60% of it in 2024.
+- **The autopsy interview** — 对于模糊死亡，它会询问你实际发生了什么并修正记录：git 证据标记为 *(forensic)*，你的回答标记为 *(confirmed)*。
+- **The world-check** — 在开出挖掘处方前，它会搜索项目死后发生了什么变化：现在有 SDK 的 API、便宜 20 倍的模型，或是在它沉睡时已经把你的想法发布出去的三个融资产品。
+- **The resurrection** — 一个不超过 7 步、以 *shipped* 结束的计划，并且智能体会提出现在就从第 1 步开始。
+- **Relapse watch** — 复活会被记录（`--state` + `--mark-resurrected`）；之后每次扫描都会报告病人是在维持，还是再次沉默。没有工具会跟进自己的处方。这个会。
+- **Necromancer mode** — 告诉智能体构建新东西，它会先检查墓地；你很可能已经在 2024 年构建了其中 60%。
 
-## Install (10 seconds)
+## 安装（10 秒）
 
-One command — the [skills CLI](https://skills.sh) installs it into whatever agents you have (Claude Code, Codex, Cursor, Copilot, Antigravity, OpenClaw, Hermes — 70+):
+一条命令：[skills CLI](https://skills.sh) 会把它安装到你拥有的任意 agents 中（Claude Code、Codex、Cursor、Copilot、Antigravity、OpenClaw、Hermes 等 70+）：
 
 ```bash
 npx skills add https://github.com/Shubhamsaboo/awesome-llm-apps/tree/main/awesome_agent_skills/project-graveyard
 ```
 
-Or clone and copy — which also lets you run the eval first (below):
+或者克隆并复制，这也允许你先运行 eval（见下方）：
 
 ```bash
 git clone --depth 1 https://github.com/Shubhamsaboo/awesome-llm-apps.git
@@ -111,27 +111,27 @@ cp -r awesome-llm-apps/awesome_agent_skills/project-graveyard ~/.claude/skills/
 # other agents: ~/.openclaw/skills/, ~/.hermes/skills/, or .agents/skills/ in your project
 ```
 
-Then: *"run the graveyard on ~/dev and ~/projects"*.
+然后说：*"run the graveyard on ~/dev and ~/projects"*。
 
-Or run the scanner standalone, no agent required:
+或者单独运行 scanner，不需要智能体：
 
 ```bash
 python3 project-graveyard/scripts/graveyard.py ~/dev ~/projects
 ```
 
-## Where it looks — exactly
+## 它到底会看哪里
 
-No GitHub, no cloud, no special access. Your agent runs the script on your machine with your normal user permissions — the same access as any command you type yourself.
+没有 GitHub、没有 cloud、没有特殊访问权限。你的智能体会在你的机器上以普通用户权限运行脚本，访问权限与你自己输入的任何命令相同。
 
-- **Tell it where your projects live and it looks only there**: `"run the graveyard on ~/dev"` scans `~/dev`, nothing else. The skill tells your agent to ask rather than guess.
-- **Given no folders**, it checks a fixed list of the usual project spots — `~/dev`, `~/projects`, `~/code`, `~/src`, `~/Desktop`, `~/Documents/GitHub`, `~/Downloads` — max 4 levels deep, skipping `node_modules`/venvs/caches. That list is `DEFAULT_ROOTS`, line 30 of the script. It is never "everything on your machine."
-- **What it reads**: git metadata only — commit dates, messages, author emails, filenames. Not your code's contents. Read-only; it never writes inside a scanned repo.
+- **告诉它你的项目在哪里，它就只看那里**：`"run the graveyard on ~/dev"` 只会扫描 `~/dev`，不会扫描其他地方。该技能会告诉你的智能体询问，而不是猜测。
+- **如果没有给文件夹**，它会检查固定的常见项目位置列表：`~/dev`、`~/projects`、`~/code`、`~/src`、`~/Desktop`、`~/Documents/GitHub`、`~/Downloads`，最多深入 4 层，跳过 `node_modules`/venvs/caches。该列表是脚本第 30 行的 `DEFAULT_ROOTS`。它绝不是“你机器上的所有东西”。
+- **它读取什么**：只读取 git metadata，即 commit dates、messages、author emails、filenames。不读取你的代码内容。只读；它绝不会写入被扫描的 repo。
 
-## Privacy — and don't take our word for it
+## 隐私，以及别只听我们说
 
-Everything runs locally — plain Python, stdlib only, zero network calls. The report prints to your terminal and stops there. It sees your never-pushed 2am projects precisely *because* it doesn't go through the GitHub API. Want to post your report? `--redact` swaps project names for `project-1..n` and keeps the confession.
+一切都在本地运行：纯 Python，仅 stdlib，零网络调用。报告打印到终端，然后到此为止。它能看到你凌晨两点从未 push 的项目，正是*因为*它不经过 GitHub API。想发布你的报告？`--redact` 会将项目名称替换为 `project-1..n`，同时保留供述。
 
-Skeptical? Good — you should be, about anything you install into an agent. The script is one readable file, and you can prove the whole thing works before pointing it at your machine:
+怀疑？很好。对于任何安装到智能体里的东西，你都应该怀疑。脚本是一个可读文件，在让它指向你的机器之前，你可以先证明整件事确实有效：
 
 ```bash
 # from the cloned repo, before you install anything:
@@ -139,11 +139,11 @@ python3 awesome_agent_skills/evals/project-graveyard/test_graveyard.py
 # builds a synthetic graveyard in a temp dir, asserts all 16 behaviors, ~10 seconds
 ```
 
-Known limits, stated plainly: only git repos can be *autopsied* — project folders with no git at all are counted ("died before their first commit") but there's no history to diagnose. "Dead" is a 45-day threshold you can change (`--days`), and it's tested on macOS and Linux.
+已知限制，明说：只有 git repos 能被*尸检*；完全没有 git 的项目文件夹会被计数（“死在第一次 commit 之前”），但没有历史可诊断。“Dead” 是一个可修改的 45 天阈值（`--days`），并已在 macOS 和 Linux 上测试。
 
 ## Files
 
-You install exactly what runs — nothing else rides along:
+你安装的正是会运行的内容，没有其他东西随行：
 
 ```
 project-graveyard/                  # ← this is all that gets copied
@@ -153,6 +153,6 @@ project-graveyard/                  # ← this is all that gets copied
 └── references/causes-of-death.md   # the taxonomy: signals, confidence, resurrection strategy per cause
 ```
 
-The test suite stays in the repo (`awesome_agent_skills/evals/project-graveyard/`) — run it before installing; don't carry it around after.
+测试套件保留在 repo 中（`awesome_agent_skills/evals/project-graveyard/`）；安装前运行它，之后不要把它带走。
 
-Part of [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) · Apache-2.0 · Last verified: July 2026
+隶属于 [awesome-llm-apps](https://github.com/Shubhamsaboo/awesome-llm-apps) · Apache-2.0 · 最后验证：July 2026

@@ -58,12 +58,12 @@ def build_agent():
     """
     api_key = os.environ.get("OPENAI_API_KEY")
     if not api_key:
-        raise RuntimeError("Missing OPENAI_API_KEY environment variable")
+        raise RuntimeError("缺少 OPENAI_API_KEY 环境变量")
 
     # Check for Tavily API key
     tavily_key = os.environ.get("TAVILY_API_KEY")
     if not tavily_key:
-        raise RuntimeError("Missing TAVILY_API_KEY environment variable")
+        raise RuntimeError("缺少 TAVILY_API_KEY 环境变量")
 
     # Initialize LLM - use model from env or default to gpt-5.5
     model_name = os.environ.get("OPENAI_MODEL", "gpt-5.5")
@@ -89,8 +89,8 @@ def build_agent():
         checkpointer=MemorySaver(),
     )
 
-    print(f"[AGENT] Deep Research Agent created with model={model_name}")
-    print(f"[AGENT] Main tools: {[t.name for t in main_tools]}")
+    print(f"[智能体] 深度研究智能体已创建，模型={model_name}")
+    print(f"[智能体] 主要工具: {[t.name for t in main_tools]}")
 
     # Configure recursion limit for complex research tasks
     return agent_graph.with_config({"recursion_limit": 100})

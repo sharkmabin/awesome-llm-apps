@@ -13,38 +13,38 @@ load_dotenv()
 
 # Page configuration
 st.set_page_config(
-    page_title="Agentic RAG with Reasoning", 
+    page_title="带推理能力的智能代理 RAG", 
     page_icon="🧐", 
     layout="wide"
 )
 
 # Main title and description
-st.title("🧐 Agentic RAG with Reasoning")
+st.title("🧐 带推理的代理 RAG")
 st.markdown("""
-This app demonstrates an AI agent that:
-1. **Retrieves** relevant information from knowledge sources
-2. **Reasons** through the information step-by-step
-3. **Answers** your questions with citations
+此应用演示了一个 AI 智能体：
+1. **检索** 来自知识源的相关信息
+2. **推理** 逐步处理信息
+3. **回答** 你的问题并提供引用
 
-Enter your API keys below to get started!
+在下方输入你的 API 密钥即可开始！
 """)
 
 # API Keys Section
-st.subheader("🔑 API Keys")
+st.subheader("🔑 API 密钥")
 col1, col2 = st.columns(2)
 with col1:
     google_key = st.text_input(
-        "Google API Key", 
+        "Google API 密钥", 
         type="password",
         value=os.getenv("GOOGLE_API_KEY", ""),
-        help="Get your key from https://aistudio.google.com/apikey"
+        help="从 https://aistudio.google.com/apikey 获取您的密钥"
     )
 with col2:
     openai_key = st.text_input(
-        "OpenAI API Key", 
+        "OpenAI API 密钥", 
         type="password",
         value=os.getenv("OPENAI_API_KEY", ""),
-        help="Get your key from https://platform.openai.com/"
+        help="从 https://platform.openai.com/ 获取您的密钥"
     )
 
 # Check if API keys are provided
@@ -104,73 +104,73 @@ if google_key and openai_key:
 
     # Sidebar for knowledge management
     with st.sidebar:
-        st.header("📚 Knowledge Sources")
-        st.markdown("Add URLs to expand the knowledge base:")
+        st.header("📚 知识来源")
+        st.markdown("添加URL以扩展知识库：")
         
         # Show current URLs
-        st.write("**Current sources:**")
+        st.write("**当前来源:**")
         for i, url in enumerate(st.session_state.knowledge_urls):
             st.text(f"{i+1}. {url}")
         
         # Add new URL
         st.divider()
         new_url = st.text_input(
-            "Add new URL", 
+            "添加新URL", 
             placeholder="https://www.theunwindai.com/p/mcp-vs-a2a-complementing-or-supplementing",
-            help="Enter a URL to add to the knowledge base"
+            help="输入要添加到知识库的 URL"
         )
         
-        if st.button("➕ Add URL", type="primary"):
+        if st.button("➕ 添加网址", type="primary"):
             if new_url:
                 if new_url not in st.session_state.knowledge_urls:
                     st.session_state.knowledge_urls.append(new_url)
-                with st.spinner("📥 Loading new documents..."):
+                with st.spinner("📥 正在加载新文档..."):
                     if new_url not in st.session_state.urls_loaded:
                         knowledge.add_content(url=new_url)
                         st.session_state.urls_loaded.add(new_url)
-                st.success(f"✅ Added: {new_url}")
+                st.success(f"✅ 已添加: {new_url}")
                 st.rerun()  # Refresh to show new URL
             else:
-                st.error("Please enter a URL")
+                st.error("请输入URL")
 
     # Main query section
     st.divider()
-    st.subheader("🤔 Ask a Question")
+    st.subheader("🤔 提问")
     
     # Suggested prompts
-    st.markdown("**Try these prompts:**")
+    st.markdown("**尝试这些提示：**")
     col1, col2, col3 = st.columns(3)
     with col1:
-        if st.button("What is MCP?", use_container_width=True):
+        if st.button("什么是 MCP？", use_container_width=True):
             st.session_state.query = "What is MCP (Model Context Protocol) and how does it work?"
     with col2:
-        if st.button("MCP vs A2A", use_container_width=True):
+        if st.button("MCP 对 A2A", use_container_width=True):
             st.session_state.query = "How do MCP and A2A protocols differ, and are they complementary or competing?"
     with col3:
-        if st.button("Agent Communication", use_container_width=True):
+        if st.button("智能体通信", use_container_width=True):
             st.session_state.query = "How do MCP and A2A work together in AI agent systems for communication and tool access?"
     
     # Query input
     query = st.text_area(
-        "Your question:",
+        "您的问题：",
         value=st.session_state.get("query", "What is the difference between MCP and A2A protocols?"),
         height=100,
-        help="Ask anything about the loaded knowledge sources"
+        help="询问关于加载的知识源的任何问题"
     )
     
     # Run button
-    if st.button("🚀 Get Answer with Reasoning", type="primary"):
+    if st.button("🚀 获取带推理的答案", type="primary"):
         if query:
             # Create containers for streaming updates
             col1, col2 = st.columns([1, 1])
             
             with col1:
-                st.markdown("### 🧠 Reasoning Process")
+                st.markdown("### 🧠 推理过程")
                 reasoning_container = st.container()
                 reasoning_placeholder = reasoning_container.empty()
             
             with col2:
-                st.markdown("### 💡 Answer")
+                st.markdown("### 💡 答案")
                 answer_container = st.container()
                 answer_placeholder = answer_container.empty()
             
@@ -180,7 +180,7 @@ if google_key and openai_key:
             reasoning_text = ""
             
             # Stream the agent's response
-            with st.spinner("🔍 Searching and reasoning..."):
+            with st.spinner("🔍 搜索并推理中..."):
                 for chunk in agent.run(
                     query,
                     stream=True,  # Enable streaming
@@ -210,42 +210,42 @@ if google_key and openai_key:
             # Show citations if available
             if citations:
                 st.divider()
-                st.subheader("📚 Sources")
+                st.subheader("📚 来源")
                 for cite in citations:
                     title = cite.title or cite.url
                     st.markdown(f"- [{title}]({cite.url})")
         else:
-            st.error("Please enter a question")
+            st.error("请输入问题")
 
 else:
     # Show instructions if API keys are missing
     st.info("""
-    👋 **Welcome! To use this app, you need:**
+    👋 **欢迎使用！要使用此应用，您需要：**
     
-    1. **Google API Key** - For Gemini AI model
-       - Sign up at [aistudio.google.com](https://aistudio.google.com/apikey)
+    1. **Google API密钥** - 用于Gemini AI模型
+       - 在 [aistudio.google.com](https://aistudio.google.com/apikey) 注册
     
-    2. **OpenAI API Key** - For embeddings
-       - Sign up at [platform.openai.com](https://platform.openai.com/)
+    2. **OpenAI API密钥** - 用于嵌入
+       - 在 [platform.openai.com](https://platform.openai.com/) 注册
     
-    Once you have both keys, enter them above to start!
+    拥有这两个密钥后，请在上方输入以开始使用！
     """)
 
 # Footer with explanation
 st.divider()
-with st.expander("📖 How This Works"):
+with st.expander("📖 这是如何工作的"):
     st.markdown("""
-    **This app uses the Agno framework to create an intelligent Q&A system:**
+    **该应用使用 Agno 框架创建智能问答系统：**
     
-    1. **Knowledge Loading**: URLs are processed and stored in a vector database (LanceDB)
-    2. **Vector Search**: Uses OpenAI's embeddings for semantic search to find relevant information
-    3. **Reasoning Tools**: The agent uses special tools to think through problems step-by-step
-    4. **Gemini AI**: Google's Gemini model processes the information and generates answers
+    1. **知识加载**：处理并存储 URL 到向量数据库（LanceDB）
+    2. **向量搜索**：使用 OpenAI 的嵌入模型进行语义搜索以查找相关信息
+    3. **推理工具**：智能体使用特殊工具逐步思考问题
+    4. **Gemini AI**：Google 的 Gemini 模型处理信息并生成答案
     
-    **Key Components:**
-    - `Knowledge`: Manages document loading from URLs
-    - `LanceDb`: Vector database for efficient similarity search
-    - `OpenAIEmbedder`: Converts text to embeddings using OpenAI's embedding model
-    - `ReasoningTools`: Enables step-by-step reasoning
-    - `Agent`: Orchestrates everything to answer questions
+    **关键组件：**
+    - `Knowledge`：管理从 URL 加载文档
+    - `LanceDb`：向量数据库，用于高效相似性搜索
+    - `OpenAIEmbedder`：使用 OpenAI 的嵌入模型将文本转换为嵌入向量
+    - `ReasoningTools`：启用逐步推理
+    - `Agent`：编排所有功能以回答问题
     """)

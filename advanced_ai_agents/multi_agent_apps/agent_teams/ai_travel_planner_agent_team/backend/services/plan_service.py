@@ -131,7 +131,7 @@ def travel_request_to_markdown(data: TravelPlanRequest) -> str:
 async def generate_travel_plan(request: TravelPlanAgentRequest) -> str:
     """Generate a travel plan based on the request and log status/output to database."""
     trip_plan_id = request.trip_plan_id
-    logger.info(f"Generating travel plan for tripPlanId: {trip_plan_id}")
+    logger.info(f"正在为行程计划ID: {trip_plan_id} 生成旅行计划")
 
     # Get or create status entry using repository functions
     status_entry = await get_trip_plan_status(trip_plan_id)
@@ -150,7 +150,7 @@ async def generate_travel_plan(request: TravelPlanAgentRequest) -> str:
 
     try:
         travel_request_md = travel_request_to_markdown(request.travel_plan)
-        logger.info(f"Travel request markdown: {travel_request_md}")
+        logger.info(f"旅行请求 markdown：{travel_request_md}")
 
         # Update status for AI team generation
         await update_trip_plan_status(
@@ -200,7 +200,7 @@ async def generate_travel_plan(request: TravelPlanAgentRequest) -> str:
         )
 
         logger.info(
-            f"Destination research response: {destionation_research_response.messages[-1].content}"
+            f"目的地研究响应: {destionation_research_response.messages[-1].content}"
         )
 
         last_response_content = f"""
@@ -231,7 +231,7 @@ async def generate_travel_plan(request: TravelPlanAgentRequest) -> str:
         )
 
         logger.info(
-            f"Flight search response: {flight_search_response.messages[-1].content}"
+            f"航班搜索响应: {flight_search_response.messages[-1].content}"
         )
 
         last_response_content += f"""
@@ -269,7 +269,7 @@ async def generate_travel_plan(request: TravelPlanAgentRequest) -> str:
         """
 
         logger.info(
-            f"Hotel search response: {hotel_search_response.messages[-1].content}"
+            f"酒店搜索响应：{hotel_search_response.messages[-1].content}"
         )
 
         # Update status for AI team generation
@@ -300,7 +300,7 @@ async def generate_travel_plan(request: TravelPlanAgentRequest) -> str:
         """
 
         logger.info(
-            f"Restaurant search response: {restaurant_search_response.messages[-1].content}"
+            f"餐厅搜索响应：{restaurant_search_response.messages[-1].content}"
         )
 
         # Update status for AI team generation
@@ -320,7 +320,7 @@ async def generate_travel_plan(request: TravelPlanAgentRequest) -> str:
             """
         )
 
-        logger.info(f"Itinerary response: {itinerary_response.messages[-1].content}")
+        logger.info(f"行程响应: {itinerary_response.messages[-1].content}")
 
         last_response_content += f"""
         ## Day-by-day itinerary:
@@ -346,10 +346,10 @@ async def generate_travel_plan(request: TravelPlanAgentRequest) -> str:
             """
         )
 
-        logger.info(f"Budget response: {budget_response.messages[-1].content}")
+        logger.info(f"预算响应: {budget_response.messages[-1].content}")
 
         time_end = time.time()
-        logger.info(f"Total time taken: {time_end - time_start:.2f} seconds")
+        logger.info(f"耗时: {time_end - time_start:.2f} 秒")
 
         # Update status for response conversion
         await update_trip_plan_status(
@@ -361,7 +361,7 @@ async def generate_travel_plan(request: TravelPlanAgentRequest) -> str:
         json_response_output = await convert_to_model(
             last_response_content, TravelPlanTeamResponse
         )
-        logger.info(f"Converted Structured Response: {json_response_output[:500]}...")
+        logger.info(f"转换结构化响应：{json_response_output[:500]}...")
 
         # Delete any existing output entries for this trip plan
         await delete_trip_plan_outputs(trip_plan_id=trip_plan_id)
@@ -401,7 +401,7 @@ async def generate_travel_plan(request: TravelPlanAgentRequest) -> str:
         return final_response
     except Exception as e:
         logger.error(
-            f"Error generating travel plan for {trip_plan_id}: {str(e)}", exc_info=True
+            f"为 {trip_plan_id} 生成旅行计划时出错: {str(e)}", exc_info=True
         )
         # Update status to failed
         await update_trip_plan_status(

@@ -5,9 +5,9 @@ import "./globals.css";
 import "@copilotkit/react-ui/v2/styles.css";
 
 export const metadata: Metadata = {
-  title: "MCP App builder · Powered by CopilotKit",
+  title: "MCP 应用构建器 · 由 CopilotKit 驱动",
   description:
-    "Build, edit, and test MCP tool widgets in a live sandbox. Powered by CopilotKit.",
+    "在实时沙盒中构建、编辑和测试MCP工具小部件。由CopilotKit驱动。",
 };
 
 export default function RootLayout({

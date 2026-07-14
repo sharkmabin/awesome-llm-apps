@@ -58,7 +58,7 @@ def fetch_medium_blogs(limit: int = 5) -> List[Dict[str, Any]]:
                 signals.append(signal)
                 
         except Exception as e:
-            print(f"[Medium Adapter] Error fetching {feed_url}: {e}")
+            print(f"[Medium 适配器] 获取 {feed_url} 时出错: {e}")
     
     return signals
 

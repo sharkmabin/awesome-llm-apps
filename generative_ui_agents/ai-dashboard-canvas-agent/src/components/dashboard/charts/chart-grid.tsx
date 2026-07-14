@@ -56,14 +56,14 @@ export function ChartGrid({
                 <button
                   className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-foreground transition-opacity"
                   onClick={() => startEdit(i)}
-                  title="Edit chart"
+                  title="编辑图表"
                 >
                   <Pencil className="size-4" />
                 </button>
                 <button
                   className="opacity-0 group-hover:opacity-100 text-muted-foreground hover:text-foreground transition-opacity"
                   onClick={() => onRemoveChart(i)}
-                  title="Remove chart"
+                  title="移除图表"
                 >
                   <Trash2 className="size-4" />
                 </button>
@@ -115,7 +115,7 @@ function ChartEditModal({
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
       <div className="bg-card text-card-foreground w-full max-w-md rounded-lg shadow-lg border">
-        <div className="p-4 border-b font-medium">Edit Chart</div>
+        <div className="p-4 border-b font-medium">编辑图表</div>
         <div className="p-4 space-y-3">
           <div>
             <label className="block text-sm mb-1">Title</label>
@@ -143,7 +143,7 @@ function ChartEditModal({
           </div>
           <div>
             <label className="block text-sm mb-1">
-              Steps (comma separated)
+              步骤（用逗号分隔）
             </label>
             <input
               value={steps}
@@ -154,9 +154,9 @@ function ChartEditModal({
         </div>
         <div className="p-4 border-t flex justify-end gap-2">
           <Button variant="outline" onClick={onCancel}>
-            Cancel
+            取消
           </Button>
-          <Button onClick={() => onSave(buildSpec())}>Save</Button>
+          <Button onClick={() => onSave(buildSpec())}>保存</Button>
         </div>
       </div>
     </div>

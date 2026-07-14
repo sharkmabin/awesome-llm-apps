@@ -82,7 +82,7 @@ def format_search_results_for_podcast(
                                         """.strip()
                 )
         except Exception as e:
-            print(f"Error processing search result: {e}")
+            print(f"处理搜索结果时出错: {e}")
     content_texts = "\n\n".join(structured_content)
     return content_texts, sources
 

@@ -51,18 +51,18 @@ def demo_without_headroom():
     json_output = json.dumps(logs, indent=2)
 
     print("=" * 60)
-    print("BASELINE (Without Headroom)")
+    print("基线（无顶部空间）")
     print("=" * 60)
-    print(f"Total log entries: {len(logs)}")
-    print(f"Total characters: {len(json_output):,}")
-    print(f"Estimated tokens: ~{len(json_output) // 4:,}")
+    print(f"日志条目总数: {len(logs)}")
+    print(f"总字符数: {len(json_output):,}")
+    print(f"估计的令牌数: ~{len(json_output) // 4:,}")
     print()
-    print("First 3 entries:")
+    print("前3条记录：")
     for log in logs[:3]:
         print(f"  [{log['level']}] {log['service']}: {log['message'][:50]}...")
-    print("  ... 94 more INFO entries ...")
-    print(f"  [FATAL] payment-gateway: Connection pool exhausted (position 67)")
-    print("  ... 32 more INFO entries ...")
+    print("  ... 还有 94 条 INFO 记录 ...")
+    print(f"  [致命] payment-gateway: 连接池耗尽 (位置 67)")
+    print("  ... 还有 32 条 INFO 记录 ...")
     print()
     return logs, json_output
 
@@ -91,13 +91,13 @@ def demo_with_headroom():
     json_output = json.dumps(compressed, indent=2)
 
     print("=" * 60)
-    print("WITH HEADROOM (SmartCrusher)")
+    print("带头空间（SmartCrusher）")
     print("=" * 60)
-    print(f"Compressed to: {len(compressed)} entries (from 100)")
-    print(f"Total characters: {len(json_output):,}")
-    print(f"Estimated tokens: ~{len(json_output) // 4:,}")
+    print(f"压缩至: {len(compressed)} 项 (从 100 项压缩)")
+    print(f"总字符数: {len(json_output):,}")
+    print(f"估计的令牌数: ~{len(json_output) // 4:,}")
     print()
-    print("What Headroom kept:")
+    print("Headroom保留的内容：")
     for i, log in enumerate(compressed):
         label = ""
         if i < 3:
@@ -122,64 +122,64 @@ def calculate_savings(baseline_output, compressed_output):
     savings_pct = (1 - compressed_tokens / baseline_tokens) * 100
 
     print("=" * 60)
-    print("TOKEN SAVINGS")
+    print("令牌节省")
     print("=" * 60)
-    print(f"Baseline tokens:   ~{baseline_tokens:,}")
-    print(f"Compressed tokens: ~{compressed_tokens:,}")
-    print(f"Tokens saved:      ~{baseline_tokens - compressed_tokens:,}")
-    print(f"Savings:           {savings_pct:.1f}%")
+    print(f"基线令牌：~{baseline_tokens:,}")
+    print(f"压缩令牌: ~{compressed_tokens:,}")
+    print(f"已节省令牌：~{baseline_tokens - compressed_tokens:,}")
+    print(f"节省：           {savings_pct:.1f}%")
     print()
-    print("The Question: 'What caused the outage? Error code? Fix?'")
+    print("问题：'什么导致了中断？错误代码？修复方法？'")
     print()
-    print("Both answers: 'payment-gateway service, error PG-5523,")
-    print("              fix: Increase max_connections to 500,")
-    print("              1,847 transactions affected'")
+    print("两个答案：'支付网关服务，错误 PG-5523，")
+    print("              修复：将 max_connections 增加到 500，")
+    print("              1,847 个交易受到影响'")
     print()
-    print(f"Same answer. {savings_pct:.1f}% fewer tokens.")
+    print(f"答案相同。{savings_pct:.1f}% fewer tokens。")
 
 
 def demo_langchain_integration():
     """Show LangChain integration example."""
     print()
     print("=" * 60)
-    print("LANGCHAIN INTEGRATION")
+    print("LANGCHAIN 集成")
     print("=" * 60)
     print("""
 from langchain_openai import ChatOpenAI
 from headroom.integrations import HeadroomChatModel
 
-# Wrap your model - that's it!
+# 包装你的模型——就是这样！
 llm = HeadroomChatModel(ChatOpenAI(model="gpt-4o"))
 
-# Use exactly like before - compression is automatic
-response = llm.invoke("Analyze these 100 logs and find the error")
+# 使用方式完全相同——压缩是自动的
+response = llm.invoke("分析这些100条日志并找出错误")
 """)
 
 
 def demo_proxy_mode():
     """Show proxy mode example."""
     print("=" * 60)
-    print("PROXY MODE (Zero Code Changes)")
+    print("代理模式（无需代码更改）")
     print("=" * 60)
     print("""
-# Start the proxy
+# 启动代理
 $ headroom proxy --port 8787
 
-# Point Claude Code at it
+# 指向 Claude Code
 $ ANTHROPIC_BASE_URL=http://localhost:8787 claude
 
-# Point Cursor at it
+# 指向 Cursor
 $ OPENAI_BASE_URL=http://localhost:8787/v1 cursor
 
-# Your existing code works unchanged - Headroom compresses transparently
+# 您现有的代码无需更改 - Headroom 会透明地进行压缩
 """)
 
 
 def main():
     print()
-    print("  HEADROOM CONTEXT OPTIMIZATION DEMO")
+    print("  HEADROOM 上下文优化演示")
     print("  ===================================")
-    print("  Reduce LLM costs by 50-90% with intelligent compression")
+    print("  通过智能压缩将 LLM 成本降低 50-90%")
     print()
 
     # Run demos
@@ -190,7 +190,7 @@ def main():
     demo_proxy_mode()
 
     print("=" * 60)
-    print("GET STARTED")
+    print("开始使用")
     print("=" * 60)
     print("pip install headroom-ai[all]")
     print()

@@ -41,7 +41,7 @@ async def initialize_db_pool(pool_size: int = 10, max_overflow: int = 20) -> Non
     if _engine is not None:
         return
 
-    logger.info("Initializing SQLAlchemy engine and session factory")
+    logger.info("正在初始化SQLAlchemy引擎和会话工厂")
 
     try:
         _engine = create_async_engine(
@@ -62,16 +62,16 @@ async def initialize_db_pool(pool_size: int = 10, max_overflow: int = 20) -> Non
         async with _session_factory() as session:
             await session.execute(text("SELECT 1"))
 
-        logger.info("SQLAlchemy engine and session factory initialized successfully")
+        logger.info("SQLAlchemy 引擎和会话工厂初始化成功")
     except Exception as e:
-        logger.error(f"Failed to initialize SQLAlchemy engine and session factory: {e}")
+        logger.error(f"SQLAlchemy 引擎和会话工厂初始化失败：{e}")
         raise
 
 async def close_db_pool() -> None:
     """Close the SQLAlchemy engine and connection pool."""
     global _engine
     if _engine is not None:
-        logger.info("Closing SQLAlchemy engine and connection pool")
+        logger.info("正在关闭SQLAlchemy引擎和连接池")
         await _engine.dispose()
         _engine = None
 
@@ -97,7 +97,7 @@ async def get_db_session() -> AsyncGenerator[AsyncSession, None]:
             yield session
         except Exception as e:
             await session.rollback()
-            logger.error(f"Database session operation failed: {e}")
+            logger.error(f"数据库会话操作失败：{e}")
             raise
 
 async def execute_query(query: str, params: Optional[Dict[str, Any]] = None) -> list:
@@ -127,5 +127,5 @@ async def execute_query(query: str, params: Optional[Dict[str, Any]] = None) -> 
                 # No results to fetch
                 return []
         except Exception as e:
-            logger.error(f"Failed to execute query: {e}")
+            logger.error(f"执行查询失败: {e}")
             raise

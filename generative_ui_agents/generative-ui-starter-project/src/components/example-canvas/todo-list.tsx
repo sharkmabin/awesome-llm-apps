@@ -59,8 +59,8 @@ export function TodoList({ todos, onUpdate, isAgentRunning }: TodoListProps) {
   const addTodo = () => {
     const newTodo: Todo = {
       id: crypto.randomUUID(),
-      title: "New Todo",
-      description: "Add a description",
+      title: "新待办事项",
+      description: "添加描述",
       emoji: "🎯",
       status: "pending",
     };
@@ -72,13 +72,13 @@ export function TodoList({ todos, onUpdate, isAgentRunning }: TodoListProps) {
       <div className="flex flex-col items-center justify-center h-full gap-4">
         <div className="text-5xl">✏️</div>
         <p className="text-base font-semibold text-[--foreground]">
-          No todos yet
+          暂无待办事项
         </p>
         <p className="text-sm text-[--muted-foreground]">
           Create your first task to get started
         </p>
         <Button onClick={addTodo} disabled={isAgentRunning} className="mt-2">
-          Add a task
+          添加任务
         </Button>
       </div>
     );
@@ -87,7 +87,7 @@ export function TodoList({ todos, onUpdate, isAgentRunning }: TodoListProps) {
   return (
     <div className="flex gap-8 h-full">
       <TodoColumn
-        title="To Do"
+        title="待办事项"
         todos={pendingTodos}
         emptyMessage="No pending todos"
         showAddButton

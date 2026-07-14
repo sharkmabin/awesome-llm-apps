@@ -17,7 +17,7 @@ def generate_query_embedding(client, query_text, model=EMBEDDING_MODEL):
         response = client.embeddings.create(input=query_text, model=model)
         return response.data[0].embedding, model
     except Exception as e:
-        print(f"Error generating query embedding: {str(e)}")
+        print(f"生成查询嵌入向量时出错: {str(e)}")
         return None, None
 
 
@@ -59,11 +59,11 @@ def search_articles(
     if openai_api_key is None:
         openai_api_key = load_api_key()
         if not openai_api_key:
-            raise ValueError("OpenAI API key is required")
+            raise ValueError("需要 OpenAI API 密钥")
     client = OpenAI(api_key=openai_api_key)
     query_embedding, _ = generate_query_embedding(client, query_text)
     if not query_embedding:
-        raise ValueError("Failed to generate query embedding")
+        raise ValueError("生成查询嵌入失败")
     query_vector = np.array([query_embedding]).astype(np.float32)
     try:
         faiss_index = load_faiss_index(index_path)
@@ -71,23 +71,23 @@ def search_articles(
         if search_params:
             if isinstance(faiss_index, faiss.IndexIVF) and "nprobe" in search_params:
                 faiss_index.nprobe = search_params["nprobe"]
-                print(f"Set nprobe to {faiss_index.nprobe}")
+                print(f"将 nprobe 设置为 {faiss_index.nprobe}")
             if hasattr(faiss_index, "hnsw") and "ef" in search_params:
                 faiss_index.hnsw.efSearch = search_params["ef"]
-                print(f"Set efSearch to {faiss_index.hnsw.efSearch}")
+                print(f"将 efSearch 设置为 {faiss_index.hnsw.efSearch}")
         index_type = "unknown"
         if isinstance(faiss_index, faiss.IndexFlatL2):
             index_type = "flat"
         elif isinstance(faiss_index, faiss.IndexIVFFlat):
             index_type = "ivfflat"
-            print(f"Using IVF index with nprobe = {faiss_index.nprobe}")
+            print(f"使用IVF索引，nprobe = {faiss_index.nprobe}")
         elif isinstance(faiss_index, faiss.IndexIVFPQ):
             index_type = "ivfpq"
-            print(f"Using IVF-PQ index with nprobe = {faiss_index.nprobe}")
+            print(f"使用IVF-PQ索引，nprobe = {faiss_index.nprobe}")
         elif hasattr(faiss_index, "hnsw"):
             index_type = "hnsw"
-            print(f"Using HNSW index with efSearch = {faiss_index.hnsw.efSearch}")
-        print(f"Searching {index_type} FAISS index with {len(id_map)} articles...")
+            print(f"使用HNSW索引，efSearch = {faiss_index.hnsw.efSearch}")
+        print(f"正在使用 {len(id_map)} 篇文章搜索 {index_type} FAISS 索引...")
         distances, indices = faiss_index.search(query_vector, top_k)
         result_article_ids = [id_map[idx] for idx in indices[0] if idx < len(id_map)]
         results = get_article_details(tracking_db_path, result_article_ids)
@@ -99,7 +99,7 @@ def search_articles(
             result["score"] = similarity
         return results
     except Exception as e:
-        print(f"Error during search: {str(e)}")
+        print(f"搜索时出错：{str(e)}")
         import traceback
 
         traceback.print_exc()
@@ -108,21 +108,21 @@ def search_articles(
 
 def print_search_results(results):
     if not results:
-        print("No results found.")
+        print("未找到结果")
         return
-    print(f"\nFound {len(results)} results:\n")
+    print(f"\n找到 {len(results)} 个结果：\n")
     for i, result in enumerate(results):
         similarity_pct = result.get("similarity", 0) * 100
         print(f"{i + 1}. {result['title']}")
-        print(f"   Relevance: {similarity_pct:.1f}%")
+        print(f"   相关性: {similarity_pct:.1f}%")
         if "distance" in result:
-            print(f"   Vector distance: {result['distance']:.4f}")
-        print(f"   Published: {result['published_date']}")
+            print(f"   向量距离: {result['distance']:.4f}")
+        print(f"   发布时间: {result['published_date']}")
         print(f"   URL: {result['url']}")
         if len(result["summary"]) > 150:
-            print(f"   Summary: {result['summary'][:150]}...")
+            print(f"   摘要: {result['summary'][:150]}...")
         else:
-            print(f"   Summary: {result['summary']}")
+            print(f"   摘要: {result['summary']}")
         print()
 
 
@@ -169,7 +169,7 @@ if __name__ == "__main__":
     args = parse_arguments()
     api_key = args.api_key or load_api_key()
     if not api_key:
-        print("Error: No OpenAI API key provided. Please provide via --api_key or set OPENAI_API_KEY in .env file")
+        print("错误：未提供 OpenAI API 密钥。请通过 --api_key 提供或在 .env 文件中设置 OPENAI_API_KEY")
         exit(1)
     search_params = {}
     if args.nprobe:
@@ -187,7 +187,7 @@ if __name__ == "__main__":
         )
         print_search_results(results)
     except Exception as e:
-        print(f"Error: {str(e)}")
+        print(f"错误: {str(e)}")
         import traceback
 
         traceback.print_exc()

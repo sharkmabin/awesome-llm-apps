@@ -1,69 +1,70 @@
 # Memory Operations
 
-Demonstrates advanced session memory operations including item manipulation, conversation corrections, and session management.
+演示高级 会话 记忆操作，包括条目操作、对话纠正和 会话 管理。
 
-## 🎯 What This Demonstrates
+## 🎯 本示例演示内容
 
-- **get_items()**: Retrieving conversation history programmatically
-- **add_items()**: Manually adding conversation items
-- **pop_item()**: Removing and correcting conversation turns
-- **clear_session()**: Resetting conversation history
+- **get_items()**：以编程方式检索对话历史
+- **add_items()**：手动添加对话项
+- **pop_item()**：移除并纠正对话轮次
+- **clear_会话()**：重置对话历史
 
-## 🚀 Quick Start
+## 🚀 快速开始
 
-1. **Install OpenAI Agents SDK**:
+1. **安装 OpenAI Agents SDK**：
    ```bash
    pip install openai-agents
    ```
 
-2. **Set up environment**:
+2. **设置环境**：
    ```bash
    cp ../env.example .env
-   # Edit .env and add your OpenAI API key
+   # 编辑 .env 并添加你的 OpenAI API key
+   默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
    ```
 
-3. **Run the agent**:
+3. **运行 智能体**：
    ```python
    import asyncio
    from agent import basic_memory_operations, conversation_corrections
-   
-   # Test memory operations
+
+   # 测试记忆操作
    asyncio.run(basic_memory_operations())
-   
-   # Test conversation corrections
+
+   # 测试对话纠正
    asyncio.run(conversation_corrections())
    ```
 
-## 💡 Key Concepts
+## 💡 关键概念
 
-- **Memory Inspection**: Understanding conversation structure
-- **Manual Item Management**: Adding custom conversation entries
-- **Conversation Corrections**: Undoing and modifying interactions
-- **Session Cleanup**: Clearing conversation history
+- **记忆检查**：理解对话结构
+- **手动条目管理**：添加自定义对话条目
+- **对话纠正**：撤销和修改交互
+- **会话 清理**：清空对话历史
 
-## 🧪 Available Operations
+## 🧪 可用操作
 
-### Basic Memory Operations
-- Retrieving conversation items
-- Adding custom conversation entries
-- Inspecting session contents
+### 基础记忆操作
+- 检索对话项
+- 添加自定义对话条目
+- 检查 会话 内容
 
-### Conversation Corrections
-- Using `pop_item()` to undo responses
-- Correcting user questions
-- Modifying conversation flow
+### 对话纠正
+- 使用 `pop_item()` 撤销回复
+- 纠正用户问题
+- 修改对话流程
 
-### Session Management
-- Clearing conversation history
-- Starting fresh conversations
-- Managing session lifecycle
+### 会话 管理
+- 清空对话历史
+- 开始全新对话
+- 管理 会话 生命周期
 
-### Memory Inspection
-- Analyzing conversation structure
-- Limiting retrieved items
-- Understanding memory patterns
+### 记忆检查
+- 分析对话结构
+- 限制检索的条目数量
+- 理解记忆模式
 
-## 🔗 Next Steps
+## 🔗 下一步
 
-- [Basic Sessions](../7_1_basic_sessions/README.md) - Session fundamentals
-- [Multi Sessions](../7_3_multi_sessions/README.md) - Multiple conversation management
+- [Basic 会话](../7_1_basic_会话/README.md) - 会话 基础
+- [Multi 会话](../7_3_multi_会话/README.md) - 多对话管理

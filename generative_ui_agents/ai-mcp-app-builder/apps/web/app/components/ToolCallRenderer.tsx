@@ -32,7 +32,7 @@ function DownloadServerCodeLink({ workspaceId }: { workspaceId: string }) {
       const filename = m?.[1] ?? `workspace-${safeId}.tar.gz`;
       triggerBlobDownload(blob, filename);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "Download failed");
+      setError(e instanceof Error ? e.message : "下载失败");
     } finally {
       setLoading(false);
     }
@@ -41,7 +41,7 @@ function DownloadServerCodeLink({ workspaceId }: { workspaceId: string }) {
   return (
     <div className="px-3.5 py-3 border-t border-slate-200/70">
       <p className="mb-1.5 text-[10px] font-semibold uppercase tracking-wide text-slate-500">
-        Local starter kit
+        本地启动套件
       </p>
       <button
         type="button"
@@ -52,7 +52,7 @@ function DownloadServerCodeLink({ workspaceId }: { workspaceId: string }) {
         {loading ? (
           <>
             <span className="h-3 w-3 rounded-full border-2 border-slate-400 border-t-transparent animate-spin" />
-            Preparing…
+            准备中…
           </>
         ) : (
           <>
@@ -70,7 +70,7 @@ function DownloadServerCodeLink({ workspaceId }: { workspaceId: string }) {
                 d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"
               />
             </svg>
-            Download full app kit
+            下载完整应用套件
           </>
         )}
       </button>
@@ -148,7 +148,7 @@ function ToolCallCard({
           {done ? (
             <span className="text-emerald-600">Done</span>
           ) : (
-            <span className="text-amber-500">Running…</span>
+            <span className="text-amber-500">正在运行…</span>
           )}
           <span className="text-slate-400 text-[10px]">
             {expanded ? "▲" : "▼"}

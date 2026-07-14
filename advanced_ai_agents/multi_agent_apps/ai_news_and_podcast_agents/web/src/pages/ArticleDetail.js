@@ -19,7 +19,7 @@ const ArticleDetail = () => {
             const response = await api.articles.getById(articleId);
             setArticle(response.data);
          } catch (err) {
-            setError('Failed to fetch article: ' + (err.response?.data?.detail || err.message));
+            setError('获取文章失败：' + (err.response?.data?.detail || err.message));
          } finally {
             setLoading(false);
          }
@@ -64,7 +64,7 @@ const ArticleDetail = () => {
       return (
          <div className="max-w-3xl mx-auto py-16 text-center">
             <div className="w-12 h-12 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-            <p className="text-gray-400">Loading article...</p>
+            <p className="text-gray-400">正在加载文章...</p>
          </div>
       );
    }
@@ -91,7 +91,7 @@ const ArticleDetail = () => {
                      clipRule="evenodd"
                   />
                </svg>
-               Back to articles
+               返回文章
             </button>
          </div>
       );
@@ -101,7 +101,7 @@ const ArticleDetail = () => {
       return (
          <div className="max-w-3xl mx-auto py-8">
             <div className="bg-gray-800 border-l-4 border-yellow-500 p-4 rounded-sm mb-6 text-yellow-300">
-               Article not found
+               未找到文章
             </div>
             <Link
                to="/articles"
@@ -119,7 +119,7 @@ const ArticleDetail = () => {
                      clipRule="evenodd"
                   />
                </svg>
-               Back to articles
+               返回文章
             </Link>
          </div>
       );
@@ -148,7 +148,7 @@ const ArticleDetail = () => {
                   clipRule="evenodd"
                />
             </svg>
-            Back to articles
+            返回文章
          </button>
          <article className="bg-gray-800 shadow-lg rounded-sm overflow-hidden">
             <div className="p-6 border-b border-gray-700">
@@ -202,7 +202,7 @@ const ArticleDetail = () => {
             </div>
             {article.summary && (
                <div className="px-6 py-5 bg-gray-750 border-b border-gray-700">
-                  <h2 className="text-lg font-medium text-emerald-300 mb-3">Summary</h2>
+                  <h2 className="text-lg font-medium text-emerald-300 mb-3">摘要</h2>
                   <p className="text-gray-300 leading-relaxed">{article.summary}</p>
                </div>
             )}
@@ -238,7 +238,7 @@ const ArticleDetail = () => {
                                     clipRule="evenodd"
                                  />
                               </svg>
-                              Show full content
+                              显示完整内容
                            </button>
                         ) : (
                            <button
@@ -257,7 +257,7 @@ const ArticleDetail = () => {
                                     clipRule="evenodd"
                                  />
                               </svg>
-                              Show less
+                              显示较少
                            </button>
                         )}
                      </div>
@@ -284,7 +284,7 @@ const ArticleDetail = () => {
                            clipRule="evenodd"
                         />
                      </svg>
-                     Read Full Article
+                     阅读全文
                   </a>
                </div>
             )}

@@ -1,55 +1,54 @@
 ## 🦙 Local RAG Agent with Llama 3.2
 
-### 🎓 FREE Step-by-Step Tutorial 
-**👉 [Click here to follow our complete step-by-step tutorial](https://www.theunwindai.com/p/build-a-local-rag-agent) and learn how to build this from scratch with detailed code walkthroughs, explanations, and best practices.**
+### 🎓 免费分步教程
+**👉 [点击这里查看完整分步教程](https://www.theunwindai.com/p/build-a-local-rag-agent)，通过详细的代码讲解、说明和最佳实践，学习如何从零构建该应用。**
 
-This application implements a Retrieval-Augmented Generation (RAG) system using Llama 3.2 via Ollama, with Qdrant as the vector database. Built with Agno v2.0.
+该应用通过 Ollama 使用 Llama 3.2，并以 Qdrant 作为向量数据库，实现了一个 Retrieval-Augmented Generation (RAG，检索增强生成) 系统。使用 Agno v2.0 构建。
 
 
-### Features
-- Fully local RAG implementation
-- Powered by Llama 3.2 through Ollama
-- Vector search using Qdrant
-- Interactive AgentOS interface
-- No external API dependencies
-- Uses Agno v2.0 Knowledge class for document management
+### 功能
+- 完全本地的 RAG 实现
+- 通过 Ollama 由 Llama 3.2 提供能力
+- 使用 Qdrant 进行向量搜索
+- 交互式 AgentOS interface
+- 无外部 API 依赖
+- 使用 Agno v2.0 Knowledge class 进行文档管理
 
-### How to get Started?
+### 如何开始？
 
-1. Clone the GitHub repository
+1. 克隆 GitHub 仓库
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 ```
 
-2. Install the required dependencies:
+2. 安装所需依赖：
 
 ```bash
 cd awesome-llm-apps/rag_tutorials/local_rag_agent
 pip install -r requirements.txt
 ```
 
-3. Install and start [Qdrant](https://qdrant.tech/) vector database locally
+3. 在本地安装并启动 [Qdrant](https://qdrant.tech/) 向量数据库
 
 ```bash
 docker pull qdrant/qdrant
 docker run -p 6333:6333 qdrant/qdrant
 ```
 
-4. Install [Ollama](https://ollama.com/download) and pull Llama 3.2 for LLM and OpenHermes as the embedder for OllamaEmbedder
+4. 安装 [Ollama](https://ollama.com/download)，并拉取用于 LLM 的 Llama 3.2，以及作为 OllamaEmbedder embedder 的 OpenHermes
 ```bash
 ollama pull llama3.2
 ollama pull openhermes
 ```
 
-5. Run the AI RAG Agent 
+5. 运行 AI RAG Agent
 ```bash
 python local_rag_agent.py
 ```
 
-6. Open your web browser and navigate to the URL provided in the console output (typically `http://localhost:7777`) to interact with the RAG agent through the AgentOS interface.
+6. 打开浏览器并访问控制台输出中提供的 URL（通常为 `http://localhost:7777`），通过 AgentOS interface 与 RAG 智能体交互。
 
-### Note
-- The knowledge base loads a Thai Recipes PDF on the first run. You can comment out the `knowledge_base.add_content()` line after the first run to avoid reloading.
-- The AgentOS interface provides a web-based UI for interacting with your agent.
-
+### 注意
+- 知识库会在首次运行时加载 Thai Recipes PDF。首次运行后，你可以注释掉 `knowledge_base.add_content()` 行以避免重复加载。
+- AgentOS interface 提供用于与智能体交互的 Web-based UI。
 

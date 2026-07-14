@@ -196,5 +196,5 @@ async def get_audio_file(filename: str = Path(..., description="The filename of 
     """
     audio_path = os.path.join("podcasts", "audio", filename)
     if not os.path.exists(audio_path):
-        raise HTTPException(status_code=404, detail="Audio file not found")
+        raise HTTPException(status_code=404, detail="未找到音频文件")
     return FileResponse(audio_path)

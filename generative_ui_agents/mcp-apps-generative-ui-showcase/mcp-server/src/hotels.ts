@@ -142,14 +142,14 @@ const ROOM_CONFIGS: Record<
   standard: {
     name: "Standard Room",
     description:
-      "Comfortable room with essential amenities for a pleasant stay",
+      "舒适房间，配备基本设施，确保愉快住宿",
     basePrice: 120,
     maxGuests: 2,
     amenities: ["wifi", "airConditioning"],
   },
   deluxe: {
     name: "Deluxe Room",
-    description: "Spacious room with premium amenities and city views",
+    description: "宽敞的房间，配备优质设施和城市景观",
     basePrice: 180,
     maxGuests: 2,
     amenities: ["wifi", "airConditioning", "minibar", "roomService"],
@@ -157,14 +157,14 @@ const ROOM_CONFIGS: Record<
   suite: {
     name: "Suite",
     description:
-      "Luxurious suite with separate living area and premium services",
+      "带独立起居区和高端服务的豪华套房",
     basePrice: 350,
     maxGuests: 3,
     amenities: ["wifi", "airConditioning", "minibar", "roomService", "balcony"],
   },
   family: {
     name: "Family Room",
-    description: "Large room ideal for families with extra beds and space",
+    description: "宽敞的房间，适合有额外床铺和空间的家庭",
     basePrice: 220,
     maxGuests: 4,
     amenities: ["wifi", "airConditioning", "minibar"],
@@ -172,7 +172,7 @@ const ROOM_CONFIGS: Record<
   executive: {
     name: "Executive Room",
     description:
-      "Business-focused room with dedicated workspace and lounge access",
+      "面向商务的房间，配有专用工作区和休息室使用权",
     basePrice: 250,
     maxGuests: 2,
     amenities: ["wifi", "airConditioning", "minibar", "roomService"],
@@ -841,30 +841,30 @@ export function selectRoom(
 ): { success: boolean; message: string; room?: Room; totalPrice?: number } {
   const search = hotelSearches.get(searchId);
   if (!search) {
-    return { success: false, message: "Search session not found" };
+    return { success: false, message: "未找到搜索会话" };
   }
 
   const hotel = search.hotels.find((h) => h.id === hotelId);
   if (!hotel) {
-    return { success: false, message: "Hotel not found" };
+    return { success: false, message: "未找到酒店" };
   }
 
   const room = hotel.rooms.find((r) => r.id === roomId);
   if (!room) {
-    return { success: false, message: "Room type not found" };
+    return { success: false, message: "未找到房间类型" };
   }
 
   if (quantity > room.available) {
     return {
       success: false,
-      message: `Only ${room.available} rooms of this type available`,
+      message: `仅剩 ${room.available} 个此类型的房间`,
     };
   }
 
   if (quantity * room.maxGuests < search.searchParams.guests) {
     return {
       success: false,
-      message: `${quantity} ${room.name}(s) can only accommodate ${quantity * room.maxGuests} guests. You need rooms for ${search.searchParams.guests} guests.`,
+      message: `${quantity} ${room.name}（个）只能容纳 ${quantity * room.maxGuests} 位客人。您需要 ${search.searchParams.guests} 个房间来容纳所有客人。`,
     };
   }
 
@@ -876,7 +876,7 @@ export function selectRoom(
 
   return {
     success: true,
-    message: `Selected ${quantity} ${room.name}(s) for ${search.searchParams.nights} night(s)`,
+    message: `为 ${search.searchParams.nights} 晚已选择 ${quantity} ${room.name}(s)`,
     room,
     totalPrice,
   };
@@ -892,7 +892,7 @@ export function createHotelBooking(
 ): { success: boolean; message: string; booking?: HotelBooking } {
   const search = hotelSearches.get(searchId);
   if (!search) {
-    return { success: false, message: "Search session not found" };
+    return { success: false, message: "未找到搜索会话" };
   }
 
   if (
@@ -900,21 +900,21 @@ export function createHotelBooking(
     !search.selectedRoomId ||
     !search.selectedQuantity
   ) {
-    return { success: false, message: "No room selected" };
+    return { success: false, message: "未选择房间" };
   }
 
   const hotel = search.hotels.find((h) => h.id === search.selectedHotelId);
   if (!hotel) {
-    return { success: false, message: "Hotel not found" };
+    return { success: false, message: "未找到酒店" };
   }
 
   const room = hotel.rooms.find((r) => r.id === search.selectedRoomId);
   if (!room) {
-    return { success: false, message: "Room not found" };
+    return { success: false, message: "未找到房间" };
   }
 
   if (guests.length === 0) {
-    return { success: false, message: "At least one guest is required" };
+    return { success: false, message: "至少需要一名客人" };
   }
 
   const totalPrice =
@@ -943,7 +943,7 @@ export function createHotelBooking(
 
   return {
     success: true,
-    message: `Booking confirmed! Your confirmation number is ${confirmationNumber}`,
+    message: `预订已确认！您的确认号码是 ${confirmationNumber}`,
     booking,
   };
 }

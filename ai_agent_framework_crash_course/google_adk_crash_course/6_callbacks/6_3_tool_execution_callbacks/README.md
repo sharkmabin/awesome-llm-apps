@@ -1,15 +1,15 @@
-# 🎯 Tutorial 6.3: Tool Execution Callbacks
+# 🎯 Tutorial 6.3: 工具执行回调
 
-## 🎯 What You'll Learn
-- **Before Tool Callbacks**: Monitor when tools begin execution
-- **After Tool Callbacks**: Track tool completion and results
-- **Tool Context**: Understand how tool execution is monitored
+## 🎯 你将学到什么
+- **Before 工具 回调**：监控工具何时开始执行
+- **After 工具 回调**：跟踪工具完成和结果
+- **工具 Context**：理解如何监控工具执行
 
-## 🧠 Core Concept: Tool Execution Monitoring
+## 🧠 核心概念：工具执行监控
 
-Tool execution callbacks allow you to monitor when agents use tools, track their execution lifecycle, and analyze the results. This provides visibility into how agents interact with external systems and APIs.
+工具执行回调允许你监控 智能体 何时使用工具、跟踪工具执行生命周期，并分析结果。这能让你了解 智能体 如何与外部系统和 API 交互。
 
-### **Tool Execution Flow**
+### **工具执行流程**
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
 │   Tool Call     │───▶│  Before Tool    │───▶│  Tool Execution │
@@ -23,7 +23,7 @@ Tool execution callbacks allow you to monitor when agents use tools, track their
                        └─────────────────┘    └─────────────────┘
 ```
 
-### **Callback Execution Timeline**
+### **回调执行时间线**
 ```
 Time → 0ms    5ms    10ms   15ms   20ms   25ms
        │      │      │      │      │      │
@@ -32,22 +32,22 @@ Time → 0ms    5ms    10ms   15ms   20ms   25ms
     Call   Callback Start  Callback Return
 ```
 
-### **Use Cases**
-- **Execution Monitoring**: Track when tools start and complete
-- **Parameter Validation**: Check tool inputs before execution
-- **Result Logging**: Record tool outputs and errors
-- **Debugging**: Understand tool execution patterns
-- **Analytics**: Monitor which tools are used most
+### **用例**
+- **执行监控**：跟踪工具何时开始和完成
+- **参数验证**：在执行前检查工具输入
+- **结果日志**：记录工具输出和错误
+- **调试**：理解工具执行模式
+- **分析**：监控哪些工具最常被使用
 
-## 🚀 Tutorial Overview
+## 🚀 教程概览
 
-In this tutorial, we'll create an agent with tool execution callbacks that:
-- Uses a simple calculator tool
-- Monitors tool execution start and end
-- Tracks tool parameters and results
-- Provides detailed tool usage visibility
+在本教程中，我们将创建一个带工具执行回调的 智能体，它会：
+- 使用简单的 calculator 工具
+- 监控工具执行开始和结束
+- 跟踪工具参数和结果
+- 提供详细的工具使用可见性
 
-## 📁 Project Structure
+## 📁 项目结构
 
 ```
 6_3_tool_execution_callbacks/
@@ -57,24 +57,24 @@ In this tutorial, we'll create an agent with tool execution callbacks that:
 └── app.py                # Streamlit interface
 ```
 
-## 🎯 Learning Objectives
+## 🎯 学习目标
 
-By the end of this tutorial, you'll understand:
+完成本教程后，你将理解：
 
-- ✅ **Before Tool Callbacks**: How to monitor tool execution start
-- ✅ **After Tool Callbacks**: How to track tool completion
-- ✅ **Tool Context**: How to access tool and agent information
-- ✅ **FunctionTool**: How to properly register tools with callbacks
-- ✅ **Callback Integration**: How to integrate callbacks with agents
+- ✅ **Before 工具 回调**：如何监控工具执行开始
+- ✅ **After 工具 回调**：如何跟踪工具完成
+- ✅ **工具 Context**：如何访问工具和 智能体 信息
+- ✅ **FunctionTool**：如何正确注册带回调的工具
+- ✅ **回调集成**：如何将回调与 智能体 集成
 
-## 🚀 Getting Started
+## 🚀 开始使用
 
-### **Setup**
-1. **Install dependencies**: `pip install -r requirements.txt`
-2. **Set up environment**: Create `.env` with `GOOGLE_API_KEY=your_key`
-3. **Run the app**: `streamlit run app.py`
+### **设置**
+1. **安装依赖**：`pip install -r requirements.txt`
+2. **设置环境**：创建 `.env` 并写入 `GOOGLE_API_KEY=your_key`
+3. **运行 app**：`streamlit run app.py`
 
-### **Test the Agent**
+### **测试 智能体**
 ```bash
 # Run the Streamlit app
 streamlit run app.py
@@ -85,26 +85,26 @@ streamlit run app.py
 - "Multiply 8 by 12"
 ```
 
-## 🔧 Key Concepts
+## 🔧 关键概念
 
-### **1. Before Tool Callback**
-- **Trigger**: When tool execution begins
-- **Parameters**: `tool`, `args`, `tool_context`
-- **Use Cases**: Log tool usage, validate parameters, record start
+### **1. Before 工具 回调**
+- **触发时机**：工具执行开始时
+- **参数**：`tool`, `args`, `tool_context`
+- **用例**：记录工具使用、验证参数、记录开始时间
 
-### **2. After Tool Callback**
-- **Trigger**: When tool execution completes
-- **Parameters**: `tool`, `args`, `tool_context`, `tool_response`
-- **Use Cases**: Log results, handle errors, provide feedback
+### **2. After 工具 回调**
+- **触发时机**：工具执行完成时
+- **参数**：`tool`, `args`, `tool_context`, `tool_response`
+- **用例**：记录结果、处理错误、提供反馈
 
-### **3. Tool Context**
-- **Agent Information**: Access `tool_context.agent_name`
-- **State Management**: Use `tool_context.state` for data sharing
-- **Tool Details**: Access tool information via `tool.name`
+### **3. 工具 Context**
+- **智能体 信息**：访问 `tool_context.agent_name`
+- **State 管理**：使用 `tool_context.state` 共享数据
+- **工具详情**：通过 `tool.name` 访问工具信息
 
-## 🔍 Testing Examples
+## 🔍 测试示例
 
-### **Basic Tool Usage**
+### **基础工具使用**
 ```
 User: "Calculate 15 + 27"
 
@@ -117,7 +117,7 @@ User: "Calculate 15 + 27"
 📄 Result: 15 + 27 = 42
 ```
 
-### **Error Handling**
+### **错误处理**
 ```
 User: "What is 10 divided by 0?"
 
@@ -130,22 +130,22 @@ User: "What is 10 divided by 0?"
 📄 Result: Error: Division by zero
 ```
 
-## 🎯 What Each Metric Tells You
+## 🎯 每个指标说明什么
 
-### **Before Tool Callback Output**
-- **🔧 Tool Name**: Which tool is being executed
-- **📝 Parameters**: Input parameters passed to the tool
-- **📋 Agent**: Which agent is using the tool
+### **Before 工具 回调 输出**
+- **🔧 工具名称**：正在执行哪个工具
+- **📝 参数**：传递给工具的输入参数
+- **📋 智能体**：哪个 智能体 正在使用该工具
 
-### **After Tool Callback Output**
-- **✅ Completion Status**: Tool execution completed successfully
-- **⏱️ Duration**: How long the tool took to execute
-- **📄 Result**: The output or result from the tool
+### **After 工具 回调 输出**
+- **✅ 完成状态**：工具执行已成功完成
+- **⏱️ 时长**：工具执行耗时
+- **📄 结果**：工具的输出或结果
 
-## 🎯 Critical Implementation Notes
+## 🎯 关键实现说明
 
-### **FunctionTool Requirement**
-Tools must be wrapped with `FunctionTool` for callbacks to work:
+### **Function工具 要求**
+工具必须用 `FunctionTool` 包装，回调才能工作：
 
 ```python
 # ✅ Correct - Use FunctionTool
@@ -156,8 +156,8 @@ agent = LlmAgent(tools=[calculator_function_tool], ...)
 agent = LlmAgent(tools=[calculator_tool], ...)
 ```
 
-### **Callback Signatures**
-Use the correct parameter order for tool callbacks:
+### **回调签名**
+工具回调要使用正确的参数顺序：
 
 ```python
 # ✅ Correct signatures
@@ -168,8 +168,8 @@ def after_tool_callback(tool: BaseTool, args: dict, tool_context: ToolContext, t
     pass
 ```
 
-### **Event Loop Completion**
-Don't break the event loop immediately after `is_final_response()`:
+### **事件循环完成**
+不要在 `is_final_response()` 后立即中断事件循环：
 
 ```python
 # ✅ Do this - allows callbacks to complete
@@ -178,10 +178,10 @@ if event.is_final_response() and event.content:
     # Don't break - let the loop complete naturally
 ```
 
-## 🎯 Advanced Patterns
+## 🎯 高级模式
 
-### **Multiple Tools**
-Register multiple tools with the same callbacks:
+### **多个工具**
+使用同一组回调注册多个工具：
 
 ```python
 def weather_tool(city: str) -> str:
@@ -203,52 +203,52 @@ agent = LlmAgent(
 )
 ```
 
-### **Parameter Validation**
-Implement validation in before_tool_callback:
+### **参数验证**
+在 before_tool_callback 中实现验证：
 
 ```python
 def before_tool_callback(tool: BaseTool, args: dict, tool_context: ToolContext):
     tool_name = tool.name
-    
+
     # Validate calculator tool parameters
     if tool_name == "calculator_tool":
         if "operation" not in args:
             print("⚠️ Warning: Missing operation parameter")
         if "a" not in args or "b" not in args:
             print("⚠️ Warning: Missing numeric parameters")
-    
+
     print(f"🔧 Tool {tool_name} started")
     print(f"📝 Parameters: {args}")
     return None
 ```
 
-### **Result Modification**
-Modify tool results in after_tool_callback:
+### **结果修改**
+在 after_tool_callback 中修改工具结果：
 
 ```python
 def after_tool_callback(tool: BaseTool, args: dict, tool_context: ToolContext, tool_response: any):
     tool_name = tool.name
-    
+
     # Add context to calculator results
     if tool_name == "calculator_tool" and "result" in tool_response:
         operation = args.get("operation", "unknown")
         tool_response["context"] = f"Performed {operation} operation"
-    
+
     print(f"✅ Tool {tool_name} completed")
     print(f"📄 Result: {tool_response}")
     return tool_response  # Return modified response
 ```
 
-## 🔗 Next Steps
+## 🔗 下一步
 
-After completing this tutorial, you'll be ready for:
+完成本教程后，你将可以继续：
 
-- **[Advanced Tool Patterns](../../4_tool_using_agent/README.md)** - Complex tool architectures
-- **[Custom Tool Development](../../4_tool_using_agent/README.md)** - Building custom tools
-- **[Tool Integration](../../4_tool_using_agent/README.md)** - Integrating external APIs
+- **[Advanced 工具 Patterns](../../4_tool_using_agent/README.md)** - 复杂工具架构
+- **[Custom 工具 Development](../../4_tool_using_agent/README.md)** - 构建自定义工具
+- **[工具 Integration](../../4_tool_using_agent/README.md)** - 集成外部 API
 
-## 📚 Additional Resources
+## 📚 其他资源
 
-- [Google ADK Tool Callbacks](https://google.github.io/adk-docs/callbacks/types-of-callbacks/#tool-execution-callbacks)
-- [Tool Development Guide](https://google.github.io/adk-docs/tools/)
-- [FunctionTool Documentation](https://google.github.io/adk-docs/tools/function-tools/) 
+- [Google ADK 工具 回调](https://google.github.io/adk-docs/回调/types-of-回调/#tool-execution-回调)
+- [工具 Development Guide](https://google.github.io/adk-docs/tools/)
+- [Function工具 Documentation](https://google.github.io/adk-docs/tools/function-tools/)

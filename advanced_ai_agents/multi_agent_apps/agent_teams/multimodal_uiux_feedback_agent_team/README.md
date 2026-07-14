@@ -1,96 +1,96 @@
-# 🎨 🍌 Multimodal UI/UX Feedback Agent Team with Nano Banana
+# 🎨 🍌 使用 Nano Banana 的多模态 UI/UX 反馈智能体团队
 
-### 🎓 FREE Step-by-Step Tutorial 
-**👉 [Click here to follow our complete step-by-step tutorial](https://www.theunwindai.com/p/build-an-ai-ui-ux-feedback-agent-team-with-nano-banana) and learn how to build this from scratch with detailed code walkthroughs, explanations, and best practices.**
+### 🎓 免费分步教程
+**👉 [点击这里查看完整分步教程](https://www.theunwindai.com/p/build-an-ai-ui-ux-feedback-agent-team-with-nano-banana)，通过详细代码讲解、说明和最佳实践，学习如何从零构建这个项目。**
 
-A sophisticated multi-agent system built with Google ADK that analyzes landing page designs, provides expert UI/UX feedback, and automatically generates improved versions using Gemini 2.5 Flash's multimodal capabilities.
+这是一个基于 Google ADK 构建的高级多智能体系统，可分析落地页设计，提供专家级 UI/UX 反馈，并利用 Gemini 2.5 Flash 的多模态能力自动生成改进版本。
 
-## Features
+## 功能
 
-- **👁️ Visual AI Analysis**: Upload landing page screenshots - agents automatically analyze layout, typography, colors, and UX patterns
-- **🎯 Expert Feedback**: Comprehensive critique covering visual hierarchy, accessibility, conversion optimization, and design best practices
-- **✨ Automatic Improvements**: Generates improved landing page designs incorporating all recommendations
-- **📊 Detailed Reports**: Creates comprehensive reports summarizing issues and improvements made
-- **🤖 Multi-Agent Orchestration**: Demonstrates Coordinator/Dispatcher + Sequential Pipeline patterns
-- **♻️ Iterative Refinement**: Edit and refine generated designs based on additional feedback
-- **♿ Accessibility Focus**: WCAG compliance checks and recommendations
+- **👁️ 视觉 AI 分析**：上传落地页截图，智能体会自动分析布局、字体、颜色和 UX 模式
+- **🎯 专家反馈**：提供覆盖视觉层级、可访问性、转化优化和设计最佳实践的综合评审
+- **✨ 自动改进**：生成纳入所有建议的改进版落地页设计
+- **📊 详细报告**：创建综合报告，总结发现的问题和已做的改进
+- **🤖 多智能体编排**：展示 Coordinator/Dispatcher + Sequential Pipeline 模式
+- **♻️ 迭代优化**：基于额外反馈编辑和优化生成的设计
+- **♿ 可访问性重点**：WCAG 合规检查和建议
 
-## How It Works
+## 工作原理
 
-The system uses a **Coordinator/Dispatcher pattern** with three specialized agents working in sequence:
+系统使用 **Coordinator/Dispatcher 模式**，由三个专业智能体按顺序协作：
 
-### The Team
+### 团队
 
 1. **UI Critic Agent** 🎨
-   - Analyzes landing page design using Gemini 2.5 Flash's vision capabilities
-   - Can see and analyze uploaded images directly (no manual tool calls needed)
-   - Evaluates layout, visual hierarchy, typography, color scheme, and CTA effectiveness
-   - Identifies critical issues and improvement opportunities
-   - Provides detailed scores across multiple dimensions
-   - References specific elements and provides actionable feedback
+   - 使用 Gemini 2.5 Flash 的视觉能力分析落地页设计
+   - 可以直接查看并分析上传图片（无需手动调用工具）
+   - 评估布局、视觉层级、字体、配色方案和 CTA 效果
+   - 识别关键问题和改进机会
+   - 跨多个维度提供详细评分
+   - 引用具体元素并提供可执行反馈
 
 2. **Design Strategist Agent** 📐
-   - Creates comprehensive improvement plan based on analysis
-   - Specifies exact colors (with hex codes), typography, and spacing
-   - Prioritizes changes for maximum impact
-   - Ensures accessibility compliance (WCAG AA)
-   - Considers mobile responsiveness
+   - 基于分析创建全面改进计划
+   - 指定精确颜色（含 hex codes）、字体和间距
+   - 按最大影响优先排序修改项
+   - 确保可访问性合规 (WCAG AA)
+   - 考虑移动端响应式表现
 
 3. **Visual Implementer Agent** 🚀
-   - Generates improved landing page design using Gemini 2.5 Flash
-   - Implements all recommendations from the analysis
-   - Creates high-quality, professional designs
-   - Generates comprehensive improvement report
-   - Maintains version history
+   - 使用 Gemini 2.5 Flash 生成改进后的落地页设计
+   - 实现分析中的所有建议
+   - 创建高质量、专业的设计
+   - 生成综合改进报告
+   - 维护版本历史
 
-## Quick Start
+## 快速开始
 
-### 1. Clone the repository
+### 1. 克隆仓库
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd awesome-llm-apps/advanced_ai_agents/multi_agent_apps/agent_teams/multimodal_uiux_feedback_agent_team
 ```
 
-### 2. Install dependencies
+### 2. 安装依赖
 ```bash
 pip install -r requirements.txt
 ```
 
-### 3. Set up your API key
+### 3. 设置你的 API key
 ```bash
 export GOOGLE_API_KEY="your_gemini_api_key"
 ```
 
-Or create a `.env` file:
+或者创建 `.env` 文件：
 ```
 GOOGLE_API_KEY=your_gemini_api_key
 ```
 
-### 4. Launch ADK Web
+### 4. 启动 ADK Web
 ```bash
 cd advanced_ai_agents/multi_agent_apps/agent_teams
 adk web
 ```
 
-### 5. Open browser
-Navigate to the ADK Web interface and select **multimodal_uiux_feedback_agent_team**
+### 5. 打开浏览器
+进入 ADK Web 界面并选择 **multimodal_uiux_feedback_agent_team**
 
-## Tools & Capabilities
+## 工具与能力
 
-### Core Tools
-- **Direct Vision Analysis**: Agents can see and analyze uploaded images automatically (no tool needed)
-- **edit_landing_page_image**: Refine existing designs based on feedback
-- **generate_improved_landing_page**: Create new improved designs from scratch
-- **google_search**: Research UI/UX trends and best practices
+### 核心工具
+- **直接视觉分析**：智能体可以自动查看并分析上传图片（不需要工具）
+- **edit_landing_page_image**：基于反馈优化现有设计
+- **generate_improved_landing_page**：从零创建新的改进设计
+- **google_search**：研究 UI/UX 趋势和最佳实践
 
-### Features
-- **Native Vision Capabilities**: Agents automatically see uploaded images in conversations
-- **Versioned artifacts**: Automatic version tracking for all designs
-- **State management**: Maintains context across the conversation
-- **Detailed prompts**: Generates ultra-specific prompts for high-quality results
-- **Sequential Processing**: Each agent builds on previous agent's analysis
+### 功能
+- **原生视觉能力**：智能体在对话中自动查看上传图片
+- **版本化 artifacts**：自动跟踪所有设计的版本
+- **状态管理**：在整个对话中保持上下文
+- **详细提示词**：生成极其具体的提示词，以获得高质量结果
+- **顺序处理**：每个智能体都基于前一个智能体的分析继续工作
 
-## Multi-Agent Architecture
+## 多智能体架构
 
 ```
 Coordinator (Root Agent)
@@ -103,42 +103,42 @@ Coordinator (Root Agent)
 ```
 
 
-## Best Practices for Users
+## 用户最佳实践
 
-### Getting Better Results
+### 获得更好结果
 
-1. **Use High-Quality Screenshots**
-   - Full-page captures preferred
-   - Minimum 1920x1080 resolution
-   - Clear, uncompressed images
+1. **使用高质量截图**
+   - 优先使用整页截图
+   - 最低 1920x1080 分辨率
+   - 清晰、未压缩的图片
 
-2. **Provide Context**
-   - Mention target audience (B2B, B2C, enterprise, consumer)
-   - Share goals (conversions, awareness, engagement)
-   - Specify any constraints or requirements
+2. **提供上下文**
+   - 说明目标受众（B2B、B2C、enterprise、consumer）
+   - 分享目标（转化、认知、互动）
+   - 指定任何约束或需求
 
-3. **Be Specific with Refinements**
+3. **对优化要求保持具体**
    - "Make the CTA button 20% larger with vibrant orange color"
-   - vs "Make the button better"
+   - 而不是 "Make the button better"
 
-4. **Iterate Gradually**
-   - Make one category of changes at a time
-   - Review each version before requesting more changes
+4. **逐步迭代**
+   - 每次只修改一类内容
+   - 在请求更多修改前先审查每个版本
 
-### Common Use Cases
+### 常见使用场景
 
-- **Landing Page Audits**: Comprehensive analysis of existing pages
-- **Pre-Launch Review**: Get feedback before going live
-- **A/B Testing Ideas**: Generate alternative designs to test
-- **Competitive Analysis**: Compare your design to competitors
-- **Accessibility Audit**: Check WCAG compliance
-- **Mobile Optimization**: Review mobile responsiveness
-- **Conversion Optimization**: Improve CTA and user flow
+- **落地页审计**：全面分析现有页面
+- **上线前评审**：上线前获取反馈
+- **A/B 测试想法**：生成可测试的替代设计
+- **竞品分析**：将你的设计与竞争对手比较
+- **可访问性审计**：检查 WCAG 合规性
+- **移动端优化**：审查移动端响应式表现
+- **转化优化**：改进 CTA 和用户流程
 
-## Limitations
+## 限制
 
-- Image generation has inherent variability (run multiple times for options)
-- Complex interactions and animations cannot be fully captured
-- Best suited for static landing page screenshots
-- Real code implementation requires manual development
-- Analysis focuses on visual design, not content quality or copy
+- 图像生成具有固有随机性（可多次运行以获得备选方案）
+- 无法完整捕捉复杂交互和动画
+- 最适合静态落地页截图
+- 真实代码实现需要手动开发
+- 分析重点是视觉设计，而不是内容质量或文案

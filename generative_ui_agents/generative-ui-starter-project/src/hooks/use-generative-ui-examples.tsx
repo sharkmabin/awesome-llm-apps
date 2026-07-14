@@ -25,7 +25,7 @@ export const useGenerativeUIExamples = () => {
   // Human-in-the-Loop (frontend tool requiring user decision)
   useHumanInTheLoop({
     name: "scheduleTime",
-    description: "Use human-in-the-loop to schedule a meeting with the user.",
+    description: "使用人工介入来安排与用户的会议。",
     parameters: z.object({
       reasonForScheduling: z
         .string()
@@ -42,14 +42,14 @@ export const useGenerativeUIExamples = () => {
   // Controlled Generative UI (frontend-defined chart components)
   useComponent({
     name: "pieChart",
-    description: "Controlled Generative UI that displays data as a pie chart.",
+    description: "控制生成式 UI，以饼图显示数据",
     parameters: PieChartProps,
     render: PieChart,
   });
 
   useComponent({
     name: "barChart",
-    description: "Controlled Generative UI that displays data as a bar chart.",
+    description: "控制生成式 UI，以柱状图显示数据",
     parameters: BarChartProps,
     render: BarChart,
   });
@@ -71,7 +71,7 @@ export const useGenerativeUIExamples = () => {
   useFrontendTool(
     {
       name: "toggleTheme",
-      description: "Frontend tool for toggling the theme of the app.",
+      description: "用于切换应用程序主题的前端工具。",
       parameters: z.object({}),
       handler: async () => {
         const isDark = document.documentElement.classList.contains("dark");

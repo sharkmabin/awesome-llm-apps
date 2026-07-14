@@ -29,7 +29,7 @@ def get_google_flights(
 
     """
     logger.info(
-        f"Getting flights from Google Flights for {departure} to {destination} on {date}"
+        f"正在从Google航班获取 {departure} 至 {destination} 于 {date} 的航班信息"
     )
 
     try:
@@ -44,9 +44,9 @@ def get_google_flights(
             ),
             fetch_mode="fallback",
         )
-        logger.info(f"Flights found: {result.flights}")
+        logger.info(f"找到航班：{result.flights}")
 
         return result.flights
     except Exception as e:
-        logger.error(f"Error getting flights from Google Flights: {e}")
+        logger.error(f"从 Google Flights 获取航班信息时出错: {e}")
         return []

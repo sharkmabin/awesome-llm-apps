@@ -178,44 +178,44 @@ def make_client_and_model():
     model_name = os.getenv("OPENAI_MODEL", "").strip() or "gpt-4o"
 
     client = OpenAI(api_key=api_key, base_url=base_url)
-    print(f"\nUsing base URL: {base_url}")
-    print(f"Using model:    {model_name}\n")
+    print(f"\n使用基础URL：{base_url}")
+    print(f"使用模型:    {model_name}\n")
     return client, model_name
 
 
 def choose_bug_description() -> str:
     """Let the user choose one of the examples or paste their own bug."""
-    print("Choose an example or paste your own bug description:\n")
-    print("  [1] Example 1 — retrieval hallucination (P01 style)")
-    print("  [2] Example 2 — startup ordering / dependency not ready (P10 style)")
-    print("  [3] Example 3 — config or secrets drift (P11 style)")
-    print("  [p] Paste my own RAG / LLM bug\n")
+    print("选择示例或粘贴您自己的错误描述：\n")
+    print("  [1] 示例 1 — 检索幻觉 (P01 风格)")
+    print("  [2] 示例 2 — 启动顺序 / 依赖未就绪 (P10 风格)")
+    print("  [3] 示例 3 — 配置或密钥漂移 (P11 风格)")
+    print("  [p] 粘贴我自己的 RAG / LLM bug\n")
 
-    choice = input("Your choice: ").strip().lower()
+    choice = input("您的选择： ").strip().lower()
     print()
 
     if choice == "1":
         bug = EXAMPLE_1
-        print("You selected Example 1. Full bug description:\n")
+        print("您选择了示例 1。完整错误描述：\n")
         print(bug)
         print()
         return bug
 
     if choice == "2":
         bug = EXAMPLE_2
-        print("You selected Example 2. Full bug description:\n")
+        print("您选择了示例 2。完整错误描述：\n")
         print(bug)
         print()
         return bug
 
     if choice == "3":
         bug = EXAMPLE_3
-        print("You selected Example 3. Full bug description:\n")
+        print("您选择了示例 3。完整错误描述：\n")
         print(bug)
         print()
         return bug
 
-    print("Paste your bug description. End with an empty line.")
+    print("粘贴你的错误描述。以空行结尾。")
     lines = []
     while True:
         try:
@@ -228,10 +228,10 @@ def choose_bug_description() -> str:
 
     user_bug = "\n".join(lines).strip()
     if not user_bug:
-        print("No bug description detected, aborting this round.\n")
+        print("未检测到错误描述，正在中止本轮对话.\n")
         return ""
 
-    print("\nYou pasted the following bug description:\n")
+    print("\n您粘贴了以下错误描述：\n")
     print(user_bug)
     print()
     return user_bug
@@ -243,7 +243,7 @@ def run_once(client: OpenAI, model_name: str, system_prompt: str) -> None:
     if not bug:
         return
 
-    print("Running diagnosis ...\n")
+    print("正在运行诊断 ...\n")
 
     try:
         completion = client.chat.completions.create(
@@ -262,7 +262,7 @@ def run_once(client: OpenAI, model_name: str, system_prompt: str) -> None:
             ],
         )
     except Exception as exc:
-        print(f"Error while calling the model: {exc}")
+        print(f"调用模型时出错: {exc}")
         return
 
     reply = completion.choices[0].message.content or ""
@@ -277,9 +277,9 @@ def run_once(client: OpenAI, model_name: str, system_prompt: str) -> None:
     try:
         with open("rag_failure_report.json", "w", encoding="utf-8") as f:
             json.dump(report, f, indent=2)
-        print("\nSaved report to rag_failure_report.json\n")
+        print("\n已将报告保存至 rag_failure_report.json\n")
     except OSError as exc:
-        print(f"\nCould not write report file: {exc}\n")
+        print(f"\n无法写入报告文件：{exc}\n")
 
 
 def main():
@@ -288,9 +288,9 @@ def main():
 
     while True:
         run_once(client, model_name, system_prompt)
-        again = input("Debug another bug? (y/n): ").strip().lower()
+        again = input("调试另一个错误？(y/n): ").strip().lower()
         if again != "y":
-            print("Session finished. Goodbye.")
+            print("会话已完成。再见。")
             break
         print()
 

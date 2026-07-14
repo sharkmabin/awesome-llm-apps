@@ -18,8 +18,8 @@ def before_agent_callback(callback_context: CallbackContext) -> Optional[types.C
     agent_name = callback_context.agent_name
     start_time = datetime.now()
     
-    print(f"🚀 Agent {agent_name} started at {start_time.strftime('%H:%M:%S')}")
-    print(f"⏰ Start time: {start_time.strftime('%Y-%m-%d %H:%M:%S')}")
+    print(f"🚀 智能体 {agent_name} 已在 {start_time.strftime('%H:%M:%S')} 启动")
+    print(f"⏰ 开始时间: {start_time.strftime('%Y-%m-%d %H:%M:%S')}")
     print()  # Add spacing
     
     # Store start time in state for after callback
@@ -42,10 +42,10 @@ def after_agent_callback(callback_context: CallbackContext) -> Optional[types.Co
         duration = end_time - start_time
         duration_seconds = duration.total_seconds()
         
-        print(f"✅ Agent {agent_name} completed")
-        print(f"⏱️ Duration: {duration_seconds:.2f}s")
-        print(f"⏰ End time: {end_time.strftime('%Y-%m-%d %H:%M:%S')}")
-        print(f"📊 Performance: {duration_seconds:.2f}s | {agent_name}")
+        print(f"✅ 智能体 {agent_name} 已完成")
+        print(f"⏱️ 持续时间：{duration_seconds:.2f}秒")
+        print(f"⏰ 结束时间: {end_time.strftime('%Y-%m-%d %H:%M:%S')}")
+        print(f"📊 性能: {duration_seconds:.2f}秒 | {agent_name}")
         print()  # Add spacing
     
     return None
@@ -106,7 +106,7 @@ async def run_agent(message: str) -> str:
 
 # --- 4. Execute ---
 if __name__ == "__main__":
-    print("\n" + "="*50 + " Agent Lifecycle Callbacks Demo " + "="*50)
+    print("\n" + "="*50 + " Agent 生命周期回调演示 " + "="*50)
     
     # Test messages
     test_messages = [
@@ -117,6 +117,6 @@ if __name__ == "__main__":
         for i, message in enumerate(test_messages, 1):
             print(f"\n--- Test {i}: {message} ---")
             response = await run_agent(message)
-            print(f"🤖 Response: {response}")
+            print(f"🤖 回复：{response}")
     
     asyncio.run(test_agent())

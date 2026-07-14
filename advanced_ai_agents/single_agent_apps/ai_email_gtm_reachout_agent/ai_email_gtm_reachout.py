@@ -452,12 +452,12 @@ class PersonalisedEmailGenerator(Workflow):
 
     def get_cached_data(self, cache_key: str) -> Optional[dict]:
         """Retrieve cached data"""
-        logger.info(f"Checking cache for: {cache_key}")
+        logger.info(f"正在检查缓存: {cache_key}")
         return self.session_state.get("cache", {}).get(cache_key)
 
     def cache_data(self, cache_key: str, data: dict):
         """Cache data"""
-        logger.info(f"Caching data for: {cache_key}")
+        logger.info(f"正在缓存数据: {cache_key}")
         self.session_state.setdefault("cache", {})
         self.session_state["cache"][cache_key] = data
         self.write_to_storage()
@@ -477,10 +477,10 @@ class PersonalisedEmailGenerator(Workflow):
         3. Research company details for personalization
         4. Generate personalized emails
         """
-        logger.info("Starting automated B2B outreach workflow...")
+        logger.info("正在启动自动化B2B推广工作流...")
 
         # Step 1: Discover companies
-        logger.info("🔍 Discovering target companies...")
+        logger.info("🔍 正在发现目标公司...")
         search_query = f"""
         Find {num_companies} {config.company_category} companies that would be good prospects for {config.service_type}.
         
@@ -494,17 +494,17 @@ class PersonalisedEmailGenerator(Workflow):
         
         companies_response = self.company_finder.run(search_query)
         if not companies_response or not companies_response.content:
-            logger.error("No companies found")
+            logger.error("未找到公司")
             return
 
         # Parse companies from response
         companies_text = companies_response.content
-        logger.info(f"Found companies: {companies_text[:200]}...")
+        logger.info(f"找到公司：{companies_text[:200]}...")
 
         # Step 2: For each company, find contacts and research
         for i in range(num_companies):
             try:
-                logger.info(f"Processing company #{i+1}")
+                logger.info(f"正在处理公司 #{i+1}")
                 
                 # Yield progress update
                 yield {
@@ -517,7 +517,7 @@ class PersonalisedEmailGenerator(Workflow):
                 company_search = f"Extract company #{i+1} details from: {companies_text}"
                 
                 # Step 3: Find decision maker contacts
-                logger.info("👥 Finding decision maker contacts...")
+                logger.info("👥 正在查找决策者联系人...")
                 contacts_query = f"""
                 Find decision makers at company #{i+1} from this list: {companies_text}
                 
@@ -527,7 +527,7 @@ class PersonalisedEmailGenerator(Workflow):
                 
                 contacts_response = self.contact_finder.run(contacts_query)
                 if not contacts_response or not contacts_response.content:
-                    logger.warning(f"No contacts found for company #{i+1}")
+                    logger.warning(f"未找到公司 #{i+1} 的联系人")
                     continue
 
                 # Yield progress update
@@ -538,7 +538,7 @@ class PersonalisedEmailGenerator(Workflow):
                 }
 
                 # Step 4: Research company details
-                logger.info("🔬 Researching company details...")
+                logger.info("🔬 正在研究公司详情...")
                 research_query = f"""
                 Research company #{i+1} from this list: {companies_text}
                 
@@ -548,13 +548,13 @@ class PersonalisedEmailGenerator(Workflow):
                 
                 research_response = self.company_researcher.run(research_query)
                 if not research_response or not research_response.content:
-                    logger.warning(f"No research data for company #{i+1}")
+                    logger.warning(f"公司 #{i+1} 无研究数据")
                     continue
 
                 # Parse the research response content
                 research_content = research_response.content
                 if not research_content:
-                    logger.warning(f"No research data for company #{i+1}")
+                    logger.warning(f"公司 #{i+1} 无研究数据")
                     continue
                 
                 # Create a basic company info structure from the research
@@ -573,7 +573,7 @@ class PersonalisedEmailGenerator(Workflow):
                 }
 
                 # Step 5: Generate personalized email
-                logger.info("✉️ Generating personalized email...")
+                logger.info("✉️ 正在生成个性化邮件...")
                 
                 # Get appropriate template based on target departments
                 template_dept = config.target_departments[0] if config.target_departments else "GTM (Sales & Marketing)"
@@ -600,7 +600,7 @@ class PersonalisedEmailGenerator(Workflow):
                 )
 
                 if not email_response or not email_response.content:
-                    logger.warning(f"No email generated for company #{i+1}")
+                    logger.warning(f"未为公司 #{i+1} 生成邮件")
                     continue
 
                 yield {
@@ -614,91 +614,91 @@ class PersonalisedEmailGenerator(Workflow):
                 }
 
             except Exception as e:
-                logger.error(f"Error processing company #{i+1}: {e}")
+                logger.error(f"处理公司 #{i+1} 时出错: {e}")
                 continue
 
 
 def create_streamlit_ui():
     """Create the Streamlit user interface"""
-    st.title("🚀 Automated B2B Email Outreach Generator")
+    st.title("🚀 自动化B2B邮件外联生成器")
     st.markdown("""
-    **Fully automated prospecting pipeline**: Discovers companies, finds decision makers, 
-    and generates personalized emails using AI research agents.
+    **完全自动化的潜在客户开发流程**：发现公司，找到决策者，
+    并使用人工智能研究智能体生成个性化邮件。
     """)
     
     # Step 1: Target Company Category Selection
-    st.header("1️⃣ Target Company Discovery")
+    st.header("1️⃣ 目标公司发现")
     
     col1, col2 = st.columns([2, 1])
     
     with col1:
         selected_category = st.selectbox(
-            "What type of companies should we target?",
+            "我们应该针对什么样的公司？",
             options=list(COMPANY_CATEGORIES.keys()),
             key="company_category"
         )
         
         st.info(f"📌 {COMPANY_CATEGORIES[selected_category]['description']}")
         
-        st.markdown("### Typical Decision Makers We'll Find:")
+        st.markdown("### 我们会找到的典型决策者：")
         for role in COMPANY_CATEGORIES[selected_category]['typical_roles']:
             st.markdown(f"- {role}")
     
     with col2:
-        st.markdown("### Company Size Filter")
+        st.markdown("### 公司规模筛选器")
         company_size = st.radio(
-            "Preferred company size",
+            "首选公司规模",
             ["All Sizes", "Startup (1-50)", "SMB (51-500)", "Enterprise (500+)"],
             key="company_size"
         )
         
         num_companies = st.number_input(
-            "Number of companies to find",
+            "要查找的公司数量",
             min_value=1,
             max_value=20,
             value=5,
-            help="AI will discover this many companies automatically"
+            help="AI 将自动发现这么多公司"
         )
     
     # Step 2: Your Information
-    st.header("2️⃣ Your Contact Information")
+    st.header("2️⃣ 您的联系信息")
     
     col3, col4 = st.columns(2)
     
     with col3:
-        st.subheader("Required Information")
+        st.subheader("所需信息")
         sender_details = {
-            "name": st.text_input("Your Name *", key="sender_name"),
-            "email": st.text_input("Your Email *", key="sender_email"),
-            "organization": st.text_input("Your Organization *", key="sender_org")
+            "name": st.text_input("您的姓名 *", key="sender_name"),
+            "email": st.text_input("您的邮箱 *", key="sender_email"),
+            "organization": st.text_input("您的组织 *", key="sender_org")
         }
     
     with col4:
-        st.subheader("Optional Information")
+        st.subheader("可选信息")
         sender_details.update({
-            "linkedin": st.text_input("LinkedIn Profile (optional)", key="sender_linkedin", placeholder="https://linkedin.com/in/yourname"),
-            "phone": st.text_input("Phone Number (optional)", key="sender_phone", placeholder="+1 (555) 123-4567"),
-            "website": st.text_input("Company Website (optional)", key="sender_website", placeholder="https://yourcompany.com"),
-            "calendar_link": st.text_input("Calendar Link (optional)", key="sender_calendar", placeholder="https://calendly.com/yourname")
+            "linkedin": st.text_input("LinkedIn 配置文件（可选）", key="sender_linkedin", placeholder="https://linkedin.com/in/yourname"),
+            "phone": st.text_input("电话号码（可选）", key="sender_phone", placeholder="+1 (555) 123-4567"),
+            "website": st.text_input("公司网站（可选）", key="sender_website", placeholder="https://yourcompany.com"),
+            "calendar_link": st.text_input("日历链接（可选）", key="sender_calendar", placeholder="https://calendly.com/yourname")
         })
     
     # Service description
     sender_details["service_offered"] = st.text_area(
-        "Describe your offering *",
+        "描述您的产品 *",
         height=100,
         key="service_description",
-        help="Explain what you offer and how it helps businesses",
-        placeholder="We help companies build custom AI solutions that automate workflows and improve efficiency..."
+        help="解释您提供的服务以及如何帮助企业",
+        placeholder="我们帮助公司构建定制 AI 解决方案，自动化工作流程并提高效率..."
     )
     
     # Step 3: Service Type and Targeting
-    st.header("3️⃣ Outreach Configuration")
+    st.header("3️⃣ 外联配置")
     
     col5, col6 = st.columns(2)
     
     with col5:
         service_type = st.selectbox(
-            "Service/Product Category",
+            "服务/产品类别",
             [
                 "Software Solution",
                 "Consulting Services", 
@@ -711,15 +711,15 @@ def create_streamlit_ui():
     
     with col6:
         personalization_level = st.select_slider(
-            "Email Personalization Level",
+            "邮件个性化级别",
             options=["Basic", "Medium", "Deep"],
             value="Deep",
-            help="Deep personalization takes longer but produces better results"
+            help="深度个性化耗时更长但结果更佳"
         )
     
     # Step 4: Target Department Selection
     target_departments = st.multiselect(
-        "Which departments should we target?",
+        "我们应该针对哪些部门？",
         [
             "GTM (Sales & Marketing)",
             "Human Resources", 
@@ -731,7 +731,7 @@ def create_streamlit_ui():
         ],
         default=["GTM (Sales & Marketing)"],
         key="target_departments",
-        help="AI will find decision makers in these departments"
+        help="AI 将在这些部门中找到决策者"
     )
     
     # Validate required inputs
@@ -739,19 +739,19 @@ def create_streamlit_ui():
     missing_fields = [field for field in required_fields if not sender_details.get(field)]
     
     if missing_fields:
-        st.error(f"Please fill in required fields: {', '.join(missing_fields)}")
+        st.error(f"请填写必填字段：{', '.join(missing_fields)}")
         st.stop()
     
     if not target_departments:
-        st.error("Please select at least one target department")
+        st.error("请至少选择一个目标部门")
         st.stop()
     
     if not selected_category:
-        st.error("Please select a company category")
+        st.error("请选择公司类别")
         st.stop()
         
     if not service_type:
-        st.error("Please select a service type")
+        st.error("请选择服务类型")
         st.stop()
 
     # Create and return configuration
@@ -772,28 +772,28 @@ def main():
     try:
         # Set page config must be the first Streamlit command
         st.set_page_config(
-            page_title="Automated B2B Email Outreach",
+            page_title="自动化B2B邮件推广",
             layout="wide",
             initial_sidebar_state="expanded"
         )
 
         # API Keys in Sidebar
-        st.sidebar.header("🔑 API Configuration")
+        st.sidebar.header("🔑 API 配置")
         
         # Update API keys from sidebar
         st.session_state.EXA_API_KEY = st.sidebar.text_input(
-            "Exa API Key *",
+            "Exa API 密钥 *",
             value=st.session_state.EXA_API_KEY,
             type="password",
             key="exa_key_input",
-            help="Get your Exa API key from https://exa.ai"
+            help="从 https://exa.ai 获取您的Exa API密钥"
         )
         st.session_state.OPENAI_API_KEY = st.sidebar.text_input(
-            "OpenAI API Key *",
+            "OpenAI API 密钥 *",
             value=st.session_state.OPENAI_API_KEY,
             type="password",
             key="openai_key_input",
-            help="Get your OpenAI API key from https://platform.openai.com"
+            help="从 https://platform.openai.com 获取您的OpenAI API密钥"
         )
         
         # Update environment variables
@@ -802,41 +802,41 @@ def main():
         
         # Validate API keys
         if not st.session_state.EXA_API_KEY or not st.session_state.OPENAI_API_KEY:
-            st.sidebar.error("⚠️ Both API keys are required to run the application")
+            st.sidebar.error("⚠️ 运行应用程序需要两个 API 密钥")
         else:
-            st.sidebar.success("✅ API keys configured")
+            st.sidebar.success("✅ API 密钥已配置")
         
         # Add guidance about API keys
         st.sidebar.info("""
-        **API Keys Required:**
-        - Exa API key for company research
-        - OpenAI API key for email generation
+        **需要 API 密钥：**
+        - Exa API 密钥用于公司研究
+        - OpenAI API 密钥用于生成电子邮件
         
-        Set these in your environment variables or enter them above.
+        在环境变量中设置这些密钥或在上方输入它们。
         """)
         
         # Get user inputs from the UI
         try:
             config, sender_details, num_companies = create_streamlit_ui()
         except Exception as e:
-            st.error(f"Configuration error: {str(e)}")
+            st.error(f"配置错误: {str(e)}")
             st.stop()
         
         # Generate Emails Section
-        st.header("4️⃣ Generate Outreach Campaign")
+        st.header("4️⃣ 生成外联活动")
         
         st.info(f"""
-        **Ready to launch automated prospecting:**
-        - Target: {config.company_category} companies ({config.company_size_preference})
-        - Departments: {', '.join(config.target_departments)}
-        - Service: {config.service_type}
-        - Companies to find: {num_companies}
+        **准备启动自动化潜在客户开发：**
+        - 目标：{config.company_category} 家公司 ({config.company_size_preference})
+        - 部门：{', '.join(config.target_departments)}
+        - 服务：{config.service_type}
+        - 要查找的公司：{num_companies}
         """)
         
-        if st.button("🚀 Start Automated Campaign", key="generate_button", type="primary"):
+        if st.button("🚀 开始自动化活动", key="generate_button", type="primary"):
             # Check if API keys are configured
             if not st.session_state.EXA_API_KEY or not st.session_state.OPENAI_API_KEY:
-                st.error("❌ Please configure both API keys before starting the campaign")
+                st.error("❌ 请在开始活动前配置两个 API 密钥")
                 st.stop()
             
             try:
@@ -844,7 +844,7 @@ def main():
                 progress_bar = st.progress(0)
                 status_text = st.empty()
                 results_container = st.container()
-                with st.spinner("Initializing AI research agents..."):
+                with st.spinner("正在初始化AI研究智能体..."):
                     # Setup the database
                     db = SqliteDb(
                         db_file="tmp/agno_workflows.db",
@@ -887,14 +887,14 @@ def main():
                                 with col_header1:
                                     st.markdown(f"### 📧 {result['company_name']}")
                                 with col_header2:
-                                    st.success(f"✅ Email #{results_count}")
+                                    st.success(f"✅ 邮件 #{results_count}")
                                 
                                 # Create tabs for different information
-                                tab1, tab2, tab3, tab4 = st.tabs(["📝 Generated Email", "🏢 Company Research", "👥 Contacts Found", "📊 Summary"])
+                                tab1, tab2, tab3, tab4 = st.tabs(["📝 生成的邮件", "🏢 公司调研", "👥 找到的联系人", "📊 摘要"])
                                 
                                 with tab1:
                                     # Email display with better formatting
-                                    st.markdown("#### Subject Line")
+                                    st.markdown("#### 主题行")
                                     # Extract subject line if present
                                     email_content = result['email']
                                     if email_content.startswith('Subject:'):
@@ -902,9 +902,9 @@ def main():
                                         subject = lines[0].replace('Subject:', '').strip()
                                         body = lines[1] if len(lines) > 1 else ""
                                         st.info(f"**{subject}**")
-                                        st.markdown("#### Email Body")
+                                        st.markdown("#### 邮件正文")
                                         st.text_area(
-                                            "Email Content",
+                                            "邮件内容",
                                             body,
                                             height=300,
                                             key=f"email_body_{result['company_name']}_{results_count}",
@@ -912,7 +912,7 @@ def main():
                                         )
                                     else:
                                         st.text_area(
-                                            "Email Content",
+                                            "邮件内容",
                                             email_content,
                                             height=300,
                                             key=f"email_body_{result['company_name']}_{results_count}",
@@ -920,12 +920,12 @@ def main():
                                         )
                                     
                                     # Copy button
-                                    if st.button(f"📋 Copy Email", key=f"copy_{result['company_name']}_{results_count}", type="primary"):
-                                        st.success("📋 Email copied to clipboard!")
+                                    if st.button(f"📋 复制邮箱", key=f"copy_{result['company_name']}_{results_count}", type="primary"):
+                                        st.success("📋 邮箱已复制到剪贴板！")
                                 
                                 with tab2:
                                     # Company research with better formatting
-                                    st.markdown("#### Company Intelligence")
+                                    st.markdown("#### 公司情报")
                                     company_data = result['company_data']
                                     
                                     # Key metrics in columns
@@ -934,7 +934,7 @@ def main():
                                         if company_data.get('industry'):
                                             st.metric("Industry", company_data['industry'])
                                         if company_data.get('company_size'):
-                                            st.metric("Company Size", company_data['company_size'])
+                                            st.metric("公司规模", company_data['company_size'])
                                     with col_metrics2:
                                         if company_data.get('founded_year'):
                                             st.metric("Founded", company_data['founded_year'])
@@ -943,28 +943,28 @@ def main():
                                     
                                     # Core business info
                                     if company_data.get('core_business'):
-                                        st.markdown("#### Business Focus")
+                                        st.markdown("#### 业务重点")
                                         st.write(company_data['core_business'])
                                     
                                     # Additional details
                                     if company_data.get('technologies'):
-                                        st.markdown("#### Technology Stack")
+                                        st.markdown("#### 技术栈")
                                         tech_tags = company_data['technologies'][:5]  # Show first 5
                                         st.write(", ".join(tech_tags))
                                     
                                     # Raw data expander
-                                    with st.expander("🔍 View Raw Research Data"):
+                                    with st.expander("🔍 查看原始研究数据"):
                                         st.json(company_data)
                                 
                                 with tab3:
                                     # Contacts with better formatting
-                                    st.markdown("#### Decision Makers Found")
+                                    st.markdown("#### 找到的决策者")
                                     contacts_text = result['contacts']
                                     
                                     # Try to parse contacts if they're structured
                                     if contacts_text:
                                         st.text_area(
-                                            "Contact Information",
+                                            "联系信息",
                                             contacts_text,
                                             height=200,
                                             key=f"contacts_{result['company_name']}_{results_count}",
@@ -972,46 +972,46 @@ def main():
                                         )
                                         
                                         # Copy contacts button
-                                        if st.button(f"📋 Copy Contacts", key=f"copy_contacts_{result['company_name']}_{results_count}"):
-                                            st.success("📋 Contacts copied!")
+                                        if st.button(f"📋 复制联系人", key=f"copy_contacts_{result['company_name']}_{results_count}"):
+                                            st.success("📋 联系人已复制！")
                                     else:
-                                        st.warning("No contact information found for this company.")
+                                        st.warning("未找到该公司的联系信息。")
                                 
                                 with tab4:
                                     # Summary tab with key insights
-                                    st.markdown("#### Campaign Summary")
+                                    st.markdown("#### 营销活动摘要")
                                     
                                     # Key stats
                                     col_summary1, col_summary2, col_summary3 = st.columns(3)
                                     with col_summary1:
-                                        st.metric("Personalization Level", config.personalization_level)
+                                        st.metric("个性化级别", config.personalization_level)
                                     with col_summary2:
-                                        st.metric("Service Type", config.service_type)
+                                        st.metric("服务类型", config.service_type)
                                     with col_summary3:
-                                        st.metric("Target Dept", config.target_departments[0] if config.target_departments else "N/A")
+                                        st.metric("目标部门", config.target_departments[0] if config.target_departments else "N/A")
                                     
                                     # Email quality indicators
                                     email_length = len(result['email'])
-                                    st.markdown("#### Email Quality")
+                                    st.markdown("#### 邮件质量")
                                     col_quality1, col_quality2 = st.columns(2)
                                     with col_quality1:
-                                        st.metric("Email Length", f"{email_length} chars")
+                                        st.metric("邮件长度", f"{email_length} chars")
                                     with col_quality2:
                                         if email_length < 200:
-                                            st.metric("Length Rating", "🟢 Concise")
+                                            st.metric("长度评分", "🟢 Concise")
                                         elif email_length < 400:
-                                            st.metric("Length Rating", "🟡 Good")
+                                            st.metric("长度评分", "🟡 Good")
                                         else:
-                                            st.metric("Length Rating", "🔴 Long")
+                                            st.metric("长度评分", "🔴 Long")
                                     
                                     # Personalization score
                                     personalization_score = 85  # Placeholder - could be calculated
-                                    st.markdown("#### Personalization Score")
+                                    st.markdown("#### 个性化评分")
                                     st.progress(personalization_score / 100)
-                                    st.caption(f"Score: {personalization_score}/100 - {'Excellent' if personalization_score > 80 else 'Good' if personalization_score > 60 else 'Needs Improvement'}")
+                                    st.caption(f"得分：{personalization_score}/100 - {'Excellent' if personalization_score > 80 else 'Good' if personalization_score > 60 else 'Needs Improvement'}")
                                 
                                 # Footer with timestamp
-                                st.caption(f"Generated on {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
+                                st.caption(f"生成于 {datetime.now().strftime('%Y-%m-%d %H:%M:%S')}")
                 
                 # Final status with enhanced display
                 if results_count > 0:
@@ -1019,77 +1019,77 @@ def main():
                     status_text.text(f"🎉 Campaign complete! Generated {results_count} personalized emails")
                     
                     # Success summary
-                    st.success(f"🎉 **Campaign Complete!** Successfully generated {results_count} personalized emails")
+                    st.success(f"🎉 **活动完成！** 成功生成了 {results_count} 封个性化邮件")
                     
                     # Campaign summary metrics
-                    st.markdown("### 📊 Campaign Summary")
+                    st.markdown("### 📊 活动摘要")
                     col_summary1, col_summary2, col_summary3, col_summary4 = st.columns(4)
                     
                     with col_summary1:
-                        st.metric("Emails Generated", results_count)
+                        st.metric("生成的邮件", results_count)
                     with col_summary2:
-                        st.metric("Target Companies", num_companies)
+                        st.metric("目标公司", num_companies)
                     with col_summary3:
-                        st.metric("Success Rate", f"{(results_count/num_companies)*100:.1f}%")
+                        st.metric("成功率", f"{(results_count/num_companies)*100:.1f}%")
                     with col_summary4:
-                        st.metric("Service Type", config.service_type)
+                        st.metric("服务类型", config.service_type)
                     
                     # Action buttons for campaign
-                    st.markdown("### 🚀 Next Steps")
+                    st.markdown("### 🚀 下一步")
                     col_action1, col_action2, col_action3 = st.columns(3)
                     
                     with col_action1:
-                        if st.button("📧 Export All Emails", key="export_all", type="primary"):
-                            st.success("💾 All emails exported successfully!")
+                        if st.button("📧 导出所有邮箱", key="export_all", type="primary"):
+                            st.success("💾 所有邮件导出成功！")
                     
                     with col_action2:
-                        if st.button("📊 Generate Report", key="generate_report"):
-                            st.info("📈 Campaign report generated!")
+                        if st.button("📊 生成报告", key="generate_report"):
+                            st.info("📈 营销活动报告已生成！")
                     
                     with col_action3:
-                        if st.button("🔄 Run New Campaign", key="new_campaign"):
+                        if st.button("🔄 运行新活动", key="new_campaign"):
                             st.rerun()
                     
                     # Celebration
                     st.balloons()
                 else:
-                    st.error("❌ **No emails were generated.** Please try adjusting your criteria or check your API keys.")
+                    st.error("❌ **未生成任何邮件。** 请尝试调整您的条件或检查您的 API 密钥。")
                     
                     # Troubleshooting tips
-                    with st.expander("🔧 Troubleshooting Tips"):
+                    with st.expander("🔧 故障排除提示"):
                         st.markdown("""
-                        **Common issues and solutions:**
+                        **常见问题与解决方案：**
                         
-                        1. **API Keys**: Make sure both Exa and OpenAI API keys are valid
-                        2. **Company Criteria**: Try broader categories or different company sizes
-                        3. **Target Departments**: Select more departments to increase chances of finding contacts
-                        4. **Service Type**: Try different service types that might have better market fit
-                        5. **Number of Companies**: Start with fewer companies (1-3) for testing
+                        1. **API 密钥**：确保 Exa 和 OpenAI API 密钥均有效
+                        2. **公司标准**：尝试更广泛的类别或不同规模的公司
+                        3. **目标部门**：选择更多部门以提高找到联系人的概率
+                        4. **服务类型**：尝试不同的服务类型，可能有更好的市场匹配度
+                        5. **公司数量**：测试时从较少的公司（1-3家）开始
                         """)
             
             except Exception as e:
-                st.error(f"Campaign failed: {str(e)}")
-                logger.error(f"Workflow failed: {e}")
+                st.error(f"活动失败: {str(e)}")
+                logger.error(f"工作流失败：{e}")
                 st.exception(e)
         
         st.sidebar.markdown("### About")
         st.sidebar.markdown(
             """
-            **Automated B2B Outreach Tool**
+            **自动化B2B外联工具**
             
-            This tool uses AI agents to:
-            - Discover target companies automatically
-            - Find decision maker contacts
-            - Research company intelligence
-            - Generate personalized emails
+            该工具使用AI智能体来：
+            - 自动发现目标公司
+            - 找到决策者联系人
+            - 研究公司情报
+            - 生成个性化邮件
             
-            Perfect for sales teams, agencies, and consultants.
+            适用于销售团队、智能体机构和顾问。
             """
         )
                 
     except Exception as e:
-        logger.error(f"Workflow failed: {e}")
-        st.error(f"An error occurred: {str(e)}")
+        logger.error(f"工作流失败：{e}")
+        st.error(f"发生错误: {str(e)}")
         raise
 
 

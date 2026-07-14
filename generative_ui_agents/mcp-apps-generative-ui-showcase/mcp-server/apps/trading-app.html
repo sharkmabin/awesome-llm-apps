@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Investment Simulator</title>
+    <title>投资模拟器</title>
     <!-- Plus Jakarta Sans - CopilotKit's brand font -->
     <link
       href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
@@ -851,14 +851,14 @@
           <polyline points="16 7 22 7 22 13" />
         </svg>
         <div class="loading-spinner"></div>
-        <p class="loading-text">Building your portfolio...</p>
+        <p class="loading-text">正在构建您的投资组合...</p>
       </div>
 
       <!-- Main Content -->
       <div id="content" class="hidden">
         <!-- Portfolio Header -->
         <div class="portfolio-header">
-          <div class="portfolio-label">Total Portfolio Value</div>
+          <div class="portfolio-label">投资组合总价值</div>
           <div id="total-value" class="total-value">$0.00</div>
           <div
             class="flex items-center gap-2"
@@ -891,7 +891,7 @@
                 <rect width="20" height="14" x="2" y="5" rx="2" />
                 <line x1="2" x2="22" y1="10" y2="10" />
               </svg>
-              <span>Cash: <strong id="cash-amount">$0.00</strong></span>
+              <span>现金： <strong id="cash-amount">$0.00</strong></span>
             </div>
             <button id="refresh-btn" class="btn btn-outline btn-sm">
               <svg
@@ -909,7 +909,7 @@
                 <path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16" />
                 <path d="M8 16H3v5" />
               </svg>
-              Refresh
+              刷新
             </button>
           </div>
         </div>
@@ -934,7 +934,7 @@
                 <path d="M3 3v18h18" />
                 <path d="m19 9-5 5-4-4-3 3" />
               </svg>
-              <span class="section-title">7-Day</span>
+              <span class="section-title">7 天</span>
             </div>
             <div id="performance-chart" class="bar-chart"></div>
           </div>
@@ -988,7 +988,7 @@
               <rect width="20" height="14" x="2" y="6" rx="2" />
             </svg>
             <span class="section-title">Holdings</span>
-            <span id="holdings-count" class="section-count">0 stocks</span>
+            <span id="holdings-count" class="section-count">0 股票</span>
           </div>
           <div id="holdings-list"></div>
         </div>
@@ -1011,7 +1011,7 @@
                 d="M2.05 2.05h2l2.66 12.42a2 2 0 0 0 2 1.58h9.78a2 2 0 0 0 1.95-1.57l1.65-7.43H5.12"
               />
             </svg>
-            <span class="section-title">Buy Stocks</span>
+            <span class="section-title">购买股票</span>
           </div>
           <div id="available-stocks" class="stocks-scroll"></div>
         </div>
@@ -1041,7 +1041,7 @@
                 <span id="modal-symbol">AAPL</span>
               </div>
               <div class="modal-subtitle">
-                Price: <span id="modal-price">$0.00</span>
+                价格： <span id="modal-price">$0.00</span>
               </div>
             </div>
           </div>
@@ -1052,7 +1052,7 @@
               type="number"
               id="quantity-input"
               class="modal-input"
-              placeholder="Enter quantity"
+              placeholder="输入数量"
               min="1"
               value="1"
             />
@@ -1065,10 +1065,10 @@
 
           <div class="modal-actions">
             <button id="cancel-trade-btn" class="btn btn-outline">
-              Cancel
+              取消
             </button>
             <button id="confirm-trade-btn" class="btn btn-success">
-              Confirm
+              确认
             </button>
           </div>
         </div>

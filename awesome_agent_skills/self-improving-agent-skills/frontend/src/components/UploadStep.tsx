@@ -18,12 +18,12 @@ const API_BASE = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8891";
 const EXAMPLE_SKILLS = [
   {
     name: "Code Reviewer",
-    description: "Reviews code for security, performance, and best practices",
+    description: "审查代码的安全性、性能和最佳实践",
     path: "code-reviewer",
   },
   {
     name: "Content Writer",
-    description: "Writes marketing copy for landing pages and emails",
+    description: "为着陆页面和电子邮件撰写营销文案",
     path: "content-writer",
   },
 ];
@@ -148,7 +148,7 @@ export default function UploadStep({ onComplete }: UploadStepProps) {
 
   const handleExampleSelect = async (examplePath: string) => {
     if (!apiKey) {
-      alert("Please enter your Google API key first.");
+      alert("请先输入您的 Google API 密钥。");
       return;
     }
     setIsUploading(true);
@@ -218,7 +218,7 @@ export default function UploadStep({ onComplete }: UploadStepProps) {
             <h3 className="text-2xl font-semibold mb-2">
               {isUploading ? "Uploading..." : "Drop your skill here"}
             </h3>
-            <p className="text-zinc-400 mb-4">Drag a .zip file or use the buttons below</p>
+            <p className="text-zinc-400 mb-4">拖拽 .zip 文件或使用下面的按钮</p>
 
             <div className="flex justify-center gap-4">
               <label
@@ -226,30 +226,30 @@ export default function UploadStep({ onComplete }: UploadStepProps) {
                 className="px-6 py-3 bg-zinc-800 hover:bg-zinc-700 rounded-xl cursor-pointer transition-colors flex items-center gap-2 text-sm font-medium"
               >
                 <Upload className="w-4 h-4" />
-                Upload .zip
+                上传 .zip
               </label>
               <button
                 onClick={() => folderInputRef.current?.click()}
                 className="px-6 py-3 bg-zinc-800 hover:bg-zinc-700 rounded-xl cursor-pointer transition-colors flex items-center gap-2 text-sm font-medium"
               >
                 <FolderOpen className="w-4 h-4" />
-                Upload Folder
+                上传文件夹
               </button>
             </div>
           </div>
 
           <div className="glass rounded-2xl p-6">
             <label className="block">
-              <span className="text-sm font-medium text-zinc-400 mb-2 block">Google API Key</span>
+              <span className="text-sm font-medium text-zinc-400 mb-2 block">Google API 密钥</span>
               <input
                 type="password"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
-                placeholder="Enter your Google API key"
+                placeholder="输入您的 Google API 密钥"
                 className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-lg focus:outline-none focus:border-violet-500 transition-colors"
               />
               <span className="text-xs text-zinc-500 mt-1 block">
-                Required for analysis. Stored locally, sent only to the backend.
+                分析所需。本地存储，仅发送到后端。
               </span>
             </label>
           </div>
@@ -291,7 +291,7 @@ export default function UploadStep({ onComplete }: UploadStepProps) {
               </div>
             </div>
             <div className="border-t border-zinc-800 pt-4 mt-4">
-              <p className="text-sm text-zinc-500 mb-2">Files in skill:</p>
+              <p className="text-sm text-zinc-500 mb-2">技能中的文件：</p>
               <div className="flex flex-wrap gap-2">
                 {fileList.map((file) => (
                   <span key={file} className="px-3 py-1 bg-zinc-800 rounded-full text-xs text-zinc-300">
@@ -304,12 +304,12 @@ export default function UploadStep({ onComplete }: UploadStepProps) {
 
           <div className="glass rounded-2xl p-8">
             <label className="block mb-4">
-              <span className="text-sm font-medium text-zinc-400 mb-2 block">Google API Key</span>
+              <span className="text-sm font-medium text-zinc-400 mb-2 block">Google API 密钥</span>
               <input
                 type="password"
                 value={apiKey}
                 onChange={(e) => setApiKey(e.target.value)}
-                placeholder="Enter your Google API key"
+                placeholder="输入您的 Google API 密钥"
                 className="w-full px-4 py-3 bg-zinc-900 border border-zinc-800 rounded-lg focus:outline-none focus:border-violet-500 transition-colors"
               />
             </label>
@@ -323,12 +323,12 @@ export default function UploadStep({ onComplete }: UploadStepProps) {
               {isAnalyzing ? (
                 <>
                   <Loader2 className="w-5 h-5 animate-spin" />
-                  Analyzing Skill...
+                  正在分析技能...
                 </>
               ) : (
                 <>
                   <Sparkles className="w-5 h-5" />
-                  Analyze Skill
+                  分析技能
                 </>
               )}
             </button>

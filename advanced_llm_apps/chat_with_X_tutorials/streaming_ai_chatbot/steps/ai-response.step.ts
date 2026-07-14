@@ -6,7 +6,7 @@ import { z } from 'zod'
 export const config: EventConfig = {
   type: 'event',
   name: 'AiResponse',
-  description: 'Generate streaming AI response',
+  description: '生成流式 AI 响应',
   subscribes: ['chat-message'],
   emits: [],
   input: z.object({
@@ -91,7 +91,7 @@ export const handler: Handlers['AiResponse'] = async (input, context) => {
     logger.error('Error generating AI response', { error, conversationId })
     
     await streams.conversation.set(conversationId, assistantMessageId, {
-      message: 'Sorry, I encountered an error. Please try again.',
+      message: '抱歉，我遇到了错误。请重试。',
       from: 'assistant',
       status: 'completed',
       timestamp: new Date().toISOString(),

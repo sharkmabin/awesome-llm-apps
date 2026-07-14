@@ -81,17 +81,17 @@ const SessionSetupTab = () => {
                   </div>
                   <div className="flex-1">
                      <h2 className="text-xl font-semibold text-gray-100 mb-1">
-                        Login Session Setup
+                        登录会话设置
                      </h2>
                      <p className="text-gray-400 text-sm leading-relaxed">
-                        One-time login to create authenticated sessions for monitoring
+                        一次性登录以创建用于监控的认证会话
                      </p>
                   </div>
                </div>
                <div className="flex items-center space-x-4 mb-6 p-4 bg-gray-800/50 rounded-lg border border-gray-700/50">
                   <div className="flex items-center space-x-2">
                      <Shield className="w-4 h-4 text-emerald-400" />
-                     <span className="text-sm text-gray-300 font-medium">Platforms:</span>
+                     <span className="text-sm text-gray-300 font-medium">平台：</span>
                   </div>
                   <div className="flex items-center space-x-3">
                      <div className="flex items-center space-x-2 px-3 py-1 bg-gray-700/50 rounded-md border border-gray-600/50">
@@ -121,12 +121,12 @@ const SessionSetupTab = () => {
                         {isLoading ? (
                            <>
                               <div className="animate-spin rounded-full h-5 w-5 border-b-2 border-white"></div>
-                              <span>Starting login session setup...</span>
+                              <span>正在启动登录会话设置...</span>
                            </>
                         ) : cooldownTime > 0 ? (
                            <>
                               <Clock className="w-5 h-5" />
-                              <span>Browser opened - go login now (retry only if fails)</span>
+                              <span>浏览器已打开 - 现在去登录（仅在失败时重试）</span>
                            </>
                         ) : (
                            <>
@@ -151,17 +151,16 @@ const SessionSetupTab = () => {
                      <div className="space-y-2">
                         <div className="flex items-center space-x-2">
                            <Zap className="w-4 h-4 text-amber-400" />
-                           <span className="text-xs font-medium text-gray-300">When to use:</span>
+                           <span className="text-xs font-medium text-gray-300">使用时机：</span>
                            <span className="text-xs text-gray-400">
-                              Only if monitoring fails due to expired login sessions
+                              仅在监控因登录会话过期而失败时
                            </span>
                         </div>
                         <div className="flex items-center space-x-2">
                            <ArrowRight className="w-4 h-4 text-emerald-400" />
-                           <span className="text-xs font-medium text-gray-300">Process:</span>
+                           <span className="text-xs font-medium text-gray-300">处理中：</span>
                            <span className="text-xs text-gray-400">
-                              Browser opens → Login to X.com & Facebook → Sessions saved
-                              automatically
+                              浏览器打开 → 登录 X.com 和 Facebook → 会话自动保存
                            </span>
                         </div>
                      </div>

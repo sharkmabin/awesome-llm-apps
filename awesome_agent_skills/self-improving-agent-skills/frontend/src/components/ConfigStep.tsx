@@ -70,7 +70,7 @@ export default function ConfigStep({
       ...prev,
       {
         id: newId,
-        description: "New scenario",
+        description: "新场景",
         input: "",
         selected: true,
         editing: true,
@@ -115,7 +115,7 @@ export default function ConfigStep({
       setScenarios(data.scenarios.map((s: any) => ({ ...s, selected: true })));
       setEvals(data.evals.map((e: any) => ({ ...e, selected: true })));
     } catch (error) {
-      alert("Failed to regenerate. Please try again.");
+      alert("重新生成失败。请重试。");
     } finally {
       setIsRegenerating(false);
     }
@@ -126,7 +126,7 @@ export default function ConfigStep({
     const selectedEvals = evals.filter((e) => e.selected);
 
     if (selectedScenarios.length === 0 || selectedEvals.length === 0) {
-      alert("Please select at least one scenario and one evaluation criterion");
+      alert("请至少选择一个场景和一个评估标准");
       return;
     }
 
@@ -150,7 +150,7 @@ export default function ConfigStep({
       onEvalsChange(selectedEvals);
       onComplete();
     } catch (error) {
-      alert("Failed to save configuration. Please try again.");
+      alert("保存配置失败。请重试。");
     }
   };
 
@@ -162,7 +162,7 @@ export default function ConfigStep({
       <div className="glass rounded-2xl p-8">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <h2 className="text-2xl font-bold">Test Scenarios</h2>
+            <h2 className="text-2xl font-bold">测试场景</h2>
             <span className="px-3 py-1 bg-violet-500/20 text-violet-400 rounded-full text-sm font-medium">
               {selectedScenarioCount} selected
             </span>
@@ -193,7 +193,7 @@ export default function ConfigStep({
                 onClick={handleAddScenario}
                 className="w-full py-3 border-2 border-dashed border-zinc-700 rounded-lg hover:border-violet-500 transition-colors text-zinc-400 hover:text-white"
               >
-                Click to add scenario
+                点击添加场景
               </button>
             </div>
           )}
@@ -230,7 +230,7 @@ export default function ConfigStep({
                       handleScenarioEdit(scenario.id, "input", e.target.value)
                     }
                     rows={3}
-                    placeholder="Test input..."
+                    placeholder="测试输入..."
                     className="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-lg focus:outline-none focus:border-violet-500 resize-none"
                   />
                 </div>
@@ -250,7 +250,7 @@ export default function ConfigStep({
       <div className="glass rounded-2xl p-8">
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
-            <h2 className="text-2xl font-bold">Evaluation Criteria</h2>
+            <h2 className="text-2xl font-bold">评估标准</h2>
             <span className="px-3 py-1 bg-violet-500/20 text-violet-400 rounded-full text-sm font-medium">
               {selectedEvalCount} selected
             </span>
@@ -273,7 +273,7 @@ export default function ConfigStep({
                 onClick={handleAddEval}
                 className="w-full py-3 border-2 border-dashed border-zinc-700 rounded-lg hover:border-violet-500 transition-colors text-zinc-400 hover:text-white"
               >
-                Click to add criterion
+                点击添加标准
               </button>
             </div>
           )}
@@ -310,7 +310,7 @@ export default function ConfigStep({
                     onChange={(e) =>
                       handleEvalEdit(evalItem.id, "question", e.target.value)
                     }
-                    placeholder="Yes/no question..."
+                    placeholder="是/否问题..."
                     className="w-full px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-lg focus:outline-none focus:border-violet-500"
                   />
                   <div className="grid grid-cols-2 gap-2">
@@ -320,7 +320,7 @@ export default function ConfigStep({
                       onChange={(e) =>
                         handleEvalEdit(evalItem.id, "pass_condition", e.target.value)
                       }
-                      placeholder="Pass condition..."
+                      placeholder="通过条件..."
                       className="px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-lg focus:outline-none focus:border-green-500 text-sm"
                     />
                     <input
@@ -329,7 +329,7 @@ export default function ConfigStep({
                       onChange={(e) =>
                         handleEvalEdit(evalItem.id, "fail_condition", e.target.value)
                       }
-                      placeholder="Fail condition..."
+                      placeholder="失败条件..."
                       className="px-3 py-2 bg-zinc-800 border border-zinc-700 rounded-lg focus:outline-none focus:border-red-500 text-sm"
                     />
                   </div>
@@ -359,7 +359,7 @@ export default function ConfigStep({
           }
         `}
       >
-        Start Optimization
+        开始优化
         <ArrowRight className="w-5 h-5" />
       </button>
     </div>

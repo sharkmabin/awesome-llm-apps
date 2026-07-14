@@ -42,23 +42,23 @@ def fetch_and_process_feeds(sources_db_path=None, tracking_db_path=None, delay_b
             try:
                 feed_data = get_feed_data(feed_url, etag=etag, modified=modified)
                 if not feed_data["is_rss_feed"]:
-                    print(f"Feed {feed_url} is not a valid RSS feed")
+                    print(f"源 {feed_url} 不是有效的 RSS 源")
                     stats["failed_feeds"] += 1
                     continue
                 if feed_data["status"] == 304:
-                    print(f"Feed {feed_url} not modified since last check")
+                    print(f"自上次检查以来，信息源 {feed_url} 未修改")
                     stats["unchanged_feeds"] += 1
                     continue
                 current_hash = feed_data["current_hash"]
                 if last_hash and current_hash == last_hash:
-                    print(f"Feed {feed_url} content unchanged based on hash")
+                    print(f"基于哈希值，源 {feed_url} 内容未变更")
                     stats["unchanged_feeds"] += 1
                     continue
                 parsed_entries = feed_data["parsed_entries"]
                 if parsed_entries:
                     new_entries = store_feed_entries(tracking_db_path, feed_id, source_id, parsed_entries)
                     stats["new_entries"] += new_entries
-                    print(f"Stored {new_entries} new entries from {feed_url}")
+                    print(f"已存储 {new_entries} 条新条目，来自 {feed_url}")
                 update_feed_tracking(
                     tracking_db_path,
                     feed_id,
@@ -68,7 +68,7 @@ def fetch_and_process_feeds(sources_db_path=None, tracking_db_path=None, delay_b
                 )
                 stats["processed_feeds"] += 1
             except Exception as e:
-                print(f"Error processing feed {feed_url}: {str(e)}")
+                print(f"处理信息源 {feed_url} 时出错: {str(e)}")
                 stats["failed_feeds"] += 1
             time.sleep(random.uniform(1, delay_between_feeds))
         offset += batch_size
@@ -76,12 +76,12 @@ def fetch_and_process_feeds(sources_db_path=None, tracking_db_path=None, delay_b
 
 
 def print_stats(stats):
-    print("\nFeed Processing Statistics:")
-    print(f"Total feeds: {stats['total_feeds']}")
-    print(f"Processed feeds: {stats['processed_feeds']}")
-    print(f"Unchanged feeds: {stats['unchanged_feeds']}")
-    print(f"Failed feeds: {stats['failed_feeds']}")
-    print(f"New entries: {stats['new_entries']}")
+    print("\n信息源处理统计：")
+    print(f"总信息源：{stats['total_feeds']}")
+    print(f"已处理的源：{stats['processed_feeds']}")
+    print(f"未变更的源: {stats['unchanged_feeds']}")
+    print(f"失败的源：{stats['failed_feeds']}")
+    print(f"新条目: {stats['new_entries']}")
 
 
 if __name__ == "__main__":

@@ -6,8 +6,8 @@ import ThemeToggle from "@/components/ThemeToggle";
 const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Self-Improving Agent Skills",
-  description: "Optimize agent skills with Google ADK multi-agent system and Gemini",
+  title: "自我提升智能体技能",
+  description: "使用 Google ADK 多智能体系统和 Gemini 优化智能体技能",
 };
 
 export default function RootLayout({

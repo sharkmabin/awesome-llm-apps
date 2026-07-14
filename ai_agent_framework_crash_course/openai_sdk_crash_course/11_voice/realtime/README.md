@@ -1,26 +1,26 @@
-# ⚡ Realtime Voice Agent
+# ⚡ Realtime 语音智能体
 
-A basic realtime voice agent example using OpenAI's Realtime API. This demonstrates the core components for ultra-low latency voice conversations with minimal setup.
+这是一个使用 OpenAI Realtime API 的基础 realtime 语音智能体示例。它以最少设置演示了超低延迟语音对话所需的核心组件。
 
-## 🎯 What This Demonstrates
+## 🎯 本示例演示内容
 
-- **Core Realtime Components**: RealtimeAgent, RealtimeRunner, and RealtimeSession
-- **Basic Voice Conversation**: Ultra-low latency voice interaction
-- **Function Tools**: Simple tools callable during voice conversation
-- **Agent Handoffs**: Basic handoff to specialized agent
-- **Event Handling**: Essential event processing for realtime sessions
+- **核心 Realtime 组件**：RealtimeAgent、RealtimeRunner 和 RealtimeSession
+- **基础语音对话**：超低延迟语音交互
+- **函数工具**：可在语音对话期间调用的简单工具
+- **智能体移交**：基础移交 到专门智能体
+- **事件处理**：realtime 会话所需的基础事件处理
 
-## 🧠 Core Concept: Realtime Voice Processing
+## 🧠 核心概念：Realtime 语音处理
 
-Realtime agents provide **ultra-low latency voice conversation** using OpenAI's Realtime API. Unlike traditional voice pipelines, realtime agents maintain persistent WebSocket connections for immediate audio processing. Think of realtime agents as **live conversation partners** that:
+Realtime 智能体使用 OpenAI Realtime API 提供**超低延迟语音对话**。不同于传统语音流水线，realtime 智能体会保持持久 WebSocket 连接，从而立即处理音频。你可以把 realtime 智能体看作**实时对话伙伴**，它能够：
 
-- Process audio and respond instantly with minimal latency
-- Handle interruptions gracefully during conversation
-- Maintain persistent connections for natural dialogue flow
-- Support real-time tool execution and agent handoffs
-- Apply safety guardrails during live generation
+- 以极低延迟处理音频并立即回应
+- 在对话中优雅处理打断
+- 保持持久连接，让对话流程更自然
+- 支持实时工具执行和智能体移交
+- 在实时生成期间应用安全护栏
 
-Based on the [official documentation](https://openai.github.io/openai-agents-python/realtime/quickstart/), realtime agents enable natural voice conversations with the lowest possible latency.
+基于[官方文档](https://openai.github.io/openai-agents-python/realtime/quickstart/)，realtime 智能体能以尽可能低的延迟实现自然语音对话。
 
 ```
 ┌─────────────────────────────────────────────────────────────┐
@@ -54,63 +54,64 @@ Based on the [official documentation](https://openai.github.io/openai-agents-pyt
 └─────────────────────────────────────────────────────────────┘
 ```
 
-## 🚀 Quick Start
+## 🚀 快速开始
 
-1. **Install OpenAI Agents SDK**:
+1. **安装 OpenAI Agents SDK**：
    ```bash
    pip install openai-agents
    ```
 
-2. **Set up environment**:
+2. **设置环境**：
    ```bash
    cp env.example .env
-   # Edit .env and add your OpenAI API key
+   # 编辑 .env 并添加你的 OpenAI API key
+   默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
    ```
 
-3. **Run the basic realtime agent**:
+3. **运行基础 realtime 智能体**：
    ```bash
    python agent.py
    ```
 
-4. **Start talking**: The agent will respond in real-time. Try:
+4. **开始说话**：智能体会实时回应。可以试试：
    - "What's the weather in Paris?"
    - "Book appointment tomorrow at 2pm"
 
-## 🧪 What This Example Includes
+## 🧪 本示例包含什么
 
-### **Core Realtime Components**
-Based on the [official guide](https://openai.github.io/openai-agents-python/realtime/guide/):
-- **RealtimeAgent**: Agent with instructions, tools, and handoffs
-- **RealtimeRunner**: Manages configuration and returns sessions  
-- **RealtimeSession**: Single conversation session with event streaming
+### **核心 Realtime 组件**
+基于[官方指南](https://openai.github.io/openai-agents-python/realtime/guide/)：
+- **RealtimeAgent**：带有指令、工具和 移交 的智能体
+- **RealtimeRunner**：管理配置并返回会话
+- **RealtimeSession**：带事件流的单个对话会话
 
-### **Basic Function Tools**
-- `get_weather(city)`: Simple weather information
-- `book_appointment(date, time, service)`: Basic appointment booking
+### **基础函数工具**
+- `get_weather(city)`：简单天气信息
+- `book_appointment(date, time, service)`：基础预约预订
 
-### **Simple Agent Handoff**
-- **Main Assistant**: General conversation agent
-- **Billing Agent**: Specialized billing support (demonstrates handoff pattern)
+### **简单智能体移交**
+- **Main Assistant**：通用对话智能体
+- **Billing 智能体**：专门的账单支持（演示 移交 模式）
 
-### **Essential Event Handling**
-- **Audio Transcripts**: User and assistant speech transcription
-- **Tool Calls**: Function execution notifications
-- **Error Events**: Basic error handling
+### **基础事件处理**
+- **音频转写**：用户和助手语音转写
+- **工具调用**：函数执行通知
+- **错误事件**：基础错误处理
 
-## 🎯 Example Voice Interactions
+## 🎯 示例语音交互
 
-### **Basic Conversation**
-- "What's the weather in Paris?" → Tool call with instant response
-- "Book appointment tomorrow at 2pm" → Appointment booking tool
+### **基础对话**
+- "What's the weather in Paris?" → 调用工具并立即回复
+- "Book appointment tomorrow at 2pm" → 预约预订工具
 
-### **Agent Handoff**
-- "I need help with billing" → Handoff to billing support agent
+### **智能体移交**
+- "I need help with billing" → 移交 到账单支持智能体
 
-## 🔧 Key Implementation Patterns
+## 🔧 关键实现模式
 
-Based on the [official guide](https://openai.github.io/openai-agents-python/realtime/guide/):
+基于[官方指南](https://openai.github.io/openai-agents-python/realtime/guide/)：
 
-### **1. Create RealtimeAgent**
+### **1. 创建 RealtimeAgent**
 ```python
 from agents.realtime import RealtimeAgent
 
@@ -122,7 +123,7 @@ agent = RealtimeAgent(
 )
 ```
 
-### **2. Set up RealtimeRunner**
+### **2. 设置 RealtimeRunner**
 ```python
 from agents.realtime import RealtimeRunner
 
@@ -138,7 +139,7 @@ runner = RealtimeRunner(
 )
 ```
 
-### **3. Start Session and Handle Events**
+### **3. 启动会话并处理事件**
 ```python
 session = await runner.run()
 
@@ -148,16 +149,16 @@ async with session:
             print(f"Assistant: {event.transcript}")
 ```
 
-## 💡 Basic Realtime Concepts
+## 💡 基础 Realtime 概念
 
-From the [official guide](https://openai.github.io/openai-agents-python/realtime/guide/):
+来自[官方指南](https://openai.github.io/openai-agents-python/realtime/guide/)：
 
-1. **Session Flow**: Create agents → Set up runner → Start session → Handle events
-2. **Event Handling**: Listen for audio transcripts, tool calls, and errors
-3. **Voice Configuration**: Choose from 6 voices (alloy, echo, fable, onyx, nova, shimmer)
-4. **Turn Detection**: Server-side voice activity detection for natural conversation
+1. **会话流程**：创建智能体 → 设置 runner → 启动会话 → 处理事件
+2. **事件处理**：监听音频转写、工具调用和错误
+3. **语音配置**：从 6 种语音中选择（alloy、echo、fable、onyx、nova、shimmer）
+4. **轮次检测**：服务端语音活动检测，用于自然对话
 
-## 📊 Realtime vs Traditional Voice Comparison
+## 📊 Realtime 与传统语音对比
 
 | Feature | Traditional Voice | Realtime Voice |
 |---------|------------------|----------------|
@@ -165,58 +166,58 @@ From the [official guide](https://openai.github.io/openai-agents-python/realtime
 | **Connection** | Request/Response | Persistent WebSocket |
 | **Interruptions** | Limited | Natural handling |
 | **Audio Processing** | Batched | Streaming |
-| **Tool Execution** | Turn-based | Real-time |
+| **工具 Execution** | Turn-based | Real-time |
 | **Conversation Flow** | Structured | Natural |
 | **API** | REST endpoints | WebSocket events |
 
-## 🌟 Advanced Realtime Features
+## 🌟 高级 Realtime 功能
 
-### **Voice Activity Detection (VAD)**
-- **Server VAD**: OpenAI's optimized speech detection
-- **Configurable Thresholds**: Adjust sensitivity for different environments
-- **Silence Detection**: Intelligent turn boundary detection
-- **Prefix Padding**: Capture speech start accurately
+### **语音活动检测（VAD）**
+- **Server VAD**：OpenAI 优化的语音检测
+- **可配置阈值**：为不同环境调整灵敏度
+- **静音检测**：智能识别轮次边界
+- **前缀填充**：准确捕获语音起点
 
-### **Audio Configuration Options**
-- **Voice Selection**: Choose from 6 different voices (alloy, echo, fable, onyx, nova, shimmer)
-- **Audio Formats**: Support for PCM16, G.711 μ-law, and G.711 A-law
-- **Transcription Models**: Whisper integration for speech-to-text
-- **Multi-Modal Support**: Text and audio modalities
+### **音频配置选项**
+- **语音选择**：从 6 种不同语音中选择（alloy、echo、fable、onyx、nova、shimmer）
+- **音频格式**：支持 PCM16、G.711 μ-law 和 G.711 A-law
+- **转写模型**：用于语音转文本的 Whisper 集成
+- **多模态支持**：文本和音频模态
 
-### **Real-Time Guardrails**
-Based on the [guide documentation](https://openai.github.io/openai-agents-python/realtime/guide/), realtime guardrails are:
-- **Debounced**: Run periodically (not on every word) for performance
-- **Configurable**: Adjustable debounce length (default 100 characters)
-- **Non-Blocking**: Don't raise exceptions, generate events instead
-- **Real-Time**: Can interrupt responses immediately when triggered
+### **实时护栏**
+基于[指南文档](https://openai.github.io/openai-agents-python/realtime/guide/)，realtime 护栏 具有以下特点：
+- **去抖动**：周期性运行（不是每个词都运行）以提升性能
+- **可配置**：可调整 debounce 长度（默认 100 个字符）
+- **非阻塞**：不抛出异常，而是生成事件
+- **实时**：触发时可以立即打断回复
 
-### **Session Event Types**
-- **Audio Events**: `response.audio.delta`, `response.audio.done`
-- **Transcription Events**: `response.audio_transcript.done`, `input_audio_transcription.completed`
-- **Tool Events**: `response.function_call_arguments.done`
-- **Lifecycle Events**: `session.created`, `session.updated`, `response.done`
-- **Error Events**: `error`, `guardrail_tripped`
+### **会话事件类型**
+- **音频事件**：`response.audio.delta`、`response.audio.done`
+- **转写事件**：`response.audio_transcript.done`、`input_audio_transcription.completed`
+- **工具事件**：`response.function_call_arguments.done`
+- **生命周期事件**：`会话.created`、`会话.updated`、`response.done`
+- **错误事件**：`error`、`护栏_tripped`
 
-## 🚨 Requirements & Dependencies
+## 🚨 要求与依赖
 
-### **Core Dependencies**
-- `openai-agents>=1.0.0`: OpenAI Agents SDK with realtime support
-- `python-dotenv>=1.0.0`: Environment variable management
-- Python 3.9 or higher (required for realtime features)
+### **核心依赖项**
+- `openai-agents>=1.0.0`：带 realtime 支持的 OpenAI Agents SDK
+- `python-dotenv>=1.0.0`：环境变量管理
+- Python 3.9 或更高版本（realtime 功能所需）
 
-### **API Requirements**
-- **OpenAI API Key**: Required for Realtime API access
-- **Model Access**: Access to `gpt-4o-realtime-preview` model
-- **WebSocket Support**: Stable internet connection for persistent connections
+### **API 要求**
+- **OpenAI API Key**：访问 Realtime API 所需
+- **模型访问权限**：访问 `gpt-4o-realtime-preview` 模型
+- **WebSocket 支持**：用于持久连接的稳定网络连接
 
-### **System Requirements**
-- **Real-Time Capable**: Low-latency network connection
-- **Audio Hardware**: Microphone and speakers for voice interaction
-- **Processing Power**: Sufficient CPU for real-time audio processing
+### **系统要求**
+- **实时能力**：低延迟网络连接
+- **音频硬件**：用于语音交互的麦克风和扬声器
+- **处理能力**：足够支撑实时音频处理的 CPU
 
-## 🔧 Configuration Options
+## 🔧 配置选项
 
-### **Model Settings**
+### **模型设置**
 ```python
 "model_settings": {
     "model_name": "gpt-4o-realtime-preview",  # Realtime model
@@ -227,7 +228,7 @@ Based on the [guide documentation](https://openai.github.io/openai-agents-python
 }
 ```
 
-### **Turn Detection Settings**
+### **轮次检测设置**
 ```python
 "turn_detection": {
     "type": "server_vad",           # Voice activity detection
@@ -237,7 +238,7 @@ Based on the [guide documentation](https://openai.github.io/openai-agents-python
 }
 ```
 
-### **Transcription Configuration**
+### **转写配置**
 ```python
 "input_audio_transcription": {
     "model": "whisper-1",           # Transcription model
@@ -246,15 +247,15 @@ Based on the [guide documentation](https://openai.github.io/openai-agents-python
 }
 ```
 
-## 🛡️ Safety and Guardrails
+## 🛡️ 安全与护栏
 
-### **Real-Time Safety Features**
-- **Debounced Processing**: Guardrails run periodically for performance
-- **Immediate Intervention**: Can interrupt unsafe responses in real-time
-- **Event-Based Alerts**: Generate `guardrail_tripped` events instead of exceptions
-- **Configurable Sensitivity**: Adjust debounce length based on requirements
+### **实时安全功能**
+- **去抖动处理**：护栏周期性运行以提升性能
+- **立即干预**：可实时打断不安全回复
+- **基于事件的告警**：生成 `护栏_tripped` 事件，而不是抛出异常
+- **可配置灵敏度**：根据需求调整 debounce 长度
 
-### **Safety Implementation**
+### **安全实现**
 ```python
 @output_guardrail
 def sensitive_data_guardrail(ctx, agent, output: str) -> GuardrailFunctionOutput:
@@ -266,69 +267,69 @@ def sensitive_data_guardrail(ctx, agent, output: str) -> GuardrailFunctionOutput
     return GuardrailFunctionOutput(tripwire_triggered=False)
 ```
 
-## 🎯 Production Considerations
+## 🎯 生产注意事项
 
-### **Performance Optimization**
-- **Connection Management**: Maintain persistent WebSocket connections
-- **Error Recovery**: Implement automatic reconnection logic
-- **Resource Monitoring**: Track memory and CPU usage during sessions
-- **Event Processing**: Optimize event handling for high-throughput scenarios
+### **性能优化**
+- **连接管理**：保持持久 WebSocket 连接
+- **错误恢复**：实现自动重连逻辑
+- **资源监控**：跟踪会话期间的内存和 CPU 使用
+- **事件处理**：为高吞吐场景优化事件处理
 
-### **Scalability Patterns**
-- **Session Isolation**: Each user gets independent realtime sessions
-- **Load Balancing**: Distribute sessions across multiple instances
-- **Connection Pooling**: Manage WebSocket connections efficiently
-- **Graceful Shutdown**: Handle session cleanup properly
+### **可扩展模式**
+- **会话隔离**：每个用户都有独立的 realtime 会话
+- **负载均衡**：将会话分发到多个实例
+- **连接池**：高效管理 WebSocket 连接
+- **优雅关闭**：正确处理会话清理
 
-### **Monitoring and Analytics**
-- **Event Tracking**: Monitor all realtime events for insights
-- **Performance Metrics**: Track latency, throughput, and error rates
-- **User Analytics**: Analyze conversation patterns and success rates
-- **Safety Metrics**: Monitor guardrail activation and effectiveness
+### **监控与分析**
+- **事件跟踪**：监控所有 realtime 事件以获得洞察
+- **性能指标**：跟踪延迟、吞吐量和错误率
+- **用户分析**：分析对话模式和成功率
+- **安全指标**：监控护栏触发和效果
 
-## 🚨 Beta Considerations
+## 🚨 Beta 注意事项
 
-As noted in the [official documentation](https://openai.github.io/openai-agents-python/realtime/quickstart/), realtime agents are currently in beta. Consider:
+如[官方文档](https://openai.github.io/openai-agents-python/realtime/quickstart/)所述，realtime 智能体目前处于 beta 阶段。请考虑：
 
-- **API Stability**: Expect potential breaking changes as the API evolves
-- **Feature Development**: New capabilities may be added regularly
-- **Testing Requirements**: Thorough testing recommended before production deployment
-- **Feedback Channels**: Provide feedback to help improve the realtime experience
+- **API 稳定性**：随着 API 演进，可能出现破坏性变更
+- **功能开发**：可能会定期加入新能力
+- **测试要求**：生产部署前建议进行充分测试
+- **反馈渠道**：提供反馈，帮助改进 realtime 体验
 
-## 💡 Pro Tips
+## 💡 专业提示
 
-- **Start Simple**: Begin with basic realtime conversation before adding complex features
-- **Monitor Events**: Use comprehensive event logging to understand behavior
-- **Optimize Guardrails**: Balance safety with real-time performance requirements
-- **Test Interruptions**: Ensure natural handling of conversation interruptions
-- **Plan for Scale**: Design session management for production workloads
+- **从简单开始**：先从基础 realtime 对话开始，再添加复杂功能
+- **监控事件**：使用完整事件日志理解行为
+- **优化护栏**：在安全性和实时性能需求之间取得平衡
+- **测试打断**：确保自然处理对话打断
+- **为规模化做准备**：为生产负载设计会话管理
 
-## 🔗 Related Documentation
+## 🔗 相关文档
 
-- **[Realtime Quickstart](https://openai.github.io/openai-agents-python/realtime/quickstart/)**: Official getting started guide
-- **[Realtime Guide](https://openai.github.io/openai-agents-python/realtime/guide/)**: Comprehensive realtime documentation
-- **[Voice Agents](../README.md)**: Overview of all voice agent capabilities
-- **[Agent Fundamentals](../../1_starter_agent/README.md)**: Basic agent concepts
+- **[Realtime Quickstart](https://openai.github.io/openai-agents-python/realtime/quickstart/)**：官方入门指南
+- **[Realtime Guide](https://openai.github.io/openai-agents-python/realtime/guide/)**：完整 realtime 文档
+- **[语音智能体](../README.md)**：所有语音智能体能力概览
+- **[智能体基础](../../1_starter_agent/README.md)**：基础智能体概念
 
-## 🎯 Troubleshooting
+## 🎯 故障排除
 
-### **Common Issues**
-- **High Latency**: Check network connection and WebSocket stability
-- **Audio Quality**: Verify microphone settings and audio formats
-- **Event Processing**: Monitor event handling performance and errors
-- **Guardrail Performance**: Optimize debounce settings for real-time requirements
-- **Model Access**: Ensure access to `gpt-4o-realtime-preview` model
+### **常见问题**
+- **高延迟**：检查网络连接和 WebSocket 稳定性
+- **音频质量**：确认麦克风设置和音频格式
+- **事件处理**：监控事件处理性能和错误
+- **护栏性能**：根据实时需求优化 debounce 设置
+- **模型访问**：确保可以访问 `gpt-4o-realtime-preview` 模型
 
-### **Debug Strategies**
-- **Event Logging**: Enable comprehensive event debugging
-- **Connection Monitoring**: Track WebSocket connection health
-- **Performance Profiling**: Monitor CPU and memory usage during sessions
-- **Audio Pipeline**: Verify audio input/output processing
+### **调试策略**
+- **事件日志**：启用完整事件调试
+- **连接监控**：跟踪 WebSocket 连接健康状态
+- **性能分析**：监控会话期间的 CPU 和内存使用
+- **音频流水线**：确认音频输入/输出处理
 
-## 🚀 Next Steps
+## 🚀 下一步
 
-After mastering realtime voice agents:
-- **Production Deployment**: Scale realtime agents for production use
-- **Custom Integrations**: Build realtime voice into existing applications
-- **Advanced Features**: Explore cutting-edge realtime capabilities
-- **Multi-Modal Experiences**: Combine realtime voice with other modalities
+掌握 realtime 语音智能体后：
+- **生产部署**：扩展 realtime 智能体用于生产
+- **自定义集成**：将 realtime 语音构建到现有应用中
+- **高级功能**：探索前沿 realtime 能力
+- **多模态体验**：将 realtime 语音与其他模态结合

@@ -233,7 +233,7 @@ Respond in JSON format:
         return entities, relationships
     
     except Exception as e:
-        st.warning(f"Entity extraction error: {e}")
+        st.warning(f"实体提取错误：{e}")
         return [], []
 
 
@@ -357,28 +357,28 @@ Provide a comprehensive answer with inline citations [1], [2], etc. for each cla
 
 def main():
     st.set_page_config(
-        page_title="Knowledge Graph RAG with Citations",
+        page_title="带引用的知识图谱 RAG",
         page_icon="🔍",
         layout="wide"
     )
     
-    st.title("🔍 Knowledge Graph RAG with Verifiable Citations")
+    st.title("🔍 带可验证引用的知识图谱 RAG")
     st.markdown("""
-    This demo shows how **Knowledge Graph-based RAG** provides:
-    - **Multi-hop reasoning** across connected information
-    - **Verifiable source attribution** for every claim
-    - **Transparent reasoning traces** you can audit
+    此演示展示了基于**知识图谱的RAG**提供以下功能：
+    - **跨连接信息的多跳推理**
+    - **每个声明可验证的来源归属**
+    - **可审计的透明推理轨迹**
     
-    Unlike traditional vector RAG, every answer is traceable to its source documents.
+    与传统的向量RAG不同，每个答案都可以追溯到其源文档。
     """)
     
     # Sidebar configuration
-    st.sidebar.header("⚙️ Configuration")
+    st.sidebar.header("⚙️ 配置")
     
     neo4j_uri = st.sidebar.text_input("Neo4j URI", "bolt://localhost:7687")
-    neo4j_user = st.sidebar.text_input("Neo4j User", "neo4j")
-    neo4j_password = st.sidebar.text_input("Neo4j Password", type="password", value="password")
-    llm_model = st.sidebar.selectbox("LLM Model", ["llama3.2", "mistral", "phi3"])
+    neo4j_user = st.sidebar.text_input("Neo4j用户", "neo4j")
+    neo4j_password = st.sidebar.text_input("Neo4j密码", type="password", value="password")
+    llm_model = st.sidebar.selectbox("大语言模型", ["llama3.2", "mistral", "phi3"])
     
     # Initialize session state
     if 'graph_initialized' not in st.session_state:
@@ -386,10 +386,10 @@ def main():
         st.session_state.documents = []
     
     # Main content
-    tab1, tab2, tab3 = st.tabs(["📄 Add Documents", "❓ Ask Questions", "🔬 View Graph"])
+    tab1, tab2, tab3 = st.tabs(["📄 添加文档", "❓ 提问", "🔬 查看图表"])
     
     with tab1:
-        st.header("Step 1: Build Knowledge Graph from Documents")
+        st.header("步骤 1：从文档构建知识图谱")
         
         sample_docs = {
             "AI Research Paper": """
@@ -410,12 +410,12 @@ def main():
             """
         }
         
-        doc_choice = st.selectbox("Choose sample document:", list(sample_docs.keys()))
-        doc_text = st.text_area("Or paste your own document:", sample_docs[doc_choice], height=200)
-        doc_name = st.text_input("Document name:", doc_choice)
+        doc_choice = st.selectbox("选择示例文档：", list(sample_docs.keys()))
+        doc_text = st.text_area("或粘贴您自己的文档：", sample_docs[doc_choice], height=200)
+        doc_name = st.text_input("文档名称：", doc_choice)
         
-        if st.button("🔨 Extract & Add to Knowledge Graph"):
-            with st.spinner("Extracting entities and relationships..."):
+        if st.button("🔨 提取并添加到知识图谱"):
+            with st.spinner("正在提取实体和关系..."):
                 try:
                     graph = KnowledgeGraphManager(neo4j_uri, neo4j_user, neo4j_password)
                     entities, relationships = extract_entities_with_llm(doc_text, doc_name, llm_model)
@@ -428,13 +428,13 @@ def main():
                     
                     graph.close()
                     
-                    st.success(f"✅ Extracted {len(entities)} entities and {len(relationships)} relationships")
+                    st.success(f"✅ 提取了 {len(entities)} 个实体和 {len(relationships)} 个关系")
                     
-                    with st.expander("View Extracted Entities"):
+                    with st.expander("查看提取的实体"):
                         for e in entities:
                             st.write(f"**{e.name}** ({e.entity_type}): {e.description}")
                     
-                    with st.expander("View Extracted Relationships"):
+                    with st.expander("查看提取的关系"):
                         for r in relationships:
                             st.write(f"{r.source} --[{r.relation_type}]--> {r.target}: {r.description}")
                     
@@ -442,55 +442,55 @@ def main():
                     st.session_state.documents.append(doc_name)
                     
                 except Exception as e:
-                    st.error(f"Error: {e}")
-                    st.info("Make sure Neo4j is running and Ollama has the model pulled.")
+                    st.error(f"错误: {e}")
+                    st.info("确保 Neo4j 正在运行并且 Ollama 已拉取模型")
     
     with tab2:
-        st.header("Step 2: Ask Questions with Verifiable Answers")
+        st.header("步骤 2：提出可验证答案的问题")
         
         if not st.session_state.graph_initialized:
-            st.warning("⚠️ Please add documents to the knowledge graph first.")
+            st.warning("⚠️ 请先将文档添加到知识图谱中。")
         else:
-            st.info(f"📚 Knowledge graph contains documents: {', '.join(st.session_state.documents)}")
+            st.info(f"📚 知识图谱包含文档: {', '.join(st.session_state.documents)}")
         
-        query = st.text_input("Enter your question:", "What are the key concepts in GraphRAG and who developed it?")
+        query = st.text_input("输入您的问题：", "What are the key concepts in GraphRAG and who developed it?")
         
-        if st.button("🔍 Ask with Citations"):
-            with st.spinner("Traversing knowledge graph and generating answer..."):
+        if st.button("🔍 带引用提问"):
+            with st.spinner("遍历知识图谱并生成答案..."):
                 try:
                     graph = KnowledgeGraphManager(neo4j_uri, neo4j_user, neo4j_password)
                     result = generate_answer_with_citations(query, graph, llm_model)
                     graph.close()
                     
                     # Display reasoning trace
-                    st.subheader("🧠 Reasoning Trace")
+                    st.subheader("🧠 推理追踪")
                     for step in result.reasoning_trace:
                         st.write(step)
                     
                     # Display answer
-                    st.subheader("💬 Answer")
+                    st.subheader("💬 回答")
                     st.markdown(result.answer)
                     
                     # Display citations
-                    st.subheader("📚 Source Citations")
+                    st.subheader("📚 来源引用")
                     if result.citations:
                         for i, citation in enumerate(result.citations):
-                            with st.expander(f"Citation {i+1}: {citation.source_document}"):
-                                st.write(f"**Source Document:** {citation.source_document}")
-                                st.write(f"**Source Text:** {citation.source_text}")
-                                st.write(f"**Confidence:** {citation.confidence:.0%}")
-                                st.write(f"**Reasoning Path:** {' → '.join(citation.reasoning_path)}")
+                            with st.expander(f"引用 {i+1}: {citation.source_document}"):
+                                st.write(f"**源文档:** {citation.source_document}")
+                                st.write(f"**源文本:** {citation.source_text}")
+                                st.write(f"**置信度:** {citation.confidence:.0%}")
+                                st.write(f"**推理路径:** {' → '.join(citation.reasoning_path)}")
                     else:
-                        st.info("No specific citations extracted for this answer.")
+                        st.info("此答案未提取到特定引用。")
                         
                 except Exception as e:
-                    st.error(f"Error: {e}")
+                    st.error(f"错误: {e}")
     
     with tab3:
-        st.header("🔬 Knowledge Graph Visualization")
-        st.info("This tab shows the structure of your knowledge graph.")
+        st.header("🔬 知识图谱可视化")
+        st.info("此标签显示您的知识图谱结构。")
         
-        if st.button("📊 Show Graph Statistics"):
+        if st.button("📊 显示图表统计"):
             try:
                 graph = KnowledgeGraphManager(neo4j_uri, neo4j_user, neo4j_password)
                 with graph.driver.session() as session:
@@ -503,18 +503,18 @@ def main():
                 
                 graph.close()
             except Exception as e:
-                st.error(f"Error connecting to Neo4j: {e}")
+                st.error(f"连接Neo4j时出错: {e}")
         
-        if st.button("🗑️ Clear Graph"):
+        if st.button("🗑️ 清除图表"):
             try:
                 graph = KnowledgeGraphManager(neo4j_uri, neo4j_user, neo4j_password)
                 graph.clear_graph()
                 graph.close()
                 st.session_state.graph_initialized = False
                 st.session_state.documents = []
-                st.success("Graph cleared!")
+                st.success("图表已清除！")
             except Exception as e:
-                st.error(f"Error: {e}")
+                st.error(f"错误: {e}")
 
 
 if __name__ == "__main__":

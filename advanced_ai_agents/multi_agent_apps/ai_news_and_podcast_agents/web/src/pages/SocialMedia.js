@@ -65,7 +65,7 @@ const SocialMedia = () => {
          });
       } catch (error) {
          console.error('Error fetching social media posts:', error);
-         setError('Failed to load social media posts');
+         setError('加载社交媒体帖子失败');
       } finally {
          setLoading(false);
       }
@@ -203,7 +203,7 @@ const SocialMedia = () => {
                      <div className="absolute inset-0 bg-emerald-500 opacity-30 blur-md rounded-full"></div>
                   </div>
                </div>
-               <h1 className="text-2xl font-medium text-gray-100 ml-14">Your Social</h1>
+               <h1 className="text-2xl font-medium text-gray-100 ml-14">您的社交</h1>
             </div>
             {activeTab !== 'stats' && activeTab !== 'setup' && (
                <div className="flex items-center space-x-2">
@@ -212,7 +212,7 @@ const SocialMedia = () => {
                         type="text"
                         value={filters.search}
                         onChange={e => handleFilterChange('search', e.target.value)}
-                        placeholder="Search posts..."
+                        placeholder="搜索帖子..."
                         className="w-full pl-10 pr-4 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-md focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 text-gray-300 transition-all"
                      />
                      <div className="absolute left-3 top-2.5 text-gray-500">
@@ -236,7 +236,7 @@ const SocialMedia = () => {
                      onClick={() => setIsFilterOpen(!isFilterOpen)}
                      className="flex items-center justify-center p-2 bg-gradient-to-r from-gray-800 to-gray-900 border border-gray-700 rounded-sm shadow-md hover:border-gray-600 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors duration-200"
                      aria-expanded={isFilterOpen}
-                     aria-label="Toggle filters"
+                     aria-label="切换过滤器"
                   >
                      <svg
                         xmlns="http://www.w3.org/2000/svg"

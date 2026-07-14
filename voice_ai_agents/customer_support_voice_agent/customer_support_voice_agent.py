@@ -40,7 +40,7 @@ def init_session_state():
 
 def sidebar_config():
     with st.sidebar:
-        st.title("🔑 Configuration")
+        st.title("🔑 配置")
         st.markdown("---")
         
         st.session_state.qdrant_url = st.text_input(
@@ -49,39 +49,39 @@ def sidebar_config():
             type="password"
         )
         st.session_state.qdrant_api_key = st.text_input(
-            "Qdrant API Key",
+            "Qdrant API 密钥",
             value=st.session_state.qdrant_api_key,
             type="password"
         )
         st.session_state.firecrawl_api_key = st.text_input(
-            "Firecrawl API Key",
+            "Firecrawl API 密钥",
             value=st.session_state.firecrawl_api_key,
             type="password"
         )
         st.session_state.openai_api_key = st.text_input(
-            "OpenAI API Key",
+            "OpenAI API 密钥",
             value=st.session_state.openai_api_key,
             type="password"
         )
         
         st.markdown("---")
         st.session_state.doc_url = st.text_input(
-            "Documentation URL",
+            "文档URL",
             value=st.session_state.doc_url,
             placeholder="https://docs.example.com"
         )
         
         st.markdown("---")
-        st.markdown("### 🎤 Voice Settings")
+        st.markdown("### 🎤 语音设置")
         voices = ["alloy", "ash", "ballad", "coral", "echo", "fable", "onyx", "nova", "sage", "shimmer", "verse"]
         st.session_state.selected_voice = st.selectbox(
             "Select Voice",
             options=voices,
             index=voices.index(st.session_state.selected_voice),
-            help="Choose the voice for the audio response"
+            help="选择音频回复的语音"
         )
         
-        if st.button("Initialize System", type="primary"):
+        if st.button("初始化系统", type="primary"):
             if all([
                 st.session_state.qdrant_url,
                 st.session_state.qdrant_api_key,
@@ -92,21 +92,21 @@ def sidebar_config():
                 progress_placeholder = st.empty()
                 with progress_placeholder.container():
                     try:
-                        st.markdown("🔄 Setting up Qdrant connection...")
+                        st.markdown("🔄 正在设置 Qdrant 连接...")
                         client, embedding_model = setup_qdrant_collection(
                             st.session_state.qdrant_url,
                             st.session_state.qdrant_api_key
                         )
                         st.session_state.client = client
                         st.session_state.embedding_model = embedding_model
-                        st.markdown("✅ Qdrant setup complete!")
+                        st.markdown("✅ Qdrant 设置完成！")
                         
-                        st.markdown("🔄 Crawling documentation pages...")
+                        st.markdown("🔄 正在爬取文档页面...")
                         pages = crawl_documentation(
                             st.session_state.firecrawl_api_key,
                             st.session_state.doc_url
                         )
-                        st.markdown(f"✅ Crawled {len(pages)} documentation pages!")
+                        st.markdown(f"✅ 已抓取 {len(pages)} 个文档页面！")
                         
                         store_embeddings(
                             client,
@@ -122,12 +122,12 @@ def sidebar_config():
                         st.session_state.tts_agent = tts_agent
                         
                         st.session_state.setup_complete = True
-                        st.success("✅ System initialized successfully!")
+                        st.success("✅ 系统初始化成功！")
                         
                     except Exception as e:
-                        st.error(f"Error during setup: {str(e)}")
+                        st.error(f"设置时出错: {str(e)}")
             else:
-                st.error("Please fill in all the required fields!")
+                st.error("请填写所有必填字段！")
 
 def setup_qdrant_collection(qdrant_url: str, qdrant_api_key: str, collection_name: str = "docs_embeddings"):
     client = QdrantClient(url=qdrant_url, api_key=qdrant_api_key)
@@ -263,7 +263,7 @@ async def process_query(
         search_results = search_response.points if hasattr(search_response, 'points') else []
         
         if not search_results:
-            raise Exception("No relevant documents found in the vector database")
+            raise Exception("向量数据库中未找到相关文档")
         
         context = "Based on the following documentation:\n\n"
         for result in search_results:
@@ -320,7 +320,7 @@ async def process_query(
 
 def run_streamlit():
     st.set_page_config(
-        page_title="Customer Support Voice Agent",
+        page_title="客户技术支持语音客服",
         page_icon="🎙️",
         layout="wide"
     )
@@ -328,24 +328,24 @@ def run_streamlit():
     init_session_state()
     sidebar_config()
     
-    st.title("🎙️ Customer Support Voice Agent")
+    st.title("🎙️ 客户支持语音智能体")
     st.markdown("""
-    Get OpenAI SDK voice-powered answers to your documentation questions! Simply:
-    1. Configure your API keys in the sidebar
-    2. Enter the documentation URL you want to learn about or have questions about
-    3. Ask your question below and get both text and voice responses
+    获取 OpenAI SDK 语音驱动的文档问题解答！只需：
+    1. 在侧边栏中配置您的 API 密钥
+    2. 输入您想要学习或有疑问的文档 URL
+    3. 在下方提出您的问题，即可获得文本和语音响应
     """)
     
     query = st.text_input(
-        "What would you like to know about the documentation?",
-        placeholder="e.g., How do I authenticate API requests?",
+        "您想了解文档的哪些内容？",
+        placeholder="例如：我如何验证 API 请求？",
         disabled=not st.session_state.setup_complete
     )
     
     if query and st.session_state.setup_complete:
-        with st.status("Processing your query...", expanded=True) as status:
+        with st.status("正在处理您的查询...", expanded=True) as status:
             try:
-                st.markdown("🔄 Searching documentation and generating response...")
+                st.markdown("🔄 正在搜索文档并生成响应...")
                 result = asyncio.run(process_query(
                     query,
                     st.session_state.client,
@@ -359,35 +359,35 @@ def run_streamlit():
                 if result["status"] == "success":
                     status.update(label="✅ Query processed!", state="complete")
                     
-                    st.markdown("### Response:")
+                    st.markdown("### 响应:")
                     st.write(result["text_response"])
                     
                     if "audio_path" in result:
-                        st.markdown(f"### 🔊 Audio Response (Voice: {st.session_state.selected_voice})")
+                        st.markdown(f"### 🔊 音频响应（语音：{st.session_state.selected_voice}）")
                         st.audio(result["audio_path"], format="audio/mp3", start_time=0)
                         
                         with open(result["audio_path"], "rb") as audio_file:
                             audio_bytes = audio_file.read()
                             st.download_button(
-                                label="📥 Download Audio Response",
+                                label="📥 下载音频回复",
                                 data=audio_bytes,
                                 file_name=f"voice_response_{st.session_state.selected_voice}.mp3",
                                 mime="audio/mp3"
                             )
                     
-                    st.markdown("### Sources:")
+                    st.markdown("### 来源：")
                     for source in result["sources"]:
                         st.markdown(f"- {source}")
                 else:
                     status.update(label="❌ Error processing query", state="error")
-                    st.error(f"Error: {result.get('error', 'Unknown error occurred')}")
+                    st.error(f"错误: {result.get('error', 'Unknown error occurred')}")
                     
             except Exception as e:
                 status.update(label="❌ Error processing query", state="error")
-                st.error(f"Error processing query: {str(e)}")
+                st.error(f"处理查询时出错: {str(e)}")
     
     elif not st.session_state.setup_complete:
-        st.info("👈 Please configure the system using the sidebar first!")
+        st.info("👈 请先在侧边栏配置系统！")
 
 if __name__ == "__main__":
     run_streamlit()

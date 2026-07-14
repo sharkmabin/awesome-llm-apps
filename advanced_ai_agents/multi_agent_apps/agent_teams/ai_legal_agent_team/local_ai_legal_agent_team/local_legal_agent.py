@@ -33,42 +33,42 @@ def process_document(uploaded_file, vector_db: Qdrant):
             f.write(uploaded_file.getbuffer())
 
         try:
-            st.write("Processing document...")
+            st.write("正在处理文档...")
             # Create knowledge base with local embedder
             knowledge_base = Knowledge(
                 vector_db=vector_db
             )
             
-            st.write("Loading knowledge base...")
+            st.write("正在加载知识库...")
             knowledge_base.add_content(path=temp_file_path)
             
-            st.write("Knowledge base ready!")
+            st.write("知识库准备就绪！")
             return knowledge_base
             
         except Exception as e:
-            raise Exception(f"Error processing document: {str(e)}")
+            raise Exception(f"处理文档时出错: {str(e)}")
 
 def main():
-    st.set_page_config(page_title="Local Legal Document Analyzer", layout="wide")
+    st.set_page_config(page_title="本地法律文件分析器", layout="wide")
     init_session_state()
 
-    st.title("Local AI Legal Agent Team")
+    st.title("本地AI法律顾问团队")
 
     # Initialize local Qdrant
     if not st.session_state.vector_db:
         try:
             st.session_state.vector_db = init_qdrant()
-            st.success("Connected to local Qdrant!")
+            st.success("已连接到本地 Qdrant！")
         except Exception as e:
-            st.error(f"Failed to connect to Qdrant: {str(e)}")
+            st.error(f"连接 Qdrant 失败：{str(e)}")
             return
 
     # Document upload section
-    st.header("📄 Document Upload")
-    uploaded_file = st.file_uploader("Upload Legal Document", type=['pdf'])
+    st.header("📄 文件上传")
+    uploaded_file = st.file_uploader("上传法律文件", type=['pdf'])
     
     if uploaded_file:
-        with st.spinner("Processing document..."):
+        with st.spinner("正在处理文档..."):
             try:
                 knowledge_base = process_document(uploaded_file, st.session_state.vector_db)
                 st.session_state.knowledge_base = knowledge_base
@@ -132,13 +132,13 @@ def main():
                     markdown=True
                 )
                 
-                st.success("✅ Document processed and team initialized!")
+                st.success("✅ 文档已处理并初始化团队！")
                     
             except Exception as e:
-                st.error(f"Error processing document: {str(e)}")
+                st.error(f"处理文档时出错: {str(e)}")
 
         st.divider()
-        st.header("🔍 Analysis Options")
+        st.header("🔍 分析选项")
         analysis_type = st.selectbox(
             "Select Analysis Type",
             [
@@ -152,11 +152,11 @@ def main():
 
     # Main content area
     if not st.session_state.vector_db:
-        st.info("👈 Waiting for Qdrant connection...")
+        st.info("👈 等待Qdrant连接...")
     elif not uploaded_file:
-        st.info("👈 Please upload a legal document to begin analysis")
+        st.info("👈 请上传法律文件以开始分析")
     elif st.session_state.legal_team:
-        st.header("Document Analysis")
+        st.header("文档分析")
   
         analysis_configs = {
             "Contract Review": {
@@ -187,16 +187,16 @@ def main():
         }
 
         st.info(f"📋 {analysis_configs[analysis_type]['description']}")
-        st.write(f"🤖 Active Agents: {', '.join(analysis_configs[analysis_type]['agents'])}")
+        st.write(f"🤖 活跃智能体: {', '.join(analysis_configs[analysis_type]['agents'])}")
 
         user_query = st.text_area(
-            "Enter your specific query:",
-            help="Add any specific questions or points you want to analyze"
+            "输入您的具体查询：",
+            help="添加任何您想要分析的特定问题或要点"
         )
 
         if st.button("Analyze"):
             if user_query or analysis_type != "Custom Query":
-                with st.spinner("Analyzing document..."):
+                with st.spinner("正在分析文档..."):
                     try:
                         # Combine predefined and user queries
                         if analysis_type != "Custom Query":
@@ -216,10 +216,10 @@ def main():
                         response: RunOutput = st.session_state.legal_team.run(combined_query)
                         
                         # Display results in tabs
-                        tabs = st.tabs(["Analysis", "Key Points", "Recommendations"])
+                        tabs = st.tabs(["Analysis", "关键要点", "Recommendations"])
                         
                         with tabs[0]:
-                            st.markdown("### Detailed Analysis")
+                            st.markdown("### 详细分析")
                             if response.content:
                                 st.markdown(response.content)
                             else:
@@ -228,7 +228,7 @@ def main():
                                         st.markdown(message.content)
                         
                         with tabs[1]:
-                            st.markdown("### Key Points")
+                            st.markdown("### 关键要点")
                             key_points_response: RunOutput = st.session_state.legal_team.run(
                                 f"""Based on this previous analysis:    
                                 {response.content}
@@ -260,11 +260,11 @@ def main():
                                         st.markdown(message.content)
 
                     except Exception as e:
-                        st.error(f"Error during analysis: {str(e)}")
+                        st.error(f"分析过程中出现错误: {str(e)}")
             else:
-                st.warning("Please enter a query or select an analysis type")
+                st.warning("请输入查询内容或选择分析类型")
     else:
-        st.info("Please upload a legal document to begin analysis")
+        st.info("请上传法律文件开始分析")
 
 if __name__ == "__main__":
     main()

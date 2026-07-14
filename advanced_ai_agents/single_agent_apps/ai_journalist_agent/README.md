@@ -1,42 +1,42 @@
-## 🗞️ AI Journalist Agent 
+## 🗞️ AI 新闻记者智能体
 
-This Streamlit app is an AI-powered journalist agent that generates high-quality articles using OpenAI GPT-4o. It automates the process of researching, writing, and editing articles, allowing you to create compelling content on any topic with ease.
+这个 Streamlit 应用是一个 AI 驱动的新闻记者智能体，使用 OpenAI GPT-4o 生成高质量文章。它自动化文章研究、写作和编辑流程，让你轻松围绕任意主题创建有吸引力的内容。
 
-### Features
-- Searches the web for relevant information on a given topic
-- Writes well-structured, informative, and engaging articles
-- Edits and refines the generated content to meet the high standards of the New York Times
+### 功能
+- 在 Web 上搜索给定主题的相关信息
+- 撰写结构良好、信息丰富且有吸引力的文章
+- 编辑并优化生成内容，使其达到 New York Times 的高标准
 
-### How to get Started?
+### 如何开始？
 
-1. Clone the GitHub repository
+1. 克隆 GitHub 仓库
 
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd advanced_ai_agents/single_agent_apps/ai_journalist_agent
 ```
-2. Install the required dependencies:
+2. 安装所需依赖：
 
 ```bash
 pip install -r requirements.txt
 ```
-3. Get your OpenAI API Key
+3. 获取你的 OpenAI API Key
+   - 默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
 
-- Sign up for an [OpenAI account](https://platform.openai.com/) (or the LLM provider of your choice) and obtain your API key.
+- 注册 [OpenAI account](https://platform.openai.com/)（或你选择的 LLM provider）并获取 API key。
 
-4. Get your SerpAPI Key
+4. 获取你的 SerpAPI Key
 
-- Sign up for an [SerpAPI account](https://serpapi.com/) and obtain your API key.
+- 注册 [SerpAPI account](https://serpapi.com/) 并获取 API key。
 
-5. Run the Streamlit App
+5. 运行 Streamlit 应用
 ```bash
 streamlit run journalist_agent.py
 ```
 
-### How it Works?
+### 工作原理？
 
-The AI Journalist Agent utilizes three main components:
-- Searcher: Responsible for generating search terms based on the given topic and searching the web for relevant URLs using the SerpAPI.
-- Writer: Retrieves the text from the provided URLs using the NewspaperToolkit and writes a high-quality article based on the extracted information.
-- Editor: Coordinates the workflow between the Searcher and Writer, and performs final editing and refinement of the generated article.
-
+AI Journalist Agent 使用三个主要组件：
+- Searcher：负责基于给定主题生成搜索词，并使用 SerpAPI 在 Web 上搜索相关 URL。
+- Writer：使用 NewspaperToolkit 从提供的 URL 中检索文本，并基于提取信息撰写高质量文章。
+- Editor：协调 Searcher 和 Writer 之间的工作流，并对生成文章进行最终编辑和优化。

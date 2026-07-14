@@ -105,7 +105,7 @@ def initialize_models():
             
             return True
         except Exception as e:
-            st.error(f"Failed to connect to Qdrant: {str(e)}")
+            st.error(f"连接 Qdrant 失败：{str(e)}")
             return False
     return False
 
@@ -130,7 +130,7 @@ def process_document(file) -> List[Document]:
         
         return texts
     except Exception as e:
-        st.error(f"Error processing document: {e}")
+        st.error(f"处理文档时出错: {e}")
         return []
 
 def create_routing_agent() -> Agent:
@@ -180,10 +180,10 @@ def route_query(question: str) -> Optional[DatabaseType]:
         
         confidence_threshold = 0.5
         if best_score >= confidence_threshold and best_db_type:
-            st.success(f"Using vector similarity routing: {best_db_type} (confidence: {best_score:.3f})")
+            st.success(f"使用向量相似性路由：{best_db_type}（置信度：{best_score:.3f}）")
             return best_db_type
             
-        st.warning(f"Low confidence scores (below {confidence_threshold}), falling back to LLM routing")
+        st.warning(f"低置信度分数（低于{confidence_threshold}），回退到LLM路由")
         
         # Fallback to LLM routing
         routing_agent = create_routing_agent()
@@ -195,14 +195,14 @@ def route_query(question: str) -> Optional[DatabaseType]:
                   .translate(str.maketrans('', '', '`\'"')))
         
         if db_type in COLLECTIONS:
-            st.success(f"Using LLM routing decision: {db_type}")
+            st.success(f"使用LLM路由决策: {db_type}")
             return db_type
             
-        st.warning("No suitable database found, will use web search fallback")
+        st.warning("未找到合适的数据库，将使用网络搜索后备")
         return None
         
     except Exception as e:
-        st.error(f"Routing error: {str(e)}")
+        st.error(f"路由错误：{str(e)}")
         return None
 
 def create_fallback_agent(chat_model: BaseLanguageModel):
@@ -253,14 +253,14 @@ def query_database(db: Qdrant, question: str) -> tuple[str, list]:
             response = retrieval_chain.invoke({"input": question})
             return response['answer'], relevant_docs
         
-        raise ValueError("No relevant documents found in database")
+        raise ValueError("数据库中未找到相关文档")
 
     except Exception as e:
-        st.error(f"Error: {str(e)}")
+        st.error(f"错误: {str(e)}")
         return "I encountered an error. Please try rephrasing your question.", []
     
 def _handle_web_fallback(question: str) -> tuple[str, list]:
-    st.info("No relevant documents found. Searching web...")
+    st.info("未找到相关文档。正在搜索网络...")
     fallback_agent = create_fallback_agent(st.session_state.llm)
     
     with st.spinner('Researching...'):
@@ -284,8 +284,8 @@ def _handle_web_fallback(question: str) -> tuple[str, list]:
 
 def main():
     """Main application function."""
-    st.set_page_config(page_title="RAG Agent with Database Routing", page_icon="📚")
-    st.title("📠 RAG Agent with Database Routing")
+    st.set_page_config(page_title="使用数据库路由的 RAG Agent", page_icon="📚")
+    st.title("📠 基于数据库路由的 RAG 智能体")
     
     # Sidebar for API keys and configuration
     with st.sidebar:
@@ -293,7 +293,7 @@ def main():
         
         # OpenAI API Key
         api_key = st.text_input(
-            "Enter OpenAI API Key:",
+            "输入 OpenAI API 密钥：",
             type="password",
             value=st.session_state.openai_api_key,
             key="api_key_input"
@@ -301,13 +301,13 @@ def main():
         
         # Qdrant Configuration
         qdrant_url = st.text_input(
-            "Enter Qdrant URL:",
+            "输入 Qdrant URL：",
             value=st.session_state.qdrant_url,
-            help="Example: https://your-cluster.qdrant.tech"
+            help="示例：https://your-cluster.qdrant.tech"
         )
         
         qdrant_api_key = st.text_input(
-            "Enter Qdrant API Key:",
+            "输入 Qdrant API 密钥：",
             type="password",
             value=st.session_state.qdrant_api_key
         )
@@ -325,31 +325,31 @@ def main():
             st.session_state.qdrant_url and 
             st.session_state.qdrant_api_key):
             if initialize_models():
-                st.success("Connected to OpenAI and Qdrant successfully!")
+                st.success("已成功连接到 OpenAI 和 Qdrant！")
             else:
-                st.error("Failed to initialize. Please check your credentials.")
+                st.error("初始化失败。请检查您的凭证。")
         else:
-            st.warning("Please enter all required credentials to continue")
+            st.warning("请输入所有必需的凭证以继续")
             st.stop()
 
         st.markdown("---")
 
-    st.header("Document Upload")
-    st.info("Upload documents to populate the databases. Each tab corresponds to a different database.")
+    st.header("文档上传")
+    st.info("上传文档以填充数据库。每个标签页对应一个不同的数据库。")
     tabs = st.tabs([collection_config.name for collection_config in COLLECTIONS.values()])
     
     for (collection_type, collection_config), tab in zip(COLLECTIONS.items(), tabs):
         with tab:
             st.write(collection_config.description)
             uploaded_files = st.file_uploader(
-                f"Upload PDF documents to {collection_config.name}",
+                f"将 PDF 文档上传到 {collection_config.name}",
                 type="pdf",
                 key=f"upload_{collection_type}",
                 accept_multiple_files=True  
             )
             
             if uploaded_files:
-                with st.spinner('Processing documents...'):
+                with st.spinner('正在处理文档...'):
                     all_texts = []
                     for uploaded_file in uploaded_files:
                         texts = process_document(uploaded_file)
@@ -358,29 +358,29 @@ def main():
                     if all_texts:
                         db = st.session_state.databases[collection_type]
                         db.add_documents(all_texts)
-                        st.success("Documents processed and added to the database!")
+                        st.success("文档已处理并添加到数据库！")
     
     # Query section
-    st.header("Ask Questions")
-    st.info("Enter your question below to find answers from the relevant database.")
-    question = st.text_input("Enter your question:")
+    st.header("提问")
+    st.info("在下方输入您的问题，从相关数据库中查找答案。")
+    question = st.text_input("输入您的问题：")
     
     if question:
-        with st.spinner('Finding answer...'):
+        with st.spinner('正在查找答案...'):
             # Route the question
             collection_type = route_query(question)
             
             if collection_type is None:
                 # Use web search fallback directly
                 answer, relevant_docs = _handle_web_fallback(question)
-                st.write("### Answer (from web search)")
+                st.write("### 网络搜索答案")
                 st.write(answer)
             else:
                 # Display routing information and query the database
-                st.info(f"Routing question to: {COLLECTIONS[collection_type].name}")
+                st.info(f"正在路由问题至：{COLLECTIONS[collection_type].name}")
                 db = st.session_state.databases[collection_type]
                 answer, relevant_docs = query_database(db, question)
-                st.write("### Answer")
+                st.write("### 答案")
                 st.write(answer)
 
 if __name__ == "__main__":

@@ -339,7 +339,7 @@ const PostItem = ({ post, onPostClick }) => {
                      } transition-colors duration-300 text-xs`}
                   >
                      <ExternalLink className="w-3 h-3" />
-                     <span>View details</span>
+                     <span>查看详情</span>
                   </div>
                </div>
             </div>

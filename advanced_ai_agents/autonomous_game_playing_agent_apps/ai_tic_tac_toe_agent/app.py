@@ -21,7 +21,7 @@ nest_asyncio.apply()
 
 # Page configuration
 st.set_page_config(
-    page_title="Agent Tic Tac Toe",
+    page_title="智能体井字棋",
     page_icon="🎮",
     layout="wide",
     initial_sidebar_state="expanded",
@@ -50,7 +50,7 @@ def main():
     # App header
     ####################################################################
     st.markdown(
-        "<h1 class='main-title'>Watch Agents play Tic Tac Toe</h1>",
+        "<h1 class='main-title'>观看智能体玩井字棋</h1>",
         unsafe_allow_html=True,
     )
 
@@ -63,7 +63,7 @@ def main():
         st.session_state.move_history = []
 
     with st.sidebar:
-        st.markdown("### Game Controls")
+        st.markdown("### 游戏控制")
         model_options = {
             "gpt-4o": "openai:gpt-4o",
             "o3-mini": "openai:o3-mini",
@@ -101,20 +101,20 @@ def main():
         
         if missing_keys:
             st.error(f"""
-            🔑 **Missing API Keys:**
+            🔑 **缺少 API 密钥:**
             
             {chr(10).join(f"• {key}" for key in missing_keys)}
             
-            **To fix this:**
-            1. Create a `.env` file in this directory
-            2. Add your API keys:
+            **修复方法:**
+            1. 在此目录创建 `.env` 文件
+            2. 添加您的 API 密钥:
             ```
             OPENAI_API_KEY=your_key_here
             ANTHROPIC_API_KEY=your_key_here  
             GOOGLE_API_KEY=your_key_here
             GROQ_API_KEY=your_key_here
             ```
-            3. Restart the app
+            3. 重启应用程序
             """)
 
         ################################################################
@@ -123,7 +123,7 @@ def main():
         col1, col2 = st.columns(2)
         with col1:
             if not st.session_state.game_started:
-                if st.button("▶️ Start Game", disabled=bool(missing_keys)):
+                if st.button("▶️ 开始游戏", disabled=bool(missing_keys)):
                     st.session_state.player_x, st.session_state.player_o = (
                         get_tic_tac_toe_players(
                             model_x=model_options[selected_p_x],
@@ -140,13 +140,13 @@ def main():
                 game_over, _ = st.session_state.game_board.get_game_state()
                 if not game_over:
                     if st.button(
-                        "⏸️ Pause" if not st.session_state.game_paused else "▶️ Resume"
+                        "⏸️ 暂停" if not st.session_state.game_paused else "▶️ 恢复"
                     ):
                         st.session_state.game_paused = not st.session_state.game_paused
                         st.rerun()
         with col2:
             if st.session_state.game_started:
-                if st.button("🔄 New Game"):
+                if st.button("🔄 新游戏"):
                     st.session_state.player_x, st.session_state.player_o = (
                         get_tic_tac_toe_players(
                             model_x=model_options[selected_p_x],
@@ -184,9 +184,9 @@ def main():
             if winner_player:
                 winner_num = "1" if winner_player == "X" else "2"
                 winner_model = selected_p_x if winner_player == "X" else selected_p_o
-                st.success(f"🏆 Game Over! Player {winner_num} ({winner_model}) wins!")
+                st.success(f"🏆 游戏结束！玩家 {winner_num} ({winner_model}) 获胜！")
             else:
-                st.info("🤝 Game Over! It's a draw!")
+                st.info("🤝 游戏结束！平局！")
         else:
             # Show current player status
             current_player = st.session_state.game_board.current_player
@@ -206,7 +206,7 @@ def main():
                 f"""<div class="thinking-container">
                     <div class="agent-thinking">
                         <div style="margin-right: 10px; display: inline-block;">🔄</div>
-                        Player {player_num} ({current_model_name}) is thinking...
+                        玩家 {player_num} ({current_model_name}) 正在思考...
                     </div>
                 </div>""",
                 unsafe_allow_html=True,
@@ -246,24 +246,24 @@ Respond with ONLY two numbers for row and column, e.g. "1 2".""",
                     )
 
                     logger.info(
-                        f"Move {move_number}: Player {player_num} ({current_model_name}) placed at position ({row}, {col})"
+                        f"移动 {move_number}: 玩家 {player_num} ({current_model_name}) 位于位置 ({row}, {col})"
                     )
                     logger.info(
-                        f"Board state:\n{st.session_state.game_board.get_board_state()}"
+                        f"面板状态：\n{st.session_state.game_board.get_board_state()}"
                     )
 
                     # Check game state after move
                     game_over, status = st.session_state.game_board.get_game_state()
                     if game_over:
-                        logger.info(f"Game Over - {status}")
+                        logger.info(f"游戏结束 - {status}")
                         if "wins" in status:
-                            st.success(f"🏆 Game Over! {status}")
+                            st.success(f"🏆 游戏结束！{status}")
                         else:
-                            st.info(f"🤝 Game Over! {status}")
+                            st.info(f"🤝 游戏结束！{status}")
                         st.session_state.game_paused = True
                     st.rerun()
                 else:
-                    logger.error(f"Invalid move attempt: {message}")
+                    logger.error(f"无效的移动尝试：{message}")
                     response: RunOutput = current_agent.run(
                         f"""\
 Invalid move: {message}
@@ -277,31 +277,31 @@ Respond with ONLY two numbers for row and column, e.g. "1 2".""",
                     st.rerun()
 
             except Exception as e:
-                logger.error(f"Error processing move: {str(e)}")
-                st.error(f"Error processing move: {str(e)}")
+                logger.error(f"处理移动操作时出错：{str(e)}")
+                st.error(f"处理移动操作时出错：{str(e)}")
                 st.rerun()
     else:
-        st.info("👈 Press 'Start Game' to begin!")
+        st.info("👈 点击'开始游戏'以开始！")
 
     ####################################################################
     # About section
     ####################################################################
     st.sidebar.markdown(f"""
-    ### 🎮 Agent Tic Tac Toe Battle
-    Watch two agents compete in real-time!
+    ### 🎮 智能体井字棋对战
+    观看两个智能体实时竞争！
 
-    **Current Players:**
-    * 🔵 Player X: `{selected_p_x}`
-    * 🔴 Player O: `{selected_p_o}`
+    **当前玩家：**
+    * 🔵 玩家 X：`{selected_p_x}`
+    * 🔴 玩家 O：`{selected_p_o}`
 
-    **How it Works:**
-    Each Agent analyzes the board and employs strategic thinking to:
-    * 🏆 Find winning moves
-    * 🛡️ Block opponent victories
-    * ⭐ Control strategic positions
-    * 🤔 Plan multiple moves ahead
+    **工作原理：**
+    每个智能体分析棋盘并运用战略思维来：
+    * 🏆 寻找获胜步骤
+    * 🛡️ 阻挡对手胜利
+    * ⭐ 控制战略位置
+    * 🤔 规划多步 ahead
 
-    Built with Streamlit and Agno
+    使用 Streamlit 和 Agno 构建
     """)
 
 

@@ -66,7 +66,7 @@ const Home = () => {
                   showWelcome ? 'opacity-100' : 'opacity-0'
                }`}
             >
-               Welcome to Beifong's: Your Junk-Free, Personalized Informations and Podcasts.
+               欢迎来到 Beifong：您的无垃圾、个性化信息和播客平台。
             </div>
          </div>
          <div className="bg-gradient-to-br from-gray-800 to-gray-900 shadow-lg rounded-sm relative overflow-hidden">
@@ -125,14 +125,14 @@ const Home = () => {
                            </svg>
                         </div>
                         <div>
-                           <h3 className={cardTitleClasses}>Browse Articles</h3>
+                           <h3 className={cardTitleClasses}>浏览文章</h3>
                            <p className={cardDescriptionClasses}>
-                              Latest articles from your curated sources.
+                              来自您精选来源的最新文章。
                            </p>
                         </div>
                      </div>
                      <Link to="/articles" className={cardButtonClasses}>
-                        View Articles
+                        查看文章
                      </Link>
                   </div>
                   <div
@@ -205,14 +205,14 @@ const Home = () => {
                            </svg>
                         </div>
                         <div>
-                           <h3 className={cardTitleClasses}>Listen to Podcasts</h3>
+                           <h3 className={cardTitleClasses}>收听播客</h3>
                            <p className={cardDescriptionClasses}>
-                              Podcasts from your curated sources.
+                              来自您精选来源的播客
                            </p>{' '}
                         </div>
                      </div>
                      <Link to="/podcasts" className={cardButtonClasses}>
-                        Browse Podcasts
+                        浏览播客
                      </Link>
                   </div>
 
@@ -303,12 +303,12 @@ const Home = () => {
                         <div>
                            <h3 className={cardTitleClasses}>Studio</h3>
                            <p className={cardDescriptionClasses}>
-                              Craft custom podcast from your sources.
+                              从您的资源创建自定义播客。
                            </p>{' '}
                         </div>
                      </div>
                      <Link to="/studio" className={cardButtonClasses}>
-                        Open Studio
+                        打开工作室
                      </Link>
                   </div>
                   <div
@@ -363,12 +363,12 @@ const Home = () => {
                         <div>
                            <h3 className={cardTitleClasses}>Voyager</h3>
                            <p className={cardDescriptionClasses}>
-                              Monitor system processes, manage tasks etc...
+                              监控系统进程，管理任务等...
                            </p>
                         </div>
                      </div>
                      <Link to="/voyager" className={cardButtonClasses}>
-                        Launch Voyager
+                        启动Voyager
                      </Link>
                   </div>
 
@@ -394,12 +394,12 @@ const Home = () => {
                         <div>
                            <h3 className={cardTitleClasses}>Social</h3>
                            <p className={cardDescriptionClasses}>
-                              Monitor and analyze your social media accounts.
+                              监控和分析您的社交媒体账户。
                            </p>
                         </div>
                      </div>
                      <Link to="/social-media" className={cardButtonClasses}>
-                        Your Social
+                        您的社交
                      </Link>
                   </div>
 
@@ -468,14 +468,14 @@ const Home = () => {
                            </svg>
                         </div>
                         <div>
-                           <h3 className={cardTitleClasses}>Manage Sources</h3>
+                           <h3 className={cardTitleClasses}>管理数据源</h3>
                            <p className={cardDescriptionClasses}>
-                              Organize content sources, settings etc...
+                              组织内容源、设置等...
                            </p>{' '}
                         </div>
                      </div>
                      <Link to="/sources" className={cardButtonClasses}>
-                        Manage Sources
+                        管理数据源
                      </Link>
                   </div>
                </div>{' '}

@@ -39,16 +39,16 @@ export function BuilderAgentProvider({
 
   useCopilotReadable({
     description:
-      "Active E2B workspace. null = no sandbox provisioned yet — call the backend provision_workspace tool first.",
+      "活跃的 E2B 工作区。null = 尚未配置沙盒 — 请先调用后端 provision_workspace 工具。",
     value: activeWorkspace ?? {
       status: "not-provisioned",
       message:
-        "Call provision_workspace(name) backend tool to create an E2B sandbox.",
+        "调用 provision_workspace(name) 后端工具创建 E2B 沙盒。",
     },
   });
 
   useCopilotReadable({
-    description: "Currently selected tool in the builder",
+    description: "构建器中当前选择的工具",
     value: activeTool
       ? {
           toolName: activeTool.toolName,
@@ -61,17 +61,17 @@ export function BuilderAgentProvider({
           htmlSourcePreview: activeTool.htmlSource?.slice(0, 500) ?? null,
           isModified: activeTool.isModified,
         }
-      : { toolName: null, message: "No tool selected" },
+      : { toolName: null, message: "未选择工具" },
   });
 
   useCopilotReadable({
-    description: "All available tool names in the builder",
+    description: "构建器中的所有可用工具名称",
     value: allToolNames,
   });
 
   useCopilotReadable({
     description:
-      "MCP servers currently connected to the studio. Each entry is an endpoint URL.",
+      "当前连接到工作室的MCP服务器。每个条目都是一个端点URL。",
     value: connectedServers,
   });
 
@@ -82,20 +82,20 @@ export function BuilderAgentProvider({
   useCopilotAction({
     name: "add_mcp_server",
     description:
-      "Connect a new MCP server to the studio sidebar. " +
+      "连接新的 MCP 服务器到工作室侧边栏。" +
       "Call this after provision_workspace returns the sandbox endpoint.",
     parameters: [
       {
         name: "endpoint",
         type: "string",
         description:
-          "Full MCP endpoint URL, e.g. https://sandbox-abc.e2b.app/mcp",
+          "完整的MCP端点URL，例如 https://sandbox-abc.e2b.app/mcp",
         required: true,
       },
       {
         name: "serverId",
         type: "string",
-        description: "Short identifier, e.g. 'weather-widget'",
+        description: "简短标识符，例如 'weather-widget'",
         required: false,
       },
     ],
@@ -121,19 +121,19 @@ export function BuilderAgentProvider({
   useCopilotAction({
     name: "set_active_workspace",
     description:
-      "Register the provisioned workspace in the UI — shows the status badge on the server entry. " +
+      "在 UI 中注册已配置的工作区——在服务器条目上显示状态徽章。 " +
       "Call right after provision_workspace completes.",
     parameters: [
       {
         name: "workspaceId",
         type: "string",
-        description: "Sandbox ID returned by provision_workspace",
+        description: "由 provision_workspace 返回的沙盒 ID",
         required: true,
       },
       {
         name: "endpoint",
         type: "string",
-        description: "MCP endpoint URL of the sandbox",
+        description: "沙盒的 MCP 端点 URL",
         required: true,
       },
     ],
@@ -165,7 +165,7 @@ export function BuilderAgentProvider({
   useCopilotAction({
     name: "refresh_mcp_tools",
     description:
-      "Re-introspect all connected MCP servers so newly created tools appear in the sidebar. " +
+      "重新检测所有已连接的 MCP 服务器，使新创建的工具在侧边栏中显示。" +
       "Call after rebuilding the dev server and waiting ~3-5 seconds.",
     parameters: [],
     handler: async () => {

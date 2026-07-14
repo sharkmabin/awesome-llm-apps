@@ -44,7 +44,7 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
                }));
             }
          } else {
-            setError('Invalid sessions data format');
+            setError('会话数据格式无效');
          }
       } catch (error) {
          setError(error.message || 'Failed to load sessions');
@@ -117,7 +117,7 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
          }
          await loadSessions(true);
       } catch (error) {
-         setError(`Failed to delete session: ${error.message}`);
+         setError(`删除会话失败: ${error.message}`);
       } finally {
          setIsDeleting(false);
          setShowDeleteModal(false);
@@ -128,7 +128,7 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
       const statusConfig = {
          welcome: {
             class: 'bg-blue-900/30 text-blue-300 border-blue-600/30',
-            label: 'start',
+            label: '开始',
          },
          searching: {
             class: 'bg-indigo-900/30 text-indigo-300 border-indigo-600/30',
@@ -136,7 +136,7 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
          },
          source_selection: {
             class: 'bg-purple-900/30 text-purple-300 border-purple-600/30',
-            label: 'sources',
+            label: '源文件',
          },
          script: {
             class: 'bg-teal-900/30 text-teal-300 border-teal-600/30',
@@ -157,7 +157,7 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
          },
          web_search: {
             class: 'bg-cyan-900/30 text-cyan-300 border-cyan-600/30',
-            label: 'search',
+            label: '搜索',
          },
          complete: {
             class: 'bg-emerald-900/30 text-emerald-300 border-emerald-600/30',
@@ -390,7 +390,7 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
                   <h1 className="text-base font-bold text-white leading-tight">
                      <span className="text-emerald-400">Bei</span>fong
                   </h1>
-                  <p className="text-xs text-gray-400 leading-tight">AI Podcast Studio</p>
+                  <p className="text-xs text-gray-400 leading-tight">AI 播客工作室</p>
                </div>
             </Link>
          </div>
@@ -413,7 +413,7 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
                         d="M4 6h16M4 12h16M4 18h16"
                      />
                   </svg>
-                  Quick Access
+                  快速访问
                </span>
                <svg
                   className={`w-3 h-3 transform transition-transform duration-200 ${
@@ -455,11 +455,11 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
          </div>
          <div className="flex-1 overflow-y-auto px-3 pt-2 pb-2">
             <div className="text-xs text-gray-300 mb-2 flex items-center justify-between">
-               <span className="font-semibold">Recent Chats</span>
+               <span className="font-semibold">最近聊天</span>
                <button
                   onClick={() => loadSessions(true)}
                   className="p-1.5 text-gray-500 hover:text-emerald-400 hover:bg-gray-800/40 rounded-md transition-all duration-200"
-                  title="Refresh sessions"
+                  title="刷新会话"
                >
                   <svg className="h-3 w-3" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                      <path
@@ -476,7 +476,7 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
                   <div className="text-center py-4">
                      <div className="inline-flex items-center space-x-2">
                         <div className="w-4 h-4 border-2 border-emerald-500 border-t-transparent rounded-full animate-spin"></div>
-                        <span className="text-gray-400 text-xs">Loading sessions...</span>
+                        <span className="text-gray-400 text-xs">正在加载会话...</span>
                      </div>
                   </div>
                ) : error ? (
@@ -486,7 +486,7 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
                         onClick={() => loadSessions(true)}
                         className="px-2 py-1 bg-red-800/30 hover:bg-red-700/40 text-red-300 text-xs rounded-md border border-red-600/30 transition-colors"
                      >
-                        Retry
+                        重试
                      </button>
                   </div>
                ) : sessions.length === 0 ? (
@@ -506,7 +506,7 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
                            />
                         </svg>
                      </div>
-                     <p className="text-gray-400 text-xs font-medium">No podcasts yet</p>
+                     <p className="text-gray-400 text-xs font-medium">暂无播客</p>
                      <p className="text-gray-500 text-xs mt-0.5">Create your first podcast below</p>
                   </div>
                ) : (
@@ -617,7 +617,7 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
                      <h3 className="text-base font-semibold">Delete Chat</h3>
                   </div>
                   <p className="text-gray-300 mb-4 leading-snug text-sm">
-                     Are you sure you want to delete the chat "
+                     确定要删除聊天 "
                      <span className="font-medium text-white">
                         {sessionToDelete?.topic || 'Untitled Podcast'}
                      </span>
@@ -631,7 +631,7 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
                         onClick={cancelDelete}
                         className="flex-1 px-3 py-2 text-gray-300 hover:text-white bg-gray-800/50 hover:bg-gray-700/50 rounded-lg transition-all duration-200 border border-gray-700/30 text-sm"
                      >
-                        Cancel
+                        取消
                      </button>
                      <button
                         onClick={confirmDelete}
@@ -658,7 +658,7 @@ const Sidebar = ({ onNewSession, onSessionSelect }) => {
                                     d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"
                                  />
                               </svg>
-                              Delete
+                              删除
                            </>
                         )}
                      </button>

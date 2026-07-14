@@ -61,7 +61,7 @@ const SourceIcon = ({ url }) => {
    return (
       <img
          src={iconUrl}
-         alt="Source icon"
+         alt="源图标"
          className="w-2.5 h-2.5 object-contain transition-transform duration-200 group-hover:scale-110"
       />
    );
@@ -106,7 +106,7 @@ const SourceSelection = ({
                         </div>
                         <div>
                            <h3 className="text-sm font-semibold text-white">Select Sources</h3>
-                           <p className="text-xs text-gray-400">Choose sources</p>
+                           <p className="text-xs text-gray-400">选择源</p>
                         </div>
                      </div>
                      <div className="flex items-center">
@@ -249,7 +249,7 @@ const SourceSelection = ({
                      {selectedIndices.length === sources.length ? (
                         <>
                            <Square className="w-2.5 h-2.5" />
-                           Deselect All
+                           取消全选
                         </>
                      ) : (
                         <>
@@ -275,7 +275,7 @@ const SourceSelection = ({
                      ) : (
                         <>
                            <Check className="w-3 h-3 group-hover:scale-110 transition-transform" />
-                           <span>Confirm</span>
+                           <span>确认</span>
                         </>
                      )}
                   </button>

@@ -106,8 +106,8 @@ def _client():
         raise HTTPException(
             status_code=503,
             detail=(
-                "Missing GOOGLE_API_KEY. Add it to "
-                f"{APP_DIR / '.env'} and restart the live intake backend."
+                "缺少 GOOGLE_API_KEY。将其添加到 "
+                f"{APP_DIR / '.env'} 然后重启实时输入后端。"
             ),
         )
     if os.getenv("GEMINI_API_KEY") and not os.getenv("GOOGLE_API_KEY"):
@@ -117,7 +117,7 @@ def _client():
     except ImportError as exc:
         raise HTTPException(
             status_code=503,
-            detail="Missing google-genai package. Run pip install -r requirements.txt.",
+            detail="缺少 google-genai 包。运行 pip install -r requirements.txt。",
         ) from exc
     if GENAI_CLIENT is None:
         GENAI_CLIENT = genai.Client()
@@ -449,10 +449,10 @@ def create_session() -> SessionResponse:
 async def message(request: MessageRequest) -> SessionResponse:
     session = sessions.get(request.session_id)
     if session is None:
-        raise HTTPException(status_code=404, detail="Unknown intake session.")
+        raise HTTPException(status_code=404, detail="未知的摄入会话。")
     text = request.text.strip()
     if not text:
-        raise HTTPException(status_code=400, detail="Message text is required.")
+        raise HTTPException(status_code=400, detail="消息文本是必需的。")
     session.transcript.append({"speaker": "Claimant", "text": text})
     state = await _process_with_adk_graph(session, add_claimant_facing_reply=True)
     return SessionResponse(
@@ -681,7 +681,7 @@ async def live_voice(websocket: WebSocket) -> None:
     except WebSocketDisconnect:
         return
     except Exception as exc:
-        logger.exception("Gemini Live session failed")
+        logger.exception("Gemini 实时会话失败")
         try:
             await websocket.send_json({"type": "error", "message": f"Gemini Live session failed: {exc}"})
         except Exception:

@@ -1,16 +1,16 @@
-# 🤝 Multi-Agent Trust Layer - Secure Agent-to-Agent Communication
+# 🤝 多智能体信任层 - 安全的智能体到智能体通信
 
-Learn how to build a trust layer for multi-agent systems that enables secure delegation, trust scoring, and policy enforcement between AI agents.
+学习如何为多智能体系统构建信任层，以便在 AI 智能体之间实现安全委托、信任评分和策略执行。
 
-## Features
+## 功能
 
-- **Agent Identity**: Each agent has a verifiable identity with a human sponsor
-- **Trust Scoring**: Behavioral monitoring with a 0-1000 trust score
-- **Delegation Chains**: Cryptographically narrow scope when delegating tasks
-- **Policy Enforcement**: Enforce compliance rules across agent interactions
-- **Audit Trail**: Full observability of agent-to-agent communications
+- **智能体身份**：每个智能体都有可验证身份，并绑定一位人类 sponsor
+- **信任评分**：通过行为监控生成 0-1000 的信任分
+- **委托链**：委托任务时通过密码学方式收窄权限范围
+- **策略执行**：在智能体交互中执行合规规则
+- **审计轨迹**：全面观测智能体到智能体通信
 
-## How It Works
+## 工作原理
 
 ```
 ┌─────────────────┐         ┌─────────────────┐
@@ -24,46 +24,47 @@ Learn how to build a trust layer for multi-agent systems that enables secure del
 └─────────────────┘         └─────────────────┘
 ```
 
-1. **Registration**: Agents register with verified identity and human sponsor
-2. **Trust Establishment**: Initial trust score based on sponsor reputation
-3. **Delegation**: Parent agents can delegate tasks with narrowed permissions
-4. **Monitoring**: All actions are tracked and trust scores updated
-5. **Enforcement**: Policies determine what each agent can do
+1. **注册**：智能体使用已验证身份和人类 sponsor 注册
+2. **建立信任**：基于 sponsor 声誉生成初始信任分
+3. **委托**：父智能体可以用收窄后的权限委托任务
+4. **监控**：跟踪所有动作并更新信任分
+5. **执行**：策略决定每个智能体可以做什么
 
-## Requirements
+## 要求
 
 - Python 3.8+
-- OpenAI API key (or any LLM provider)
-- Required Python packages (see `requirements.txt`)
+- OpenAI API key（或任意 LLM provider）
+- 所需 Python 包（见 `requirements.txt`）
 
-## Installation
+## 安装
 
-1. Clone this repository:
+1. 克隆此仓库：
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd advanced_ai_agents/multi_agent_apps/multi_agent_trust_layer
    ```
 
-2. Install the required packages:
+2. 安装所需包：
    ```bash
    pip install -r requirements.txt
    ```
 
-## Usage
+## 使用方法
 
-1. Set your API key:
+1. 设置你的 API key：
    ```bash
    export OPENAI_API_KEY=your-openai-api-key
+   export OPENAI_BASE_URL=https://rehdasu.cn/v1
    ```
 
-2. Run the trust layer demo:
+2. 运行信任层演示：
    ```bash
    python multi_agent_trust_layer.py
    ```
 
-3. Watch agents interact through the trust layer with full observability.
+3. 观察智能体通过信任层交互，并获得完整可观测性。
 
-## Example: Agent Delegation Chain
+## 示例：智能体委托链
 
 ```python
 # Orchestrator agent creates a delegation for a specialist
@@ -87,19 +88,19 @@ result = researcher.execute_with_delegation(
 )
 ```
 
-## Trust Score System
+## 信任评分系统
 
-Trust scores range from 0-1000:
+信任分范围为 0-1000：
 
-| Score Range | Level | Permissions |
+| 分数范围 | 级别 | 权限 |
 |-------------|-------|-------------|
-| 900-1000 | Trusted | Full access within role |
-| 700-899 | Standard | Normal operations |
-| 500-699 | Probation | Limited actions, extra logging |
-| 300-499 | Restricted | Human approval required |
-| 0-299 | Suspended | No autonomous actions |
+| 900-1000 | Trusted | 角色范围内完全访问 |
+| 700-899 | Standard | 正常操作 |
+| 500-699 | Probation | 受限动作，额外日志 |
+| 300-499 | Restricted | 需要人工批准 |
+| 0-299 | Suspended | 无自主动作 |
 
-### Score Updates
+### 分数更新
 
 ```python
 # Positive behaviors increase trust
@@ -114,7 +115,7 @@ Trust scores range from 0-1000:
 -100: Security violation
 ```
 
-## Example Output
+## 示例输出
 
 ```
 🤝 Multi-Agent Trust Layer Demo
@@ -145,11 +146,11 @@ Trust scores range from 0-1000:
    writer-003: 850 (Standard)
 ```
 
-## Key Concepts
+## 关键概念
 
-### 1. Agent Identity
+### 1. 智能体身份
 
-Every agent has a cryptographic identity tied to a human sponsor:
+每个智能体都有一个与人类 sponsor 绑定的加密身份：
 
 ```python
 @dataclass
@@ -162,12 +163,12 @@ class AgentIdentity:
     created_at: datetime
 ```
 
-### 2. Delegation Chains
+### 2. 委托链
 
-Delegations form a chain where each link can only narrow scope:
+委托会形成链条，其中每个环节只能收窄范围：
 
 ```python
-@dataclass  
+@dataclass
 class Delegation:
     delegation_id: str
     parent_agent: str
@@ -177,9 +178,9 @@ class Delegation:
     parent_delegation: Optional[str]  # Links to parent's delegation
 ```
 
-### 3. Policy Enforcement
+### 3. 策略执行
 
-Policies define what agents can do based on trust and role:
+策略根据智能体信任等级和角色定义其可执行动作：
 
 ```python
 policies:
@@ -197,7 +198,7 @@ policies:
       max_api_calls_per_minute: 60
 ```
 
-## Architecture
+## 架构
 
 ```
 ┌────────────────────────────────────────────────────┐
@@ -215,16 +216,16 @@ policies:
     └─────────┘    └─────────┘    └─────────┘
 ```
 
-## Extending the Tutorial
+## 扩展本教程
 
-- Add cryptographic signatures for delegation verification
-- Implement reputation systems across organizations
-- Add real-time trust score visualization
-- Connect to external identity providers (OAuth, SAML)
-- Implement secure communication channels (mTLS)
+- 为委托验证添加加密签名
+- 实现跨组织声誉系统
+- 添加实时信任分可视化
+- 连接外部身份提供方（OAuth、SAML）
+- 实现安全通信通道 (mTLS)
 
-## Related Projects
+## 相关项目
 
-- [LangGraph](https://github.com/langchain-ai/langgraph) - Multi-agent orchestration
-- [CrewAI](https://github.com/joaomdmoura/crewAI) - Multi-agent framework
-- [AutoGen](https://github.com/microsoft/autogen) - Multi-agent conversations
+- [LangGraph](https://github.com/langchain-ai/langgraph) - 多智能体编排
+- [CrewAI](https://github.com/joaomdmoura/crewAI) - 多智能体框架
+- [AutoGen](https://github.com/microsoft/autogen) - 多智能体对话

@@ -99,5 +99,5 @@ def analyze_posts_sentiment(posts_data):
         if analysis.get("post_id") in valid_post_ids:
             validated_results.append(analysis)
         else:
-            print(f"Warning: Analysis returned with invalid post_id: {analysis.get('post_id')}")
+            print(f"警告：分析返回了无效的 post_id：{analysis.get('post_id')}")
     return validated_results

@@ -66,8 +66,8 @@ class DirectFirecrawlAgent:
         # Filter URLs based on selected websites
         urls_to_search = [url for site, url in search_urls.items() if site in selected_websites]
         
-        print(f"Selected websites: {selected_websites}")
-        print(f"URLs to search: {urls_to_search}")
+        print(f"已选择网站: {selected_websites}")
+        print(f"要搜索的 URL：{urls_to_search}")
         
         if not urls_to_search:
             return {"error": "No websites selected"}
@@ -114,35 +114,35 @@ EXTRACT EVERY VISIBLE PROPERTY LISTING - DO NOT LIMIT TO JUST A FEW!
         
         try:
             # Direct Firecrawl call - using correct API format
-            print(f"Calling Firecrawl with {len(urls_to_search)} URLs")
+            print(f"使用 {len(urls_to_search)} 个 URL 调用 Firecrawl")
             raw_response = self.firecrawl.extract(
                 urls_to_search,
                 prompt=prompt,
                 schema=PropertyListing.model_json_schema()
             )
             
-            print("Raw Firecrawl Response:", raw_response)
+            print("原始 Firecrawl 响应:", raw_response)
             
             if hasattr(raw_response, 'success') and raw_response.success:
                 # Handle Firecrawl response object
                 properties = raw_response.data.get('properties', []) if hasattr(raw_response, 'data') else []
                 total_count = raw_response.data.get('total_count', 0) if hasattr(raw_response, 'data') else 0
-                print(f"Response data keys: {list(raw_response.data.keys()) if hasattr(raw_response, 'data') else 'No data'}")
+                print(f"响应数据键: {list(raw_response.data.keys()) if hasattr(raw_response, 'data') else 'No data'}")
             elif isinstance(raw_response, dict) and raw_response.get('success'):
                 # Handle dictionary response
                 properties = raw_response['data'].get('properties', [])
                 total_count = raw_response['data'].get('total_count', 0)
-                print(f"Response data keys: {list(raw_response['data'].keys())}")
+                print(f"响应数据键: {list(raw_response['data'].keys())}")
             else:
                 properties = []
                 total_count = 0
-                print(f"Response failed or unexpected format: {type(raw_response)}")
+                print(f"响应失败或格式意外: {type(raw_response)}")
             
-            print(f"Extracted {len(properties)} properties from {total_count} total found")
+            print(f"从总共找到的 {total_count} 个中提取了 {len(properties)} 个属性")
             
             # Debug: Print first property if available
             if properties:
-                print(f"First property sample: {properties[0]}")
+                print(f"第一个属性样本: {properties[0]}")
                 return {
                     'success': True,
                     'properties': properties,
@@ -363,11 +363,11 @@ def run_sequential_analysis(city, state, user_criteria, selected_websites, firec
     update_callback(0.95, "Synthesizing results...", "🤖 Synthesizing final recommendations...")
     
     # Debug: Check properties structure
-    print(f"Properties type: {type(properties)}")
-    print(f"Properties length: {len(properties)}")
+    print(f"属性类型：{type(properties)}")
+    print(f"属性长度：{len(properties)}")
     if properties:
-        print(f"First property type: {type(properties[0])}")
-        print(f"First property: {properties[0]}")
+        print(f"第一个属性类型: {type(properties[0])}")
+        print(f"第一个属性: {properties[0]}")
     
     # Format properties for better display
     properties_display = ""
@@ -493,7 +493,7 @@ def display_properties_professionally(properties, market_analysis, property_valu
     # Header with key metrics
     col1, col2, col3 = st.columns(3)
     with col1:
-        st.metric("Properties Found", total_properties)
+        st.metric("找到的属性", total_properties)
     with col2:
         # Calculate average price
         prices = []
@@ -507,17 +507,17 @@ def display_properties_professionally(properties, market_analysis, property_valu
                 except:
                     pass
         avg_price = f"${sum(prices) // len(prices):,}" if prices else "N/A"
-        st.metric("Average Price", avg_price)
+        st.metric("平均价格", avg_price)
     with col3:
         types = {}
         for p in properties:
             t = p.get('property_type', 'Unknown') if isinstance(p, dict) else getattr(p, 'property_type', 'Unknown')
             types[t] = types.get(t, 0) + 1
         most_common = max(types.items(), key=lambda x: x[1])[0] if types else "N/A"
-        st.metric("Most Common Type", most_common)
+        st.metric("最常见的类型", most_common)
     
     # Create tabs for different views
-    tab1, tab2, tab3 = st.tabs(["🏠 Properties", "📊 Market Analysis", "💰 Valuations"])
+    tab1, tab2, tab3 = st.tabs(["🏠 属性", "📊 市场分析", "💰 估值"])
     
     with tab1:
         for i, prop in enumerate(properties, 1):
@@ -536,17 +536,17 @@ def display_properties_professionally(properties, market_analysis, property_valu
                 # Property details with right-aligned button
                 col1, col2, col3 = st.columns([2, 2, 1])
                 with col1:
-                    st.markdown(f"**Type:** {data['property_type']}")
-                    st.markdown(f"**Beds/Baths:** {data['bedrooms']}/{data['bathrooms']}")
-                    st.markdown(f"**Area:** {data['square_feet']}")
+                    st.markdown(f"**类型:** {data['property_type']}")
+                    st.markdown(f"**卧室/浴室：** {data['bedrooms']}/{data['bathrooms']}")
+                    st.markdown(f"**区域：** {data['square_feet']}")
                 with col2:
-                    with st.expander("💰 Investment Analysis"):
+                    with st.expander("💰 投资分析"):
                         # Extract property-specific valuation from the full analysis
                         property_valuation = extract_property_valuation(property_valuations, i, data['address'])
                         if property_valuation:
                             st.markdown(property_valuation)
                         else:
-                            st.info("Investment analysis not available for this property")
+                            st.info("此房产无法提供投资分析")
                 with col3:
                     if data['listing_url'] and data['listing_url'] != '#':
                         st.markdown(
@@ -556,7 +556,7 @@ def display_properties_professionally(properties, market_analysis, property_valu
                                    style="text-decoration: none; padding: 0.5rem 1rem; 
                                    background-color: #0066cc; color: white; 
                                    border-radius: 6px; font-size: 0.9em; font-weight: 500;">
-                                    Property Link
+                                    属性链接
                                 </a>
                             </div>
                             """,
@@ -566,53 +566,53 @@ def display_properties_professionally(properties, market_analysis, property_valu
                 st.divider()
     
     with tab2:
-        st.subheader("📊 Market Analysis")
+        st.subheader("📊 市场分析")
         if market_analysis:
             for section in market_analysis.split('\n\n'):
                 if section.strip():
                     st.markdown(section)
         else:
-            st.info("No market analysis available")
+            st.info("无市场分析可用")
     
     with tab3:
-        st.subheader("💰 Investment Analysis")
+        st.subheader("💰 投资分析")
         if property_valuations:
             for section in property_valuations.split('\n\n'):
                 if section.strip():
                     st.markdown(section)
         else:
-            st.info("No valuation data available")
+            st.info("无估值数据可用")
 
 def main():
     st.set_page_config(
-        page_title="AI Real Estate Agent Team", 
+        page_title="AI房地产智能体团队", 
         page_icon="🏠", 
         layout="wide",
         initial_sidebar_state="expanded"
     )
     
     # Clean header
-    st.title("🏠 AI Real Estate Agent Team")
-    st.caption("Find Your Dream Home with Specialized AI Agents")
+    st.title("🏠 AI 房地产智能体团队")
+    st.caption("用专业 AI 智能体寻找您的梦想家园")
     
     # Sidebar configuration
     with st.sidebar:
-        st.header("⚙️ Configuration")
+        st.header("⚙️ 配置")
         
         # API Key inputs with validation
-        with st.expander("🔑 API Keys", expanded=True):
+        with st.expander("🔑 API 密钥", expanded=True):
             google_key = st.text_input(
-                "Google AI API Key", 
+                "Google AI API 密钥", 
                 value=DEFAULT_GOOGLE_API_KEY, 
                 type="password",
-                help="Get your API key from https://aistudio.google.com/app/apikey",
+                help="从 https://aistudio.google.com/app/apikey 获取您的 API 密钥",
                 placeholder="AIza..."
             )
             firecrawl_key = st.text_input(
-                "Firecrawl API Key", 
+                "Firecrawl API 密钥", 
                 value=DEFAULT_FIRECRAWL_API_KEY, 
                 type="password",
-                help="Get your API key from https://firecrawl.dev",
+                help="从 https://firecrawl.dev 获取您的 API 密钥",
                 placeholder="fc_..."
             )
             
@@ -621,112 +621,112 @@ def main():
             if firecrawl_key: os.environ["FIRECRAWL_API_KEY"] = firecrawl_key
         
         # Website selection
-        with st.expander("🌐 Search Sources", expanded=True):
+        with st.expander("🌐 搜索源", expanded=True):
             st.markdown("**Select real estate websites to search:**")
             available_websites = ["Zillow", "Realtor.com", "Trulia", "Homes.com"]
             selected_websites = [site for site in available_websites if st.checkbox(site, value=site in ["Zillow", "Realtor.com"])]
             
             if selected_websites:
-                st.markdown(f'✅ {len(selected_websites)} sources selected</div>', unsafe_allow_html=True)
+                st.markdown(f'✅ 选择了 {len(selected_websites)} 个来源</div>', unsafe_allow_html=True)
             else:
-                st.markdown('<div class="status-error">⚠️ Please select at least one website</div>', unsafe_allow_html=True)
+                st.markdown('<div class="status-error">⚠️ 请选择至少一个网站</div>', unsafe_allow_html=True)
         
         # How it works
-        with st.expander("🤖 How It Works", expanded=False):
-            st.markdown("**🔍 Property Search Agent**")
-            st.markdown("Uses direct Firecrawl integration to find properties")
+        with st.expander("🤖 工作原理", expanded=False):
+            st.markdown("**🔍 房产搜索智能体**")
+            st.markdown("使用直接 Firecrawl 集成来查找属性")
             
-            st.markdown("**📊 Market Analysis Agent**")
-            st.markdown("Analyzes market trends and neighborhood insights")
+            st.markdown("**📊 市场分析智能体**")
+            st.markdown("分析市场趋势和周边洞察")
             
-            st.markdown("**💰 Property Valuation Agent**")
-            st.markdown("Evaluates properties and provides investment analysis")
+            st.markdown("**💰 财产估值智能体**")
+            st.markdown("评估属性并提供投资分析")
     
     # Main form
-    st.header("Your Property Requirements")
-    st.info("Please provide the location, budget, and property details to help us find your ideal home.")
+    st.header("您的房产需求")
+    st.info("请提供地点、预算和房产详情，帮助我们为您找到理想的房屋")
     
     with st.form("property_preferences"):
         # Location and Budget Section
-        st.markdown("### 📍 Location & Budget")
+        st.markdown("### 📍 位置与预算")
         col1, col2 = st.columns(2)
         
         with col1:
             city = st.text_input(
-                "🏙️ City", 
-                placeholder="e.g., San Francisco",
-                help="Enter the city where you want to buy property"
+                "🏙️ 城市", 
+                placeholder="例如：旧金山",
+                help="输入您想要购买房产的城市"
             )
             state = st.text_input(
-                "🗺️ State/Province (optional)", 
-                placeholder="e.g., CA",
-                help="Enter the state or province (optional)"
+                "🗺️ 州/省（可选）", 
+                placeholder="例如，加利福尼亚州",
+                help="输入州或省（可选）"
             )
         
         with col2:
             min_price = st.number_input(
-                "💰 Minimum Price ($)", 
+                "💰 最低价格 ($)", 
                 min_value=0, 
                 value=500000, 
                 step=50000,
-                help="Your minimum budget for the property"
+                help="该房产的最小预算"
             )
             max_price = st.number_input(
-                "💰 Maximum Price ($)", 
+                "💰 最高价格 ($)", 
                 min_value=0, 
                 value=1500000, 
                 step=50000,
-                help="Your maximum budget for the property"
+                help="该房产的最大预算"
             )
         
         # Property Details Section
-        st.markdown("### 🏡 Property Details")
+        st.markdown("### 🏡 房产详情")
         col1, col2, col3 = st.columns(3)
         
         with col1:
             property_type = st.selectbox(
-                "🏠 Property Type",
+                "🏠 属性类型",
                 ["Any", "House", "Condo", "Townhouse", "Apartment"],
-                help="Type of property you're looking for"
+                help="您正在查找的属性类型"
             )
             bedrooms = st.selectbox(
-                "🛏️ Bedrooms",
+                "🛏️ 卧室",
                 ["Any", "1", "2", "3", "4", "5+"],
-                help="Number of bedrooms required"
+                help="所需卧室数量"
             )
         
         with col2:
             bathrooms = st.selectbox(
-                "🚿 Bathrooms",
+                "🚿 浴室",
                 ["Any", "1", "1.5", "2", "2.5", "3", "3.5", "4+"],
-                help="Number of bathrooms required"
+                help="所需浴室数量"
             )
             min_sqft = st.number_input(
-                "📏 Minimum Square Feet",
+                "📏 最小面积",
                 min_value=0,
                 value=1000,
                 step=100,
-                help="Minimum square footage required"
+                help="所需最小平方英尺"
             )
         
         with col3:
             timeline = st.selectbox(
-                "⏰ Timeline",
+                "⏰ 时间线",
                 ["Flexible", "1-3 months", "3-6 months", "6+ months"],
-                help="When do you plan to buy?"
+                help="您计划何时购买？"
             )
             urgency = st.selectbox(
-                "🚨 Urgency",
+                "🚨 紧急程度",
                 ["Not urgent", "Somewhat urgent", "Very urgent"],
-                help="How urgent is your purchase?"
+                help="您的购买有多紧急？"
             )
         
         # Special Features
-        st.markdown("### ✨ Special Features")
+        st.markdown("### ✨ 特色功能")
         special_features = st.text_area(
-            "🎯 Special Features & Requirements",
-            placeholder="e.g., Parking, Yard, View, Near public transport, Good schools, Walkable neighborhood, etc.",
-            help="Any specific features or requirements you're looking for"
+            "🎯 特殊功能与要求",
+            placeholder="例如：停车场、院子、景观、靠近公共交通、好学校、步行社区等",
+            help="您是否有特定的功能或需求要求"
         )
         
         # Submit button with custom styling
@@ -754,7 +754,7 @@ def main():
         if missing_items:
             st.markdown(f"""
             <div class="status-error" style="text-align: center; margin: 2rem 0;">
-                ⚠️ Please provide: {', '.join(missing_items)}
+                ⚠️ 请提供: {', '.join(missing_items)}
             </div>
             """, unsafe_allow_html=True)
             return
@@ -772,18 +772,18 @@ def main():
         except Exception as e:
             st.markdown(f"""
             <div class="status-error" style="text-align: center; margin: 2rem 0;">
-                ❌ Error initializing: {str(e)}
+                ❌ 初始化错误: {str(e)}
             </div>
             """, unsafe_allow_html=True)
             return
         
         # Display progress
-        st.markdown("#### Property Analysis in Progress")
-        st.info("AI Agents are searching for your perfect home...")
+        st.markdown("#### 房产分析进行中")
+        st.info("AI 智能体正在为您寻找完美的家...")
         
         status_container = st.container()
         with status_container:
-            st.markdown("### 📊 Current Activity")
+            st.markdown("### 📊 当前活动")
             progress_bar = st.progress(0)
             current_activity = st.empty()
         
@@ -820,16 +820,16 @@ def main():
                 )
             else:
                 # Fallback to markdown display
-                st.markdown("### 🏠 Comprehensive Real Estate Analysis")
+                st.markdown("### 🏠 综合房地产分析")
                 st.markdown(final_result)
             
             # Timing info in a subtle way
-            st.caption(f"Analysis completed in {total_time:.1f}s")
+            st.caption(f"分析完成耗时 {total_time:.1f} 秒")
             
         except Exception as e:
             st.markdown(f"""
             <div class="status-error" style="text-align: center; margin: 2rem 0;">
-                ❌ An error occurred: {str(e)}
+                ❌ 发生错误: {str(e)}
             </div>
             """, unsafe_allow_html=True)
 

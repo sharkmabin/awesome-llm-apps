@@ -38,7 +38,7 @@ class AudioPlayer:
             try:
                 self.stream.write(audio_data)
             except Exception as e:
-                print(f"[error] Failed to play audio: {e}")
+                print(f"[错误] 音频播放失败: {e}")
     
     def stop(self):
         """Stop the audio player."""
@@ -63,8 +63,8 @@ def record_audio(
     Returns:
         Recorded audio as numpy array
     """
-    print(f"🎤 Recording audio for {duration} seconds... Press Ctrl+C to stop early.")
-    print("Say something now!")
+    print(f"🎤 录制 {duration} 秒音频... 按 Ctrl+C 提前停止。")
+    print("现在说点什么！")
     
     try:
         # Record audio
@@ -78,7 +78,7 @@ def record_audio(
         # Wait for recording to complete
         sd.wait()
         
-        print("✅ Recording completed!")
+        print("✅ 录音完成！")
         
         # Convert to 1D array if mono
         if channels == 1:
@@ -87,7 +87,7 @@ def record_audio(
         return recording.astype(dtype)
         
     except KeyboardInterrupt:
-        print("\n⏹️ Recording stopped by user.")
+        print("\n⏹️ 录制被用户停止。")
         sd.stop()
         if 'recording' in locals():
             return recording[:int(time.time() * sample_rate)].astype(dtype)
@@ -96,7 +96,7 @@ def record_audio(
             return np.zeros(sample_rate, dtype=dtype)
     
     except Exception as e:
-        print(f"❌ Recording failed: {e}")
+        print(f"❌ 录音失败：{e}")
         return np.zeros(sample_rate, dtype=dtype)
 
 
@@ -127,11 +127,11 @@ def save_audio(audio_data: np.ndarray, filename: str, sample_rate: int = 24000):
     try:
         import soundfile as sf
         sf.write(filename, audio_data, sample_rate)
-        print(f"✅ Audio saved to {filename}")
+        print(f"✅ 音频已保存至 {filename}")
     except ImportError:
-        print("❌ soundfile package required for saving audio. Install with: pip install soundfile")
+        print("❌ 需要 soundfile 包来保存音频。请使用以下命令安装：pip install soundfile")
     except Exception as e:
-        print(f"❌ Failed to save audio: {e}")
+        print(f"❌ 保存音频失败：{e}")
 
 
 def load_audio(filename: str, sample_rate: int = 24000, dtype=np.int16) -> np.ndarray:
@@ -162,9 +162,9 @@ def load_audio(filename: str, sample_rate: int = 24000, dtype=np.int16) -> np.nd
         return audio_data
         
     except ImportError:
-        print("❌ soundfile and librosa packages required for loading audio.")
-        print("Install with: pip install soundfile librosa")
+        print("❌ 需要 soundfile 和 librosa 包来加载音频。")
+        print("使用以下命令安装: pip install soundfile librosa")
         return np.zeros(sample_rate, dtype=dtype)
     except Exception as e:
-        print(f"❌ Failed to load audio: {e}")
+        print(f"❌ 加载音频失败：{e}")
         return np.zeros(sample_rate, dtype=dtype)

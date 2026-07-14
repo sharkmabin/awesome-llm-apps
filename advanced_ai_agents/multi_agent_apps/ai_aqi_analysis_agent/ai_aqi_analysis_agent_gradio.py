@@ -63,7 +63,7 @@ class AQIAnalyzer:
             
             aqi_response = AQIResponse(**response)
             if not aqi_response.success:
-                raise ValueError(f"Failed to fetch AQI data: {aqi_response.status}")
+                raise ValueError(f"获取 AQI 数据失败: {aqi_response.status}")
             
             return aqi_response.data, info_msg
             
@@ -185,34 +185,34 @@ def analyze_conditions(
 
 def create_demo() -> gr.Blocks:
     """Create and configure the Gradio interface"""
-    with gr.Blocks(title="AQI Analysis Agent") as demo:
+    with gr.Blocks(title="空气质量分析智能体") as demo:
         gr.Markdown(
             """
-            # 🌍 AQI Analysis Agent
-            Get personalized health recommendations based on air quality conditions.
+            # 🌍 AQI 分析智能体
+            根据空气质量状况获得个性化的健康建议。
             """
         )
         
         # API Configuration
-        with gr.Accordion("API Configuration", open=False):
+        with gr.Accordion("API 配置", open=False):
             firecrawl_key = gr.Textbox(
-                label="Firecrawl API Key",
+                label="Firecrawl API 密钥",
                 type="password",
-                placeholder="Enter your Firecrawl API key"
+                placeholder="输入您的 Firecrawl API 密钥"
             )
             openai_key = gr.Textbox(
-                label="OpenAI API Key",
+                label="OpenAI API 密钥",
                 type="password",
-                placeholder="Enter your OpenAI API key"
+                placeholder="输入您的 OpenAI API 密钥"
             )
         
         # Location Details
         with gr.Row():
             with gr.Column():
-                city = gr.Textbox(label="City", placeholder="e.g., Mumbai")
+                city = gr.Textbox(label="City", placeholder="例如：孟买")
                 state = gr.Textbox(
                     label="State",
-                    placeholder="Leave blank for Union Territories or US cities",
+                    placeholder="联合领土或美国城市的留空",
                     value=""
                 )
                 country = gr.Textbox(label="Country", value="India")
@@ -221,26 +221,26 @@ def create_demo() -> gr.Blocks:
         with gr.Row():
             with gr.Column():
                 medical_conditions = gr.Textbox(
-                    label="Medical Conditions (optional)",
-                    placeholder="e.g., asthma, allergies",
+                    label="医疗状况（可选）",
+                    placeholder="例如，哮喘，过敏",
                     lines=2
                 )
                 planned_activity = gr.Textbox(
-                    label="Planned Activity",
-                    placeholder="e.g., morning jog for 2 hours",
+                    label="计划活动",
+                    placeholder="例如：早上慢跑2小时",
                     lines=2
                 )
         
         # Status Messages
-        info_box = gr.Textbox(label="ℹ️ Status", interactive=False)
-        warning_box = gr.Textbox(label="⚠️ Warning", interactive=False)
+        info_box = gr.Textbox(label="ℹ️ 状态", interactive=False)
+        warning_box = gr.Textbox(label="⚠️ 警告", interactive=False)
         
         # Output Areas
-        aqi_data_json = gr.JSON(label="📊 Current Air Quality Data")
-        recommendations = gr.Markdown(label="🏥 Health Recommendations")
+        aqi_data_json = gr.JSON(label="📊 当前空气质量数据")
+        recommendations = gr.Markdown(label="🏥 健康推荐")
         
         # Analyze Button
-        analyze_btn = gr.Button("🔍 Analyze & Get Recommendations", variant="primary")
+        analyze_btn = gr.Button("🔍 分析并获取推荐", variant="primary")
         analyze_btn.click(
             fn=analyze_conditions,
             inputs=[

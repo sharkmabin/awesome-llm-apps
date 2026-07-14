@@ -116,7 +116,7 @@ const BannerConfirmation = ({
                   <div className="absolute inset-6 bg-gray-900/90 backdrop-blur-sm flex items-center justify-center z-10 rounded-xl border border-gray-700/30">
                      <div className="flex flex-col items-center gap-3">
                         <Loader2 className="w-8 h-8 text-emerald-400 animate-spin" />
-                        <p className="text-white font-medium">Processing banner...</p>
+                        <p className="text-white font-medium">正在处理横幅...</p>
                      </div>
                   </div>
                )}
@@ -130,7 +130,7 @@ const BannerConfirmation = ({
                      <div className="aspect-video w-full flex items-center justify-center bg-gradient-to-br from-gray-800 to-gray-700 rounded-xl border border-gray-600/30 text-gray-400">
                         <div className="flex flex-col items-center gap-3">
                            <Info className="w-8 h-8" />
-                           <p className="text-sm font-medium">Failed to load banner</p>
+                           <p className="text-sm font-medium">加载横幅失败</p>
                         </div>
                      </div>
                   ) : (
@@ -164,7 +164,7 @@ const BannerConfirmation = ({
                                     goToPrevious();
                                  }}
                                  className="absolute left-4 top-1/2 -translate-y-1/2 bg-black/60 backdrop-blur-sm hover:bg-black/80 text-white p-3 rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
-                                 aria-label="Previous banner"
+                                 aria-label="上一个横幅"
                               >
                                  <ChevronLeft className="w-5 h-5" />
                               </button>
@@ -174,7 +174,7 @@ const BannerConfirmation = ({
                                     goToNext();
                                  }}
                                  className="absolute right-4 top-1/2 -translate-y-1/2 bg-black/60 backdrop-blur-sm hover:bg-black/80 text-white p-3 rounded-full border border-white/10 opacity-0 group-hover:opacity-100 transition-all duration-300 hover:scale-110"
-                                 aria-label="Next banner"
+                                 aria-label="下一个横幅"
                               >
                                  <ChevronRight className="w-5 h-5" />
                               </button>
@@ -239,7 +239,7 @@ const BannerConfirmation = ({
                   <button
                      onClick={() => setIsPreviewOpen(false)}
                      className="absolute top-6 right-6 bg-black/60 backdrop-blur-sm text-white p-3 rounded-full hover:bg-black/80 transition-all duration-200 hover:scale-110 border border-white/10 z-10"
-                     aria-label="Close full preview"
+                     aria-label="关闭全屏预览"
                   >
                      <X className="w-6 h-6" />
                   </button>
@@ -248,14 +248,14 @@ const BannerConfirmation = ({
                         <button
                            onClick={goToPrevious}
                            className="absolute left-6 top-1/2 -translate-y-1/2 bg-black/60 backdrop-blur-sm hover:bg-black/80 text-white p-4 rounded-full transition-all duration-200 hover:scale-110 border border-white/10 z-10"
-                           aria-label="Previous banner"
+                           aria-label="上一个横幅"
                         >
                            <ChevronLeft className="w-6 h-6" />
                         </button>
                         <button
                            onClick={goToNext}
                            className="absolute right-6 top-1/2 -translate-y-1/2 bg-black/60 backdrop-blur-sm hover:bg-black/80 text-white p-4 rounded-full transition-all duration-200 hover:scale-110 border border-white/10 z-10"
-                           aria-label="Next banner"
+                           aria-label="下一个横幅"
                         >
                            <ChevronRight className="w-6 h-6" />
                         </button>

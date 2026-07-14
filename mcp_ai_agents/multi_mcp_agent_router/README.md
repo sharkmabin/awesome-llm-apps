@@ -1,18 +1,18 @@
 # Multi-MCP Agent Router
 
-A Streamlit app that demonstrates the **multi-agent + MCP** pattern: specialized AI agents that each connect to different MCP servers to handle domain-specific tasks.
+这是一个 Streamlit 应用，用于演示 **multi-agent + MCP** 模式：多个专门的 AI 智能体分别连接不同的 MCP servers，以处理特定领域任务。
 
-Instead of one agent with all tools, The router sends your request to a **specialist** — a code reviewer, security auditor, researcher, or BIM engineer — each with access to only the MCP tools they need.
+它不是让一个智能体拥有所有工具，而是由 router 将你的请求发送给一个**专家**，例如代码审查员、安全审计员、研究员或 BIM 工程师，每个专家只访问自己所需的 MCP 工具。
 
-## Features
+## 功能
 
-- **4 Specialized Agents**: Code Reviewer, Security Auditor, Researcher, and BIM Engineer
-- **MCP Tool Routing**: Each agent connects to different MCP servers (GitHub, filesystem, fetch, etc.)
-- **Agent Selection**: Automatic routing based on query type, or manual agent selection
-- **Streaming Responses**: Real-time output from Claude via the Anthropic API
-- **Conversation Memory**: Per-agent conversation history within a session
+- **4 Specialized Agents**：Code Reviewer、Security Auditor、Researcher 和 BIM Engineer
+- **MCP Tool Routing**：每个智能体连接不同的 MCP servers（GitHub、filesystem、fetch 等）
+- **Agent Selection**：基于查询类型自动路由，或手动选择智能体
+- **Streaming Responses**：通过 Anthropic API 从 Claude 实时输出
+- **Conversation Memory**：会话内按智能体保存对话历史
 
-## Architecture
+## 架构
 
 ```
 User Query
@@ -21,50 +21,50 @@ User Query
 [Router] --> Classifies intent
     |
     +-- Code Review  --> GitHub MCP + Filesystem MCP
-    +-- Security     --> GitHub MCP + Fetch MCP  
+    +-- Security     --> GitHub MCP + Fetch MCP
     +-- Research     --> Fetch MCP + Filesystem MCP
     +-- BIM/Revit    --> Custom MCP (named pipes)
 ```
 
-## Setup
+## 设置
 
-### Requirements
+### 要求
 
 - Python 3.10+
 - Anthropic API Key
-- MCP servers (optional — the app works with or without them)
+- MCP servers（可选，应用在有或没有它们的情况下都能运行）
 
-### Installation
+### 安装
 
-1. Clone this repository:
+1. 克隆此仓库：
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd mcp_ai_agents/multi_mcp_agent_forge
    ```
 
-2. Install dependencies:
+2. 安装依赖：
    ```bash
    pip install -r requirements.txt
    ```
 
-3. Run the app:
+3. 运行应用：
    ```bash
    streamlit run agent_forge.py
    ```
 
-4. Enter your Anthropic API key in the sidebar and start asking questions.
+4. 在侧边栏输入你的 Anthropic API key，然后开始提问。
 
-## How It Works
+## 工作原理
 
-1. **Agent Definitions**: Each agent has a name, system prompt, and list of MCP server configs
-2. **Router**: Classifies the user's query and selects the best agent
-3. **MCP Connection**: The selected agent connects to its assigned MCP servers
-4. **Execution**: Claude processes the query with access to the agent's specific tools
-5. **Response**: Results stream back to the Streamlit UI
+1. **Agent Definitions**：每个智能体都有名称、system prompt 和 MCP server configs 列表
+2. **Router**：对用户查询进行分类，并选择最合适的智能体
+3. **MCP Connection**：被选中的智能体连接到分配给它的 MCP servers
+4. **Execution**：Claude 在访问该智能体专属工具的情况下处理查询
+5. **Response**：结果以流式方式返回到 Streamlit UI
 
-## Extending
+## 扩展
 
-Add new agents by defining them in the `AGENTS` dictionary:
+通过在 `AGENTS` 字典中定义新智能体来添加它们：
 
 ```python
 AGENTS["my_agent"] = Agent(
@@ -75,6 +75,6 @@ AGENTS["my_agent"] = Agent(
 )
 ```
 
-## Credits
+## 致谢
 
-Inspired by [cadre-ai/Agent Forge](https://github.com/WeberG619/cadre-ai) — a production multi-agent framework for Claude Code with 17 specialized agents, persistent memory, and desktop automation.
+灵感来自 [cadre-ai/Agent Forge](https://github.com/WeberG619/cadre-ai) —— 一个面向 Claude Code 的生产级多智能体框架，包含 17 个专门智能体、持久记忆和桌面自动化。

@@ -57,7 +57,7 @@ def main():
         file_path = os.path.join(target_directory, "index.html")
         with open(file_path, "w") as f:
             f.write(code_blocks[0])
-        print(f"You can open this HTML file in a browser to play the Tetris game: {file_path}")
+        print(f"您可以在浏览器中打开此 HTML 文件来玩俄罗斯方块游戏：{file_path}")
         return
     
     code_extractor = CodeExtraction()
@@ -69,17 +69,17 @@ def main():
         }
     )
 
-    print(f"Extracted {len(results.extracted_files)} files:")
+    print(f"已提取 {len(results.extracted_files)} 个文件：")
     for filename, path in results.extracted_files.items():
         print(f"  - {filename}: {path}")
     
     if results.main_file:
-        print(f"\nMain file: {results.main_file}")
+        print(f"\n主文件：{results.main_file}")
         file_type = os.path.splitext(results.main_file)[1].lower()
         if file_type == '.html':
-            print(f"You can open this HTML file in a browser to play the Tetris game")
+            print(f"您可以在浏览器中打开此 HTML 文件来玩俄罗斯方块游戏")
         else:
-            print(f"This is the main entry point for your application")
+            print(f"这是您应用程序的主要入口点")
     
 
 if __name__ == "__main__":

@@ -11,28 +11,28 @@ router = APIRouter(prefix="/api")
 
 @router.get("/health", summary="API Health Check")
 async def health_check():
-    logger.debug("Health check requested")
+    logger.debug("健康检查已请求")
     return {"status": "healthy", "timestamp": datetime.now(timezone.utc).isoformat()}
 
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
     # Startup logic
-    logger.info("API server started")
+    logger.info("API 服务器已启动")
 
     # Initialize database connection pool
-    logger.info("Initializing database connection pool")
+    logger.info("正在初始化数据库连接池")
     await initialize_db_pool()
-    logger.info("Database connection pool initialized")
+    logger.info("数据库连接池已初始化")
 
     yield
 
     # Shutdown logic
     # Close database connection pool
-    logger.info("Closing database connection pool")
+    logger.info("正在关闭数据库连接池")
     await close_db_pool()
 
-    logger.info("API server shutting down")
+    logger.info("API 服务器正在关闭")
 
 
 app = FastAPI(

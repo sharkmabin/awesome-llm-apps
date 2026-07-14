@@ -4,11 +4,11 @@ from openai import OpenAI
 import os
 from litellm import completion
 
-st.title("Multi-LLM App with Shared Memory 🧠")
-st.caption("LLM App with a personalized memory layer that remembers each user's choices and interests across multiple users and LLMs")
+st.title("具有共享记忆的多LLM应用 🧠")
+st.caption("带有个性化记忆层的 LLM 应用，记住每个用户在多个用户和 LLM 之间的选择和兴趣")
 
-openai_api_key = st.text_input("Enter OpenAI API Key", type="password")
-anthropic_api_key = st.text_input("Enter Anthropic API Key", type="password")
+openai_api_key = st.text_input("输入 OpenAI API 密钥", type="password")
+anthropic_api_key = st.text_input("输入 Anthropic API 密钥", type="password")
 
 if openai_api_key and anthropic_api_key:
     os.environ["ANTHROPIC_API_KEY"] = anthropic_api_key
@@ -26,7 +26,7 @@ if openai_api_key and anthropic_api_key:
 
     memory = Memory.from_config(config)
 
-    user_id = st.sidebar.text_input("Enter your Username")
+    user_id = st.sidebar.text_input("输入您的用户名")
     llm_choice = st.sidebar.radio("Select LLM", ('OpenAI GPT-4o', 'Claude Sonnet 3.5'))
 
     if llm_choice == 'OpenAI GPT-4o':
@@ -44,9 +44,9 @@ if openai_api_key and anthropic_api_key:
         }
         client = Memory.from_config(config)
 
-    prompt = st.text_input("Ask the LLM")
+    prompt = st.text_input("询问大语言模型")
 
-    if st.button('Chat with LLM'):
+    if st.button('与大语言模型聊天'):
         with st.spinner('Searching...'):
             relevant_memories = memory.search(query=prompt, user_id=user_id)
             context = "Relevant past information:\n"
@@ -73,18 +73,18 @@ if openai_api_key and anthropic_api_key:
                     ]
                 response = completion(model="claude-3-5-sonnet-20240620", messages=messages)
                 answer = response.choices[0].message.content
-            st.write("Answer: ", answer)
+            st.write("答案： ", answer)
 
             memory.add(answer, user_id=user_id)
 
     # Sidebar option to show memory
-    st.sidebar.title("Memory Info")
-    if st.button("View My Memory"):
+    st.sidebar.title("内存信息")
+    if st.button("查看我的记忆"):
             memories = memory.get_all(user_id=user_id)
             if memories and "results" in memories:
-                st.write(f"Memory history for **{user_id}**:")
+                st.write(f"**{user_id}** 的记忆历史：")
                 for mem in memories["results"]:
                     if "memory" in mem:
                         st.write(f"- {mem['memory']}")
             else:
-                st.sidebar.info("No learning history found for this user ID.")
+                st.sidebar.info("未找到此用户ID的学习历史记录。")

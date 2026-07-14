@@ -1,76 +1,77 @@
 # 📠 RAG Agent with Database Routing
 
-### 🎓 FREE Step-by-Step Tutorial 
-**👉 [Click here to follow our complete step-by-step tutorial](https://www.theunwindai.com/p/build-a-rag-agent-with-database-routing) and learn how to build this from scratch with detailed code walkthroughs, explanations, and best practices.**
+### 🎓 免费分步教程
+**👉 [点击这里查看完整分步教程](https://www.theunwindai.com/p/build-a-rag-agent-with-database-routing)，通过详细的代码讲解、说明和最佳实践，学习如何从零构建该应用。**
 
-A Streamlit application that demonstrates an advanced implementation of RAG Agent with intelligent query routing. The system combines multiple specialized databases with smart fallback mechanisms to ensure reliable and accurate responses to user queries.
+这是一个 Streamlit 应用，演示带智能查询路由的高级 RAG Agent 实现。该系统结合多个专用数据库和智能兜底机制，确保对用户查询给出可靠且准确的响应。
 
-## Features
+## 功能
 
-- **Document Upload**: Users can upload multiple PDF documents related to a particular company. These documents are processed and stored in one of the three databases: Product Information, Customer Support & FAQ, or Financial Information.
-  
-- **Natural Language Querying**: Users can ask questions in natural language. The system automatically routes the query to the most relevant database using a agno agent as the router.
+- **文档上传**：用户可以上传与特定公司相关的多个 PDF 文档。这些文档会被处理并存储到三个数据库之一：Product Information、Customer Support & FAQ 或 Financial Information。
 
-- **RAG Orchestration**: Utilizes Langchain for orchestrating the retrieval augmented generation process, ensuring that the most relevant information is retrieved and presented to the user.
+- **自然语言查询**：用户可以用自然语言提问。系统使用 agno agent 作为路由器，自动将查询路由到最相关的数据库。
 
-- **Fallback Mechanism**: If no relevant documents are found in the databases, a LangGraph agent with a DuckDuckGo search tool is used to perform web research and provide an answer.
+- **RAG 编排**：利用 Langchain 编排 retrieval augmented generation 流程，确保检索并呈现给用户的是最相关的信息。
 
-## How to Run?
+- **兜底机制**：如果数据库中找不到相关文档，就使用带 DuckDuckGo 搜索工具的 LangGraph agent 执行 Web research 并提供答案。
 
-1. **Clone the Repository**:
+## 如何运行？
+
+1. **克隆仓库**：
    ```bash
    git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
    cd rag_tutorials/rag_database_routing
    ```
 
-2. **Install Dependencies**:
+2. **安装依赖**：
    ```bash
    pip install -r requirements.txt
    ```
 
-3. **Run the Application**:
+3. **运行应用**：
    ```bash
    streamlit run rag_database_routing.py
    ```
 
-4. **Get OpenAI API Key**: Obtain an OpenAI API key and set it in the application. This is required for initializing the language models used in the application.
+4. **获取 OpenAI API Key**：获取 OpenAI API key，并在应用中设置。初始化应用使用的语言模型需要该 key。
+   - 默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
 
-5. **Setup Qdrant Cloud** 
-- Visit [Qdrant Cloud](https://cloud.qdrant.io/)
-- Create an account or sign in
-- Create a new cluster
-- Get your credentials:
-   - Qdrant API Key: Found in API Keys section
-   - Qdrant URL: Your cluster URL (format: https://xxx-xxx.aws.cloud.qdrant.io)
+5. **设置 Qdrant Cloud**
+- 访问 [Qdrant Cloud](https://cloud.qdrant.io/)
+- 创建账号或登录
+- 创建新的 cluster
+- 获取你的凭证：
+   - Qdrant API Key：可在 API Keys 区域找到
+   - Qdrant URL：你的 cluster URL（格式：https://xxx-xxx.aws.cloud.qdrant.io）
 
-5. **Upload Documents**: Use the document upload section to add PDF documents to the desired database.
+5. **上传文档**：使用文档上传区域将 PDF 文档添加到目标数据库。
 
-6. **Ask Questions**: Enter your questions in the query section. The application will route your question to the appropriate database and provide an answer.
+6. **提问**：在查询区域输入问题。应用会将你的问题路由到合适的数据库并提供答案。
 
-## Technologies Used
+## 使用的技术
 
-- **Langchain**: For RAG orchestration, ensuring efficient retrieval and generation of information.
-- **Agno Agent**: Used as the router agent to determine the most relevant database for a given query.
-- **LangGraph Agent**: Acts as a fallback mechanism, utilizing DuckDuckGo for web research when necessary.
-- **Streamlit**: Provides a user-friendly interface for document upload and querying.
-- **Qdrant**: Used for managing the databases, storing and retrieving document embeddings efficiently.
+- **Langchain**：用于 RAG 编排，确保高效检索和生成信息。
+- **Agno Agent**：作为路由智能体，用于确定给定查询最相关的数据库。
+- **LangGraph Agent**：作为兜底机制，在必要时利用 DuckDuckGo 进行 Web research。
+- **Streamlit**：提供用户友好的文档上传和查询界面。
+- **Qdrant**：用于管理数据库，高效存储和检索文档 embeddings。
 
-## How It Works?
+## 工作原理
 
-**1. Query Routing**
-The system uses a three-stage routing approach:
-- Vector similarity search across all databases
-- LLM-based routing for ambiguous queries
-- Web search fallback for unknown topics
+**1. 查询路由**
+系统使用三阶段路由方法：
+- 跨所有数据库进行向量相似度搜索
+- 对模糊查询使用基于 LLM 的路由
+- 对未知主题使用 Web 搜索兜底
 
-**2. Document Processing**
-- Automatic text extraction from PDFs
-- Smart text chunking with overlap
-- Vector embedding generation
-- Efficient database storage
+**2. 文档处理**
+- 从 PDF 自动提取文本
+- 带 overlap 的智能文本分块
+- 生成向量嵌入
+- 高效数据库存储
 
-**3. Answer Generation**
-- Context-aware retrieval
-- Smart document combination
-- Confidence-based responses
-- Web research integration
+**3. 答案生成**
+- 上下文感知检索
+- 智能文档组合
+- 基于置信度的响应
+- Web research 集成

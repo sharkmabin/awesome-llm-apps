@@ -27,7 +27,7 @@ def translate_script(script: List[Dict[str, Any]], lang_code: str = "b") -> List
         return script
     api_key = load_api_key("OPENAI_API_KEY")
     if not api_key:
-        raise ValueError("OPENAI_API_KEY environment variable not set")
+        raise ValueError("未设置 OPENAI_API_KEY 环境变量")
     client = OpenAI(api_key=api_key)
     prompt = f"""Translate the following podcast script from English to {target_lang} also keep the characters espeak compatible.
                 Maintain the exact same structure and keep the 'speaker' values identical.
@@ -52,7 +52,7 @@ def translate_script(script: List[Dict[str, Any]], lang_code: str = "b") -> List
     else:
         translated_script = response_data
     if not isinstance(translated_script, list):
-        raise ValueError("Unexpected response format: not a list")
+        raise ValueError("意外的响应格式：不是列表")
     if len(translated_script) != len(script):
-        raise ValueError(f"Translation returned {len(translated_script)} entries, expected {len(script)}")
+        raise ValueError(f"翻译返回 {len(translated_script)} 条记录，期望 {len(script)}")
     return translated_script

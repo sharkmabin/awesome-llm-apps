@@ -72,9 +72,9 @@ try:
         path="/",
     )
 
-    print("[SERVER] Deep Research Agent registered at /")
+    print("[服务器] 深度研究智能体已在 / 注册")
 except Exception as e:
-    print(f"[ERROR] Failed to build agent: {e}")
+    print(f"[错误] 构建智能体失败: {e}")
     raise
 
 
@@ -85,7 +85,7 @@ def main():
     host = os.getenv("SERVER_HOST", "0.0.0.0")
     port = int(os.getenv("SERVER_PORT", "8123"))
 
-    print(f"[SERVER] Starting on {host}:{port}")
+    print(f"[服务器] 正在 {host}:{port} 上启动")
     uvicorn.run(
         "main:app",
         host=host,

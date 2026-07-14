@@ -47,7 +47,7 @@ def init_qdrant():
         )
         return vector_db
     except Exception as e:
-        st.error(f"🔴 Qdrant connection failed: {str(e)}")
+        st.error(f"🔴 Qdrant 连接失败: {str(e)}")
         return None
 
 def process_document(uploaded_file, vector_db: Qdrant):
@@ -62,7 +62,7 @@ def process_document(uploaded_file, vector_db: Qdrant):
         Knowledge: Initialized knowledge base with processed documents
     """
     if not st.session_state.openai_api_key:
-        raise ValueError("OpenAI API key not provided")
+        raise ValueError("未提供 OpenAI API 密钥")
         
     os.environ['OPENAI_API_KEY'] = st.session_state.openai_api_key
     
@@ -72,7 +72,7 @@ def process_document(uploaded_file, vector_db: Qdrant):
             temp_file.write(uploaded_file.getvalue())
             temp_file_path = temp_file.name
         
-        st.info("Loading and processing document...")
+        st.info("正在加载并处理文档...")
         
         # Create a Knowledge base with the vector_db
         knowledge_base = Knowledge(
@@ -80,12 +80,12 @@ def process_document(uploaded_file, vector_db: Qdrant):
         )
         
         # Add the document to the knowledge base
-        with st.spinner('📤 Loading documents into knowledge base...'):
+        with st.spinner('📤 正在将文档加载到知识库...'):
             try:
                 knowledge_base.add_content(path=temp_file_path)
-                st.success("✅ Documents stored successfully!")
+                st.success("✅ 文档存储成功！")
             except Exception as e:
-                st.error(f"Error loading documents: {str(e)}")
+                st.error(f"加载文档列表时出错: {str(e)}")
                 raise
         
         # Clean up the temporary file
@@ -97,32 +97,32 @@ def process_document(uploaded_file, vector_db: Qdrant):
         return knowledge_base
             
     except Exception as e:
-        st.error(f"Document processing error: {str(e)}")
-        raise Exception(f"Error processing document: {str(e)}")
+        st.error(f"文档处理错误：{str(e)}")
+        raise Exception(f"处理文档时出错: {str(e)}")
 
 def main():
-    st.set_page_config(page_title="Legal Document Analyzer", layout="wide")
+    st.set_page_config(page_title="法律文件分析器", layout="wide")
     init_session_state()
 
-    st.title("AI Legal Agent Team 👨‍⚖️")
+    st.title("AI 法律智能体团队 👨‍⚖️")
 
     with st.sidebar:
-        st.header("🔑 API Configuration")
+        st.header("🔑 API 配置")
    
         openai_key = st.text_input(
-            "OpenAI API Key",
+            "OpenAI API 密钥",
             type="password",
             value=st.session_state.openai_api_key if st.session_state.openai_api_key else "",
-            help="Enter your OpenAI API key"
+            help="输入您的 OpenAI API 密钥"
         )
         if openai_key:
             st.session_state.openai_api_key = openai_key
 
         qdrant_key = st.text_input(
-            "Qdrant API Key",
+            "Qdrant API 密钥",
             type="password",
             value=st.session_state.qdrant_api_key if st.session_state.qdrant_api_key else "",
-            help="Enter your Qdrant API key"
+            help="输入您的 Qdrant API 密钥"
         )
         if qdrant_key:
             st.session_state.qdrant_api_key = qdrant_key
@@ -130,7 +130,7 @@ def main():
         qdrant_url = st.text_input(
             "Qdrant URL",
             value=st.session_state.qdrant_url if st.session_state.qdrant_url else "",
-            help="Enter your Qdrant instance URL"
+            help="输入您的 Qdrant 实例 URL"
         )
         if qdrant_url:
             st.session_state.qdrant_url = qdrant_url
@@ -141,20 +141,20 @@ def main():
                     # Make sure we're initializing a QdrantClient here
                     st.session_state.vector_db = init_qdrant()
                     if st.session_state.vector_db:
-                        st.success("Successfully connected to Qdrant!")
+                        st.success("成功连接到 Qdrant！")
             except Exception as e:
-                st.error(f"Failed to connect to Qdrant: {str(e)}")
+                st.error(f"连接 Qdrant 失败：{str(e)}")
 
         st.divider()
 
         if all([st.session_state.openai_api_key, st.session_state.vector_db]):
-            st.header("📄 Document Upload")
-            uploaded_file = st.file_uploader("Upload Legal Document", type=['pdf'])
+            st.header("📄 文件上传")
+            uploaded_file = st.file_uploader("上传法律文件", type=['pdf'])
             
             if uploaded_file:
                 # Check if this file has already been processed
                 if uploaded_file.name not in st.session_state.processed_files:
-                    with st.spinner("Processing document..."):
+                    with st.spinner("正在处理文档..."):
                         try:
                             # Process the document and get the knowledge base
                             knowledge_base = process_document(uploaded_file, st.session_state.vector_db)
@@ -228,16 +228,16 @@ def main():
                                     markdown=True
                                 )
                                 
-                                st.success("✅ Document processed and team initialized!")
+                                st.success("✅ 文档已处理并初始化团队！")
                                 
                         except Exception as e:
-                            st.error(f"Error processing document: {str(e)}")
+                            st.error(f"处理文档时出错: {str(e)}")
                 else:
                     # File already processed, just show a message
-                    st.success("✅ Document already processed and team ready!")
+                    st.success("✅ 文档已处理完毕，团队准备就绪！")
 
             st.divider()
-            st.header("🔍 Analysis Options")
+            st.header("🔍 分析选项")
             analysis_type = st.selectbox(
                 "Select Analysis Type",
                 [
@@ -249,13 +249,13 @@ def main():
                 ]
             )
         else:
-            st.warning("Please configure all API credentials to proceed")
+            st.warning("请配置所有 API 凭证以继续")
 
     # Main content area
     if not all([st.session_state.openai_api_key, st.session_state.vector_db]):
-        st.info("👈 Please configure your API credentials in the sidebar to begin")
+        st.info("👈 请在侧边栏配置API凭证以开始")
     elif not uploaded_file:
-        st.info("👈 Please upload a legal document to begin analysis")
+        st.info("👈 请上传法律文件以开始分析")
     elif st.session_state.legal_team:
         # Create a dictionary for analysis type icons
         analysis_icons = {
@@ -298,13 +298,13 @@ def main():
         }
 
         st.info(f"📋 {analysis_configs[analysis_type]['description']}")
-        st.write(f"🤖 Active Legal AI Agents: {', '.join(analysis_configs[analysis_type]['agents'])}")  #dictionary!!
+        st.write(f"🤖 活跃的法律AI智能体：{', '.join(analysis_configs[analysis_type]['agents'])}")  #dictionary!!
 
         # Replace the existing user_query section with this:
         if analysis_type == "Custom Query":
             user_query = st.text_area(
-                "Enter your specific query:",
-                help="Add any specific questions or points you want to analyze"
+                "输入您的具体查询：",
+                help="添加任何您想要分析的特定问题或要点"
             )
         else:
             user_query = None  # Set to None for non-custom queries
@@ -312,9 +312,9 @@ def main():
 
         if st.button("Analyze"):
             if analysis_type == "Custom Query" and not user_query:
-                st.warning("Please enter a query")
+                st.warning("请输入查询")
             else:
-                with st.spinner("Analyzing document..."):
+                with st.spinner("正在分析文档..."):
                     try:
                         # Ensure OpenAI API key is set
                         os.environ['OPENAI_API_KEY'] = st.session_state.openai_api_key
@@ -342,10 +342,10 @@ def main():
                         response: RunOutput = st.session_state.legal_team.run(combined_query)
                         
                         # Display results in tabs
-                        tabs = st.tabs(["Analysis", "Key Points", "Recommendations"])
+                        tabs = st.tabs(["Analysis", "关键要点", "Recommendations"])
                         
                         with tabs[0]:
-                            st.markdown("### Detailed Analysis")
+                            st.markdown("### 详细分析")
                             if response.content:
                                 st.markdown(response.content)
                             else:
@@ -354,7 +354,7 @@ def main():
                                         st.markdown(message.content)
                         
                         with tabs[1]:
-                            st.markdown("### Key Points")
+                            st.markdown("### 关键要点")
                             key_points_response: RunOutput = st.session_state.legal_team.run(
                                 f"""Based on this previous analysis:    
                                 {response.content}
@@ -386,9 +386,9 @@ def main():
                                         st.markdown(message.content)
 
                     except Exception as e:
-                        st.error(f"Error during analysis: {str(e)}")
+                        st.error(f"分析过程中出现错误: {str(e)}")
     else:
-        st.info("Please upload a legal document to begin analysis")
+        st.info("请上传法律文件开始分析")
 
 if __name__ == "__main__":
     main() 

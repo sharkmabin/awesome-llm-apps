@@ -13,7 +13,7 @@ from agents import (
 
 # Page Config
 st.set_page_config(
-    page_title="DevPulseAI – Signal Intelligence Demo",
+    page_title="DevPulseAI – 信号智能演示",
     page_icon="🧠",
     layout="wide"
 )
@@ -63,43 +63,43 @@ st.markdown("""
 """, unsafe_allow_html=True)
 
 # Title and Description
-st.title("🧠 DevPulseAI – Signal Intelligence Demo")
+st.title("🧠 DevPulseAI – 信号智能演示")
 st.markdown("""
-This demo showcases a **multi-agent system** that aggregates technical signals from various developer sources, 
-scores them for relevance, identifies potential risks, and synthesizes a final intelligence digest.
+此演示展示了**多智能体系统**，该系统从各种开发者来源聚合技术信号，
+对其进行相关性评分，识别潜在风险，并综合生成最终的情报摘要。
 """)
 
 # Sidebar Configuration
-st.sidebar.header("⚙️ Pipeline Configuration")
+st.sidebar.header("⚙️ 流水线配置")
 
 # API Key
-api_key = st.sidebar.text_input("Gemini API Key (optional)", type="password", help="Provide a Google Gemini API key. If not provided, agents will use fallback heuristic logic.")
+api_key = st.sidebar.text_input("Gemini API 密钥（可选）", type="password", help="提供 Google Gemini API 密钥。如未提供，智能体将使用备用启发式逻辑。")
 if api_key:
     # Agno's GoogleGemini looks for GOOGLE_API_KEY
     os.environ["GOOGLE_API_KEY"] = api_key
 
 # Source Selection
 sources = st.sidebar.multiselect(
-    "Signal Sources",
+    "信号源",
     ["GitHub", "ArXiv", "HackerNews", "Medium", "HuggingFace"],
     default=["GitHub", "ArXiv", "HackerNews", "Medium", "HuggingFace"]
 )
 
 # Signal Count Slider
 signal_count = st.sidebar.slider(
-    "Signals per source",
+    "每个来源的信号数",
     min_value=4,
     max_value=32,
     value=DEFAULT_SIGNAL_LIMIT,
     step=4
 )
 
-run_button = st.sidebar.button("🚀 Run Intelligence Pipeline", use_container_width=True)
+run_button = st.sidebar.button("🚀 运行智能管道", use_container_width=True)
 
 # Main Area Logic
 if run_button:
     if not sources:
-        st.warning("Please select at least one signal source.")
+        st.warning("请至少选择一个信号源。")
     else:
         # Initialize Agents
         collector = SignalCollectorAgent()
@@ -108,8 +108,8 @@ if run_button:
         synthesis = SynthesisAgent()
         
         # Step 1: Collection
-        with st.status("📡 Collecting and normalizing signals...", expanded=True) as status:
-            st.write("Fetching raw data from sources...")
+        with st.status("📡 正在收集和标准化信号...", expanded=True) as status:
+            st.write("正在从源获取原始数据...")
             
             # Map selected sources to fetch calls (simplified reuse)
             # We use the collect_signals logic but filter by selected sources
@@ -121,22 +121,22 @@ if run_button:
             from adapters.huggingface import fetch_huggingface_models
             
             if "GitHub" in sources:
-                st.write("Fetching GitHub trending...")
+                st.write("正在获取 GitHub 热门项目...")
                 raw_signals.extend(fetch_github_trending(limit=signal_count))
             if "ArXiv" in sources:
-                st.write("Fetching ArXiv papers...")
+                st.write("正在获取 ArXiv 论文...")
                 raw_signals.extend(fetch_arxiv_papers(limit=signal_count))
             if "HackerNews" in sources:
-                st.write("Fetching HackerNews stories...")
+                st.write("正在获取 HackerNews 文章...")
                 raw_signals.extend(fetch_hackernews_stories(limit=signal_count))
             if "Medium" in sources:
-                st.write("Fetching Medium blogs...")
+                st.write("正在获取 Medium 博客...")
                 raw_signals.extend(fetch_medium_blogs(limit=min(signal_count, 3)))
             if "HuggingFace" in sources:
-                st.write("Fetching HuggingFace models...")
+                st.write("正在获取 HuggingFace 模型...")
                 raw_signals.extend(fetch_huggingface_models(limit=signal_count))
             
-            st.write(f"Normalizing {len(raw_signals)} raw signals...")
+            st.write(f"正在标准化 {len(raw_signals)} 原始信号...")
             normalized = collector.collect(raw_signals)
             status.update(label=f"✅ {len(normalized)} unique signals collected", state="complete")
         
@@ -144,34 +144,34 @@ if run_button:
         col1, col2 = st.columns(2)
         
         with col1:
-            with st.status("📊 Scoring Relevance...") as status:
+            with st.status("📊 评分相关性...") as status:
                 scored = relevance.score_batch(normalized)
                 status.update(label="✅ Relevance scoring complete", state="complete")
         
         with col2:
-            with st.status("⚠️ Assessing Security Risks...") as status:
+            with st.status("⚠️ 正在评估安全风险...") as status:
                 assessed = risk.assess_batch(scored)
                 status.update(label="✅ Risk assessment complete", state="complete")
         
         # Step 3: Synthesis
-        with st.status("📋 Generating Intelligence Digest...") as status:
+        with st.status("📋 正在生成智能摘要...") as status:
             digest = synthesis.synthesize(assessed)
             status.update(label="✅ Final synthesis complete", state="complete")
             
         # Display Results
         st.divider()
-        st.header("📄 Intelligence Digest")
+        st.header("📄 智能摘要")
         
         # Executive Summary
-        st.info(f"**Executive Summary:** {digest['executive_summary']}")
+        st.info(f"**执行摘要:** {digest['executive_summary']}")
         
         # Recommendations
-        st.subheader("💡 Recommendations")
+        st.subheader("💡 建议")
         for rec in digest['recommendations']:
             st.write(f"• {rec}")
             
         st.divider()
-        st.subheader("🎯 Priority Signals")
+        st.subheader("🎯 优先信号")
         
         # Display signals in expandable sections
         for signal in assessed:
@@ -183,10 +183,10 @@ if run_button:
                 col_a, col_b = st.columns([3, 1])
                 
                 with col_a:
-                    st.write(f"**Description:** {signal['description']}")
-                    st.write(f"**URL:** [{signal['url']}]({signal['url']})")
+                    st.write(f"**描述:** {signal['description']}")
+                    st.write(f"**网址:** [{signal['url']}]({signal['url']})")
                     if risk_info.get("concerns"):
-                        st.markdown("**Security Concerns:**")
+                        st.markdown("**安全问题:**")
                         for concern in risk_info["concerns"]:
                             st.write(f"- {concern}")
                 
@@ -200,18 +200,18 @@ if run_button:
                     st.markdown("</div>", unsafe_allow_html=True)
                     
                     if rel.get("reasoning"):
-                        st.caption(f"Reason: {rel['reasoning']}")
+                        st.caption(f"原因：{rel['reasoning']}")
 
 else:
     # Landing state
     st.image("https://raw.githubusercontent.com/Shubhamsaboo/awesome-llm-apps/main/advanced_ai_agents/multi_agent_apps/devpulse_ai/assets/logo.png", width=200) # Placeholder for logo logic
-    st.info("👈 Use the sidebar to configure the pipeline and click 'Run' to begin.")
+    st.info("👈 使用侧边栏配置管道并点击'运行'以开始。")
     
     # Educational Section
-    with st.expander("🛠️ How it works", expanded=True):
+    with st.expander("🛠️ 工作原理", expanded=True):
         st.markdown("""
-        1. **Collector Agent**: Gathers data from GitHub, ArXiv, HN, Medium, and HuggingFace.
-        2. **Relevance Agent**: LLM analysis to score each signal for developer impact.
-        3. **Risk Agent**: Scans for breaking changes, vulnerabilities, or deprecations.
-        4. **Synthesis Agent**: Combines all findings into an actionable report.
+        1. **收集智能体**: 从 GitHub、ArXiv、HN、Medium 和 HuggingFace 收集数据。
+        2. **相关性智能体**: LLM 分析为每个信号评分以评估对开发人员的影响。
+        3. **风险智能体**: 扫描破坏性变更、漏洞或弃用。
+        4. **合成智能体**: 将所有发现整合成可操作的报告。
         """)

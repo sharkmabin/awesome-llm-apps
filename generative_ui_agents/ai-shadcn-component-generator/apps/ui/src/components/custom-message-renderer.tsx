@@ -48,7 +48,7 @@ const AssistantMessageRenderer = memo(function AssistantMessageRenderer({
               className="mt-2 inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--surface)] px-2.5 py-1.5 text-xs font-medium text-[var(--gray)] transition-colors hover:bg-[var(--surface-elevated)] hover:text-[var(--foreground)]"
             >
               <CodeIcon className="size-3.5" />
-              Export Code
+              导出代码
             </button>
             <ExportPanel open={exportOpen} onOpenChange={setExportOpen} tree={tree as unknown[]} />
           </>

@@ -1,80 +1,80 @@
 # AI Financial Coach Agent
 
-A multi-agent financial coach that analyzes your budget, plans your savings, and builds debt-payoff strategies — rendered as interactive UI cards in a separate report tab. Built with [CopilotKit](https://github.com/CopilotKit/CopilotKit), [AG-UI](https://github.com/ag-ui-protocol/ag-ui), and Google's [ADK](https://google.github.io/adk-docs/) on top of Next.js.
+这是一个多智能体财务教练，可分析你的预算、规划储蓄，并制定债务偿还策略，结果会在单独的报告标签页中渲染为交互式 UI cards。基于 Next.js，并使用 [CopilotKit](https://github.com/CopilotKit/CopilotKit)、[AG-UI](https://github.com/ag-ui-protocol/ag-ui) 和 Google 的 [ADK](https://google.github.io/adk-docs/) 构建。
 
 https://github.com/user-attachments/assets/edd4fa8d-ecc5-4b5d-90ff-27b21af5af94
 
-**Gen UI concept — tool-rendered components.** A top-level coach routes each chat turn to the right tool: update your financial profile from natural language ("my income is $8k"), run a single phase (budget / savings / debt), or run the full Budget→Savings→Debt sequence. Each tool call streams a status pill into the chat while the corresponding card materializes in the report tab.
+**Gen UI 概念 — 工具渲染组件。** 顶层 coach 会将每一轮聊天路由到正确工具：根据自然语言更新你的财务档案（"my income is $8k"）、运行单个阶段（budget / savings / debt），或运行完整的 Budget→Savings→Debt 序列。每次工具调用都会向聊天中流式输出一个状态 pill，同时对应 card 会在报告标签页中生成。
 
-## Prerequisites
+## 前置条件
 
 - Node.js 18+
 - Python 3.12+
-- Google Makersuite API Key (for the ADK agent) (see https://makersuite.google.com/app/apikey)
-- Any of the following package managers:
-  - npm (default)
+- Google Makersuite API Key（用于 ADK agent）（见 https://makersuite.google.com/app/apikey）
+- 以下任一包管理器：
+  - npm（默认）
   - [pnpm](https://pnpm.io/installation)
   - [yarn](https://classic.yarnpkg.com/lang/en/docs/install/)
   - [bun](https://bun.sh/)
 
-## Getting Started
+## 开始使用
 
-1. Install dependencies (npm, or pnpm/yarn/bun):
+1. 安装依赖（npm，或 pnpm/yarn/bun）：
 
 ```bash
 npm install
 ```
 
-2. Install Python dependencies for the ADK agent:
+2. 为 ADK agent 安装 Python 依赖：
 
 ```bash
 npm run install:agent
 ```
 
-> **Note:** This will automatically setup a `.venv` (virtual environment) inside the `agent` directory.
+> **注意：** 这会在 `agent` 目录内自动设置 `.venv`（虚拟环境）。
 >
-> To activate the virtual environment manually, you can run:
+> 如需手动激活虚拟环境，可以运行：
 >
 > ```bash
 > source agent/.venv/bin/activate
 > ```
 
-3. Set up your Google API key:
+3. 设置你的 Google API key：
 
 ```bash
 export GOOGLE_API_KEY="your-google-api-key-here"
 ```
 
-4. Start the development server:
+4. 启动开发服务器：
 
 ```bash
 npm run dev
 ```
 
-This will start both the UI and agent servers concurrently.
+这会同时启动 UI 和智能体 servers。
 
-## Available Scripts
+## 可用脚本
 
-The following scripts can also be run using your preferred package manager:
+以下脚本也可以使用你偏好的包管理器运行：
 
-- `dev` - Starts both UI and agent servers in development mode
-- `dev:debug` - Starts development servers with debug logging enabled
-- `dev:ui` - Starts only the Next.js UI server
-- `dev:agent` - Starts only the ADK agent server
-- `build` - Builds the Next.js application for production
-- `start` - Starts the production server
-- `install:agent` - Installs Python dependencies for the agent
+- `dev` - 以开发模式启动 UI 和智能体 servers
+- `dev:debug` - 启动开发 servers 并启用 debug logging
+- `dev:ui` - 仅启动 Next.js UI server
+- `dev:agent` - 仅启动 ADK agent server
+- `build` - 为生产环境构建 Next.js 应用
+- `start` - 启动生产 server
+- `install:agent` - 为智能体安装 Python 依赖
 
-## Customization
+## 自定义
 
-The main UI component is in `src/app/page.tsx`. You can:
+主 UI 组件位于 `src/app/page.tsx`。你可以：
 
-- Modify the theme colors and styling
-- Add new frontend actions
-- Customize the CopilotKit sidebar appearance
+- 修改主题颜色和样式
+- 添加新的 frontend actions
+- 自定义 CopilotKit sidebar 外观
 
-## 📚 Documentation
+## 📚 文档
 
-- [ADK Documentation](https://google.github.io/adk-docs/) - Learn more about the ADK and its features
-- [CopilotKit Documentation](https://docs.copilotkit.ai) - Explore CopilotKit's capabilities
-- [Next.js Documentation](https://nextjs.org/docs) - Learn about Next.js features and API
+- [ADK Documentation](https://google.github.io/adk-docs/) - 了解更多 ADK 及其功能
+- [CopilotKit Documentation](https://docs.copilotkit.ai) - 探索 CopilotKit 的能力
+- [Next.js Documentation](https://nextjs.org/docs) - 了解 Next.js 功能和 API

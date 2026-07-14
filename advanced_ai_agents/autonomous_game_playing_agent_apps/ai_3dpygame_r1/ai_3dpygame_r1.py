@@ -7,7 +7,7 @@ from langchain_openai import ChatOpenAI
 import asyncio
 from browser_use import Browser
 
-st.set_page_config(page_title="PyGame Code Generator", layout="wide")
+st.set_page_config(page_title="PyGame 代码生成器", layout="wide")
 
 # Initialize session state
 if "api_keys" not in st.session_state:
@@ -18,35 +18,35 @@ if "api_keys" not in st.session_state:
 
 # Streamlit sidebar for API keys
 with st.sidebar:
-    st.title("API Keys Configuration")
+    st.title("API 密钥配置")
     st.session_state.api_keys["deepseek"] = st.text_input(
-        "DeepSeek API Key",
+        "DeepSeek API密钥",
         type="password",
         value=st.session_state.api_keys["deepseek"]
     )
     st.session_state.api_keys["openai"] = st.text_input(
-        "OpenAI API Key",
+        "OpenAI API 密钥",
         type="password",
         value=st.session_state.api_keys["openai"]
     )
     
     st.markdown("---")
     st.info("""
-    📝 How to use:
-    1. Enter your API keys above
-    2. Write your PyGame visualization query
-    3. Click 'Generate Code' to get the code
-    4. Click 'Generate Visualization' to:
-       - Open Trinket.io PyGame editor
-       - Copy and paste the generated code
-       - Watch it run automatically
+    📝 使用方法：
+    1. 在上方输入您的 API 密钥
+    2. 编写您的 PyGame 可视化查询
+    3. 点击'生成代码'获取代码
+    4. 点击'生成可视化'以：
+       - 打开 Trinket.io PyGame 编辑器
+       - 复制并粘贴生成的代码
+       - 观看其自动运行
     """)
 
 # Main UI
-st.title("🎮 AI 3D Visualizer with DeepSeek R1")
+st.title("🎮 基于 DeepSeek R1 的 AI 3D 可视化器")
 example_query = "Create a particle system simulation where 100 particles emit from the mouse position and respond to keyboard-controlled wind forces"
 query = st.text_area(
-    "Enter your PyGame query:",
+    "输入您的 PyGame 查询：",
     height=70,
     placeholder=f"e.g.: {example_query}"
 )
@@ -58,7 +58,7 @@ generate_vis_btn = col2.button("Generate Visualization")
 
 if generate_code_btn and query:
     if not st.session_state.api_keys["deepseek"] or not st.session_state.api_keys["openai"]:
-        st.error("Please provide both API keys in the sidebar")
+        st.error("请在侧边栏中提供两个API密钥")
         st.stop()
 
     # Initialize Deepseek client
@@ -73,7 +73,7 @@ if generate_code_btn and query:
 
     try:
         # Get reasoning from Deepseek
-        with st.spinner("Generating solution..."):
+        with st.spinner("正在生成解决方案..."):
             deepseek_response = deepseek_client.chat.completions.create(
                 model="deepseek-reasoner",
                 messages=[
@@ -84,10 +84,10 @@ if generate_code_btn and query:
             )
 
         if not deepseek_response.choices or deepseek_response.choices[0].message is None:
-            raise ValueError("DeepSeek returned an empty or filtered response")
+            raise ValueError("DeepSeek返回了空或过滤后的响应")
         reasoning_content = deepseek_response.choices[0].message.reasoning_content
-        print("\nDeepseek Reasoning:\n", reasoning_content)
-        with st.expander("R1's Reasoning"):      
+        print("\nDeepseek 推理：\n", reasoning_content)
+        with st.expander("R1 的推理"):      
             st.write(reasoning_content)
 
         # Initialize OpenAI agent
@@ -105,7 +105,7 @@ if generate_code_btn and query:
         Return nothing but the raw code without any explanations, or markdown backticks:
         {reasoning_content}"""
 
-        with st.spinner("Extracting code..."):
+        with st.spinner("正在提取代码..."):
             code_response: RunOutput = openai_agent.run(extraction_prompt)
             extracted_code = code_response.content
 
@@ -113,17 +113,17 @@ if generate_code_btn and query:
         st.session_state.generated_code = extracted_code
         
         # Display the code
-        with st.expander("Generated PyGame Code", expanded=True):      
+        with st.expander("生成的 PyGame 代码", expanded=True):      
             st.code(extracted_code, language="python")
             
-        st.success("Code generated successfully! Click 'Generate Visualization' to run it.")
+        st.success("代码生成成功！点击'生成可视化'来运行它。")
 
     except Exception as e:
-        st.error(f"An error occurred: {str(e)}")
+        st.error(f"发生错误: {str(e)}")
 
 elif generate_vis_btn:
     if "generated_code" not in st.session_state:
-        st.warning("Please generate code first before visualization")
+        st.warning("请先生成代码再进行可视化")
     else:
         async def run_pygame_on_trinket(code: str) -> None:
             browser = Browser()
@@ -158,19 +158,19 @@ elif generate_vis_btn:
                     browser_context=context,
                 )
 
-                with st.spinner("Running code on Trinket..."):
+                with st.spinner("正在Trinket上运行代码..."):
                     try:
                         await agent1.run()
                         await coder.run()
                         await executor.run()
                         await viewer.run()
-                        st.success("Code is running on Trinket!")
+                        st.success("代码正在Trinket上运行！")
                     except Exception as e:
-                        st.error(f"Error running code on Trinket: {str(e)}")
-                        st.info("You can still copy the code above and run it manually on Trinket")
+                        st.error(f"在 Trinket 上运行代码时出错: {str(e)}")
+                        st.info("您仍然可以复制上面的代码并在 Trinket 上手动运行")
 
         # Run the async function with the stored code
         asyncio.run(run_pygame_on_trinket(st.session_state.generated_code))
 
 elif generate_code_btn and not query:
-    st.warning("Please enter a query before generating code")
+    st.warning("生成代码前请先输入查询内容")

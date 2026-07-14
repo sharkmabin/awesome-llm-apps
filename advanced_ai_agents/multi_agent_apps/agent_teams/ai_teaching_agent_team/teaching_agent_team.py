@@ -9,7 +9,7 @@ from agno.utils.pprint import pprint_run_response
 from agno.tools.serpapi import SerpApiTools
 
 # Set page configuration
-st.set_page_config(page_title="👨‍🏫 AI Teaching Agent Team", layout="centered")
+st.set_page_config(page_title="👨‍🏫 AI 教学智能体团队", layout="centered")
 
 # Initialize session state for API keys and topic
 if 'openai_api_key' not in st.session_state:
@@ -23,17 +23,17 @@ if 'topic' not in st.session_state:
 
 # Streamlit sidebar for API keys
 with st.sidebar:
-    st.title("API Keys Configuration")
-    st.session_state['openai_api_key'] = st.text_input("Enter your OpenAI API Key", type="password").strip()
-    st.session_state['composio_api_key'] = st.text_input("Enter your Composio API Key", type="password").strip()
-    st.session_state['serpapi_api_key'] = st.text_input("Enter your SerpAPI Key", type="password").strip()
+    st.title("API 密钥配置")
+    st.session_state['openai_api_key'] = st.text_input("输入您的 OpenAI API 密钥", type="password").strip()
+    st.session_state['composio_api_key'] = st.text_input("输入您的 Composio API 密钥", type="password").strip()
+    st.session_state['serpapi_api_key'] = st.text_input("输入您的 SerpAPI 密钥", type="password").strip()
     
     # Add info about terminal responses
-    st.info("Note: You can also view detailed agent responses\nin your terminal after execution.")
+    st.info("注意：您也可以在执行后在终端中查看详细的智能体响应\n。")
 
 # Validate API keys
 if not st.session_state['openai_api_key'] or not st.session_state['composio_api_key'] or not st.session_state['serpapi_api_key']:
-    st.error("Please enter OpenAI, Composio, and SerpAPI keys in the sidebar.")
+    st.error("请在侧边栏中输入 OpenAI、Composio 和 SerpAPI 密钥。")
     st.stop()
 
 # Set the OpenAI API key and Composio API key from session state
@@ -44,7 +44,7 @@ try:
     google_docs_tool = composio_toolset.get_tools(actions=[Action.GOOGLEDOCS_CREATE_DOCUMENT])[0]
     google_docs_tool_update = composio_toolset.get_tools(actions=[Action.GOOGLEDOCS_UPDATE_EXISTING_DOCUMENT])[0]
 except Exception as e:
-    st.error(f"Error initializing ComposioToolSet: {e}")
+    st.error(f"初始化 ComposioToolSet 时出错: {e}")
     st.stop()
 
 # Create the Professor agent (formerly KnowledgeBuilder)
@@ -117,37 +117,37 @@ teaching_assistant_agent = Agent(
 )
 
 # Streamlit main UI
-st.title("👨‍🏫 AI Teaching Agent Team")
-st.markdown("Enter a topic to generate a detailed learning path and resources")
+st.title("👨‍🏫 AI 教学智能体团队")
+st.markdown("输入要生成详细学习路径和资源的主题")
 
 # Add info message about Google Docs
-st.info("📝 The agents will create detailed Google Docs for each section (Professor, Academic Advisor, Research Librarian, and Teaching Assistant). The links to these documents will be displayed below after processing.")
+st.info("📝 智能体将为每个部分创建详细的Google文档（教授、学术顾问、研究图书馆员和助教）。处理完成后，这些文档的链接将显示在下方。")
 
 # Query bar for topic input
-st.session_state['topic'] = st.text_input("Enter the topic you want to learn about:", placeholder="e.g., Machine Learning, LoRA, etc.")
+st.session_state['topic'] = st.text_input("输入想要学习的主题：", placeholder="例如，机器学习、LoRA等")
 
 # Start button
-if st.button("Start"):
+if st.button("开始"):
     if not st.session_state['topic']:
-        st.error("Please enter a topic.")
+        st.error("请输入主题。")
     else:
         # Display loading animations while generating responses
-        with st.spinner("Generating Knowledge Base..."):
+        with st.spinner("正在生成知识库..."):
             professor_response: RunOutput = professor_agent.run(
                 f"the topic is: {st.session_state['topic']},Don't forget to add the Google Doc link in your response."
             )
             
-        with st.spinner("Generating Learning Roadmap..."):
+        with st.spinner("正在生成学习路线图..."):
             academic_advisor_response: RunOutput = academic_advisor_agent.run(
                 f"the topic is: {st.session_state['topic']},Don't forget to add the Google Doc link in your response."
             )
             
-        with st.spinner("Curating Learning Resources..."):
+        with st.spinner("正在整理学习资源..."):
             research_librarian_response: RunOutput = research_librarian_agent.run(
                 f"the topic is: {st.session_state['topic']},Don't forget to add the Google Doc link in your response."
             )
             
-        with st.spinner("Creating Practice Materials..."):
+        with st.spinner("正在创建练习材料..."):
             teaching_assistant_response: RunOutput = teaching_assistant_agent.run(
                 f"the topic is: {st.session_state['topic']},Don't forget to add the Google Doc link in your response."
             )
@@ -166,42 +166,42 @@ if st.button("Start"):
         teaching_assistant_doc_link = extract_google_doc_link(teaching_assistant_response.content)
 
         # Display Google Doc links at the top of the Streamlit UI
-        st.markdown("### Google Doc Links:")
+        st.markdown("### Google文档链接：")
         if professor_doc_link:
-            st.markdown(f"- **Professor Document:** [View Document](https://docs.google.com{professor_doc_link})")
+            st.markdown(f"- **教授文档:** [查看文档](https://docs.google.com{professor_doc_link})")
         if academic_advisor_doc_link:
-            st.markdown(f"- **Academic Advisor Document:** [View Document](https://docs.google.com{academic_advisor_doc_link})")
+            st.markdown(f"- **学术顾问文档:** [查看文档](https://docs.google.com{academic_advisor_doc_link})")
         if research_librarian_doc_link:
-            st.markdown(f"- **Research Librarian Document:** [View Document](https://docs.google.com{research_librarian_doc_link})")
+            st.markdown(f"- **研究图书馆员文档:** [查看文档](https://docs.google.com{research_librarian_doc_link})")
         if teaching_assistant_doc_link:
-            st.markdown(f"- **Teaching Assistant Document:** [View Document](https://docs.google.com{teaching_assistant_doc_link})")
+            st.markdown(f"- **助教文档:** [查看文档](https://docs.google.com{teaching_assistant_doc_link})")
 
         # Display responses in the Streamlit UI using pprint_run_response
-        st.markdown("### Professor Response:")
+        st.markdown("### 教授回应：")
         st.markdown(professor_response.content)
         pprint_run_response(professor_response, markdown=True)
         st.divider()
         
-        st.markdown("### Academic Advisor Response:")
+        st.markdown("### 学术顾问回复：")
         st.markdown(academic_advisor_response.content)
         pprint_run_response(academic_advisor_response, markdown=True)
         st.divider()
 
-        st.markdown("### Research Librarian Response:")
+        st.markdown("### 研究员回应：")
         st.markdown(research_librarian_response.content)
         pprint_run_response(research_librarian_response, markdown=True)
         st.divider()
 
-        st.markdown("### Teaching Assistant Response:")
+        st.markdown("### 助教回应：")
         st.markdown(teaching_assistant_response.content)
         pprint_run_response(teaching_assistant_response, markdown=True)
         st.divider()
 # Information about the agents
 st.markdown("---")
-st.markdown("### About the Agents:")
+st.markdown("### 关于智能体：")
 st.markdown("""
-- **Professor**: Researches the topic and creates a detailed knowledge base.
-- **Academic Advisor**: Designs a structured learning roadmap for the topic.
-- **Research Librarian**: Curates high-quality learning resources.
-- **Teaching Assistant**: Creates practice materials, exercises, and projects.
+- **教授**：研究该主题并创建详细的知识库。
+- **学术顾问**：为该主题设计结构化学习路线图。
+- **研究图书管理员**：精选高质量的学习资源。
+- **助教**：创建练习材料、练习题和项目。
 """)

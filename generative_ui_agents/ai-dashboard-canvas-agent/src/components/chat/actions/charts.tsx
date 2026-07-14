@@ -23,7 +23,7 @@ export const useChartActions = ({ state, setState }: UseChartActionsProps) => {
     {
       name: "add_chart",
       description:
-        "Add a chart to the dashboard by type. You *must* populate the data, do not create empty charts.",
+        "通过类型向仪表板添加图表。您*必须*填充数据，不要创建空图表。",
       parameters: [
         { name: "type", type: "string", required: true },
         { name: "title", type: "string", required: true },
@@ -87,7 +87,7 @@ export const useChartActions = ({ state, setState }: UseChartActionsProps) => {
           });
           respond?.({
             status: "success",
-            message: "Added chart successfully!",
+            message: "图表添加成功！",
           });
         };
 
@@ -183,7 +183,7 @@ export const useChartActions = ({ state, setState }: UseChartActionsProps) => {
           if (!shouldProceed) {
             respond?.({
               status: "success",
-              message: "User declined updating the chart.",
+              message: "用户拒绝更新图表。",
             });
             return;
           }
@@ -195,7 +195,7 @@ export const useChartActions = ({ state, setState }: UseChartActionsProps) => {
           });
           respond?.({
             status: "success",
-            message: "Updated chart successfully!",
+            message: "图表更新成功！",
           });
         };
 
@@ -203,7 +203,7 @@ export const useChartActions = ({ state, setState }: UseChartActionsProps) => {
           <>
             <div className="mb-4">
               <p className="text-sm text-muted-foreground mb-2">
-                Updating chart: <strong>{currentTitle}</strong>
+                正在更新图表： <strong>{currentTitle}</strong>
               </p>
             </div>
             <ChartCard
@@ -252,7 +252,7 @@ export const useChartActions = ({ state, setState }: UseChartActionsProps) => {
           if (!shouldProceed) {
             respond?.({
               status: "success",
-              message: "User declined deleting the chart.",
+              message: "用户拒绝删除图表。",
             });
             return;
           }
@@ -265,7 +265,7 @@ export const useChartActions = ({ state, setState }: UseChartActionsProps) => {
           });
           respond?.({
             status: "success",
-            message: "Deleted chart successfully!",
+            message: "已成功删除图表！",
           });
         };
 
@@ -292,13 +292,13 @@ export const useChartActions = ({ state, setState }: UseChartActionsProps) => {
                   variant="outline"
                   onClick={() => onHumanResponse(false)}
                 >
-                  Cancel
+                  取消
                 </Button>
                 <Button
                   variant="destructive"
                   onClick={() => onHumanResponse(true)}
                 >
-                  Delete
+                  删除
                 </Button>
               </div>
             )}

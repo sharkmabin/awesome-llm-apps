@@ -23,7 +23,7 @@ if st.session_state.feedback_response:
     interpretation = feedback_response.get("interpretation") 
     feedback_summary = feedback_response.get("feedback_summary")  
 else:
-    st.warning("No feedback available! Please upload a video and analyze it first.")
+    st.warning("无反馈可用！请先上传视频并分析")
     scores = {
         "Content & Organization": 0,
         "Delivery & Vocal Quality": 0,
@@ -54,7 +54,7 @@ col1, col2, col3 = st.columns([0.3, 0.4, 0.3])
 
 # Left Column: Evaluation Summary
 with col1:
-    st.subheader("🧾 Evaluation Summary")
+    st.subheader("🧾 评估摘要")
 
     st.markdown("<br>", unsafe_allow_html=True)
 
@@ -70,15 +70,15 @@ with col1:
     st.markdown("<br>", unsafe_allow_html=True)
     
     # Display total score
-    st.markdown(f"#### 🏆 Total Score: {total_score} / 25")
+    st.markdown(f"#### 🏆 总评分: {total_score} / 25")
     # Display average score
-    st.markdown(f"#### 🎯 Average Score: {average_score:.2f} / 5")
+    st.markdown(f"#### 🎯 平均评分: {average_score:.2f} / 5")
 
     st.markdown("""---""")
 
-    st.markdown("##### 🗣️ Feedback Summary:")
+    st.markdown("##### 🗣️ 反馈摘要：")
     # Display interpretation
-    st.markdown(f"📝 **Overall Assessment**: {interpretation}")
+    st.markdown(f"📝 **总体评估**：{interpretation}")
     # Display feedback summary
     st.info(f"{feedback_summary}")
 
@@ -86,24 +86,24 @@ with col1:
 # Middle Column: Strengths, Weaknesses, and Suggestions
 with col2:
     # Display strengths
-    st.markdown("##### 🦾 Strengths:")
+    st.markdown("##### 🦾 优势：")
     strengths_text = '\n'.join(f"- {item}" for item in strengths)
     st.success(strengths_text)
 
     # Display weaknesses
-    st.markdown("##### ⚠️ Weaknesses:")
+    st.markdown("##### ⚠️ 弱点：")
     weaknesses_text = '\n'.join(f"- {item}" for item in weaknesses)
     st.error(weaknesses_text)
 
     # Display suggestions
-    st.markdown("##### 💡 Suggestions for Improvement:")
+    st.markdown("##### 💡 改进建议：")
     suggestions_text = '\n'.join(f"- {item}" for item in suggestions)
     st.warning(suggestions_text)
 
 
 # Right Column: Performance Chart
 with col3:
-    st.subheader("📊 Performance Chart")
+    st.subheader("📊 性能图表")
 
     # Radar Chart
     radar_fig = go.Figure()

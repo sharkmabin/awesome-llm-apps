@@ -73,14 +73,14 @@ if __name__ == "__main__":
     async def test():
         # Initialize database
         await session_service.initialize()
-        print("✅ Database initialized")
+        print("✅ 数据库已初始化")
         
         user_id = "test_user"
         messages = ["My name is Bob", "What's my name?", "I love coding", "What do I love?"]
         
         for msg in messages:
-            print(f"\nUser: {msg}")
+            print(f"\n用户: {msg}")
             response = await chat(user_id, msg)
-            print(f"Assistant: {response}")
+            print(f"助手: {response}")
     
     asyncio.run(test()) 

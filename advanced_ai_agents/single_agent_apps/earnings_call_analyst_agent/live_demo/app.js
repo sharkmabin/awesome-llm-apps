@@ -1,18 +1,18 @@
 const SIGNALS = {
   numbers_reconciler: {
-    label: "Financial metric",
+    label: "财务指标",
     shortLabel: "Metric",
     color: "#ffad9b",
     threshold: "Numbers that change the investment picture",
   },
   cfo_tone: {
-    label: "Tone shift",
+    label: "音调转换",
     shortLabel: "Tone",
     color: "#8cf5c2",
     threshold: "Confidence, caution, hedging, or defensiveness",
   },
   peer_context: {
-    label: "Peer context",
+    label: "对等上下文",
     shortLabel: "Peers",
     color: "#6f96ff",
     threshold: "Company-specific versus sector-wide read-through",
@@ -24,7 +24,7 @@ const SIGNALS = {
     threshold: "New, contradictory, or market-moving statements",
   },
   filing_grounder: {
-    label: "Filing check",
+    label: "文件检查",
     shortLabel: "Filings",
     color: "#d9d9dd",
     threshold: "Transcript claim tied back to filings",
@@ -225,7 +225,7 @@ function renderResearch(research) {
     ? `
       <article class="research-card research-news">
         <span>News</span>
-        <strong>Latest external context</strong>
+        <strong>最新的外部上下文</strong>
         ${renderResearchLinks(news.slice(0, 4), "")}
       </article>
     `
@@ -257,7 +257,7 @@ function syncPlayback() {
 
 function revealDueInsights(currentTime) {
   const due = sessionData.insights
-    .filter((insight) => insight.start_time <= currentTime && !revealed.has(insight.id))
+    .filter((insight) => insight.开始时间 <= currentTime && !revealed.has(insight.id))
     .sort((a, b) => a.start_time - b.start_time);
 
   if (!due.length) return;
@@ -301,7 +301,7 @@ function updateRevealState(options = {}) {
 function renderAnalystTimeline(insights) {
   if (!insights.length) {
     timelineStatus.textContent = "Quiet";
-    timelineFeed.innerHTML = '<div class="empty-feed">No high-signal analyst cards were emitted for this source.</div>';
+    timelineFeed.innerHTML = '<div class="empty-feed">此来源未产生高信号分析员卡片。</div>';
     return;
   }
 
@@ -335,10 +335,10 @@ function renderTimelineItem(insight, current) {
             <span class="agent-tag">${escapeHtml(meta.label)}</span>
             <span class="severity">${stateLabel}</span>
           </div>
-          <h3>Signal queued</h3>
+          <h3>信号已排队</h3>
           <p class="quote preview">${escapeHtml(meta.threshold)}</p>
           <div class="card-foot">
-            <button type="button" data-action="jump" data-id="${escapeHtml(insight.id)}">Jump and reveal</button>
+            <button type="button" data-action="jump" data-id="${escapeHtml(insight.id)}">跳跃并揭示</button>
             <div class="citations">Unlocks at ${formatTime(insight.start_time)}</div>
           </div>
         </div>
@@ -360,7 +360,7 @@ function renderTimelineItem(insight, current) {
         ${insight.explanation ? `<p class="why">${escapeHtml(insight.explanation)}</p>` : ""}
         ${renderMiniViz(insight.mini_viz)}
         <div class="card-foot">
-          <button type="button" data-action="jump" data-id="${escapeHtml(insight.id)}">Jump to quote</button>
+          <button type="button" data-action="jump" data-id="${escapeHtml(insight.id)}">跳转到引用</button>
           <div class="citations">${renderCitations(insight.citations)}</div>
         </div>
       </div>
@@ -468,7 +468,7 @@ function renderPointViz(viz, title) {
         <span><b>Change</b>${change >= 0 ? "+" : ""}${formatVizNumber(change)}</span>
         <span><b>Range</b>${formatVizNumber(min)} - ${formatVizNumber(max)}</span>
       </div>
-      <div class="metric-chart" role="img" aria-label="${escapeHtml(title)} values from ${escapeHtml(labels[0])} to ${escapeHtml(labels[labels.length - 1])}">
+      <div class="metric-chart" role="img" aria-label="${escapeHtml(title)} 值从 ${escapeHtml(labels[0])} 到 ${escapeHtml(labels[labels.length - 1])}">
         <svg viewBox="0 0 100 46" preserveAspectRatio="none" aria-hidden="true">
           <line x1="0" y1="10" x2="100" y2="10"></line>
           <line x1="0" y1="25" x2="100" y2="25"></line>
@@ -531,7 +531,7 @@ function resetWorkspace() {
   sessionData = null;
   activeSessionId = "";
   revealed.clear();
-  timelineFeed.innerHTML = '<div class="empty-feed">Timestamped analyst cards will appear here.</div>';
+  timelineFeed.innerHTML = '<div class="empty-feed">时间戳分析卡片将显示在此处。</div>';
   researchGrid.innerHTML = "";
   companyBadge.textContent = "No company loaded";
   timelineStatus.textContent = "Waiting";

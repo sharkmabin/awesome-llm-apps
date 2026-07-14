@@ -5,7 +5,7 @@ def render_page_config():
     # Set page configuration
     st.set_page_config(
         page_icon="🎙️", 
-        page_title="AI Speech Trainer", 
+        page_title="AI语音训练器", 
         initial_sidebar_state="auto",
         layout="wide")
 
@@ -20,8 +20,8 @@ def render_page_config():
     st.markdown(
         """
         <div class="custom-header"'>
-            <span>🗣️ AI Speech Trainer</span><br>
-            <span>Your personal coach for public speaking</span>
+            <span>🗣️ AI语音训练师</span><br>
+            <span>您的公众演讲私人教练</span>
         </div>
         """,
         unsafe_allow_html=True

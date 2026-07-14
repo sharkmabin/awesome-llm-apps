@@ -73,7 +73,7 @@ def init_sources_db():
         conn.commit()
 
     elapsed = time.time() - start_time
-    print(f"Sources database initialized in {elapsed:.3f}s")
+    print(f"源数据库已在 {elapsed:.3f}s 内初始化")
 
 
 def init_tracking_db():
@@ -169,7 +169,7 @@ def init_tracking_db():
             cursor.execute(index_sql)
         conn.commit()
     elapsed = time.time() - start_time
-    print(f"Tracking database initialized in {elapsed:.3f}s")
+    print(f"跟踪数据库已在 {elapsed:.3f}s 内初始化")
 
 
 def init_podcasts_db():
@@ -204,7 +204,7 @@ def init_podcasts_db():
             cursor.execute(index_sql)
         conn.commit()
     elapsed = time.time() - start_time
-    print(f"Podcasts database initialized in {elapsed:.3f}s")
+    print(f"播客数据库在 {elapsed:.3f}s 内初始化")
 
 
 def init_tasks_db():
@@ -270,7 +270,7 @@ def init_tasks_db():
             cursor.execute(index_sql)
         conn.commit()
     elapsed = time.time() - start_time
-    print(f"Tasks database initialized in {elapsed:.3f}s")
+    print(f"任务数据库在 {elapsed:.3f}s 内初始化")
 
 
 async def init_agent_session_db():
@@ -294,7 +294,7 @@ def init_internal_sessions_db():
         cursor.execute("CREATE INDEX IF NOT EXISTS idx_session_state_session_id ON session_state(session_id)")
         conn.commit()
     elapsed = time.time() - start_time
-    print(f"Internal sessions database initialized in {elapsed:.3f}s")
+    print(f"内部会话数据库已在 {elapsed:.3f}s 内初始化")
 
 
 def init_social_media_db():
@@ -341,12 +341,12 @@ def init_social_media_db():
             cursor.execute(index_sql)
         conn.commit()
     elapsed = time.time() - start_time
-    print(f"Social media database initialized in {elapsed:.3f}s")
+    print(f"社交媒体数据库已在 {elapsed:.3f}s 内初始化")
 
 
 async def init_databases():
     total_start = time.time()
-    print("Initializing all databases...")
+    print("正在初始化所有数据库...")
     for db_name in ["sources_db", "tracking_db", "podcasts_db", "tasks_db"]:
         db_path = get_db_path(db_name)
         os.makedirs(os.path.dirname(db_path), exist_ok=True)
@@ -362,7 +362,7 @@ async def init_databases():
         ]
         await asyncio.gather(*tasks)
     total_elapsed = time.time() - total_start
-    print(f"All databases initialized in {total_elapsed:.3f}s")
+    print(f"所有数据库已在 {total_elapsed:.3f}s 内初始化")
 
 
 def init_all_databases():

@@ -46,7 +46,7 @@ async def convert_to_model(input_text: str, target_model: Type[T]) -> str:
     """
 
     logger.info(
-        f"Converting input text to model: {target_model.__name__} : {input_text}"
+        f"正在将输入文本转换为模型：{target_model.__name__} : {input_text}"
     )
 
     structured_output_agent = Agent(
@@ -109,7 +109,7 @@ async def convert_to_model(input_text: str, target_model: Type[T]) -> str:
     try:
         response = await structured_output_agent.arun(prompt)
         json_string = clean_json_string(response.content)
-        logger.info(f"Structured output agent response: {json_string}")
+        logger.info(f"结构化输出智能体响应: {json_string}")
 
         # Parse the JSON string
         try:
@@ -117,11 +117,11 @@ async def convert_to_model(input_text: str, target_model: Type[T]) -> str:
             return json_string
 
         except json.JSONDecodeError as json_err:
-            logger.error(f"JSON parsing error: {str(json_err)}")
-            raise ValueError(f"Invalid JSON response: {str(json_err)}")
+            logger.error(f"JSON 解析错误: {str(json_err)}")
+            raise ValueError(f"JSON响应无效：{str(json_err)}")
 
     except Exception as e:
-        logger.error(f"Failed to parse response into {target_model.__name__}: {str(e)}")
+        logger.error(f"将响应解析为 {target_model.__name__} 失败: {str(e)}")
         raise ValueError(
-            f"Failed to parse response into {target_model.__name__}: {str(e)}"
+            f"将响应解析为 {target_model.__name__} 失败: {str(e)}"
         )

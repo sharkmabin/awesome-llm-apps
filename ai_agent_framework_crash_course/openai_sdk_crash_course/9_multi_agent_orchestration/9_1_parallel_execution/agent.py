@@ -21,14 +21,14 @@ translation_picker = Agent(
 async def parallel_translation_example():
     """Demonstrates running the same agent multiple times in parallel for quality"""
     
-    print("=== Parallel Translation with Quality Selection ===")
+    print("=== 并行翻译与质量选择 ===")
     
     msg = "Hello, how are you today? I hope you're having a wonderful time!"
-    print(f"Original message: {msg}")
+    print(f"原始消息: {msg}")
     
     # Ensure the entire workflow is a single trace
     with trace("Parallel Translation Workflow") as workflow_trace:
-        print("Running 3 parallel translation attempts...")
+        print("正在运行 3 个并行翻译尝试...")
         
         # Run 3 parallel translations
         res_1, res_2, res_3 = await asyncio.gather(
@@ -46,7 +46,7 @@ async def parallel_translation_example():
         
         # Combine all translations for comparison
         translations = "\n\n".join([f"Translation {i+1}: {output}" for i, output in enumerate(outputs)])
-        print(f"\nAll translations:\n{translations}")
+        print(f"\n所有翻译：\n{translations}")
         
         # Use picker agent to select best translation
         best_translation = await Runner.run(
@@ -54,8 +54,8 @@ async def parallel_translation_example():
             f"Original English: {msg}\n\nTranslations to choose from:\n{translations}"
         )
     
-    print(f"\nBest translation selected: {best_translation.final_output}")
-    print(f"Workflow trace ID: {workflow_trace.trace_id}")
+    print(f"\n最佳翻译已选择：{best_translation.final_output}")
+    print(f"工作流跟踪 ID: {workflow_trace.trace_id}")
     
     return best_translation
 
@@ -63,7 +63,7 @@ async def parallel_translation_example():
 async def parallel_specialized_agents():
     """Shows parallel execution with different agents for diverse perspectives"""
     
-    print("\n=== Parallel Execution with Specialized Agents ===")
+    print("\n=== 专用智能体的并行执行 ===")
     
     # Create different specialized agents
     formal_translator = Agent(
@@ -82,10 +82,10 @@ async def parallel_specialized_agents():
     )
     
     msg = "Hey friend, want to grab some coffee later?"
-    print(f"Original message: {msg}")
+    print(f"原始消息: {msg}")
     
     with trace("Multi-Style Translation") as style_trace:
-        print("Running parallel translations with different styles...")
+        print("正在运行不同风格的并行翻译...")
         
         # Run different translation styles in parallel
         formal_result, casual_result, regional_result = await asyncio.gather(
@@ -99,9 +99,9 @@ async def parallel_specialized_agents():
         casual_text = ItemHelpers.text_message_outputs(casual_result.new_items)
         regional_text = ItemHelpers.text_message_outputs(regional_result.new_items)
         
-        print(f"\nFormal style: {formal_text}")
-        print(f"Casual style: {casual_text}")
-        print(f"Regional style: {regional_text}")
+        print(f"\n正式风格：{formal_text}")
+        print(f"随意风格：{casual_text}")
+        print(f"区域样式: {regional_text}")
         
         # Let user choose preferred style
         style_comparison = f"""
@@ -117,8 +117,8 @@ async def parallel_specialized_agents():
             f"Compare these translation styles and recommend which is most appropriate for the context: {style_comparison}"
         )
     
-    print(f"\nStyle recommendation: {style_recommendation.final_output}")
-    print(f"Multi-style trace ID: {style_trace.trace_id}")
+    print(f"\n样式建议: {style_recommendation.final_output}")
+    print(f"多样式追踪ID: {style_trace.trace_id}")
     
     return style_recommendation
 
@@ -126,7 +126,7 @@ async def parallel_specialized_agents():
 async def parallel_content_generation():
     """Demonstrates parallel content generation for creative diversity"""
     
-    print("\n=== Parallel Content Generation for Diversity ===")
+    print("\n=== 并行内容生成以实现多样性 ===")
     
     # Create content generation agents with different approaches
     creative_agent = Agent(
@@ -145,10 +145,10 @@ async def parallel_content_generation():
     )
     
     topic = "The benefits of learning a new language"
-    print(f"Content topic: {topic}")
+    print(f"内容主题: {topic}")
     
     with trace("Diverse Content Generation") as content_trace:
-        print("Generating content with different writing styles in parallel...")
+        print("并行生成不同写作风格的内容...")
         
         # Generate different content approaches simultaneously
         creative_result, informative_result, persuasive_result = await asyncio.gather(
@@ -162,9 +162,9 @@ async def parallel_content_generation():
         informative_content = ItemHelpers.text_message_outputs(informative_result.new_items)
         persuasive_content = ItemHelpers.text_message_outputs(persuasive_result.new_items)
         
-        print(f"\nCreative approach:\n{creative_content}")
-        print(f"\nInformative approach:\n{informative_content}")
-        print(f"\nPersuasive approach:\n{persuasive_content}")
+        print(f"\n创意方法：\n{creative_content}")
+        print(f"\n信息方法：\n{informative_content}")
+        print(f"\n说服方法：\n{persuasive_content}")
         
         # Synthesize best elements from all approaches
         synthesis_agent = Agent(
@@ -187,22 +187,22 @@ async def parallel_content_generation():
             f"Create the best possible paragraph by combining elements from these approaches: {combined_content}"
         )
     
-    print(f"\nSynthesized content: {synthesized_result.final_output}")
-    print(f"Content generation trace ID: {content_trace.trace_id}")
+    print(f"\n合成内容: {synthesized_result.final_output}")
+    print(f"内容生成追踪ID: {content_trace.trace_id}")
     
     return synthesized_result
 
 # Main execution
 async def main():
-    print("🎼 OpenAI Agents SDK - Parallel Multi-Agent Execution")
+    print("🎼 OpenAI Agents SDK - 并行多智能体执行")
     print("=" * 60)
     
     await parallel_translation_example()
     await parallel_specialized_agents()
     await parallel_content_generation()
     
-    print("\n✅ Parallel execution tutorial complete!")
-    print("Parallel execution enables quality improvement through diversity and selection")
+    print("\n✅ 并行执行教程完成！")
+    print("并行执行通过多样性和选择实现质量提升")
 
 if __name__ == "__main__":
     asyncio.run(main())

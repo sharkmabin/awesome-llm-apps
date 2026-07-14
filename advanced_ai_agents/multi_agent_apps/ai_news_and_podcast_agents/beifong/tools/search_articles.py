@@ -17,7 +17,7 @@ def search_articles(agent: Agent, terms: Union[str, List[str]]) -> str:
     Returns:
         A formatted string response with the search results
     """
-    print(f"Search Internal Articles terms: {terms}")
+    print(f"搜索内部文章术语：{terms}")
     search_terms = terms if isinstance(terms, list) else [terms]
     limit = 3
     db_path = get_tracking_db_path()
@@ -32,7 +32,7 @@ def search_articles(agent: Agent, terms: Union[str, List[str]]) -> str:
                 article["source_name"] = article.get("source_id", "Unknown Source")
             return f"is_scrapping_required: False, Found {len(results)}, {json.dumps(results, indent=2)} potential sources that might be relevant to your topic careful my search is text bassed do quality check and ignore invalid resutls."
     except Exception as e:
-        print(f"Error searching articles: {e}")
+        print(f"搜索文章时出错: {e}")
         return "I encountered a database error while searching. Would you like to try a different approach?"
 
 
@@ -63,5 +63,5 @@ def get_article_categories(conn, article_id):
         cursor = conn.execute("SELECT category_name FROM article_categories WHERE article_id = ?", (article_id,))
         return [row["category_name"] for row in cursor.fetchall()]
     except Exception as e:
-        print(f"Error fetching article categories: {e}")
+        print(f"获取文章分类时出错：{e}")
         return []

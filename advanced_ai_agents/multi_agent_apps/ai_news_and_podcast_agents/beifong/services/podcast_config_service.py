@@ -36,7 +36,7 @@ class PodcastConfigService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching podcast configurations: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取播客配置信息列表时出错: {str(e)}")
 
     async def get_config(self, config_id: int) -> Dict[str, Any]:
         """Get a specific podcast configuration by ID."""
@@ -50,13 +50,13 @@ class PodcastConfigService:
             """
             config = await tasks_db.execute_query(query, (config_id,), fetch=True, fetch_one=True)
             if not config:
-                raise HTTPException(status_code=404, detail="Podcast configuration not found")
+                raise HTTPException(status_code=404, detail="未找到播客配置")
             config["is_active"] = bool(config.get("is_active", 0))
             return config
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching podcast configuration: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取播客配置信息时出错: {str(e)}")
 
     async def create_config(
         self,
@@ -100,7 +100,7 @@ class PodcastConfigService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error creating podcast configuration: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"创建播客配置时出错: {str(e)}")
 
     async def update_config(self, config_id: int, updates: Dict[str, Any]) -> Dict[str, Any]:
         """Update an existing podcast configuration."""
@@ -140,7 +140,7 @@ class PodcastConfigService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error updating podcast configuration: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"更新播客配置时出错: {str(e)}")
 
     async def delete_config(self, config_id: int) -> Dict[str, str]:
         """Delete a podcast configuration."""
@@ -155,7 +155,7 @@ class PodcastConfigService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error deleting podcast configuration: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"删除播客配置时出错: {str(e)}")
 
     async def toggle_config(self, config_id: int, enable: bool) -> Dict[str, Any]:
         """Enable or disable a podcast configuration."""
@@ -171,7 +171,7 @@ class PodcastConfigService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error updating podcast configuration: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"更新播客配置时出错: {str(e)}")
 
 
 podcast_config_service = PodcastConfigService()

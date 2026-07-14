@@ -6,14 +6,14 @@ import streamlit as st
 from agno.models.openai import OpenAIChat
 
 # Set up the Streamlit app
-st.title("AI Personal Finance Planner 💰")
-st.caption("Manage your finances with AI Personal Finance Manager by creating personalized budgets, investment plans, and savings strategies using GPT-4o")
+st.title("AI 个人财务计划器 💰")
+st.caption("使用 GPT-4o 创建个性化预算、投资计划和储蓄策略，以 AI 个人财务管理器管理您的财务")
 
 # Get OpenAI API key from user
-openai_api_key = st.text_input("Enter OpenAI API Key to access GPT-4o", type="password")
+openai_api_key = st.text_input("输入 OpenAI API 密钥以访问 GPT-4o", type="password")
 
 # Get SerpAPI key from the user
-serp_api_key = st.text_input("Enter Serp API Key for Search functionality", type="password")
+serp_api_key = st.text_input("输入 Serp API 密钥以启用搜索功能", type="password")
 
 if openai_api_key and serp_api_key:
     researcher = Agent(
@@ -58,10 +58,10 @@ if openai_api_key and serp_api_key:
     )
 
     # Input fields for the user's financial goals and current financial situation
-    financial_goals = st.text_input("What are your financial goals?")
-    current_situation = st.text_area("Describe your current financial situation")
+    financial_goals = st.text_input("您的财务目标是什么？")
+    current_situation = st.text_area("描述您当前的财务状况")
 
-    if st.button("Generate Financial Plan"):
+    if st.button("生成财务计划"):
         with st.spinner("Processing..."):
             # Get the response from the assistant
             response: RunOutput = planner.run(f"Financial goals: {financial_goals}, Current situation: {current_situation}", stream=False)

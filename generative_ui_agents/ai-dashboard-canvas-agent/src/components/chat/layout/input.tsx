@@ -28,7 +28,7 @@ export function SidebarInput({
           <Textarea
             value={text}
             onChange={(e) => setText(e.target.value)}
-            placeholder="Ask for anything"
+            placeholder="随意询问任何事情"
             className="min-h-20 border-0 focus-visible:ring-0 px-0 resize-none shadow-none max-h-48 pb-4 px-2 bg-white"
             onKeyDown={(e) => {
               if (e.key === "Enter" && !e.shiftKey) {
@@ -42,7 +42,7 @@ export function SidebarInput({
               size="icon"
               variant="ghost"
               onClick={onStop}
-              title="Stop generating"
+              title="停止生成"
               className="text-accent hover:text-white"
             >
               <Square className="size-3 animate-pulse" />
@@ -53,14 +53,14 @@ export function SidebarInput({
               variant="ghost"
               disabled={!canSend}
               onClick={submit}
-              title="Send"
+              title="发送"
             >
               <ArrowUp className="size-4" />
             </Button>
           )}
         </div>
         <p className="mt-2 text-[11px] text-muted-foreground text-center">
-          Press Enter to send • Shift+Enter for new line
+          按 Enter 发送 • Shift+Enter 换行
         </p>
       </div>
     </div>

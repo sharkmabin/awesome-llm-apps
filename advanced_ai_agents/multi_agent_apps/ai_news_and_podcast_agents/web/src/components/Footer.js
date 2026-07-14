@@ -36,7 +36,7 @@ const Footer = () => {
                      </span>
                   </div>
                   <p className="text-gray-400 text-sm mb-0">
-                     Your Junk-Free, Personalized Informations and Podcasts.
+                     您的无垃圾、个性化信息和播客。
                   </p>
                </div>
             </div>

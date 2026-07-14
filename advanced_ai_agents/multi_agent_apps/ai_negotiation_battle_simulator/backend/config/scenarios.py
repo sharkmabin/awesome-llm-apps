@@ -199,7 +199,7 @@ def get_scenario(scenario_id: str) -> ScenarioConfig:
         KeyError: If scenario not found
     """
     if scenario_id not in SCENARIOS:
-        raise KeyError(f"Unknown scenario: {scenario_id}. Available: {list(SCENARIOS.keys())}")
+        raise KeyError(f"未知场景: {scenario_id}。可用的: {list(SCENARIOS.keys())}")
     return SCENARIOS[scenario_id]
 
 

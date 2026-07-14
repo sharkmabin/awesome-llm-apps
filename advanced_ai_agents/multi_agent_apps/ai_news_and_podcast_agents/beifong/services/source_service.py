@@ -54,7 +54,7 @@ class SourceService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching sources: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取来源列表时出错: {str(e)}")
 
     async def get_source(self, source_id: int) -> Dict[str, Any]:
         """Get a specific source by ID."""
@@ -65,7 +65,7 @@ class SourceService:
         """
         source = await sources_db.execute_query(query, (source_id,), fetch=True, fetch_one=True)
         if not source:
-            raise HTTPException(status_code=404, detail="Source not found")
+            raise HTTPException(status_code=404, detail="未找到源")
         source["categories"] = await self.get_source_categories(source["id"])
         source["last_crawled"] = await self.get_source_last_crawled(source["id"])
         source["website"] = source["url"]
@@ -104,7 +104,7 @@ class SourceService:
         """
         source = await sources_db.execute_query(query, (name,), fetch=True, fetch_one=True)
         if not source:
-            raise HTTPException(status_code=404, detail="Source not found")
+            raise HTTPException(status_code=404, detail="未找到源")
         source["categories"] = await self.get_source_categories(source["id"])
         source["last_crawled"] = await self.get_source_last_crawled(source["id"])
         source["website"] = source["url"]
@@ -177,8 +177,8 @@ class SourceService:
             if isinstance(e, HTTPException):
                 raise e
             if "UNIQUE constraint failed" in str(e) and "name" in str(e):
-                raise HTTPException(status_code=409, detail="Source with this name already exists")
-            raise HTTPException(status_code=500, detail=f"Error creating source: {str(e)}")
+                raise HTTPException(status_code=409, detail="具有此名称的源已存在")
+            raise HTTPException(status_code=500, detail=f"创建源时出错: {str(e)}")
 
     async def add_source_category(self, source_id: int, category_name: str) -> None:
         """Add a category to a source, creating the category if it doesn't exist."""
@@ -190,7 +190,7 @@ class SourceService:
         get_category_id_query = "SELECT id FROM categories WHERE name = ?"
         category = await sources_db.execute_query(get_category_id_query, (category_name,), fetch=True, fetch_one=True)
         if not category:
-            raise HTTPException(status_code=500, detail=f"Failed to find or create category: {category_name}")
+            raise HTTPException(status_code=500, detail=f"找不到或创建分类失败：{category_name}")
         link_query = """
         INSERT OR IGNORE INTO source_categories (source_id, category_id)
         VALUES (?, ?)
@@ -239,8 +239,8 @@ class SourceService:
             if isinstance(e, HTTPException):
                 raise e
             if "UNIQUE constraint failed" in str(e) and "name" in str(e):
-                raise HTTPException(status_code=409, detail="Source with this name already exists")
-            raise HTTPException(status_code=500, detail=f"Error updating source: {str(e)}")
+                raise HTTPException(status_code=409, detail="具有此名称的源已存在")
+            raise HTTPException(status_code=500, detail=f"更新源时出错: {str(e)}")
 
     async def delete_source(self, source_id: int) -> Dict[str, Any]:
         """Delete a source (soft delete by setting is_active to false)."""
@@ -262,7 +262,7 @@ class SourceService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error deleting source: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"删除源时出错：{str(e)}")
 
     async def hard_delete_source(self, source_id: int) -> Dict[str, str]:
         """Permanently delete a source and its feeds."""
@@ -287,7 +287,7 @@ class SourceService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error deleting source: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"删除源时出错：{str(e)}")
 
     async def add_feed_to_source(self, source_id: int, feed_data: SourceFeedCreate) -> Dict[str, Any]:
         """Add a new feed to an existing source."""
@@ -305,7 +305,7 @@ class SourceService:
                 source_name = source["name"] if source else "another source"
                 raise HTTPException(
                     status_code=409,
-                    detail=f"A feed with this URL already exists for {source_name}. Please edit the existing feed (ID: {existing_feed['id']}) instead.",
+                    detail=f"具有此 URL 的信息源已存在 {source_name}。请编辑现有的信息源（ID：{existing_feed['id']}）。",
                 )
             feed_query = """
             INSERT INTO source_feeds (source_id, feed_url, feed_type, is_active, created_at)
@@ -318,8 +318,8 @@ class SourceService:
             if isinstance(e, HTTPException):
                 raise e
             if "UNIQUE constraint failed" in str(e) and "feed_url" in str(e):
-                raise HTTPException(status_code=409, detail="This feed URL already exists. Please check your existing feeds or try a different URL.")
-            raise HTTPException(status_code=500, detail=f"Error adding feed: {str(e)}")
+                raise HTTPException(status_code=409, detail="此订阅网址已存在。请检查您现有的订阅或尝试其他网址。")
+            raise HTTPException(status_code=500, detail=f"添加订阅源时出错：{str(e)}")
 
     async def update_feed(self, feed_id: int, feed_data: Dict[str, Any]) -> Dict[str, Any]:
         """Update an existing feed."""
@@ -327,7 +327,7 @@ class SourceService:
             feed_query = "SELECT id, source_id FROM source_feeds WHERE id = ?"
             feed = await sources_db.execute_query(feed_query, (feed_id,), fetch=True, fetch_one=True)
             if not feed:
-                raise HTTPException(status_code=404, detail="Feed not found")
+                raise HTTPException(status_code=404, detail="未找到信息源")
             update_fields = []
             update_params = []
             if "feed_url" in feed_data:
@@ -353,8 +353,8 @@ class SourceService:
             if isinstance(e, HTTPException):
                 raise e
             if "UNIQUE constraint failed" in str(e) and "feed_url" in str(e):
-                raise HTTPException(status_code=409, detail="Feed URL already exists")
-            raise HTTPException(status_code=500, detail=f"Error updating feed: {str(e)}")
+                raise HTTPException(status_code=409, detail="信息源 URL 已存在")
+            raise HTTPException(status_code=500, detail=f"更新动态时出错: {str(e)}")
 
     async def delete_feed(self, feed_id: int) -> Dict[str, str]:
         """Delete a feed."""
@@ -362,14 +362,14 @@ class SourceService:
             feed_query = "SELECT * FROM source_feeds WHERE id = ?"
             feed = await sources_db.execute_query(feed_query, (feed_id,), fetch=True, fetch_one=True)
             if not feed:
-                raise HTTPException(status_code=404, detail="Feed not found")
+                raise HTTPException(status_code=404, detail="未找到信息源")
             delete_query = "DELETE FROM source_feeds WHERE id = ?"
             await sources_db.execute_query(delete_query, (feed_id,))
             return {"message": "Feed has been deleted"}
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error deleting feed: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"删除订阅源时出错: {str(e)}")
 
 
 source_service = SourceService()

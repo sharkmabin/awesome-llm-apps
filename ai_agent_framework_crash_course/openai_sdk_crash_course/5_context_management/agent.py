@@ -77,7 +77,7 @@ async def context_example():
         context=user_context
     )
     
-    print(f"Response: {result.final_output}")
-    print(f"Updated context: {user_context}")
+    print(f"响应: {result.final_output}")
+    print(f"已更新上下文：{user_context}")
     
     return result

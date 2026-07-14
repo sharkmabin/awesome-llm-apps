@@ -19,7 +19,7 @@ from mcp import ClientSession, StdioServerParameters
 from mcp.client.stdio import stdio_client
 
 st.set_page_config(
-    page_title="Agent Forge - Multi-MCP Agents",
+    page_title="智能体锻造 - 多 MCP 智能体",
     page_icon="\u2692\ufe0f",
     layout="wide",
 )
@@ -273,39 +273,39 @@ def run_agent(client: Anthropic, agent: Agent, query: str, history: list) -> str
 
 
 def main():
-    st.markdown("# \u2692\ufe0f Agent Forge")
-    st.markdown("**Specialized AI agents with MCP tool routing.** "
-                "Each agent connects to different MCP servers based on its expertise.")
+    st.markdown("# \u2692\ufe0f 智能体锻造")
+    st.markdown("**配备 MCP 工具路由的专用 AI 智能体。** "
+                "每个智能体根据其专业领域连接到不同的 MCP 服务器。")
 
     # Sidebar
     with st.sidebar:
-        st.header("\U0001f511 Configuration")
-        api_key = st.text_input("Anthropic API Key", type="password",
-                                help="Get yours at console.anthropic.com")
+        st.header("\U0001f511 配置")
+        api_key = st.text_input("Anthropic API 密钥", type="password",
+                                help="在 console.anthropic.com 获取您的密钥")
         if api_key:
             os.environ["ANTHROPIC_API_KEY"] = api_key
 
         st.markdown("---")
-        st.header("\U0001f916 Agents")
+        st.header("\U0001f916 智能体")
         for agent_id, agent in AGENTS.items():
             with st.expander(f"{agent.icon} {agent.name}"):
                 st.markdown(f"**{agent.description}**")
-                st.markdown(f"*System:* {agent.system_prompt[:100]}...")
+                st.markdown(f"*系统:* {agent.system_prompt[:100]}...")
                 if agent.mcp_servers:
-                    st.markdown("**MCP Servers:**")
+                    st.markdown("**MCP 服务器:**")
                     for srv in agent.mcp_servers:
                         st.markdown(f"- `{srv['name']}`")
 
         st.markdown("---")
-        st.markdown("Built with [cadre-ai](https://github.com/WeberG619/cadre-ai)")
+        st.markdown("使用 [cadre-ai](https://github.com/WeberG619/cadre-ai) 构建")
 
     # Agent selection
     col1, col2 = st.columns([3, 1])
     with col2:
-        mode = st.radio("Agent Selection", ["Auto-Route", "Manual"])
+        mode = st.radio("智能体选择", ["Auto-Route", "Manual"])
         if mode == "Manual":
             selected = st.selectbox(
-                "Choose Agent",
+                "选择智能体",
                 options=list(AGENTS.keys()),
                 format_func=lambda x: f"{AGENTS[x].icon} {AGENTS[x].name}",
             )
@@ -322,9 +322,9 @@ def main():
             st.markdown(msg["content"])
 
     # Chat input
-    if prompt := st.chat_input("Ask anything..."):
+    if prompt := st.chat_input("随意询问..."):
         if not api_key:
-            st.error("Please enter your Anthropic API key in the sidebar.")
+            st.error("请在侧边栏中输入您的 Anthropic API 密钥。")
             return
 
         # Route to agent
@@ -342,12 +342,12 @@ def main():
 
         # Show routing info
         with st.chat_message("assistant", avatar=agent.icon):
-            st.caption(f"Routed to **{agent.icon} {agent.name}**")
+            st.caption(f"路由至 **{agent.icon} {agent.name}**")
             tools_info = ", ".join(s["name"] for s in agent.mcp_servers)
-            st.caption(f"MCP servers: {tools_info}" if tools_info else "No MCP servers")
+            st.caption(f"MCP服务器: {tools_info}" if tools_info else "无MCP服务器")
 
             client = Anthropic(api_key=api_key)
-            with st.spinner(f"{agent.name} is connecting to MCP servers..."):
+            with st.spinner(f"{agent.name} 正在连接到 MCP 服务器..."):
                 response = run_agent(
                     client, agent, prompt,
                     st.session_state.histories[agent_id],

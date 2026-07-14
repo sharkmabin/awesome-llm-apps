@@ -16,7 +16,7 @@ def preprocess_and_save(file):
         elif file.name.endswith('.xlsx'):
             df = pd.read_excel(file, na_values=['NA', 'N/A', 'missing'])
         else:
-            st.error("Unsupported file format. Please upload a CSV or Excel file.")
+            st.error("不支持的文件格式。请上传 CSV 或 Excel 文件。")
             return None, None, None
         
         # Ensure string columns are properly quoted
@@ -42,24 +42,24 @@ def preprocess_and_save(file):
         
         return temp_path, df.columns.tolist(), df  # Return the DataFrame as well
     except Exception as e:
-        st.error(f"Error processing file: {e}")
+        st.error(f"处理文件时出错: {e}")
         return None, None, None
 
 # Streamlit app
-st.title("📊 Data Analyst Agent")
+st.title("📊 数据分析师智能体")
 
 # Sidebar for API keys
 with st.sidebar:
-    st.header("API Keys")
-    openai_key = st.text_input("Enter your OpenAI API key:", type="password")
+    st.header("API 密钥")
+    openai_key = st.text_input("输入您的 OpenAI API 密钥：", type="password")
     if openai_key:
         st.session_state.openai_key = openai_key
-        st.success("API key saved!")
+        st.success("API 密钥已保存！")
     else:
-        st.warning("Please enter your OpenAI API key to proceed.")
+        st.warning("请在侧边栏中输入您的 OpenAI API 密钥以继续。")
 
 # File upload widget
-uploaded_file = st.file_uploader("Upload a CSV or Excel file", type=["csv", "xlsx"])
+uploaded_file = st.file_uploader("上传CSV或Excel文件", type=["csv", "xlsx"])
 
 if uploaded_file is not None and "openai_key" in st.session_state:
     # Preprocess and save the uploaded file
@@ -67,11 +67,11 @@ if uploaded_file is not None and "openai_key" in st.session_state:
     
     if temp_path and columns and df is not None:
         # Display the uploaded data as a table
-        st.write("Uploaded Data:")
+        st.write("已上传数据：")
         st.dataframe(df)  # Use st.dataframe for an interactive table
         
         # Display the columns of the uploaded data
-        st.write("Uploaded columns:", columns)
+        st.write("已上传列：", columns)
         
         # Initialize DuckDbTools
         duckdb_tools = DuckDbTools()
@@ -95,18 +95,18 @@ if uploaded_file is not None and "openai_key" in st.session_state:
             st.session_state.generated_code = None
         
         # Main query input widget
-        user_query = st.text_area("Ask a query about the data:")
+        user_query = st.text_area("询问关于数据的问题：")
         
         # Add info message about terminal output
-        st.info("💡 Check your terminal for a clearer output of the agent's response")
+        st.info("💡 请查看终端以获得智能体响应的更清晰输出")
         
-        if st.button("Submit Query"):
+        if st.button("提交查询"):
             if user_query.strip() == "":
-                st.warning("Please enter a query.")
+                st.warning("请输入查询。")
             else:
                 try:
                     # Show loading spinner while processing
-                    with st.spinner('Processing your query...'):
+                    with st.spinner('正在处理您的查询...'):
                         # Get the response from the agent
                         response = data_analyst_agent.run(user_query)
 
@@ -121,5 +121,5 @@ if uploaded_file is not None and "openai_key" in st.session_state:
                 
                     
                 except Exception as e:
-                    st.error(f"Error generating response from the agent: {e}")
-                    st.error("Please try rephrasing your query or check if the data format is correct.")
+                    st.error(f"从智能体生成响应时出错: {e}")
+                    st.error("请重新表述您的查询或检查数据格式是否正确")

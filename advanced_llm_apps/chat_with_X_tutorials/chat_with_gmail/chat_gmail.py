@@ -13,11 +13,11 @@ def embedchain_bot(db_path, api_key):
     )
 
 # Create Streamlit app
-st.title("Chat with your Gmail Inbox 📧")
-st.caption("This app allows you to chat with your Gmail inbox using OpenAI API")
+st.title("与您的 Gmail 邮箱聊天 📧")
+st.caption("该应用程序允许您使用 OpenAI API 与您的 Gmail 邮箱进行聊天")
 
 # Get the OpenAI API key from the user
-openai_access_token = st.text_input("Enter your OpenAI API Key", type="password")
+openai_access_token = st.text_input("输入您的 OpenAI API 密钥", type="password")
 
 # Set the Gmail filter statically
 gmail_filter = "to: me label:inbox"
@@ -29,10 +29,10 @@ if openai_access_token:
     # Create an instance of Embedchain App
     app = embedchain_bot(db_path, openai_access_token)
     app.add(gmail_filter, data_type="gmail")
-    st.success(f"Added emails from Inbox to the knowledge base!")
+    st.success(f"已将收件箱中的邮件添加到知识库！")
 
     # Ask a question about the emails
-    prompt = st.text_input("Ask any question about your emails")
+    prompt = st.text_input("询问关于您的邮件的任何问题")
 
     # Chat with the emails
     if prompt:

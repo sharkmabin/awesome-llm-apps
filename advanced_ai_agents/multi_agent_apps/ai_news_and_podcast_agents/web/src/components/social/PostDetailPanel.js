@@ -152,7 +152,7 @@ const PostDetailPanel = ({ post, isOpen, onClose }) => {
                   >
                      <X size={20} />
                   </button>
-                  <h2 className="text-lg font-medium text-white">Post Details</h2>
+                  <h2 className="text-lg font-medium text-white">帖子详情</h2>
                </div>
                {sentiment && (
                   <div
@@ -223,7 +223,7 @@ const PostDetailPanel = ({ post, isOpen, onClose }) => {
                               className="text-emerald-400 hover:text-emerald-300 transition-colors text-xs flex items-center gap-1"
                            >
                               <ExternalLink size={12} />
-                              <span>Original post</span>
+                              <span>原始帖子</span>
                            </a>
                         )}
                      </div>
@@ -257,7 +257,7 @@ const PostDetailPanel = ({ post, isOpen, onClose }) => {
                                        <div className="relative group">
                                           <img
                                              src={item.url}
-                                             alt="Post media"
+                                             alt="帖子媒体"
                                              className="w-full h-auto object-contain hover:opacity-95 transition-opacity cursor-pointer"
                                              onClick={() => window.open(item.url, '_blank')}
                                           />
@@ -362,7 +362,7 @@ const PostDetailPanel = ({ post, isOpen, onClose }) => {
                                     d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"
                                  />
                               </svg>
-                              Sentiment Analysis
+                              情感分析
                            </h3>
                            <div className="flex items-center gap-2 mb-2">
                               <div
@@ -455,7 +455,7 @@ const PostDetailPanel = ({ post, isOpen, onClose }) => {
                            className="flex items-center gap-1.5 bg-emerald-800/60 hover:bg-emerald-700/70 px-3 py-1.5 rounded-md text-emerald-300 text-sm transition-colors"
                         >
                            <ExternalLink size={14} />
-                           <span>View Original</span>
+                           <span>查看原文</span>
                         </a>
                      )}
                   </div>

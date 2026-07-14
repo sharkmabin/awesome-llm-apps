@@ -29,8 +29,8 @@ async def trigger_trip_craft_agent(
         TravelPlanResponse: Success status and trip plan ID
     """
     try:
-        logger.info(f"Triggering travel plan agent for trip ID: {request.trip_plan_id}")
-        logger.info(f"Travel plan details: {request.travel_plan}")
+        logger.info(f"为行程 ID：{request.trip_plan_id} 触发旅行计划智能体")
+        logger.info(f"行程详情：{request.travel_plan}")
 
         # Create initial task
         task = await create_plan_task(
@@ -39,14 +39,14 @@ async def trigger_trip_craft_agent(
             input_data=request.travel_plan.model_dump(),
         )
 
-        logger.info(f"Task created: {task.id}")
+        logger.info(f"任务已创建：{task.id}")
 
         # Create background task for plan generation
         async def generate_plan_with_tracking():
             try:
                 # Update task status to in progress when service starts
                 await update_task_status(task.id, TaskStatus.in_progress)
-                logger.info(f"Task updated to in progress: {task.id}")
+                logger.info(f"任务更新为进行中：{task.id}")
 
                 result = await generate_travel_plan(request)
 
@@ -54,20 +54,20 @@ async def trigger_trip_craft_agent(
                 await update_task_status(
                     task.id, TaskStatus.success, output_data={"travel_plan": result}
                 )
-                logger.info(f"Task updated to success: {task.id}")
+                logger.info(f"任务更新为成功：{task.id}")
             except Exception as e:
-                logger.error(f"Error generating travel plan: {str(e)}")
+                logger.error(f"生成旅行计划时出错: {str(e)}")
                 # Update task with error status
                 await update_task_status(
                     task.id, TaskStatus.error, error_message=str(e)
                 )
-                logger.info(f"Task updated to error: {task.id}")
+                logger.info(f"任务更新为错误：{task.id}")
                 raise
 
         asyncio.create_task(generate_plan_with_tracking())
 
         logger.info(
-            f"Travel plan agent triggered successfully for trip ID: {request.trip_plan_id}"
+            f"旅行计划智能体已成功触发，行程 ID：{request.trip_plan_id}"
         )
 
         return TravelPlanResponse(
@@ -77,8 +77,8 @@ async def trigger_trip_craft_agent(
         )
 
     except Exception as e:
-        logger.error(f"Error triggering travel plan agent: {str(e)}")
+        logger.error(f"触发旅行计划智能体时出错: {str(e)}")
         raise HTTPException(
             status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail=f"Failed to trigger travel plan agent: {str(e)}",
+            detail=f"触发旅行计划智能体失败: {str(e)}",
         )

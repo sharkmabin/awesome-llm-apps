@@ -53,7 +53,7 @@ def initialize_config(openai_key: str, anthropic_key: str, cohere_key: str, db_u
             reranker=Reranker("cohere", api_key=cohere_key, lang="en")
         )
     except Exception as e:
-        raise ValueError(f"Configuration error: {e}")
+        raise ValueError(f"配置错误: {e}")
 
 def process_document(file_path: str) -> bool:
     """Processes a document by inserting it into a system with a given configuration.
@@ -69,11 +69,11 @@ def process_document(file_path: str) -> bool:
         bool: True if the document was successfully processed; False otherwise."""
     try:
         if not st.session_state.get('my_config'):
-            raise ValueError("Configuration not initialized")
+            raise ValueError("配置未初始化")
         insert_document(Path(file_path), config=st.session_state.my_config)
         return True
     except Exception as e:
-        logger.error(f"Error processing document: {str(e)}")
+        logger.error(f"处理文档时出错: {str(e)}")
         return False
 
 def perform_search(query: str) -> List[dict]:
@@ -96,7 +96,7 @@ def perform_search(query: str) -> List[dict]:
         chunks = retrieve_chunks(chunk_ids, config=st.session_state.my_config)
         return rerank_chunks(query, chunks, config=st.session_state.my_config)
     except Exception as e:
-        logger.error(f"Search error: {str(e)}")
+        logger.error(f"搜索错误：{str(e)}")
         return []
 
 def handle_fallback(query: str) -> str:
@@ -115,12 +115,12 @@ def handle_fallback(query: str) -> str:
         )
         return message.content[0].text
     except Exception as e:
-        logger.error(f"Fallback error: {str(e)}")
-        st.error(f"Fallback error: {str(e)}")  # Show error in UI
+        logger.error(f"回退错误：{str(e)}")
+        st.error(f"回退错误：{str(e)}")  # Show error in UI
         return "I apologize, but I encountered an error while processing your request. Please try again."
 
 def main():
-    st.set_page_config(page_title="LLM-Powered Hybrid Search-RAG Assistant", layout="wide")
+    st.set_page_config(page_title="基于LLM的混合搜索-RAG助手", layout="wide")
     
     for state_var in ['chat_history', 'documents_loaded', 'my_config', 'user_env']:
         if state_var not in st.session_state:
@@ -128,15 +128,15 @@ def main():
 
     with st.sidebar:
         st.title("Configuration")
-        openai_key = st.text_input("OpenAI API Key", value=st.session_state.get('openai_key', ''), type="password", placeholder="sk-...")
-        anthropic_key = st.text_input("Anthropic API Key", value=st.session_state.get('anthropic_key', ''), type="password", placeholder="sk-ant-...")
-        cohere_key = st.text_input("Cohere API Key", value=st.session_state.get('cohere_key', ''), type="password", placeholder="Enter Cohere key")
-        db_url = st.text_input("Database URL", value=st.session_state.get('db_url', 'sqlite:///raglite.sqlite'), placeholder="sqlite:///raglite.sqlite")
+        openai_key = st.text_input("OpenAI API 密钥", value=st.session_state.get('openai_key', ''), type="password", placeholder="sk-...")
+        anthropic_key = st.text_input("Anthropic API 密钥", value=st.session_state.get('anthropic_key', ''), type="password", placeholder="sk-ant-...")
+        cohere_key = st.text_input("Cohere API 密钥", value=st.session_state.get('cohere_key', ''), type="password", placeholder="输入 Cohere 密钥")
+        db_url = st.text_input("数据库URL", value=st.session_state.get('db_url', 'sqlite:///raglite.sqlite'), placeholder="sqlite:///raglite.sqlite")
         
-        if st.button("Save Configuration"):
+        if st.button("保存配置"):
             try:
                 if not all([openai_key, anthropic_key, cohere_key, db_url]):
-                    st.error("All fields are required!")
+                    st.error("所有字段均为必填！")
                     return
                 
                 for key, value in {'openai_key': openai_key, 'anthropic_key': anthropic_key, 'cohere_key': cohere_key, 'db_url': db_url}.items():
@@ -144,40 +144,40 @@ def main():
                 
                 st.session_state.my_config = initialize_config(openai_key=openai_key, anthropic_key=anthropic_key, cohere_key=cohere_key, db_url=db_url)
                 st.session_state.user_env = {"ANTHROPIC_API_KEY": anthropic_key}
-                st.success("Configuration saved successfully!")
+                st.success("配置保存成功！")
             except Exception as e:
-                st.error(f"Configuration error: {str(e)}")
+                st.error(f"配置错误: {str(e)}")
 
-    st.title("👀 RAG App with Hybrid Search")
+    st.title("👀 具有混合搜索功能的RAG应用")
 
     if st.session_state.my_config:
-        uploaded_files = st.file_uploader("Upload PDF documents", type=["pdf"], accept_multiple_files=True, key="pdf_uploader")
+        uploaded_files = st.file_uploader("上传 PDF 文档", type=["pdf"], accept_multiple_files=True, key="pdf_uploader")
 
         if uploaded_files:
             success = False
             for uploaded_file in uploaded_files:
-                with st.spinner(f"Processing {uploaded_file.name}..."):
+                with st.spinner(f"正在处理 {uploaded_file.name}..."):
                     temp_path = f"temp_{uploaded_file.name}"
                     with open(temp_path, "wb") as f:
                         f.write(uploaded_file.getvalue())
                     
                     if process_document(temp_path):
-                        st.success(f"Successfully processed: {uploaded_file.name}")
+                        st.success(f"成功处理: {uploaded_file.name}")
                         success = True
                     else:
-                        st.error(f"Failed to process: {uploaded_file.name}")
+                        st.error(f"处理失败: {uploaded_file.name}")
                     os.remove(temp_path)
             
             if success:
                 st.session_state.documents_loaded = True
-                st.success("Documents are ready! You can now ask questions about them.")
+                st.success("文档准备就绪！现在可以就它们提出问题。")
 
     if st.session_state.documents_loaded:
         for msg in st.session_state.chat_history:
             with st.chat_message("user"): st.write(msg[0])
             with st.chat_message("assistant"): st.write(msg[1])
 
-        user_input = st.chat_input("Ask a question about the documents...")
+        user_input = st.chat_input("询问关于文档的问题...")
         if user_input:
             with st.chat_message("user"): st.write(user_input)
             with st.chat_message("assistant"):
@@ -185,8 +185,8 @@ def main():
                 try:
                     reranked_chunks = perform_search(query=user_input)
                     if not reranked_chunks or len(reranked_chunks) == 0:
-                        logger.info("No relevant documents found. Falling back to Claude.")
-                        st.info("No relevant documents found. Using general knowledge to answer.")
+                        logger.info("未找到相关文档。回退到 Claude")
+                        st.info("未找到相关文档。使用通用知识回答")
                         full_response = handle_fallback(user_input)
                     else:
                         formatted_messages = [{"role": "user" if i % 2 == 0 else "assistant", "content": msg}
@@ -207,9 +207,9 @@ def main():
                     message_placeholder.markdown(full_response)
                     st.session_state.chat_history.append((user_input, full_response))
                 except Exception as e:
-                    st.error(f"Error: {str(e)}")
+                    st.error(f"错误: {str(e)}")
     else:
-        st.info("Please configure your API keys and upload documents to get started." if not st.session_state.my_config else "Please upload some documents to get started.")
+        st.info("请配置您的 API 密钥并上传文档以开始使用" if not st.session_state.my_config else "请上传一些文档开始")
 
 if __name__ == "__main__":
     main()

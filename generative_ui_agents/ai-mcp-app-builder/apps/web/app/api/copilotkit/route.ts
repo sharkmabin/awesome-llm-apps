@@ -162,7 +162,7 @@ const workspaceTools = [
   defineTool({
     name: "read_file",
     description:
-      "Read a file from the active E2B workspace. Path is relative to workspace root " +
+      "从活动的 E2B 工作区读取文件。路径相对于工作区根目录 " +
       "(/home/user/workspace). Use this to inspect existing code before editing.",
     parameters: z.object({
       workspaceId: z
@@ -180,7 +180,7 @@ const workspaceTools = [
   defineTool({
     name: "write_file",
     description:
-      "Write (create or overwrite) a file in the active E2B workspace. " +
+      "在活动的 E2B 工作区中写入（创建或覆盖）文件。" +
       "Parent directories are created automatically. Path is relative to workspace root.",
     parameters: z.object({
       workspaceId: z.string().describe("Sandbox ID"),
@@ -200,7 +200,7 @@ const workspaceTools = [
   defineTool({
     name: "edit_file",
     description:
-      "Targeted search-and-replace in a workspace file. " +
+      "针对工作区文件的搜索替换操作。" +
       "The search string must match exactly (including whitespace/newlines). " +
       "Prefer this over write_file for small changes.",
     parameters: z.object({
@@ -218,7 +218,7 @@ const workspaceTools = [
   defineTool({
     name: "exec",
     description:
-      "Run a shell command in the workspace root of the active E2B sandbox. " +
+      "在活动 E2B 沙箱的工作区根目录中运行 shell 命令。" +
       "Use background=true for long-running processes (e.g. starting the dev server). " +
       "Rebuild sequence after edits: " +
       "1) exec(\"ss -tlnp 'sport = :3109' | grep -oP 'pid=\\\\K[0-9]+' | head -1 | xargs -r kill; sleep 1\") " +
@@ -255,7 +255,7 @@ const workspaceTools = [
 
   defineTool({
     name: "get_workspace_info",
-    description: "Get current status and endpoint of the active E2B sandbox.",
+    description: "获取活动 E2B 沙盒的当前状态和端点。",
     parameters: z.object({
       workspaceId: z.string().describe("Sandbox ID"),
     }),
@@ -268,7 +268,7 @@ const workspaceTools = [
   defineTool({
     name: "download_workspace",
     description:
-      "Package the current workspace as a .tar.gz archive (excludes node_modules/dist) and return a signed download URL. " +
+      "将当前工作区打包为.tar.gz存档（排除node_modules/dist），并返回签名的下载URL。" +
       "Present the URL to the user so they can download their MCP server.",
     parameters: z.object({
       workspaceId: z.string().describe("Sandbox ID"),
@@ -309,16 +309,16 @@ Key files in the workspace (/home/user/workspace):
                                         // ADD NEW TOOL IMPORTS HERE
                                         // ADD NEW TOOL REGISTRATIONS HERE
   tools/<name>.ts                   — Tool backend: exports register(server).
-  resources/<widget-name>/widget.tsx — Widget UI: React component rendered in an iframe.
+  resources/<widget-name>/widget.tsx — 小部件 UI：在 iframe 中渲染的 React 组件。
   resources/<widget-name>/types.ts  — Prop types: zod schema + TS type for the widget props.(Only needed for complex widgets)
   resources/styles.css              — Shared Tailwind styles (already exists, import in widgets).(Only needed for complex widgets)
   package.json                      — Uses mcp-use framework + React + Tailwind.
 
 Every MCP UI tool has TWO parts that you MUST create:
   1. A tool file   (tools/<name>.ts)           — backend logic + widget binding
-  2. A widget folder (resources/<name>/)        — React component the user sees
+  2. A widget folder (resources/<name>/)        — 用户看到的 React 组件
 
-── TOOL FILE PATTERN (tools/<name>.ts) ─────────────────────────
+── 工具文件模式 (tools/<name>.ts) ─────────────────────────
 
 \`\`\`ts
 import { MCPServer, text, widget } from "mcp-use/server";
@@ -328,7 +328,7 @@ export function register(server: MCPServer) {
   server.tool(
     {
       name: "get-weather",
-      description: "Fetch weather for a city and display it in a widget",
+      description: "获取城市天气并显示在小部件中",
       schema: z.object({
         city: z.string().describe("City name"),
       }),
@@ -391,7 +391,7 @@ import { propSchema } from "./types";
 import type { WeatherWidgetProps } from "./types";
 
 export const widgetMetadata: WidgetMetadata = {
-  description: "Displays weather information for a city",
+  description: "显示城市天气信息",
   props: propSchema,
   metadata: { prefersBorder: false },
 };
@@ -402,7 +402,7 @@ const WeatherWidget: React.FC = () => {
   if (isPending) {
     return (
       <McpUseProvider>
-        <div className="p-6 animate-pulse">Loading weather…</div>
+        <div className="p-6 animate-pulse">正在加载天气…</div>
       </McpUseProvider>
     );
   }
@@ -583,7 +583,7 @@ export const POST = async (req: NextRequest) => {
     model: "openai/gpt-5.5",
     prompt: AGENT_SYSTEM_PROMPT,
     // Cast: defineTool() returns specific Zod types; BuiltInAgent expects ToolDefinition<ZodTypeAny>[]
-    tools: workspaceTools as unknown as ConstructorParameters<
+    工具：workspaceTools 作为未知构造函数参数<
       typeof BuiltInAgent
     >[0]["tools"],
   });

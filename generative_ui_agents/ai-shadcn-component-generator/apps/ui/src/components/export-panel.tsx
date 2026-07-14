@@ -29,8 +29,8 @@ export function ExportPanel({
         <SheetHeader>
           <div className="flex items-center justify-between pr-8">
             <div>
-              <SheetTitle>Export Component</SheetTitle>
-              <SheetDescription>Copy-paste ready React code</SheetDescription>
+              <SheetTitle>导出组件</SheetTitle>
+              <SheetDescription>复制粘贴即用的 React 代码</SheetDescription>
             </div>
             <Button variant="outline" size="sm" onClick={handleCopy} className="gap-1.5">
               {copied ? (

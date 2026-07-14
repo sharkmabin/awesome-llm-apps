@@ -5,20 +5,20 @@ def render_sidebar():
     st.sidebar.header("About")
     st.sidebar.info(
         """
-        **AI Speech Trainer** helps users improve their public speaking skills through:\
+        **AI 语音训练师** 帮助用户通过以下方式提升公开演讲技能：\
         
         
-        📽️ Video Analysis\
+        📽️ 视频分析\
         
-        🗣️ Voice Analysis\
+        🗣️ 语音分析\
                 
-        📊 Content Analysis & Feedback\
+        📊 内容分析与反馈\
         
 
-        - Upload your video to receive a detailed feedback.
+        - 上传您的视频以获得详细反馈。
 
-        - Improve your public speaking skills with AI-powered analysis.
+        - 通过 AI 驱动的分析提升公开演讲技能。
         
-        - Get personalized suggestions to enhance your performance.
+        - 获得个性化建议以增强表现。
         """
     ) 

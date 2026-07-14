@@ -18,7 +18,7 @@ async def in_memory_session_example():
     # In-memory session - lost when process ends
     session = SQLiteSession("temp_conversation")
     
-    print("=== In-Memory Session Example ===")
+    print("=== 内存会话示例 ===")
     
     # First turn
     result = await Runner.run(
@@ -26,7 +26,7 @@ async def in_memory_session_example():
         "My name is Alice and I live in San Francisco.",
         session=session
     )
-    print(f"Turn 1: {result.final_output}")
+    print(f"第1次转弯: {result.final_output}")
     
     # Second turn - agent remembers automatically
     result = await Runner.run(
@@ -34,7 +34,7 @@ async def in_memory_session_example():
         "What city do I live in?",
         session=session
     )
-    print(f"Turn 2: {result.final_output}")
+    print(f"第2次转弯: {result.final_output}")
     
     return session
 
@@ -45,7 +45,7 @@ async def persistent_session_example():
     # Persistent session - saves to database file
     session = SQLiteSession("user_123", "conversation_history.db")
     
-    print("\n=== Persistent Session Example ===")
+    print("\n=== 持久会话示例 ===")
     
     # First conversation
     result = await Runner.run(
@@ -53,7 +53,7 @@ async def persistent_session_example():
         "I'm a software developer working on AI projects.",
         session=session
     )
-    print(f"First message: {result.final_output}")
+    print(f"第一条消息: {result.final_output}")
     
     # Second conversation - context preserved
     result = await Runner.run(
@@ -61,7 +61,7 @@ async def persistent_session_example():
         "What kind of work do I do?", 
         session=session
     )
-    print(f"Follow-up: {result.final_output}")
+    print(f"跟进：{result.final_output}")
     
     return session
 
@@ -71,26 +71,26 @@ async def multi_turn_conversation():
     
     session = SQLiteSession("conversation_123", "conversations.db")
     
-    print("\n=== Multi-Turn Conversation (like SDK docs) ===")
+    print("\n=== 多轮对话（如 SDK 文档） ===")
     
     # Similar to the OpenAI SDK documentation example
-    print("🌉 First turn:")
+    print("🌉 第一回合：")
     result = await Runner.run(root_agent, "What city is the Golden Gate Bridge in?", session=session)
-    print(f"User: What city is the Golden Gate Bridge in?")
-    print(f"Assistant: {result.final_output}")
+    print(f"用户：金门大桥位于哪个城市？")
+    print(f"助手: {result.final_output}")
     
-    print("\n🏛️ Second turn (agent remembers automatically):")
+    print("\n🏛️ 第二轮（智能体自动记忆）:")
     result = await Runner.run(root_agent, "What state is it in?", session=session) 
-    print(f"User: What state is it in?")
-    print(f"Assistant: {result.final_output}")
+    print(f"用户：它在哪个州？")
+    print(f"助手: {result.final_output}")
     
-    print("\n👥 Third turn (continuing context):")
+    print("\n👥 第三轮（延续上下文）:")
     result = await Runner.run(root_agent, "What's the population of that state?", session=session)
-    print(f"User: What's the population of that state?")
-    print(f"Assistant: {result.final_output}")
+    print(f"用户：那个州的人口是多少？")
+    print(f"助手: {result.final_output}")
     
-    print("\n💡 Notice how the agent remembers context automatically!")
-    print("   Sessions handle conversation history without manual .to_input_list()")
+    print("\n💡 注意智能体如何自动记住上下文！")
+    print("   会话处理对话历史，无需手动 .to_input_list()")
     
     return session
 
@@ -98,34 +98,34 @@ async def multi_turn_conversation():
 async def session_comparison():
     """Demonstrates the difference between using sessions vs no sessions"""
     
-    print("\n=== Session vs No Session Comparison ===")
+    print("\n=== 会话与无会话对比 ===")
     
     # Without session (no memory)
-    print("🚫 WITHOUT Sessions (no memory):")
+    print("🚫 无会话状态（无记忆）:")
     result1 = await Runner.run(root_agent, "My name is Alice")
-    print(f"Turn 1: {result1.final_output}")
+    print(f"第1次转弯: {result1.final_output}")
     
     result2 = await Runner.run(root_agent, "What's my name?")
-    print(f"Turn 2: {result2.final_output}")
-    print("   ↪️  Agent doesn't remember - no session used")
+    print(f"第2次转弯: {result2.final_output}")
+    print("   ↪️  智能体不记得 - 未使用会话")
     
     # With session (automatic memory)
-    print(f"\n✅ WITH Sessions (automatic memory):")
+    print(f"\n✅ 使用会话（自动记忆）：")
     session = SQLiteSession("comparison_demo", "comparison.db")
     
     result3 = await Runner.run(root_agent, "My name is Alice", session=session)
-    print(f"Turn 1: {result3.final_output}")
+    print(f"第1次转弯: {result3.final_output}")
     
     result4 = await Runner.run(root_agent, "What's my name?", session=session)
-    print(f"Turn 2: {result4.final_output}")
-    print("   ↪️  Agent remembers - session automatically handles history!")
+    print(f"第2次转弯: {result4.final_output}")
+    print("   ↪️  智能体记得 - 会话自动处理历史记录！")
     
     return session
 
 # Main execution function
 async def main():
     """Run all basic session examples"""
-    print("🧠 OpenAI Agents SDK - Basic Sessions Examples")
+    print("🧠 OpenAI Agents SDK - 基本会话示例")
     print("=" * 60)
     
     await in_memory_session_example()
@@ -133,12 +133,12 @@ async def main():
     await multi_turn_conversation()
     await session_comparison()
     
-    print("\n✅ Basic sessions examples completed!")
-    print("Key concepts demonstrated:")
-    print("  • In-memory sessions: SQLiteSession('session_id')")
-    print("  • Persistent sessions: SQLiteSession('session_id', 'file.db')")
-    print("  • Automatic memory: No manual .to_input_list() needed")
-    print("  • Session vs no session: Memory comparison")
+    print("\n✅ 基本会话示例已完成！")
+    print("演示的关键概念：")
+    print("  • 内存会话：SQLiteSession('session_id')")
+    print("  • 持久会话：SQLiteSession('session_id', 'file.db')")
+    print("  • 自动记忆: 无需手动 .to_input_list()")
+    print("  • 会话与无会话：内存对比")
 
 if __name__ == "__main__":
     import asyncio

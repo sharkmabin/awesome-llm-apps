@@ -8,11 +8,11 @@
 
 # Example
 
-# Install:
+# 安装：
 
 `npm install web`
 
-# Test:
+# 测试：
 
 `npm test`
 

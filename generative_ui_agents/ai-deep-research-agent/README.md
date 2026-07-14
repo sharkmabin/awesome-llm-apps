@@ -1,28 +1,29 @@
 # AI Deep Research Agent
 
-A deep research assistant that plans, searches the web, writes to a virtual filesystem, and renders each tool call as a live card in a workspace pane. Built with [CopilotKit](https://github.com/CopilotKit/CopilotKit), [Deep Agents](https://docs.copilotkit.ai/integrations/langgraph/deep-agents), [AG-UI](https://github.com/ag-ui-protocol/ag-ui), and [Tavily](https://www.tavily.com/) on top of Next.js + LangGraph (Python).
+这是一个深度研究助手，会进行规划、搜索网页、写入虚拟文件系统，并将每次工具调用渲染为 workspace pane 中的实时 card。基于 Next.js + LangGraph (Python)，并使用 [CopilotKit](https://github.com/CopilotKit/CopilotKit)、[Deep Agents](https://docs.copilotkit.ai/integrations/langgraph/deep-agents)、[AG-UI](https://github.com/ag-ui-protocol/ag-ui) 和 [Tavily](https://www.tavily.com/) 构建。
 
 https://github.com/user-attachments/assets/68d5729f-91f9-4fd9-a579-cd1a8f4aad8d
 
-**Gen UI concept — tool-rendered components with a sidecar workspace.** The Deep Agent emits four tools — `write_todos`, `write_file`, `read_file`, and `research` — and each one renders inline as a status card in the chat while updating a parallel workspace pane (plan, files, expandable tool results). Local React state mirrors the agent's filesystem via `useDefaultTool` rather than `useCoAgent`, sidestepping a Python `Dict` ↔ TypeScript `Array` type mismatch.
+**Gen UI 概念 — 带 sidecar workspace 的工具渲染组件。** Deep Agent 会发出四个工具：`write_todos`、`write_file`、`read_file` 和 `research`，每个工具都会在聊天中以内联状态 card 形式渲染，同时更新并行 workspace pane（plan、files、可展开工具结果）。本地 React state 通过 `useDefaultTool` 而不是 `useCoAgent` 镜像智能体文件系统，从而绕过 Python `Dict` ↔ TypeScript `Array` 的类型不匹配。
 
-## Prerequisites
+## 前置条件
 
 - Node.js 18+
 - Python 3.12+
 - [OpenAI API Key](https://platform.openai.com/api-keys)
+- 默认 OpenAI-compatible base URL：`https://rehdasu.cn/v1`；如项目代码支持自定义 base URL，可通过 `OPENAI_BASE_URL` 配置。
 - [Tavily API Key](https://app.tavily.com/home)
-- [uv](https://docs.astral.sh/uv/) (or pip) for Python deps
+- [uv](https://docs.astral.sh/uv/)（或 pip）用于 Python deps
 
-## Getting Started
+## 开始使用
 
-1. Install Node dependencies:
+1. 安装 Node 依赖：
 
 ```bash
 npm install
 ```
 
-2. Install Python dependencies for the agent:
+2. 为智能体安装 Python 依赖：
 
 ```bash
 cd agent
@@ -31,7 +32,7 @@ uv pip install -e .
 cd ..
 ```
 
-Or with pip:
+或使用 pip：
 
 ```bash
 cd agent
@@ -40,24 +41,24 @@ pip install -e .
 cd ..
 ```
 
-3. Copy `.env.example` to `.env` in both the root and `agent/` directories, then fill in `OPENAI_API_KEY` and `TAVILY_API_KEY`.
+3. 在根目录和 `agent/` 目录中都将 `.env.example` 复制为 `.env`，然后填入 `OPENAI_API_KEY` 和 `TAVILY_API_KEY`。
 
-4. Start the agent (terminal 1):
+4. 启动智能体（终端 1）：
 
 ```bash
 cd agent
 uv run python main.py
 ```
 
-5. Start the frontend (terminal 2):
+5. 启动前端（终端 2）：
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) and ask the assistant to research any topic.
+打开 [http://localhost:3000](http://localhost:3000)，让助手研究任意主题。
 
-## Architecture
+## 架构
 
 ```
 [User asks research question]
@@ -77,24 +78,24 @@ Deep Agent (research_assistant)
                     └── internet_search (Tavily)
 ```
 
-## Environment Variables
+## 环境变量
 
-| Variable                   | Required | Default                 | Description                                         |
+| 变量                   | 必需 | 默认值                 | 描述                                         |
 | -------------------------- | -------- | ----------------------- | --------------------------------------------------- |
-| `OPENAI_API_KEY`           | Yes      | -                       | [Get API key](https://platform.openai.com/api-keys) |
-| `TAVILY_API_KEY`           | Yes      | -                       | [Get API key](https://app.tavily.com/home)          |
-| `OPENAI_MODEL`             | No       | `gpt-5.5`               | Model to use (`gpt-5.5`)                            |
-| `LANGGRAPH_DEPLOYMENT_URL` | No       | `http://localhost:8123` | Backend URL                                         |
-| `SERVER_HOST`              | No       | `0.0.0.0`               | Backend host                                        |
-| `SERVER_PORT`              | No       | `8123`                  | Backend port                                        |
+| `OPENAI_API_KEY`           | 是      | -                       | [Get API key](https://platform.openai.com/api-keys) |
+| `TAVILY_API_KEY`           | 是      | -                       | [Get API key](https://app.tavily.com/home)          |
+| `OPENAI_MODEL`             | 否       | `gpt-5.5`               | 要使用的模型（`gpt-5.5`）                            |
+| `LANGGRAPH_DEPLOYMENT_URL` | 否       | `http://localhost:8123` | 后端 URL                                         |
+| `SERVER_HOST`              | 否       | `0.0.0.0`               | 后端 host                                        |
+| `SERVER_PORT`              | 否       | `8123`                  | 后端 port                                        |
 
-## Learn more
+## 了解更多
 
 - [Deep Agents documentation](https://docs.copilotkit.ai/integrations/langgraph/deep-agents)
 - [Building Frontends for Deep Agents](https://www.copilotkit.ai/blog/how-to-build-a-frontend-for-langchain-deep-agents-with-copilotkit)
 - [CopilotKit documentation](https://docs.copilotkit.ai)
 - [Tavily documentation](https://docs.tavily.com/welcome)
 
-## License
+## 许可证
 
-Upstream license applies — see [`CopilotKit/CopilotKit`](https://github.com/CopilotKit/CopilotKit).
+适用上游许可证，见 [`CopilotKit/CopilotKit`](https://github.com/CopilotKit/CopilotKit)。

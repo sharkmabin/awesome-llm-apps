@@ -4,10 +4,10 @@ import os
 from together import AsyncTogether, Together
 
 # Set up the Streamlit app
-st.title("Mixture-of-Agents LLM App")
+st.title("混合智能体 LLM 应用")
 
 # Get API key from the user
-together_api_key = st.text_input("Enter your Together API Key:", type="password")
+together_api_key = st.text_input("请输入您的 Together API 密钥：", type="password")
 
 if together_api_key:
     os.environ["TOGETHER_API_KEY"] = together_api_key
@@ -27,7 +27,7 @@ if together_api_key:
     aggregator_system_prompt = """You have been provided with a set of responses from various open-source models to the latest user query. Your task is to synthesize these responses into a single, high-quality response. It is crucial to critically evaluate the information provided in these responses, recognizing that some of it may be biased or incorrect. Your response should not simply replicate the given answers but should offer a refined, accurate, and comprehensive reply to the instruction. Ensure your response is well-structured, coherent, and adheres to the highest standards of accuracy and reliability. Responses from models:"""
 
     # Get user input
-    user_prompt = st.text_input("Enter your question:")
+    user_prompt = st.text_input("输入您的问题：")
 
     async def run_llm(model):
         """Run a single LLM call with a reference model."""
@@ -43,13 +43,13 @@ if together_api_key:
         results = await asyncio.gather(*[run_llm(model) for model in reference_models])
         
         # Display individual model responses
-        st.subheader("Individual Model Responses:")
+        st.subheader("独立模型响应：")
         for model, response in results:
-            with st.expander(f"Response from {model}"):
+            with st.expander(f"来自{model}的响应"):
                 st.write(response)
         
         # Aggregate responses
-        st.subheader("Aggregated Response:")
+        st.subheader("汇总响应：")
         finalStream = client.chat.completions.create(
             model=aggregator_model,
             messages=[
@@ -68,36 +68,36 @@ if together_api_key:
             response_container.markdown(full_response + "▌")
         response_container.markdown(full_response)
 
-    if st.button("Get Answer"):
+    if st.button("获取答案"):
         if user_prompt:
             asyncio.run(main())
         else:
-            st.warning("Please enter a question.")
+            st.warning("请输入问题。")
 
 else:
-    st.warning("Please enter your Together API key to use the app.")
+    st.warning("请输入您的 Together API 密钥以使用此应用。")
 
 # Add some information about the app
-st.sidebar.title("About this app")
+st.sidebar.title("关于此应用")
 st.sidebar.write(
-    "This app demonstrates a Mixture-of-Agents approach using multiple Language Models (LLMs) "
-    "to answer a single question."
+    "该应用程序演示了使用多个语言模型 (LLMs) 的混合智能体方法 "
+    "来回答单个问题。"
 )
 
-st.sidebar.subheader("How it works:")
+st.sidebar.subheader("工作原理：")
 st.sidebar.markdown(
     """
-    1. The app sends your question to multiple LLMs:
+    1. 应用将您的问题发送给多个 LLM：
         - Qwen/Qwen2-72B-Instruct
         - Qwen/Qwen1.5-72B-Chat
         - mistralai/Mixtral-8x22B-Instruct-v0.1
         - databricks/dbrx-instruct
-    2. Each model provides its own response
-    3. All responses are then aggregated using Mixtral-8x22B-Instruct-v0.1
-    4. The final aggregated response is displayed
+    2. 每个模型提供自己的回复
+    3. 所有回复随后使用 Mixtral-8x22B-Instruct-v0.1 进行聚合
+    4. 显示最终聚合回复
     """
 )
 
 st.sidebar.write(
-    "This approach allows for a more comprehensive and balanced answer by leveraging multiple AI models."
+    "这种方法通过利用多个 AI 模型来提供更全面和平衡的答案。"
 )

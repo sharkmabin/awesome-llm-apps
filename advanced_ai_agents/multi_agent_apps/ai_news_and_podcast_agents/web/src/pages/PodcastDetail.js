@@ -81,7 +81,7 @@ const SourceIcon = ({ url }) => {
    return (
       <img
          src={iconUrl}
-         alt="Source icon"
+         alt="源图标"
          className="w-4 h-4 object-contain transition-transform duration-200"
       />
    );
@@ -155,7 +155,7 @@ const PodcastDetail = () => {
                setNewTitle(response.data.podcast.title);
             }
          } catch (err) {
-            setError(`Failed to fetch podcast: ${err.message}`);
+            setError(`获取播客失败：${err.message}`);
          } finally {
             setLoading(false);
          }
@@ -259,7 +259,7 @@ const PodcastDetail = () => {
 
    const handleDelete = async () => {
       const confirmDelete = window.confirm(
-         'Are you sure you want to delete this podcast? This action cannot be undone.'
+         '确定要删除此播客吗？此操作无法撤销。'
       );
       if (!confirmDelete) {
          return;
@@ -268,7 +268,7 @@ const PodcastDetail = () => {
          await apiService.podcasts.delete(podcast.podcast.id);
          navigate('/podcasts');
       } catch (err) {
-         alert(`Failed to delete podcast: ${err.message}`);
+         alert(`删除播客失败: ${err.message}`);
       }
    };
 
@@ -320,7 +320,7 @@ const PodcastDetail = () => {
          <div className="min-h-screen flex items-center justify-center">
             <div className="text-center">
                <div className="w-12 h-12 border-3 border-emerald-600 border-t-transparent rounded-full animate-spin mx-auto mb-3"></div>
-               <p className="text-gray-400">Loading podcast...</p>
+               <p className="text-gray-400">正在加载播客...</p>
             </div>
          </div>
       );
@@ -340,7 +340,7 @@ const PodcastDetail = () => {
       return (
          <div className="min-h-screen flex items-center justify-center bg-gray-900 p-4">
             <div className="bg-gradient-to-br from-gray-800 to-gray-900 border-l-4 border-yellow-500 p-4 rounded-sm shadow-sm mb-4 text-yellow-300">
-               Podcast not found.
+               未找到播客。
             </div>
          </div>
       );
@@ -399,7 +399,7 @@ const PodcastDetail = () => {
                      clipRule="evenodd"
                   />
                </svg>
-               Back
+               返回
             </button>
             <div className="bg-gradient-to-br from-gray-900/80 via-gray-850/80 to-gray-800/80 rounded-2xl overflow-hidden shadow-2xl border border-gray-700/50 transition-all duration-300 hover:shadow-3xl backdrop-blur-lg">
                {hasBannerCarousel && (
@@ -519,7 +519,7 @@ const PodcastDetail = () => {
                         <button
                            onClick={() => setShowEditModal(true)}
                            className="p-1.5 text-gray-400 hover:text-blue-400 transition-all duration-200 hover:bg-gray-700/30 rounded"
-                           title="Edit Title"
+                           title="编辑标题"
                         >
                            <Edit3 className="w-3.5 h-3.5" />
                         </button>
@@ -603,7 +603,7 @@ const PodcastDetail = () => {
                                     setAudioError('There was an error playing this audio file.');
                                  }}
                               >
-                                 Your browser does not support the audio element.
+                                 您的浏览器不支持 audio 元素。
                               </audio>
                            )}
                         </div>
@@ -624,7 +624,7 @@ const PodcastDetail = () => {
                            High-quality podcast audio
                            {isPlaying && (
                               <span className="ml-1 px-1.5 py-0.5 bg-emerald-500/20 text-emerald-400 text-xs rounded">
-                                 ♪ Playing
+                                 ♪ 播放中
                               </span>
                            )}
                         </p>
@@ -652,7 +652,7 @@ const PodcastDetail = () => {
                         >
                            <div className="absolute inset-0 bg-emerald-500/0 group-hover:bg-emerald-500/10 transition-all duration-200"></div>
                            <StackedSourceIcons sources={sources} />
-                           <span className="relative z-10">Sources</span>
+                           <span className="relative z-10">来源</span>
                         </button>
                      )}
                   </div>
@@ -717,7 +717,7 @@ const PodcastDetail = () => {
                                  </div>
                                  <div className="min-w-0 flex-1">
                                     <h2 className="text-lg font-semibold text-white truncate">
-                                       Podcast Script
+                                       播客脚本
                                     </h2>
                                     <p className="text-xs text-gray-400 truncate">
                                        {content.title}
@@ -790,7 +790,7 @@ const PodcastDetail = () => {
                                  <div className="p-1.5 bg-gradient-to-br from-emerald-500/20 to-teal-500/20 rounded-lg mr-3 flex-shrink-0">
                                     <Globe className="w-4 h-4 text-emerald-400" />
                                  </div>
-                                 <h2 className="text-lg font-semibold text-white">Sources</h2>
+                                 <h2 className="text-lg font-semibold text-white">来源</h2>
                               </div>
                               <button
                                  onClick={() => setIsSourcesOpen(false)}
@@ -833,7 +833,7 @@ const PodcastDetail = () => {
                                           <div className="mt-2 flex items-center text-xs text-gray-500">
                                              <ExternalLink className="w-3 h-3 mr-1 text-emerald-500/70 group-hover:translate-x-0.5 transition-transform duration-200" />
                                              <span className="group-hover:text-gray-400 transition-colors">
-                                                View source
+                                                查看源代码
                                              </span>
                                           </div>
                                        </div>
@@ -849,7 +849,7 @@ const PodcastDetail = () => {
             {showEditModal && (
                <div className="fixed inset-0 bg-black/80 backdrop-blur-lg flex items-center justify-center z-50 p-4">
                   <div className="bg-gray-900/95 backdrop-blur-xl border border-gray-700/50 rounded-2xl shadow-2xl max-w-md w-full p-8">
-                     <h3 className="text-xl font-bold text-gray-100 mb-4">Edit Podcast Title</h3>
+                     <h3 className="text-xl font-bold text-gray-100 mb-4">编辑播客标题</h3>
                      {actionError && (
                         <div className="bg-red-900/30 border border-red-500/50 text-red-300 p-4 mb-4 rounded-xl backdrop-blur-sm">
                            {actionError}
@@ -868,7 +868,7 @@ const PodcastDetail = () => {
                            value={newTitle}
                            onChange={e => setNewTitle(e.target.value)}
                            className="w-full px-4 py-3 bg-gray-800/50 border border-gray-600/50 rounded-xl text-gray-100 focus:outline-none focus:ring-2 focus:ring-emerald-500/50 focus:border-emerald-500/50 backdrop-blur-sm transition-all"
-                           placeholder="Enter podcast title"
+                           placeholder="输入播客标题"
                         />
                      </div>
                      <div className="flex justify-end space-x-3">
@@ -877,7 +877,7 @@ const PodcastDetail = () => {
                            className="px-6 py-3 bg-gray-800/50 text-gray-300 rounded-xl hover:bg-gray-700/50 transition-all backdrop-blur-sm border border-gray-700/50"
                            disabled={isSaving}
                         >
-                           Cancel
+                           取消
                         </button>
                         <button
                            onClick={handleTitleUpdate}

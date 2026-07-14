@@ -99,7 +99,7 @@ class ArticleService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching articles: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取文章列表时出错: {str(e)}")
 
     async def get_article(self, article_id: int) -> Article:
         """Get a specific article by ID."""
@@ -112,7 +112,7 @@ class ArticleService:
             """
             article = await tracking_db.execute_query(article_query, (article_id,), fetch=True, fetch_one=True)
             if not article:
-                raise HTTPException(status_code=404, detail="Article not found")
+                raise HTTPException(status_code=404, detail="未找到文章")
             if article.get("feed_id"):
                 source_query = """
                 SELECT s.name as source_name
@@ -138,7 +138,7 @@ class ArticleService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching article: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取文章时出错: {str(e)}")
 
     async def get_article_categories(self, article_id: int) -> List[str]:
         """Get categories for a specific article."""

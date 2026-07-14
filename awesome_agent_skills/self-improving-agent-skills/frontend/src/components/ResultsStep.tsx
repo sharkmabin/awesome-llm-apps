@@ -37,7 +37,7 @@ export default function ResultsStep({
       window.URL.revokeObjectURL(url);
       document.body.removeChild(a);
     } catch (error) {
-      alert("Download failed. Please try again.");
+      alert("下载失败，请重试。");
     }
   };
 
@@ -77,7 +77,7 @@ export default function ResultsStep({
         <div className="text-3xl font-bold text-green-400 mb-2">
           +{improvementPercent.toFixed(1)}%
         </div>
-        <p className="text-zinc-400">Improvement achieved</p>
+        <p className="text-zinc-400">改进完成</p>
       </div>
 
       <div className="grid grid-cols-3 gap-6">
@@ -85,27 +85,27 @@ export default function ResultsStep({
           <div className="text-3xl font-bold mb-2">
             {result.experiments_run}
           </div>
-          <div className="text-sm text-zinc-400">Experiments Run</div>
+          <div className="text-sm text-zinc-400">已运行实验</div>
         </div>
 
         <div className="glass rounded-xl p-6 text-center">
           <div className="text-3xl font-bold text-green-400 mb-2">
             {result.kept}
           </div>
-          <div className="text-sm text-zinc-400">Changes Kept</div>
+          <div className="text-sm text-zinc-400">更改已保留</div>
         </div>
 
         <div className="glass rounded-xl p-6 text-center">
           <div className="text-3xl font-bold text-red-400 mb-2">
             {result.discarded}
           </div>
-          <div className="text-sm text-zinc-400">Changes Discarded</div>
+          <div className="text-sm text-zinc-400">更改已丢弃</div>
         </div>
       </div>
 
       {topChanges.length > 0 && (
         <div className="glass rounded-2xl p-8">
-          <h3 className="text-2xl font-bold mb-6">Top Changes</h3>
+          <h3 className="text-2xl font-bold mb-6">主要变更</h3>
           <div className="space-y-4">
             {topChanges.map((change: any, idx: number) => (
               <div
@@ -132,7 +132,7 @@ export default function ResultsStep({
 
       <div className="glass rounded-2xl p-8">
         <div className="flex items-center justify-between mb-6">
-          <h3 className="text-2xl font-bold">Skill Changes</h3>
+          <h3 className="text-2xl font-bold">技能变更</h3>
           <button
             onClick={() => setShowDiff(!showDiff)}
             className="px-4 py-2 bg-zinc-800 hover:bg-zinc-700 rounded-lg transition-colors"
@@ -174,7 +174,7 @@ export default function ResultsStep({
           className="flex-1 py-4 gradient-bg rounded-xl font-semibold hover:scale-105 transition-all flex items-center justify-center gap-2"
         >
           <Download className="w-5 h-5" />
-          Download Improved Skill
+          下载改进技能
         </button>
 
         <button
@@ -182,7 +182,7 @@ export default function ResultsStep({
           className="flex-1 py-4 bg-zinc-800 hover:bg-zinc-700 rounded-xl font-semibold transition-all flex items-center justify-center gap-2"
         >
           <RotateCcw className="w-5 h-5" />
-          Start Over
+          重新开始
         </button>
       </div>
     </div>

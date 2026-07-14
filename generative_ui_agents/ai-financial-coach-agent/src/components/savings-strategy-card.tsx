@@ -13,16 +13,16 @@ export function SavingsStrategyCard({ strategy }: Props) {
   return (
     <div className="bg-white rounded-3xl shadow-2xl p-6 max-w-3xl w-full mx-auto">
       <div className="mb-4">
-        <h3 className="text-xl font-bold text-gray-900">📈 Savings Strategy</h3>
+        <h3 className="text-xl font-bold text-gray-900">📈 节省策略</h3>
         <p className="text-sm text-gray-500">
-          Personalized plan for emergency fund, savings, and automation.
+          针对应急基金、储蓄和自动化的个性化计划。
         </p>
       </div>
 
       {/* Emergency Fund */}
       <div className="rounded-2xl bg-gradient-to-br from-emerald-50 to-teal-50 border border-emerald-100 p-5 mb-5">
         <div className="flex items-baseline justify-between mb-2">
-          <h4 className="font-semibold text-emerald-900">🛟 Emergency Fund</h4>
+          <h4 className="font-semibold text-emerald-900">🛟 紧急资金</h4>
           <span className="text-xs uppercase tracking-wide font-bold text-emerald-700">
             {ef.current_status}
           </span>
@@ -50,7 +50,7 @@ export function SavingsStrategyCard({ strategy }: Props) {
       {strategy.recommendations?.length ? (
         <div className="mb-5">
           <h4 className="font-semibold text-gray-800 mb-3">
-            💵 Monthly Savings Allocations
+            💵 月度储蓄分配
           </h4>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
             {strategy.recommendations.map((r, i) => (
@@ -81,7 +81,7 @@ export function SavingsStrategyCard({ strategy }: Props) {
       {strategy.automation_techniques?.length ? (
         <div>
           <h4 className="font-semibold text-gray-800 mb-3">
-            ⚙️ Automation Techniques
+            ⚙️ 自动化技术
           </h4>
           <ul className="space-y-2">
             {strategy.automation_techniques.map((t, i) => (

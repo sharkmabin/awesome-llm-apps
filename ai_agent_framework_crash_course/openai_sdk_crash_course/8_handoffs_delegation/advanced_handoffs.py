@@ -22,10 +22,10 @@ escalation_agent = Agent(
 # Callback function for escalation tracking
 async def on_escalation_handoff(ctx: RunContextWrapper[None], input_data: EscalationData):
     """Callback executed when escalation handoff is triggered"""
-    print(f"🚨 ESCALATION ALERT:")
-    print(f"   Reason: {input_data.reason}")
-    print(f"   Priority: {input_data.priority}")
-    print(f"   Customer ID: {input_data.customer_id}")
+    print(f"🚨 升级警告：")
+    print(f"   原因: {input_data.reason}")
+    print(f"   优先级: {input_data.priority}")
+    print(f"   客户 ID: {input_data.customer_id}")
 
 # Create advanced handoff with custom configuration
 escalation_handoff = handoff(
@@ -54,20 +54,20 @@ root_agent = Agent(
 
 # Example usage
 async def main():
-    print("⚡ OpenAI Agents SDK - Advanced Handoffs")
+    print("⚡ OpenAI Agents SDK - 高级交接")
     print("=" * 50)
     
     # Test escalation with structured input
-    print("=== Escalation with Structured Input ===")
+    print("=== 带结构化输入的升级处理 ===")
     result = await Runner.run(
         root_agent,
         """I am absolutely furious! Your service has been down for 3 days and I've lost thousands 
         of dollars in business. I want a full refund of my annual subscription ($299) and 
         compensation for my losses. My customer ID is CUST-789123."""
     )
-    print(f"Response: {result.final_output}")
+    print(f"响应: {result.final_output}")
     
-    print("\n✅ Advanced handoffs tutorial complete!")
+    print("\n✅ 高级交接教程完成！")
 
 if __name__ == "__main__":
     asyncio.run(main())

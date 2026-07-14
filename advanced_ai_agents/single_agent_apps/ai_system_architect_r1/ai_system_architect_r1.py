@@ -195,26 +195,26 @@ class ModelChain:
             )
 
             if not deepseek_response.choices or deepseek_response.choices[0].message is None:
-                raise ValueError("DeepSeek returned an empty or filtered response")
+                raise ValueError("DeepSeek返回了空或过滤后的响应")
             reasoning_content = deepseek_response.choices[0].message.reasoning_content
             normal_content = deepseek_response.choices[0].message.content
             
             # Display the reasoning separately
-            with st.expander("DeepSeek Reasoning", expanded=True):
+            with st.expander("DeepSeek 推理", expanded=True):
                 st.markdown(reasoning_content)
             
                 
-            with st.expander("💭 Technical Analysis", expanded=True):
+            with st.expander("💭 技术分析", expanded=True):
                 st.markdown(normal_content)
                 elapsed_time = time.time() - start_time
                 time_str = f"{elapsed_time/60:.1f} minutes" if elapsed_time >= 60 else f"{elapsed_time:.1f} seconds"
-                st.caption(f"⏱️ Analysis completed in {time_str}")
+                st.caption(f"⏱️ 分析完成耗时 {time_str}")
 
                 # Return both reasoning and normal content
                 return reasoning_content, normal_content
 
         except Exception as e:
-            st.error(f"Error in DeepSeek analysis: {str(e)}")
+            st.error(f"DeepSeek 分析中出错: {str(e)}")
             return "Error occurred while analyzing", ""
         
     def get_claude_response(self, user_input: str, deepseek_output: tuple[str, str]) -> str:
@@ -222,7 +222,7 @@ class ModelChain:
             reasoning_content, normal_content = deepseek_output
             
             # Create expander for Claude's response
-            with st.expander("🤖 Claude's Response", expanded=True):
+            with st.expander("🤖 Claude的回复", expanded=True):
                 response_placeholder = st.empty()
                 
                 # Prepare the message with user input, reasoning and normal output
@@ -243,41 +243,41 @@ class ModelChain:
                 return dub
 
         except Exception as e:
-            st.error(f"Error in Claude response: {str(e)}")
+            st.error(f"Claude 响应中出错: {str(e)}")
             return "Error occurred while getting response"
 
 def main() -> None:
     """Main function to run the Streamlit app."""
-    st.title("🤖 AI System Architect Advisor with R1")
+    st.title("🤖 携带R1的AI系统架构师顾问")
 
     # Add prompt guidance
     st.info("""
-    📝 For best results, structure your prompt with:
+    📝 为获得最佳效果，请按以下方式构建您的提示词：
     
-    1. **Project Context**: Brief description of your project/system
-    2. **Requirements**: Key functional and non-functional requirements
-    3. **Constraints**: Any technical, budget, or time constraints
-    4. **Scale**: Expected user base and growth projections
-    5. **Security/Compliance**: Any specific security or regulatory needs
+    1. **项目背景**：简要描述您的项目/系统
+    2. **需求**：关键的功能性和非功能性需求
+    3. **约束条件**：任何技术、预算或时间约束
+    4. **规模**：预期用户基数和增长预测
+    5. **安全/合规**：任何特定的安全或监管需求
     
-    Example:
+    示例：
     ```
-    I need to build a healthcare data management system that:
-    - Handles patient records and appointments
-    - Needs to scale to 10,000 users
-    - Must be HIPAA compliant
-    - Budget constraint of $50k for initial setup
-    - Should integrate with existing hospital systems
+    我需要构建一个医疗数据管理系统，该系统：
+    - 处理患者记录和预约
+    - 需要扩展到10,000名用户
+    - 必须符合HIPAA标准
+    - 初始设置预算为5万美元
+    - 应该与现有医院系统集成
     ```
     """)
 
     # Sidebar for API keys
     with st.sidebar:
-        st.header("⚙️ Configuration")
-        deepseek_api_key = st.text_input("DeepSeek API Key", type="password")
-        anthropic_api_key = st.text_input("Anthropic API Key", type="password")
+        st.header("⚙️ 配置")
+        deepseek_api_key = st.text_input("DeepSeek API密钥", type="password")
+        anthropic_api_key = st.text_input("Anthropic API 密钥", type="password")
         
-        if st.button("🗑️ Clear Chat History"):
+        if st.button("🗑️ 清除聊天记录"):
             st.session_state.messages = []
             st.rerun()
 
@@ -291,9 +291,9 @@ def main() -> None:
             st.markdown(message["content"])
 
     # Chat input
-    if prompt := st.chat_input("What would you like to know?"):
+    if prompt := st.chat_input("您想了解什么？"):
         if not deepseek_api_key or not anthropic_api_key:
-            st.error("⚠️ Please enter both API keys in the sidebar.")
+            st.error("⚠️ 请在侧边栏中输入两个 API 密钥。")
             return
 
         # Initialize ModelChain
@@ -306,11 +306,11 @@ def main() -> None:
 
         # Get AI response
         with st.chat_message("assistant"):
-            with st.spinner("🤔 Thinking..."):
+            with st.spinner("🤔 正在思考..."):
                 deepseek_output = chain.get_deepseek_reasoning(prompt)
             
             
-            with st.spinner("✍️ Responding..."):
+            with st.spinner("✍️ 正在回复..."):
                 response = chain.get_claude_response(prompt, deepseek_output)
                 st.session_state.messages.append({"role": "assistant", "content": response})
 

@@ -39,7 +39,7 @@ function TestPromptButtons({ prompts }: { prompts: McpTestPrompt[] }) {
       data-slot="mcp-test-prompts"
     >
       <p className="mb-2 text-[10px] font-semibold uppercase tracking-wide text-emerald-800">
-        Try the MCP server
+        尝试MCP服务器
       </p>
       <div className="flex flex-wrap gap-1.5">
         {prompts.map((p, i) => (
@@ -70,7 +70,7 @@ export function RegisterMcpTestPromptsAction() {
   useCopilotAction({
     name: "show_mcp_test_prompts",
     description:
-      "Show clickable test prompts in the chat so the user can try the connected MCP server. " +
+      "在聊天中显示可点击的测试提示，让用户可以尝试连接的 MCP 服务器。 " +
       "Call after refresh_mcp_tools when tools are visible. " +
       'Pass prompts_json: a JSON array string like [{"label":"List tools","message":"List all tools on the MCP server"}].',
     parameters: [
@@ -78,7 +78,7 @@ export function RegisterMcpTestPromptsAction() {
         name: "prompts_json",
         type: "string",
         description:
-          'JSON array of objects with "label" (short chip) and "message" (full text sent on click). Max ~8 items.',
+          '包含"label"(短芯片)和"message"(点击时发送的完整文本)的对象JSON数组。最多约8个项目。',
         required: true,
       },
     ],
@@ -93,8 +93,7 @@ export function RegisterMcpTestPromptsAction() {
       if (prompts.length === 0) {
         return (
           <p className="text-xs text-amber-800">
-            Could not parse test prompts. Pass prompts_json as a JSON array of
-            objects with label and message fields.
+            无法解析测试提示。请将 prompts_json 作为包含 label 和 message 字段的对象的 JSON 数组传递。
           </p>
         );
       }

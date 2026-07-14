@@ -29,7 +29,7 @@ db_file = get_agent_session_db_path()
 @app.task(bind=True, max_retries=0, base=SessionLockedTask)
 def agent_chat(self, session_id, message):
     try:
-        print(f"Processing message for session {session_id}: {message[:50]}...")
+        print(f"正在处理会话 {session_id} 的消息：{message[:50]}...")
         db_file = get_agent_session_db_path()
         os.makedirs(os.path.dirname(db_file), exist_ok=True)
         from services.internal_session_service import SessionService
@@ -62,7 +62,7 @@ def agent_chat(self, session_id, message):
             markdown=True,
         )
         response = _agent.run(message, session_id=session_id)
-        print(f"Response generated for session {session_id}")
+        print(f"为会话{session_id}生成的响应")
         _agent.write_to_storage(session_id=session_id)
         session_state = SessionService.get_session(session_id).get("state", INITIAL_SESSION_STATE)
         return {
@@ -74,7 +74,7 @@ def agent_chat(self, session_id, message):
             "process_type": None,
         }
     except Exception as e:
-        print(f"Error in agent_chat for session {session_id}: {str(e)}")
+        print(f"会话 {session_id} 的 agent_chat 中出错: {str(e)}")
         return {
             "session_id": session_id,
             "response": f"I'm sorry, I encountered an error: {str(e)}. Please try again.",

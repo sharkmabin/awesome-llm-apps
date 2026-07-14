@@ -79,23 +79,23 @@ def _extract_text_from_html(html: str) -> str:
 def _validate_fetch_url(url: str) -> None:
     parsed = urlparse(url)
     if parsed.scheme not in {"http", "https"} or not parsed.hostname:
-        raise ValueError("Only HTTP and HTTPS URLs are supported.")
+        raise ValueError("仅支持 HTTP 和 HTTPS URL。")
 
     if os.getenv("ALLOW_PRIVATE_URLS", "").lower() == "true":
         return
 
     if parsed.hostname.lower() == "localhost":
-        raise ValueError("Private and localhost URLs are disabled for URL ingestion.")
+        raise ValueError("私有和本地 URL 在 URL 处理中已被禁用。")
 
     try:
         address_info = socket.getaddrinfo(parsed.hostname, None)
     except socket.gaierror as exc:
-        raise ValueError(f"Could not resolve URL host: {parsed.hostname}") from exc
+        raise ValueError(f"无法解析网址主机：{parsed.hostname}") from exc
 
     for item in address_info:
         address = ipaddress.ip_address(item[4][0])
         if address.is_private or address.is_loopback or address.is_link_local or address.is_reserved:
-            raise ValueError("Private and localhost URLs are disabled for URL ingestion.")
+            raise ValueError("私有和本地 URL 在 URL 处理中已被禁用。")
 
 
 def _event_text(event: Any) -> str:
@@ -174,7 +174,7 @@ async def add_url_source(req: UrlSourceRequest):
         source = await run_in_threadpool(RAG_STORE.add_text_source, title, text[:12000], "url")
         snapshot = await run_in_threadpool(RAG_STORE.snapshot)
     except Exception as exc:
-        raise HTTPException(400, f"Could not ingest URL: {exc}") from exc
+        raise HTTPException(400, f"无法处理网址：{exc}") from exc
     return {"source": source.__dict__, "space": snapshot}
 
 
@@ -186,7 +186,7 @@ async def add_file_source(
 ):
     data = await file.read()
     if len(data) > 120 * 1024 * 1024:
-        raise HTTPException(400, "File too large for this demo. Keep uploads under 120 MB.")
+        raise HTTPException(400, "此演示中文件过大。请将上传文件保持在120 MB以下。")
     try:
         source = await run_in_threadpool(
             RAG_STORE.add_file_source,
@@ -205,14 +205,14 @@ async def add_file_source(
 async def delete_source(source_id: str):
     removed = await run_in_threadpool(RAG_STORE.remove_source, source_id)
     if not removed:
-        raise HTTPException(404, "Source not found.")
+        raise HTTPException(404, "未找到源文件。")
     return {"deleted": source_id, "space": await run_in_threadpool(RAG_STORE.snapshot)}
 
 
 @app.post("/ask")
 async def ask(req: AskRequest):
     if not req.question.strip():
-        raise HTTPException(400, "Question is required.")
+        raise HTTPException(400, "需要提供问题。")
 
     retrieval = await run_in_threadpool(RAG_STORE.search, req.question, req.top_k)
     retrieval_payload = RAG_STORE.retrieval_payload(retrieval)

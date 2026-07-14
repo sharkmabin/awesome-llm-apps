@@ -58,7 +58,7 @@ const SourceSelector = ({ sources, selectedSource, onSourceChange }) => {
                      {selectedSource}
                   </span>
                ) : (
-                  <span className="text-gray-400">All Sources</span>
+                  <span className="text-gray-400">所有来源</span>
                )}
             </div>
             <svg
@@ -83,7 +83,7 @@ const SourceSelector = ({ sources, selectedSource, onSourceChange }) => {
                      <input
                         type="text"
                         className="w-full pl-8 pr-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 text-sm text-gray-300"
-                        placeholder="Search sources..."
+                        placeholder="搜索来源..."
                         value={searchTerm}
                         onChange={e => setSearchTerm(e.target.value)}
                         onClick={e => e.stopPropagation()}
@@ -115,7 +115,7 @@ const SourceSelector = ({ sources, selectedSource, onSourceChange }) => {
                   <span className="px-2 py-0.5 rounded-sm text-xs font-medium bg-gradient-to-r from-gray-900 to-gray-800 text-gray-300 border border-gray-700 mr-2">
                      All
                   </span>
-                  <span className="text-gray-300">All Sources</span>
+                  <span className="text-gray-300">所有来源</span>
                </div>
                <div className="border-t border-gray-700 my-1"></div>
                {filteredSources.length > 0 ? (
@@ -139,7 +139,7 @@ const SourceSelector = ({ sources, selectedSource, onSourceChange }) => {
                   ))
                ) : (
                   <div className="px-3 py-2 text-sm text-gray-400 text-center">
-                     No sources found
+                     未找到源
                   </div>
                )}
             </div>

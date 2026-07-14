@@ -14,86 +14,86 @@ if 'output' not in st.session_state:
     st.session_state.output = {'story': '', 'gameplay': '', 'visuals': '', 'tech': ''}
 
 # Sidebar for API key input
-st.sidebar.title("API Key")
-api_key = st.sidebar.text_input("Enter your OpenAI API Key", type="password")
+st.sidebar.title("API 密钥")
+api_key = st.sidebar.text_input("输入您的 OpenAI API 密钥", type="password")
 
 # Add guidance in sidebar
 st.sidebar.success("""
-✨ **Getting Started**
+✨ **开始使用**
 
-Please provide inputs and features for your dream game! Consider:
-- The overall vibe and setting
-- Core gameplay elements
-- Target audience and platforms
-- Visual style preferences
-- Technical requirements
+请提供您梦想游戏的输入和功能！考虑以下因素：
+- 整体氛围和背景设定
+- 核心游戏玩法元素
+- 目标受众和平台
+- 视觉风格偏好
+- 技术要求
 
-The AI agents will collaborate to develop a comprehensive game concept based on your specifications.
+AI 智能体将协作根据您的规格开发全面的游戏概念。
 """)
 
 # Main app UI
-st.title("🎮 AI Game Design Agent Team")
+st.title("🎮 AI 游戏设计智能体团队")
 
 # Add agent information below title
 st.info("""
-**Meet Your AI Game Design Team:**
+**认识您的AI游戏设计团队：**
 
-🎭 **Story Agent** - Crafts compelling narratives and rich worlds
+🎭 **故事智能体** - 创作引人入胜的叙事和丰富的世界
 
-🎮 **Gameplay Agent** - Creates engaging mechanics and systems
+🎮 **玩法智能体** - 创建引人入胜的机制和系统
 
-🎨 **Visuals Agent** - Shapes the artistic vision and style
+🎨 **视觉智能体** - 构建艺术愿景和风格
 
-⚙️ **Tech Agent** - Provides technical direction and solutions
+⚙️ **技术智能体** - 提供技术指导和解决方案
                 
-These agents collaborate to create a comprehensive game concept based on your inputs.
+这些智能体协作，根据您的输入创建全面的游戏概念。
 """)
 
 # User inputs
-st.subheader("Game Details")
+st.subheader("游戏详情")
 col1, col2 = st.columns(2)
 
 with col1:
-    background_vibe = st.text_input("Background Vibe", "Epic fantasy with dragons")
-    game_type = st.selectbox("Game Type", ["RPG", "Action", "Adventure", "Puzzle", "Strategy", "Simulation", "Platform", "Horror"])
-    target_audience = st.selectbox("Target Audience", ["Kids (7-12)", "Teens (13-17)", "Young Adults (18-25)", "Adults (26+)", "All Ages"])
-    player_perspective = st.selectbox("Player Perspective", ["First Person", "Third Person", "Top Down", "Side View", "Isometric"])
-    multiplayer = st.selectbox("Multiplayer Support", ["Single Player Only", "Local Co-op", "Online Multiplayer", "Both Local and Online"])
+    background_vibe = st.text_input("背景氛围", "Epic fantasy with dragons")
+    game_type = st.selectbox("游戏类型", ["RPG", "Action", "Adventure", "Puzzle", "Strategy", "Simulation", "Platform", "Horror"])
+    target_audience = st.selectbox("目标受众", ["Kids (7-12)", "Teens (13-17)", "Young Adults (18-25)", "Adults (26+)", "All Ages"])
+    player_perspective = st.selectbox("玩家视角", ["First Person", "Third Person", "Top Down", "Side View", "Isometric"])
+    multiplayer = st.selectbox("多人游戏支持", ["Single Player Only", "Local Co-op", "Online Multiplayer", "Both Local and Online"])
 
 with col2:
-    game_goal = st.text_input("Game Goal", "Save the kingdom from eternal winter")
-    art_style = st.selectbox("Art Style", ["Realistic", "Cartoon", "Pixel Art", "Stylized", "Low Poly", "Anime", "Hand-drawn"])
-    platform = st.multiselect("Target Platforms", ["PC", "Mobile", "PlayStation", "Xbox", "Nintendo Switch", "Web Browser"])
-    development_time = st.slider("Development Time (months)", 1, 36, 12)
-    cost = st.number_input("Budget (USD)", min_value=0, value=10000, step=5000)
+    game_goal = st.text_input("游戏目标", "Save the kingdom from eternal winter")
+    art_style = st.selectbox("艺术风格", ["Realistic", "Cartoon", "Pixel Art", "Stylized", "Low Poly", "Anime", "Hand-drawn"])
+    platform = st.multiselect("目标平台", ["PC", "Mobile", "PlayStation", "Xbox", "Nintendo Switch", "Web Browser"])
+    development_time = st.slider("开发时间（月）", 1, 36, 12)
+    cost = st.number_input("预算（美元）", min_value=0, value=10000, step=5000)
 
 # Additional details
-st.subheader("Detailed Preferences")
+st.subheader("详细偏好设置")
 col3, col4 = st.columns(2)
 
 with col3:
     core_mechanics = st.multiselect(
-        "Core Gameplay Mechanics",
+        "核心游戏机制",
         ["Combat", "Exploration", "Puzzle Solving", "Resource Management", "Base Building", "Stealth", "Racing", "Crafting"]
     )
     mood = st.multiselect(
-        "Game Mood/Atmosphere",
+        "游戏情绪/氛围",
         ["Epic", "Mysterious", "Peaceful", "Tense", "Humorous", "Dark", "Whimsical", "Scary"]
     )
 
 with col4:
-    inspiration = st.text_area("Games for Inspiration (comma-separated)", "")
-    unique_features = st.text_area("Unique Features or Requirements", "")
+    inspiration = st.text_area("用于启发的游戏（用逗号分隔）", "")
+    unique_features = st.text_area("独特功能或要求", "")
 
-depth = st.selectbox("Level of Detail in Response", ["Low", "Medium", "High"])
+depth = st.selectbox("响应中的详细级别", ["Low", "Medium", "High"])
 
 # Button to start the agent collaboration
-if st.button("Generate Game Concept"):
+if st.button("生成游戏概念"):
     # Check if API key is provided
     if not api_key:
-        st.error("Please enter your OpenAI API key.")
+        st.error("请输入您的OpenAI API密钥")
     else:
-        with st.spinner('🤖 AI Agents are collaborating on your game concept...'):
+        with st.spinner('🤖 AI智能体正在协作您的游戏概念...'):
             # Prepare the task based on user inputs
             task = f"""
             Create a game concept with the following details:
@@ -128,25 +128,25 @@ if st.button("Generate Game Concept"):
             def update_story_overview(story_summary:str, context_variables:dict) -> SwarmResult:
                 """Keep the summary as short as possible."""
                 context_variables["story"] = story_summary
-                st.sidebar.success('Story overview: ' + story_summary)
+                st.sidebar.success('故事概览: ' + story_summary)
                 return SwarmResult(agent="gameplay_agent", context_variables=context_variables)
                 
             def update_gameplay_overview(gameplay_summary:str, context_variables:dict) -> SwarmResult:
                 """Keep the summary as short as possible."""
                 context_variables["gameplay"] = gameplay_summary
-                st.sidebar.success('Gameplay overview: ' + gameplay_summary)
+                st.sidebar.success('游戏概览： ' + gameplay_summary)
                 return SwarmResult(agent="visuals_agent", context_variables=context_variables)
 
             def update_visuals_overview(visuals_summary:str, context_variables:dict) -> SwarmResult:
                 """Keep the summary as short as possible."""
                 context_variables["visuals"] = visuals_summary
-                st.sidebar.success('Visuals overview: ' + visuals_summary)
+                st.sidebar.success('视觉概览： ' + visuals_summary)
                 return SwarmResult(agent="tech_agent", context_variables=context_variables)
 
             def update_tech_overview(tech_summary:str, context_variables:dict) -> SwarmResult:
                 """Keep the summary as short as possible."""
                 context_variables["tech"] = tech_summary
-                st.sidebar.success('Tech overview: ' + tech_summary)
+                st.sidebar.success('技术概览： ' + tech_summary)
                 return SwarmResult(agent="story_agent", context_variables=context_variables)
 
             system_messages = {
@@ -273,18 +273,18 @@ if st.button("Generate Game Concept"):
             }
 
         # Display success message after completion
-        st.success('✨ Game concept generated successfully!')
+        st.success('✨ 游戏概念生成成功！')
 
         # Display the individual outputs in expanders
-        with st.expander("Story Design"):
+        with st.expander("故事设计"):
             st.markdown(st.session_state.output['story'])
 
-        with st.expander("Gameplay Mechanics"):
+        with st.expander("游戏机制"):
             st.markdown(st.session_state.output['gameplay'])
 
-        with st.expander("Visual and Audio Design"):
+        with st.expander("视觉和音频设计"):
             st.markdown(st.session_state.output['visuals'])
 
-        with st.expander("Technical Recommendations"):
+        with st.expander("技术建议"):
             st.markdown(st.session_state.output['tech'])
 

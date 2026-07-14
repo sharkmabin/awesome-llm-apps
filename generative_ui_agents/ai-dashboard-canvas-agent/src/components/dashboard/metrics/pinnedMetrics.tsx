@@ -51,7 +51,7 @@ export const PinnedMetricCard = ({
             <button
               className="text-muted-foreground hover:text-foreground"
               onClick={() => setIsEditing(true)}
-              title="Edit metric"
+              title="编辑指标"
             >
               <Pencil className="size-4" />
             </button>
@@ -66,7 +66,7 @@ export const PinnedMetricCard = ({
                   ),
                 }))
               }
-              title="Remove metric"
+              title="移除指标"
             >
               <Trash2 className="size-4" />
             </button>
@@ -108,7 +108,7 @@ export const PinnedMetricCard = ({
       {status !== "complete" && onHumanInput && (
         <div className="flex justify-end gap-2 py-4">
           <Button variant="outline" onClick={() => onHumanInput(false)}>
-            Cancel
+            取消
           </Button>
           <Button onClick={() => onHumanInput(true)}>Add</Button>
         </div>
@@ -152,7 +152,7 @@ function MetricEditModal({
   return (
     <div className="fixed inset-0 z-50 bg-black/40 flex items-center justify-center p-4">
       <div className="bg-card text-card-foreground w-full max-w-md rounded-lg shadow-lg border">
-        <div className="p-4 border-b font-medium">Edit Metric</div>
+        <div className="p-4 border-b font-medium">编辑指标</div>
         <div className="p-4 space-y-3">
           <div>
             <label className="block text-sm mb-1">Title</label>
@@ -195,9 +195,9 @@ function MetricEditModal({
         </div>
         <div className="p-4 border-t flex justify-end gap-2">
           <Button variant="outline" onClick={onCancel}>
-            Cancel
+            取消
           </Button>
-          <Button onClick={save}>Save</Button>
+          <Button onClick={save}>保存</Button>
         </div>
       </div>
     </div>

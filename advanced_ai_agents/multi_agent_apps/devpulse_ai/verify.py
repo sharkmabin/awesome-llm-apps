@@ -70,7 +70,7 @@ MOCK_SIGNALS = [
 
 def verify_imports():
     """Verify all modules can be imported without errors."""
-    print("[1/5] Verifying imports...")
+    print("[1/5] 正在验证导入...")
 
     from agents import SignalCollector, RelevanceAgent, RiskAgent, SynthesisAgent
     from adapters.github import fetch_github_trending
@@ -86,14 +86,14 @@ def verify_imports():
         "it's a utility, not an agent"
     )
 
-    print("  ✓ All modules imported successfully")
-    print("  ✓ SignalCollector confirmed as utility (no LLM)")
+    print("  ✓ 所有模块导入成功")
+    print("  ✓ SignalCollector 确认为实用程序 (无 LLM)")
     return True
 
 
 def verify_signal_collector():
     """Verify SignalCollector normalizes and deduplicates correctly."""
-    print("[2/5] Verifying Signal Collector (utility)...")
+    print("[2/5] 正在验证信号收集器（工具）...")
 
     from agents import SignalCollector
 
@@ -111,13 +111,13 @@ def verify_signal_collector():
 
     summary = collector.summarize_collection(normalized)
     print(f"  ✓ {summary}")
-    print("  ✓ Deduplication works correctly")
+    print("  ✓ 去重功能正常工作")
     return normalized
 
 
 def verify_relevance_agent(signals: List[Dict]):
     """Verify RelevanceAgent fallback scoring works without API key."""
-    print("[3/5] Verifying Relevance Agent (fallback mode)...")
+    print("[3/5] 正在验证相关性智能体（备用模式）...")
 
     from agents import RelevanceAgent
 
@@ -134,13 +134,13 @@ def verify_relevance_agent(signals: List[Dict]):
         0 <= s["relevance"]["score"] <= 100 for s in scored
     ), "Scores out of range"
 
-    print(f"  ✓ Scored {len(scored)} signals (heuristic fallback)")
+    print(f"  ✓ 评分了 {len(scored)} 个信号 (启发式回退)")
     return scored
 
 
 def verify_risk_agent(signals: List[Dict]):
     """Verify RiskAgent fallback assessment works without API key."""
-    print("[4/5] Verifying Risk Agent (fallback mode)...")
+    print("[4/5] 正在验证风险智能体（备用模式）...")
 
     from agents import RiskAgent
 
@@ -157,13 +157,13 @@ def verify_risk_agent(signals: List[Dict]):
     breaking = [s for s in assessed if s.get("risk", {}).get("breaking_changes")]
     assert len(breaking) >= 1, "Breaking change detection failed"
 
-    print(f"  ✓ Assessed {len(assessed)} signals ({len(breaking)} with breaking changes)")
+    print(f"  ✓ 评估了 {len(assessed)} 个信号 ({len(breaking)} 个有重大变更)")
     return assessed
 
 
 def verify_synthesis_agent(signals: List[Dict]):
     """Verify SynthesisAgent produces valid digest structure."""
-    print("[5/5] Verifying Synthesis Agent...")
+    print("[5/5] 正在验证综合智能体...")
 
     from agents import SynthesisAgent
 
@@ -176,7 +176,7 @@ def verify_synthesis_agent(signals: List[Dict]):
     assert "priority_signals" in digest, "Missing priority signals"
     assert digest["total_signals"] == len(signals), "Signal count mismatch"
 
-    print(f"  ✓ Generated digest with {len(digest['recommendations'])} recommendations")
+    print(f"  ✓ 生成了包含 {len(digest['recommendations'])} 条建议的摘要")
     return digest
 
 
@@ -187,9 +187,9 @@ def verify_synthesis_agent(signals: List[Dict]):
 def run_verification():
     """Run the complete verification suite with timing."""
     print("=" * 60)
-    print("🔍 DevPulseAI Verification Suite")
+    print("🔍 DevPulseAI 验证套件")
     print("=" * 60)
-    print("\nUsing MOCK DATA — No network calls or API keys required.\n")
+    print("\n使用模拟数据 — 无需网络调用或API密钥.\n")
 
     start = time.time()
 
@@ -206,20 +206,20 @@ def run_verification():
 
         # Final summary
         print("\n" + "=" * 60)
-        print("📊 Verification Summary")
+        print("📊 验证摘要")
         print("=" * 60)
-        print(f"  • Signals processed:  {digest['total_signals']}")
-        print(f"  • Summary:            {digest['executive_summary']}")
-        print(f"  • Recommendations:    {len(digest['recommendations'])}")
-        print(f"  • Time elapsed:       {elapsed:.3f}s")
+        print(f"  • 处理的信号：  {digest['total_signals']}")
+        print(f"  • 摘要:            {digest['executive_summary']}")
+        print(f"  • 推荐：    {len(digest['recommendations'])}")
+        print(f"  • 耗时:       {elapsed:.3f}秒")
 
         print("\n" + "=" * 60)
-        print("[OK] DevPulseAI reference pipeline executed successfully")
+        print("[成功] DevPulseAI 参考流水线执行成功")
         print("=" * 60)
         return True
 
     except Exception as e:
-        print(f"\n[FAIL] Verification failed: {e}")
+        print(f"\n[失败] 验证失败: {e}")
         import traceback
         traceback.print_exc()
         return False

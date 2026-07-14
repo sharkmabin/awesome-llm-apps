@@ -128,16 +128,16 @@ export function FileViewerModal({ file, onClose }: FileViewerModalProps) {
             <button
               onClick={handleDownload}
               className="p-2 hover:bg-[var(--color-glass-subtle)] rounded-lg transition-colors"
-              aria-label="Download file"
-              title="Download file"
+              aria-label="下载文件"
+              title="下载文件"
             >
               <Download className="w-5 h-5 text-[var(--color-text-secondary)]" />
             </button>
             <button
               onClick={onClose}
               className="p-2 hover:bg-[var(--color-glass-subtle)] rounded-lg transition-colors"
-              aria-label="Close modal"
-              title="Close (Escape)"
+              aria-label="关闭模态框"
+              title="关闭（Escape）"
             >
               <X className="w-5 h-5 text-[var(--color-text-secondary)]" />
             </button>

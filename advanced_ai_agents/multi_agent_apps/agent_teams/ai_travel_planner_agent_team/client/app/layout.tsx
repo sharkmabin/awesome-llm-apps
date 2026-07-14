@@ -12,7 +12,7 @@ const dmSans = DM_Sans({
 
 export const metadata: Metadata = {
   title: "TripCraft AI",
-  description: "Your Journey, Perfectly Crafted with Intelligence",
+  description: "您的旅程，智能打造",
 };
 
 export default function RootLayout({

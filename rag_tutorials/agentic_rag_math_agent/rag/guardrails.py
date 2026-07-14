@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 # Load API key
 load_dotenv("config/.env")
 OPENAI_API_KEY = os.getenv("OPENAI_API_KEY")
-print("🔐 Loaded OPENAI_API_KEY:", "✅ Found" if OPENAI_API_KEY else "❌ Missing")
+print("🔐 加载 OPENAI_API_KEY:", "✅ 已找到" if OPENAI_API_KEY else "❌ 缺失")
 
 # Configure LM
 lm = dspy.LM(model="gpt-4o", api_key=OPENAI_API_KEY)
@@ -74,7 +74,7 @@ class InputValidator(dspy.Module):
         )
     def forward(self, question):
         response = self.classifier(question=question)
-        print("🧠 InputValidator Response:", response.verdict)
+        print("🧠 输入验证器响应：", response.verdict)
         return response.verdict.lower().strip() == "yes"
 
 # ✅ Output Validator (no change unless needed)
@@ -94,7 +94,7 @@ class OutputValidator(dspy.Module):
             question=question,
             answer=answer
         )
-        print("🧠 OutputValidator Response:", response.verdict)
+        print("🧠 输出验证器响应:", response.verdict)
         return response.verdict.lower().strip() == "yes"
 
 # Initialize validators

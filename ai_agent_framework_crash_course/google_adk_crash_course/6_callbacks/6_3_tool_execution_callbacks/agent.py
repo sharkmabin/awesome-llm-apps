@@ -37,9 +37,9 @@ def before_tool_callback(tool: BaseTool, args: Dict[str, Any], tool_context: Too
     tool_name = tool.name
     start_time = time.time()
     
-    print(f"🔧 Tool {tool_name} started")
-    print(f"📝 Parameters: {args}")
-    print(f"📋 Agent: {agent_name}")
+    print(f"🔧 工具 {tool_name} 已启动")
+    print(f"📝 参数: {args}")
+    print(f"📋 智能体: {agent_name}")
     print()  # Add spacing
     
     # Store start time in tool_context state for after callback
@@ -62,13 +62,13 @@ def after_tool_callback(tool: BaseTool, args: Dict[str, Any], tool_context: Tool
         end_time = time.time()
         duration_seconds = end_time - start_time
         
-        print(f"✅ Tool {tool_name} completed")
-        print(f"⏱️ Duration: {duration_seconds:.4f}s")
-        print(f"📄 Result: {tool_response}")
+        print(f"✅ 工具 {tool_name} 已完成")
+        print(f"⏱️ 持续时间：{duration_seconds:.4f}秒")
+        print(f"📄 结果: {tool_response}")
         print()  # Add spacing
     else:
-        print(f"✅ Tool {tool_name} completed")
-        print(f"📄 Result: {tool_response}")
+        print(f"✅ 工具 {tool_name} 已完成")
+        print(f"📄 结果: {tool_response}")
         print()  # Add spacing
     
     # Return None to use the original tool response
@@ -131,7 +131,7 @@ async def run_agent(message: str) -> str:
 
 # --- 4. Execute ---
 if __name__ == "__main__":
-    print("\n" + "="*50 + " Tool Execution Callbacks Demo " + "="*50)
+    print("\n" + "="*50 + " 工具执行回调演示 " + "="*50)
     
     # Test messages
     test_messages = [
@@ -145,6 +145,6 @@ if __name__ == "__main__":
         for i, message in enumerate(test_messages, 1):
             print(f"\n--- Test {i}: {message} ---")
             response = await run_agent(message)
-            print(f"🤖 Response: {response}")
+            print(f"🤖 回复：{response}")
     
     asyncio.run(test_agent()) 

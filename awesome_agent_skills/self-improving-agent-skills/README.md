@@ -1,38 +1,38 @@
 # Self-Improving Agent Skills
 
-Automatically optimize your agent skills using a multi-agent system built with **Google ADK (Agent Development Kit)** and **Gemini**. Upload a skill, let the agents generate test scenarios and evaluation criteria, then watch as three specialized ADK agents collaborate to improve your skill through iterative optimization.
+使用基于 **Google ADK (Agent Development Kit)** 和 **Gemini** 构建的多智能体系统，自动优化你的 agent skills。上传一个技能，让智能体生成测试场景和评估标准，然后观看三个专门的 ADK agents 通过迭代优化协作改进你的技能。
 
 <img width="960" height="718" alt="Screenshot 2026-04-12 at 7 26 04 PM" src="https://github.com/user-attachments/assets/35a31f1a-398d-4797-a5d8-de538b4391e5" />
 
 
-## How It Works
+## 工作原理
 
-This app implements an automated skill improvement loop inspired by Karpathy's autoresearch methodology, powered by a team of ADK agents:
+该应用实现了一个自动化技能改进循环，灵感来自 Karpathy 的 autoresearch 方法论，并由一组 ADK agents 驱动：
 
-1. **Upload**: Drop in your skill folder (following [agentskills.io](https://agentskills.io) spec)
-2. **Configure**: The Executor agent generates test scenarios and evaluation criteria. Edit, add, or regenerate as needed
-3. **Optimize**: Three ADK agents collaborate — one executes and scores, one diagnoses failures, one applies fixes
-4. **Results**: Download your improved skill with a detailed changelog
+1. **Upload**：放入你的技能文件夹（遵循 [agentskills.io](https://agentskills.io) spec）
+2. **Configure**：Executor agent 生成测试场景和评估标准。可按需编辑、添加或重新生成
+3. **Optimize**：三个 ADK agents 协作，一个执行并评分，一个诊断失败，一个应用修复
+4. **Results**：下载改进后的技能，并附带详细 changelog
 
 ### The ADK Agent Team
 
-| Agent | Role | What It Does |
+| Agent | 角色 | 作用 |
 |-------|------|-------------|
-| **Executor** | Skill Runner & Scorer | Executes the skill against test scenarios, scores outputs against evaluation criteria, and generates initial test scenarios during analysis |
-| **Analyst** | Failure Diagnostician | Examines failed evaluations, identifies root causes, and recommends a mutation strategy. Uses Pydantic `output_schema` for guaranteed structured JSON |
-| **Mutator** | Prompt Editor | Makes exactly ONE targeted change to the skill prompt based on the analyst's diagnosis. Uses Pydantic `output_schema` for guaranteed structured JSON |
+| **Executor** | Skill Runner & Scorer | 针对测试场景执行技能，根据评估标准为输出评分，并在分析期间生成初始测试场景 |
+| **Analyst** | Failure Diagnostician | 检查失败的评估，识别根因，并推荐 mutation strategy。使用 Pydantic `output_schema` 保证结构化 JSON |
+| **Mutator** | Prompt Editor | 基于 analyst 的诊断，对技能 prompt 做且只做一次有针对性的改动。使用 Pydantic `output_schema` 保证结构化 JSON |
 
-### The Optimization Loop
+### 优化循环
 
-- The **Executor** agent runs the skill against all test scenarios
-- The **Executor** then scores each output against binary yes/no evaluation criteria
-- The **Analyst** agent diagnoses failure patterns and picks a strategy (`add_example`, `add_constraint`, `restructure`, or `add_edge_case`)
-- The **Mutator** agent applies ONE surgical fix to the skill prompt
-- The **Executor** re-runs and re-scores the modified skill
-- Changes are kept if the score improves, reverted if not
-- Repeats until the target pass rate is reached or max rounds hit
+- **Executor** agent 针对所有测试场景运行技能
+- **Executor** 随后根据二元 yes/no 评估标准为每个输出评分
+- **Analyst** agent 诊断失败模式，并选择策略（`add_example`、`add_constraint`、`restructure` 或 `add_edge_case`）
+- **Mutator** agent 对技能 prompt 应用一次精确修复
+- **Executor** 重新运行并重新评分修改后的技能
+- 如果分数提升，则保留改动；否则回滚
+- 重复直到达到目标通过率或达到最大轮数
 
-## Architecture
+## 架构
 
 ```
 self-improving-agent-skills/
@@ -51,16 +51,16 @@ self-improving-agent-skills/
 └── README.md
 ```
 
-## Tech Stack
+## 技术栈
 
 - **Backend**: Python 3.10+, FastAPI, Google ADK, Pydantic
 - **Frontend**: Next.js 15, React 19, Tailwind CSS v4, Recharts
-- **AI**: Google ADK multi-agent system with Gemini (`gemini-3-flash-preview`) — structured output via `output_schema` on Analyst and Mutator agents
-- **Real-time**: Server-Sent Events (SSE) for live optimization progress
+- **AI**：使用 Gemini (`gemini-3-flash-preview`) 的 Google ADK 多智能体系统；Analyst 和 Mutator agents 通过 `output_schema` 输出结构化结果
+- **Real-time**：使用 Server-Sent Events (SSE) 展示实时优化进度
 
-## Quick Start
+## 快速开始
 
-### Backend Setup
+### 后端设置
 
 ```bash
 cd backend
@@ -81,7 +81,7 @@ python app.py
 # Server runs on http://localhost:8891
 ```
 
-### Frontend Setup
+### 前端设置
 
 ```bash
 cd frontend
@@ -94,19 +94,19 @@ npm run dev
 # App runs on http://localhost:3000
 ```
 
-### Usage
+### 使用
 
-1. Get a Gemini API key from [Google AI Studio](https://aistudio.google.com/apikey)
-2. Open http://localhost:3000
-3. Upload a skill folder as a .zip file (or try an example)
-4. Enter your Gemini API key
-5. Review and edit the generated test scenarios and evaluation criteria
-6. Click "Start Optimization" and watch the agents collaborate to improve your skill
-7. Download your improved skill when complete
+1. 从 [Google AI Studio](https://aistudio.google.com/apikey) 获取 Gemini API key
+2. 打开 http://localhost:3000
+3. 将技能文件夹作为 .zip 文件上传（或尝试示例）
+4. 输入你的 Gemini API key
+5. 审查并编辑生成的测试场景和评估标准
+6. 点击 "Start Optimization"，观看智能体协作改进你的技能
+7. 完成后下载改进后的技能
 
-## Skill Format
+## 技能格式
 
-Skills follow the [agentskills.io](https://agentskills.io) specification:
+技能遵循 [agentskills.io](https://agentskills.io) specification：
 
 ```
 my-skill/
@@ -133,84 +133,82 @@ metadata:
 Your skill instructions here...
 ```
 
-## Trying it
+## 尝试它
 
-Zip any skill folder and upload it — for instance this repo's own
-[project-graveyard](../project-graveyard/):
+压缩任意技能文件夹并上传，例如这个 repo 自己的 [project-graveyard](../project-graveyard/)：
 
 ```bash
 cd awesome_agent_skills
 zip -r project-graveyard.zip project-graveyard/
 ```
 
-The app's "examples" picker also lists sibling skills from this repo
-automatically — real skills, not toys.
+应用的 "examples" picker 也会自动列出这个 repo 中的 sibling skills，它们是真实技能，不是玩具。
 
-## How the Multi-Agent Optimization Works
+## 多智能体优化如何工作
 
-### 1. Analysis Phase
-The **Executor** agent analyzes your skill and generates:
-- 3-4 diverse test scenarios
-- 4-6 binary evaluation criteria (yes/no questions)
+### 1. 分析阶段
+**Executor** agent 会分析你的技能并生成：
+- 3-4 个多样化测试场景
+- 4-6 个二元评估标准（yes/no questions）
 
-You can edit, add, or remove scenarios and criteria before optimization begins.
+你可以在优化开始前编辑、添加或删除场景和标准。
 
-### 2. Baseline Run
-The **Executor** agent runs the skill against all scenarios and scores each output against all evaluation criteria. This establishes the starting score.
+### 2. Baseline 运行
+**Executor** agent 会针对所有场景运行技能，并根据所有评估标准为每个输出评分。这会建立初始分数。
 
-### 3. Optimization Loop
-For each round, the three agents collaborate:
-1. **Executor** runs the skill against all test scenarios and scores the outputs
-2. **Analyst** examines failures, identifies root cause, and selects a mutation strategy (returns structured JSON via `output_schema`)
-3. **Mutator** applies ONE specific change to improve the skill (returns structured JSON via `output_schema`)
-4. **Executor** re-runs and re-scores the modified skill
-5. Score is compared — keep the change if improved, revert if not
-6. Repeat until target pass rate or max rounds reached
+### 3. 优化循环
+每一轮中，三个智能体协作：
+1. **Executor** 针对所有测试场景运行技能并为输出评分
+2. **Analyst** 检查失败、识别根因并选择 mutation strategy（通过 `output_schema` 返回结构化 JSON）
+3. **Mutator** 应用一次具体改动来改进技能（通过 `output_schema` 返回结构化 JSON）
+4. **Executor** 重新运行并重新评分修改后的技能
+5. 比较分数：如果提升则保留改动，否则回滚
+6. 重复直到达到目标通过率或最大轮数
 
-### 4. Output
-- Improved SKILL.md with all successful changes applied
-- Detailed changelog of what changed and why
-- Performance comparison (baseline vs final)
+### 4. 输出
+- 应用了所有成功改动的改进版 SKILL.md
+- 详细 changelog，说明改了什么以及为什么
+- 性能对比（baseline vs final）
 
 ## API Endpoints
 
-| Method | Endpoint | Description |
+| Method | Endpoint | 描述 |
 |--------|----------|-------------|
-| `POST` | `/api/upload` | Upload skill zip file (max 10MB, text files only) |
-| `POST` | `/api/upload-files` | Upload multiple files (folder upload) |
-| `POST` | `/api/analyze` | Generate scenarios and evals (requires Gemini API key) |
-| `POST` | `/api/regenerate` | Regenerate scenarios and evals |
-| `POST` | `/api/update-config` | Save user's selected/edited config |
-| `POST` | `/api/start/{session_id}` | Start optimization |
-| `GET` | `/api/stream/{session_id}` | SSE stream of optimization progress |
-| `POST` | `/api/stop/{session_id}` | Stop optimization |
-| `GET` | `/api/download/{session_id}` | Download improved skill |
-| `GET` | `/api/examples` | List available example skills |
-| `POST` | `/api/examples/{name}/load` | Load an example skill |
-| `GET` | `/api/status/{session_id}` | Poll-based status endpoint |
+| `POST` | `/api/upload` | 上传技能 zip 文件（最大 10MB，仅文本文件） |
+| `POST` | `/api/upload-files` | 上传多个文件（文件夹上传） |
+| `POST` | `/api/analyze` | 生成 scenarios 和 evals（需要 Gemini API key） |
+| `POST` | `/api/regenerate` | 重新生成 scenarios 和 evals |
+| `POST` | `/api/update-config` | 保存用户选择/编辑后的 config |
+| `POST` | `/api/start/{session_id}` | 开始优化 |
+| `GET` | `/api/stream/{session_id}` | 优化进度的 SSE stream |
+| `POST` | `/api/stop/{session_id}` | 停止优化 |
+| `GET` | `/api/download/{session_id}` | 下载改进后的技能 |
+| `GET` | `/api/examples` | 列出可用示例技能 |
+| `POST` | `/api/examples/{name}/load` | 加载示例技能 |
+| `GET` | `/api/status/{session_id}` | 基于轮询的 status endpoint |
 | `GET` | `/health` | Health check |
 
-## Configuration
+## 配置
 
 ### Backend
 
-The Gemini API key is passed from the frontend with each request. Optionally set `GOOGLE_API_KEY` in `.env` for local development. Server runs on port **8891**.
+Gemini API key 会由前端随每个请求传入。本地开发时也可以在 `.env` 中设置 `GOOGLE_API_KEY`。Server 运行在端口 **8891**。
 
-Upload limits:
-- **10MB** max total upload size
-- **1MB** max per file
-- **50** max files per upload
-- Text files only (`.md`, `.txt`, `.json`, `.yaml`, `.py`, `.js`, `.ts`, etc.)
+上传限制：
+- 总上传大小最大 **10MB**
+- 单文件最大 **1MB**
+- 每次上传最多 **50** 个文件
+- 仅限文本文件（`.md`、`.txt`、`.json`、`.yaml`、`.py`、`.js`、`.ts` 等）
 
-Sessions expire after **1 hour** automatically.
+Sessions 会在 **1 小时**后自动过期。
 
 ### Frontend
 
-API key is entered in the UI, stored in component state (not persisted), and sent with each request. The key is passed to the backend which sets `GOOGLE_API_KEY` for ADK agent authentication.
+API key 在 UI 中输入，存储在组件 state 中（不持久化），并随每个请求发送。该 key 会传给后端，后端设置 `GOOGLE_API_KEY` 以进行 ADK agent 身份验证。
 
-### Optimization Parameters
+### 优化参数
 
-In `RunningStep.tsx`, adjust `max_rounds` (capped at 50):
+在 `RunningStep.tsx` 中调整 `max_rounds`（上限 50）：
 
 ```typescript
 body: JSON.stringify({
@@ -218,34 +216,34 @@ body: JSON.stringify({
 }),
 ```
 
-In `adk_optimizer.py`, adjust the model:
+在 `adk_optimizer.py` 中调整模型：
 
 ```python
 def __init__(self, api_key: str, model: str = "gemini-3-flash-preview"):
 ```
 
-## Development
+## 开发
 
-### Backend Tests
+### 后端测试
 
 ```bash
 cd backend
 python -c "from adk_optimizer import SkillOptimizer; print('OK')"
 ```
 
-### Frontend Build
+### 前端构建
 
 ```bash
 cd frontend
 npm run build
 ```
 
-### Live Development
+### 实时开发
 
-Both servers support hot reload. Edit code and see changes immediately.
+两个 servers 都支持 hot reload。编辑代码后可立即看到变化。
 
-## Based on Karpathy's Autoresearch
+## 基于 Karpathy 的 Autoresearch
 
-This tool applies Andrej Karpathy's autoresearch methodology (using LLMs to iteratively improve their own prompts) to agent skills. The key insight: rather than manually tweaking prompts, define success criteria and let the AI optimize itself — now powered by a team of specialized ADK agents.
+该工具将 Andrej Karpathy 的 autoresearch 方法论（使用 LLM 迭代改进自身 prompts）应用到 agent skills。关键洞察是：与其手动调整 prompts，不如定义成功标准并让 AI 自我优化，现在由一组专门的 ADK agents 驱动。
 
-Original concept: [https://github.com/karpathy/autoresearch](https://github.com/karpathy/autoresearch)
+原始概念：[https://github.com/karpathy/autoresearch](https://github.com/karpathy/autoresearch)

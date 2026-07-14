@@ -3,11 +3,11 @@ import asyncio
 from agent import chat, session_service
 
 # Page configuration
-st.set_page_config(page_title="Persistent Agent", page_icon="🗄️")
+st.set_page_config(page_title="持久化智能体", page_icon="🗄️")
 
 # Title
-st.title("🗄️ Persistent Conversation Agent")
-st.markdown("Simple demo of `DatabaseSessionService` - agent remembers conversations across program restarts using SQLite database.")
+st.title("🗄️ 持久化对话智能体")
+st.markdown("`DatabaseSessionService` 的简单演示 - 智能体通过 SQLite 数据库记住程序重启后的对话。")
 
 # Initialize chat history
 if "messages" not in st.session_state:
@@ -19,7 +19,7 @@ for message in st.session_state.messages:
         st.markdown(message["content"])
 
 # Chat input
-if prompt := st.chat_input("Say something..."):
+if prompt := st.chat_input("说点什么..."):
     # Add user message
     st.session_state.messages.append({"role": "user", "content": prompt})
     with st.chat_message("user"):
@@ -27,7 +27,7 @@ if prompt := st.chat_input("Say something..."):
 
     # Get response
     with st.chat_message("assistant"):
-        with st.spinner("Thinking with persistent memory..."):
+        with st.spinner("使用持久化内存进行思考..."):
             response = asyncio.run(chat("demo_user", prompt))
             st.markdown(response)
 
@@ -35,29 +35,29 @@ if prompt := st.chat_input("Say something..."):
     st.session_state.messages.append({"role": "assistant", "content": response})
 
 # Clear button
-if st.button("Clear Chat"):
+if st.button("清空聊天"):
     st.session_state.messages = []
     st.rerun()
 
 # Sidebar info
 with st.sidebar:
-    st.header("ℹ️ How it works")
+    st.header("ℹ️ 工作原理")
     st.markdown("""
-    1. **Database Storage**: Uses SQLite database (sessions.db)
-    2. **Persistent Memory**: Survives program restarts
-    3. **Cross-Session**: Remembers across multiple sessions
-    4. **Simple State**: Basic conversation history
+    1. **数据库存储**：使用 SQLite 数据库 (sessions.db)
+    2. **持久化记忆**：程序重启后仍能保留
+    3. **跨会话记忆**：在多个会话间记住信息
+    4. **简单状态**：基本的对话历史记录
 
-    **Test**: Tell it your name, restart the app, ask "What's my name?"
+    **测试**：告诉它你的名字，重启应用，然后问 "我的名字是什么？"
     
-    **Database**: Check `sessions.db` file in project directory
+    **数据库**：查看项目目录中的 `sessions.db` 文件
     """)
     
     st.markdown("---")
-    st.markdown("### 🗄️ Database Info")
+    st.markdown("### 🗄️ 数据库信息")
     st.markdown("""
-    **File:** `sessions.db`
-    **Type:** SQLite database
-    **Persistence:** Survives restarts
-    **Location:** Project directory
+    **文件：** `sessions.db`
+    **类型：** SQLite 数据库
+    **持久性：** 支持重启后保存
+    **位置：** 项目目录
     """) 

@@ -47,7 +47,7 @@ class SessionService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching session: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取会话时出错: {str(e)}")
 
     @staticmethod
     def _initialize_session(session_id: str) -> Dict[str, Any]:
@@ -64,7 +64,7 @@ class SessionService:
                 conn.commit()
                 return {"session_id": session_id, "state": INITIAL_SESSION_STATE, "created_at": current_time}
         except Exception as e:
-            raise HTTPException(status_code=500, detail=f"Error initializing session: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"初始化会话时出错: {str(e)}")
 
     @staticmethod
     def save_session(session_id: str, state: Dict[str, Any]) -> Dict[str, Any]:
@@ -88,7 +88,7 @@ class SessionService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error saving session: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"保存会话时出错: {str(e)}")
 
     @staticmethod
     def delete_session(session_id: str) -> Dict[str, str]:
@@ -99,7 +99,7 @@ class SessionService:
                 cursor.execute(existing_query, (session_id,))
                 existing_session = cursor.fetchone()
                 if not existing_session:
-                    raise HTTPException(status_code=404, detail="Session not found")
+                    raise HTTPException(status_code=404, detail="会话未找到")
                 delete_query = "DELETE FROM session_state WHERE session_id = ?"
                 cursor.execute(delete_query, (session_id,))
                 conn.commit()
@@ -107,7 +107,7 @@ class SessionService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error deleting session: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"删除会话时出错：{str(e)}")
 
     @staticmethod
     def list_sessions(page: int = 1, per_page: int = 10, search: Optional[str] = None) -> Dict[str, Any]:
@@ -152,4 +152,4 @@ class SessionService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error listing sessions: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"列出会话时出错：{str(e)}")

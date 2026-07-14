@@ -65,7 +65,7 @@ class TaskBase(BaseModel):
     @validator("task_type")
     def set_command_from_type(cls, v):
         if v not in TASK_TYPES:
-            raise ValueError(f"Invalid task type: {v}")
+            raise ValueError(f"任务类型无效：{v}")
         return v
 
 

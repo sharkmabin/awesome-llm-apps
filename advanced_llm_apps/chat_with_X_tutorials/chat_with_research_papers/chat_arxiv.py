@@ -5,11 +5,11 @@ from agno.models.openai import OpenAIChat
 from agno.tools.arxiv import ArxivTools
 
 # Set up the Streamlit app
-st.title("Chat with Research Papers 🔎🤖")
-st.caption("This app allows you to chat with arXiv research papers using OpenAI GPT-4o model.")
+st.title("与研究论文聊天 🔎🤖")
+st.caption("该应用程序允许您使用 OpenAI GPT-4o 模型与 arXiv 研究论文进行聊天。")
 
 # Get OpenAI API key from user
-openai_access_token = st.text_input("OpenAI API Key", type="password")
+openai_access_token = st.text_input("OpenAI API 密钥", type="password")
 
 # If OpenAI API key is provided, create an instance of Assistant
 if openai_access_token:
@@ -23,7 +23,7 @@ if openai_access_token:
     )
 
     # Get the search query from the user
-    query= st.text_input("Enter the Search Query", type="default")
+    query= st.text_input("输入搜索查询", type="default")
     
     if query:
         # Search the web using the AI Assistant

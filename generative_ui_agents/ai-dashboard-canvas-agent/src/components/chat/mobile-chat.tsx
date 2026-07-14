@@ -10,24 +10,24 @@ export function MobileChat() {
   return (
     <CopilotSidebar
       labels={{
-        title: "🪁 ADK Dashboard Agent",
+        title: "🪁 ADK 仪表板智能体",
         initial: "👋 Hi! Describe a dashboard and I'll build it.",
       }}
       suggestions={[
         {
-          title: "Pizza sales",
+          title: "披萨销售",
           message:
-            "Please update the dashboard to help me keep track of the current trends in the Pizza industry.",
+            "请更新仪表板以帮助我跟踪披萨行业的当前趋势",
         },
         {
-          title: "AI growth",
+          title: "AI 增长",
           message:
-            "Please update the dashbaord to help me keep track of the current trends in the AI industry.",
+            "请更新仪表板以帮助我跟踪人工智能行业的当前趋势",
         },
         {
-          title: "Music trends",
+          title: "音乐趋势",
           message:
-            "Please update the dashbaord to help me keep track of the current trends in the Music industry.",
+            "请更新仪表板以帮助我跟踪音乐行业的当前趋势",
         },
       ]}
       Input={SidebarInput}

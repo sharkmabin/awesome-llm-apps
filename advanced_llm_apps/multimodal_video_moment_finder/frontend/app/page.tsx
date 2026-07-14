@@ -200,7 +200,7 @@ export default function Home() {
             </svg>
           </div>
           <div>
-            <h1 className="text-base font-semibold text-zinc-100 tracking-tight">Multimodal Video Moment Finder</h1>
+            <h1 className="text-base font-semibold text-zinc-100 tracking-tight">多模态视频时刻查找器</h1>
             <p className="text-[11px] text-zinc-500 tracking-wide">
               Gemini Embedding 2 &middot; Visual Matching &middot; Zero Transcription
             </p>
@@ -245,8 +245,8 @@ export default function Home() {
                     <line x1="17" y1="17" x2="22" y2="17" />
                   </svg>
                 </div>
-                <p className="text-sm text-zinc-500 mb-1">No videos yet</p>
-                <p className="text-xs text-zinc-600">Upload a video to start finding moments</p>
+                <p className="text-sm text-zinc-500 mb-1">暂无视频</p>
+                <p className="text-xs text-zinc-600">上传视频开始查找精彩时刻</p>
               </div>
             )}
             {videoTimestamp !== null && (
@@ -333,7 +333,7 @@ export default function Home() {
                     : "text-zinc-500 hover:text-zinc-300"
                 }`}
               >
-                Image Search
+                图像搜索
               </button>
               <button
                 onClick={() => setSearchMode("text")}
@@ -343,7 +343,7 @@ export default function Home() {
                     : "text-zinc-500 hover:text-zinc-300"
                 }`}
               >
-                Text Search
+                文本搜索
               </button>
             </div>
 
@@ -388,8 +388,8 @@ export default function Home() {
                         <polyline points="21 15 16 10 5 21" />
                       </svg>
                     </div>
-                    <p className="text-sm text-zinc-400 mb-1">Drop an image or click to browse</p>
-                    <p className="text-[11px] text-zinc-600">Find the exact moment this image appears in the video</p>
+                    <p className="text-sm text-zinc-400 mb-1">拖拽图像或点击浏览</p>
+                    <p className="text-[11px] text-zinc-600">在视频中找到此图像出现的确切时刻</p>
                   </div>
                 )}
               </div>
@@ -398,7 +398,7 @@ export default function Home() {
                 <input
                   value={textQuery}
                   onChange={(e) => setTextQuery(e.target.value)}
-                  placeholder='Describe a scene: "person on stage", "aerial view"...'
+                  placeholder='描述一个场景："舞台上的人员"，"航拍视角"...'
                   className="flex-1 bg-zinc-900/60 border border-zinc-800 rounded-xl px-4 py-3 text-sm text-zinc-200 placeholder-zinc-600 focus:border-purple-500/50 transition-colors"
                 />
                 <button
@@ -441,10 +441,10 @@ export default function Home() {
                     <line x1="21" y1="21" x2="16.65" y2="16.65" />
                   </svg>
                 </div>
-                <h3 className="text-sm font-medium text-zinc-400 mb-1.5">Search for any moment</h3>
+                <h3 className="text-sm font-medium text-zinc-400 mb-1.5">搜索任意时刻</h3>
                 <p className="text-xs text-zinc-600 max-w-xs leading-relaxed">
-                  Drop a screenshot to find where it appears, or describe a scene in words.
-                  Gemini Embedding 2 matches visual content directly across modalities.
+                  拖拽截图以查找其出现位置，或用文字描述场景。
+                  Gemini Embedding 2 可在不同模态间直接匹配视觉内容。
                 </p>
               </div>
             )}

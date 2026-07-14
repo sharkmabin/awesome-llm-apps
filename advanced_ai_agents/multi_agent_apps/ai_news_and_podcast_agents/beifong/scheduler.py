@@ -35,7 +35,7 @@ def cleanup_stuck_tasks():
             )
             running_executions = [dict(row) for row in cursor.fetchall()]
             if running_executions:
-                print(f"WARNING: Found {len(running_executions)} tasks stuck in 'running' state. Marking as failed.")
+                print(f"警告：发现 {len(running_executions)} 个任务卡在“运行中”状态。标记为失败。")
                 for execution in running_executions:
                     execution_id = execution["id"]
                     error_message = "Task was interrupted by system shutdown or crash"
@@ -47,13 +47,13 @@ def cleanup_stuck_tasks():
                         """,
                         (datetime.now().isoformat(), "failed", error_message, execution_id),
                     )
-                    print(f"INFO: Marked execution {execution_id} as failed")
+                    print(f"INFO: 标记执行 {execution_id} 失败")
                 conn.commit()
             else:
-                print("INFO: No stuck tasks found")
+                print("INFO: 未发现卡住任务")
     except Exception as e:
-        print(f"ERROR: Error cleaning up stuck tasks: {str(e)}")
-        print(f"ERROR: {traceback.format_exc()}")
+        print(f"错误：清理卡住的任务时出错：{str(e)}")
+        print(f"错误: {traceback.format_exc()}")
 
 
 def execute_task(task_id, command):
@@ -72,7 +72,7 @@ def execute_task(task_id, command):
             )
             is_running = cursor.fetchone() is not None
             if is_running:
-                print(f"WARNING: Task {task_id} is already running, skipping this execution")
+                print(f"警告：任务 {task_id} 正在运行，跳过此次执行")
                 conn.commit()
                 return
             cursor.execute(
@@ -86,13 +86,13 @@ def execute_task(task_id, command):
             execution_id = cursor.lastrowid
             conn.commit()
             if not execution_id:
-                print(f"ERROR: Failed to create execution record for task {task_id}")
+                print(f"错误：为任务{task_id}创建执行记录失败")
                 return
         except Exception as e:
             conn.rollback()
-            print(f"ERROR: Transaction error for task {task_id}: {str(e)}")
+            print(f"错误：任务 {task_id} 的事务错误：{str(e)}")
             return
-    print(f"INFO: Starting task {task_id}: {command}")
+    print(f"INFO: 正在启动任务 {task_id}: {command}")
     try:
         process = subprocess.Popen(
             command,
@@ -106,23 +106,23 @@ def execute_task(task_id, command):
             if process.returncode == 0:
                 status = "success"
                 error_message = None
-                print(f"INFO: Task {task_id} completed successfully")
+                print(f"INFO: 任务 {task_id} 已成功完成")
             else:
                 status = "failed"
                 error_message = stderr if stderr else f"Process exited with code {process.returncode}"
-                print(f"ERROR: Task {task_id} failed: {error_message}")
+                print(f"错误：任务 {task_id} 失败：{error_message}")
         except subprocess.TimeoutExpired:
             process.kill()
             stdout, stderr = process.communicate()
             status = "failed"
             error_message = f"Task timed out after {DEFAULT_TASK_TIMEOUT} seconds"
-            print(f"ERROR: Task {task_id} timed out")
+            print(f"错误：任务 {task_id} 超时")
         output = f"STDOUT:\n{stdout}\n\nSTDERR:\n{stderr}" if stderr else stdout
         update_task_execution(tasks_db_path, execution_id, status, error_message, output)
         timestamp = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
         update_task_last_run(tasks_db_path, task_id, timestamp)
     except Exception as e:
-        print(f"ERROR: Error executing task {task_id}: {str(e)}")
+        print(f"错误：执行任务{task_id}时出错：{str(e)}")
         error_message = traceback.format_exc()
         update_task_execution(tasks_db_path, execution_id, "failed", error_message)
         timestamp = datetime.now().strftime("%Y-%m-%dT%H:%M:%S")
@@ -132,39 +132,39 @@ def execute_task(task_id, command):
 def check_for_tasks():
     tasks_db_path = get_tasks_db_path()
     try:
-        print("DEBUG: Checking for pending tasks...")
+        print("调试：正在检查待处理任务...")
         pending_tasks = get_pending_tasks(tasks_db_path)
         if not pending_tasks:
-            print("DEBUG: No pending tasks found")
+            print("调试：未找到待处理任务")
             return
-        print(f"INFO: Found {len(pending_tasks)} pending tasks")
+        print(f"INFO: 发现 {len(pending_tasks)} 个待处理任务")
         with ThreadPoolExecutor(max_workers=MAX_WORKERS) as executor:
             for task in pending_tasks:
                 task_id = task["id"]
                 command = task["command"]
-                print(f"INFO: Scheduling task {task_id}: {task['name']} (Last run: {task['last_run']})")
+                print(f"INFO: 正在调度任务 {task_id}: {task['name']} (上次运行: {task['last_run']})")
                 executor.submit(execute_task, task_id, command)
     except Exception as e:
-        print(f"ERROR: Error in check_for_tasks: {str(e)}")
-        print(f"ERROR: {traceback.format_exc()}")
+        print(f"错误：在check_for_tasks中出错：{str(e)}")
+        print(f"错误: {traceback.format_exc()}")
 
 
 def check_missed_tasks():
     tasks_db_path = get_tasks_db_path()
     try:
-        print("INFO: Checking for missed tasks during downtime...")
+        print("INFO: 检查停机期间遗漏的任务...")
         pending_tasks = get_pending_tasks(tasks_db_path)
         if pending_tasks:
-            print(f"INFO: Found {len(pending_tasks)} tasks to run (including any missed during downtime)")
+            print(f"INFO: 发现 {len(pending_tasks)} 个待运行任务（包括暂停期间错过的内容）")
         else:
-            print("INFO: No missed tasks found")
+            print("INFO: 未发现错过任务")
     except Exception as e:
-        print(f"ERROR: Error checking for missed tasks: {str(e)}")
+        print(f"错误：检查遗漏任务时出错：{str(e)}")
 
 
 def signal_handler(sig, frame):
     global running
-    print("INFO: Shutdown signal received, stopping scheduler...")
+    print("INFO: 收到关闭信号，正在停止调度器...")
     running = False
 
 
@@ -172,7 +172,7 @@ def main():
     global running
     signal.signal(signal.SIGINT, signal_handler)
     signal.signal(signal.SIGTERM, signal_handler)
-    print("INFO: Starting task scheduler")
+    print("INFO: 启动任务调度器")
     tasks_db_path = get_tasks_db_path()
     cleanup_stuck_tasks()
     scheduler_dir = os.path.dirname(tasks_db_path)
@@ -188,17 +188,17 @@ def main():
         replace_existing=True,
     )
     scheduler.start()
-    print("INFO: Scheduler started, checking for tasks every minute")
+    print("INFO: 调度器已启动，每分钟检查一次任务")
     check_for_tasks()
     check_missed_tasks()
     try:
         while running:
             time.sleep(1)
     except (KeyboardInterrupt, SystemExit):
-        print("INFO: Scheduler interrupted")
+        print("INFO: 调度器被中断")
     finally:
         scheduler.shutdown()
-        print("INFO: Scheduler shutdown complete")
+        print("INFO: 调度器关闭完成")
 
 
 if __name__ == "__main__":

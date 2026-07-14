@@ -1,15 +1,15 @@
-# 6.1 Agent Lifecycle Callbacks
+# 6.1 智能体 生命周期回调
 
-This tutorial demonstrates how to use `before_agent_callback` and `after_agent_callback` to monitor agent execution lifecycle.
+本教程演示如何使用 `before_agent_callback` 和 `after_agent_callback` 来监控 智能体执行生命周期。
 
-## 🎯 Learning Objectives
+## 🎯 学习目标
 
-- Understand agent lifecycle callbacks
-- Learn how to monitor agent execution timing
-- See how to share state between callbacks
-- Practice implementing performance monitoring
+- 理解 智能体 生命周期回调
+- 学习如何监控 智能体执行耗时
+- 了解如何在回调之间共享 state
+- 练习实现性能监控
 
-## 📁 Project Structure
+## 📁 项目结构
 
 ```
 6_1_agent_lifecycle_callbacks/
@@ -19,36 +19,36 @@ This tutorial demonstrates how to use `before_agent_callback` and `after_agent_c
 └── README.md         # This file
 ```
 
-## 🔧 Setup
+## 🔧 设置
 
-1. **Install dependencies:**
+1. **安装依赖：**
    ```bash
    pip install -r requirements.txt
    ```
 
-2. **Set up API key:**
+2. **设置 API key：**
    ```bash
    # Create .env file
    echo "GOOGLE_API_KEY=your_api_key_here" > .env
    ```
 
-## 🚀 Running the Demo
+## 🚀 运行演示
 
-### Command Line Demo
+### 命令行演示
 ```bash
 python agent.py
 ```
 
-### Web Interface
+### Web 界面
 ```bash
 streamlit run app.py
 ```
 
-## 🧠 Core Concept: Agent Lifecycle Monitoring
+## 🧠 核心概念：智能体 生命周期监控
 
-Agent lifecycle callbacks allow you to monitor the beginning and end of agent execution, providing visibility into when agents start and complete their tasks.
+智能体 生命周期回调允许你监控 智能体执行的开始和结束，让你了解 智能体 何时开始任务以及何时完成任务。
 
-### **Agent Lifecycle Flow**
+### **智能体 生命周期流程**
 
 ```
 ┌─────────────────┐    ┌─────────────────┐    ┌─────────────────┐
@@ -63,7 +63,7 @@ Agent lifecycle callbacks allow you to monitor the beginning and end of agent ex
                        └─────────────────┘    └─────────────────┘
 ```
 
-### **Callback Execution Timeline**
+### **回调执行时间线**
 
 ```
 Timeline: ──────────────────────────────────────────────────────────▶
@@ -92,25 +92,25 @@ User Message
 Response to User
 ```
 
-## 📖 Code Walkthrough
+## 📖 代码讲解
 
-### **1. Callback Functions**
+### **1. 回调函数**
 
-The callbacks work in pairs to monitor the complete agent lifecycle:
+这些回调成对工作，用于监控完整的 智能体 生命周期：
 
-**Before Callback (`before_agent_callback`):**
-- Records execution start timestamp
-- Stores start time in session state for after callback
-- Logs agent execution start (agent name, time)
-- Returns `None` to allow normal execution
+**Before 回调 (`before_agent_callback`)：**
+- 记录执行开始时间戳
+- 将开始时间存入 会话 state，供 after 回调 使用
+- 记录 智能体执行开始信息（智能体 名称、时间）
+- 返回 `None` 以允许正常执行
 
-**After Callback (`after_agent_callback`):**
-- Retrieves start time from session state
-- Calculates total execution duration
-- Logs completion with performance metrics
-- Returns `None` to use original result
+**After 回调 (`after_agent_callback`)：**
+- 从 会话 state 取回开始时间
+- 计算总执行时长
+- 记录完成信息和性能指标
+- 返回 `None` 以使用原始结果
 
-### **2. State Management Between Callbacks**
+### **2. 回调之间的 State 管理**
 
 ```
 Session State Flow:
@@ -122,16 +122,16 @@ Session State Flow:
 └─────────────────┘    └─────────────────┘    └─────────────────┘
 ```
 
-### **3. Agent Setup**
+### **3. 智能体 设置**
 
-The agent is configured with both lifecycle callbacks:
-- `before_agent_callback`: Monitors agent execution start
-- `after_agent_callback`: Monitors agent execution completion
-- Uses `InMemoryRunner` for proper callback triggering
+该 智能体 配置了两个生命周期回调：
+- `before_agent_callback`：监控 智能体执行开始
+- `after_agent_callback`：监控 智能体执行完成
+- 使用 `InMemoryRunner` 以正确触发回调
 
-## 🧪 Testing Examples
+## 🧪 测试示例
 
-### **Example Output Format**
+### **示例输出格式**
 
 ```
 🚀 Agent LifecycleDemoAgent started at 19:15:30
@@ -144,73 +144,73 @@ The agent is configured with both lifecycle callbacks:
 
 ```
 
-### **What Each Metric Tells You**
+### **每个指标说明什么**
 
-- **🚀 Start time**: When the agent began processing
-- **✅ Completion time**: When the agent finished processing
-- **⏱️ Duration**: Total execution time in seconds
-- **📊 Performance**: Formatted performance summary
+- **🚀 开始时间**：智能体 开始处理的时间
+- **✅ 完成时间**：智能体 完成处理的时间
+- **⏱️ 时长**：总执行时间（秒）
+- **📊 性能**：格式化的性能摘要
 
-## 🔍 Key Concepts
+## 🔍 关键概念
 
-### **Agent Lifecycle Monitoring**
-- **Execution Start**: Track when agents begin processing
-- **Execution End**: Track when agents complete their tasks
-- **Performance Timing**: Calculate total execution duration
-- **State Sharing**: Pass timing data between callbacks
+### **智能体 生命周期监控**
+- **执行开始**：跟踪 智能体 何时开始处理
+- **执行结束**：跟踪 智能体 何时完成任务
+- **性能计时**：计算总执行时长
+- **State 共享**：在回调之间传递计时数据
 
 ### **CallbackContext**
-- **agent_name**: Name of the agent being executed
-- **invocation_id**: Unique identifier for this execution
-- **state**: Session state that persists between callbacks
+- **agent_name**：正在执行的 智能体 名称
+- **invocation_id**：本次执行的唯一标识符
+- **state**：在回调之间持久存在的 会话 state
 
-### **State Management**
-- Use `callback_context.state.to_dict()` to get current state
-- Use `callback_context.state.update()` to modify state
-- State is shared between before and after callbacks
+### **State 管理**
+- 使用 `callback_context.state.to_dict()` 获取当前 state
+- 使用 `callback_context.state.update()` 修改 state
+- state 会在 before 和 after 回调之间共享
 
-## 🎯 Use Cases
+## 🎯 用例
 
-- **Performance Monitoring**: Track execution times
-- **Logging**: Record agent activities
-- **Analytics**: Collect usage statistics
-- **Debugging**: Monitor agent behavior
-- **Custom Logic**: Add pre/post processing
+- **性能监控**：跟踪执行时间
+- **日志记录**：记录 智能体 活动
+- **分析**：收集使用统计
+- **调试**：监控 智能体 行为
+- **自定义逻辑**：添加前置/后置处理
 
-## 🚨 Common Mistakes
+## 🚨 常见错误
 
-1. **Forgetting to await session creation:**
+1. **忘记 await 会话 创建：**
    ```python
    # ❌ Wrong
    session_service.create_session(...)
-   
+
    # ✅ Correct
    await session_service.create_session(...)
    ```
 
-2. **Using wrong callback signature:**
+2. **使用错误的回调签名：**
    ```python
    # ❌ Wrong
    def after_agent_callback(context, result):
-   
+
    # ✅ Correct
    def after_agent_callback(callback_context: CallbackContext):
    ```
 
-3. **Not using InMemoryRunner:**
+3. **没有使用 InMemoryRunner：**
    ```python
    # ❌ Wrong - callbacks won't trigger
    agent.run(message)
-   
+
    # ✅ Correct
    runner.run_async(...)
    ```
 
-## ⚠️ Critical Implementation Note
+## ⚠️ 关键实现说明
 
-**Event Loop Completion**: The `after_agent_callback` will not trigger if you break the event loop immediately upon receiving `is_final_response()`. 
+**事件循环完成**：如果你在收到 `is_final_response()` 后立即中断事件循环，`after_agent_callback` 将不会触发。
 
-**Correct Pattern**: Allow the event loop to complete naturally:
+**正确模式**：允许事件循环自然完成：
 ```python
 # ❌ Wrong - breaks loop early, after_agent_callback won't run
 if event.is_final_response() and event.content:
@@ -223,11 +223,11 @@ if event.is_final_response() and event.content:
     # Don't break - let the loop complete to ensure callbacks run
 ```
 
-This is a known ADK behavior where breaking the loop early prevents cleanup callbacks from executing.
+这是 ADK 的一个已知行为：过早中断循环会阻止清理回调执行。
 
-## 🔗 Next Steps
+## 🔗 下一步
 
-- Try Tutorial 6.2: LLM Interaction Callbacks
-- Experiment with state management between callbacks
-- Add custom logging or analytics
-- Implement performance alerts for slow responses 
+- 尝试 Tutorial 6.2: LLM Interaction 回调
+- 试验回调之间的 state 管理
+- 添加自定义日志或分析
+- 为慢响应实现性能告警

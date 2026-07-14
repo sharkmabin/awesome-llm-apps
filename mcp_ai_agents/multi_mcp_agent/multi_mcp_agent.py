@@ -17,10 +17,10 @@ PERPLEXITY_API_KEY = os.getenv("PERPLEXITY_API_KEY")
 
 async def main():
     print("\n" + "="*60)
-    print("           🚀 Multi-MCP Intelligent Assistant 🚀")
+    print("           🚀 多MCP智能助手 🚀")
     print("="*60)
-    print("🔗 Connected Services: GitHub • Perplexity • Calendar")
-    print("💡 Powered by OpenAI GPT-4o with Advanced Tool Integration")
+    print("🔗 连接的服务：GitHub • Perplexity • 日历")
+    print("💡 由 OpenAI GPT-4o 驱动，集成高级工具")
     print("="*60 + "\n")
     
     # Validate required environment variables
@@ -32,19 +32,19 @@ async def main():
     
     missing_vars = [name for name, value in required_vars.items() if not value]
     if missing_vars:
-        print("❌ ERROR: Missing required environment variables:")
+        print("❌ 错误：缺少必需的环境变量：")
         for var in missing_vars:
             print(f"   • {var}")
-        print("\nPlease check your .env file and ensure all required variables are set.")
+        print("\n请检查你的 .env 文件，确保所有必需的变量均已设置。")
         return
     
     # Generate unique user and session IDs for this terminal session
     user_id = f"user_{uuid.uuid4().hex[:8]}"
     session_id = f"session_{uuid.uuid4().hex[:8]}"
-    print(f"👤 User ID: {user_id}")
-    print(f"🔑 Session ID: {session_id}")
+    print(f"👤 用户ID: {user_id}")
+    print(f"🔑 会话 ID: {session_id}")
     
-    print("\n🔌 Initializing MCP server connections...\n")
+    print("\n🔌 正在初始化 MCP 服务器连接...\n")
     
     # Set up environment variables for MCP servers
     env = {
@@ -65,7 +65,7 @@ async def main():
     
     # Start the MCP Tools session
     async with MultiMCPTools(mcp_servers, env=env) as mcp_tools:
-        print("✅ Successfully connected to all MCP servers!")
+        print("✅ 已成功连接到所有 MCP 服务器！")
         
         # Create the agent with comprehensive instructions
         agent = Agent(
@@ -133,15 +133,15 @@ async def main():
         )
         
         print("\n" + "🎉 " + "="*54 + " 🎉")
-        print("   Multi-MCP Assistant is READY! Let's get productive!")
+        print("   多MCP助手已就绪！让我们开始提高工作效率吧！")
         print("🎉 " + "="*54 + " 🎉\n")
         
-        print("💡 Try these example commands:")
-        print("   • 'Show my recent GitHub repositories'")
-        print("   • 'Search for the latest AI developments'")
-        print("   • 'Schedule a meeting for next week'")
+        print("💡 尝试这些示例命令：")
+        print("   • '显示我最近的 GitHub 仓库'")
+        print("   • '搜索最新的 AI 发展'")
+        print("   • '安排下周的会议'")
         
-        print("⚡ Type 'exit', 'quit', or 'bye' to end the session\n")
+        print("⚡ 输入 'exit'、'quit' 或 'bye' 以结束会话\n")
         
         # Start interactive CLI session
         await agent.acli_app(

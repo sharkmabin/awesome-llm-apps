@@ -1,30 +1,30 @@
-# 🎯 LLM Optimization Tools
+# 🎯 LLM 优化工具
 
-A collection of tools and techniques to optimize your LLM applications - reduce costs, improve performance, and maximize efficiency.
+一组用于优化 LLM 应用的工具和技术：降低成本、提升性能，并最大化效率。
 
 ---
 
-## 📚 Tools Available
+## 📚 可用工具
 
 ### 🎯 [Toonify Token Optimization](toonify_token_optimization/)
 
-**Reduce LLM API costs by 30-60%** using TOON (Token-Oriented Object Notation) format.
+使用 TOON (Token-Oriented Object Notation) 格式，**将 LLM API 成本降低 30-60%**。
 
-#### What it does:
-- Converts JSON data to compact TOON format
-- Reduces token usage significantly
-- Maintains data structure and readability
-- Saves money on API calls
+#### 它做什么：
+- 将 JSON 数据转换为紧凑的 TOON 格式
+- 显著减少 token 使用量
+- 保持数据结构和可读性
+- 节省 API calls 成本
 
-#### Key Features:
-- ✅ **63.9% average token reduction** vs JSON
-- ✅ **Up to 73.4% savings** for tabular data
-- ✅ Human-readable format
-- ✅ Roundtrip conversion (JSON ↔ TOON)
-- ✅ Schema validation support
-- ✅ Interactive Streamlit app
+#### 主要功能：
+- ✅ 相比 JSON，**平均减少 63.9% token**
+- ✅ 对 tabular data，**最高节省 73.4%**
+- ✅ 人类可读格式
+- ✅ 往返转换（JSON ↔ TOON）
+- ✅ 支持 schema validation
+- ✅ 交互式 Streamlit app
 
-#### Quick Example:
+#### 快速示例：
 ```python
 from toon import encode, decode
 
@@ -46,141 +46,140 @@ toon_str = encode(data)
 response = llm.complete(f"Analyze: {toon_str}")
 ```
 
-#### Use Cases:
-- 📊 Pass large datasets to LLMs
-- 💰 Reduce API costs significantly
-- 🔄 Optimize context window usage
-- 📈 Improve response times
+#### 使用场景：
+- 📊 将大型 datasets 传给 LLMs
+- 💰 显著降低 API 成本
+- 🔄 优化 context window 使用
+- 📈 提升响应速度
 
-#### Get Started:
+#### 开始使用：
 ```bash
 cd toonify_token_optimization/
 pip install -r requirements.txt
 python quick_test.py
 ```
 
-**📖 [Full Documentation →](toonify_token_optimization/README.md)**
+**📖 [完整文档 →](toonify_token_optimization/README.md)**
 
 ---
 
-## 💡 Why Optimize?
+## 💡 为什么要优化？
 
-### Cost Savings
-LLM API costs are based on token count. Reducing tokens = saving money!
+### 节省成本
+LLM API 成本基于 token 数量。减少 tokens = 节省费用！
 
-**Example Savings (GPT-4)**:
-- 1,000 API calls: **$2.15 saved**
-- 100,000 API calls: **$214.70 saved**
-- 1M API calls: **$2,147.00 saved** 💰
+**节省示例 (GPT-4)**：
+- 1,000 API calls：**节省 $2.15**
+- 100,000 API calls：**节省 $214.70**
+- 1M API calls：**节省 $2,147.00** 💰
 
-### Performance
-Fewer tokens = faster processing and better efficiency.
+### 性能
+更少 tokens = 更快处理速度和更高效率。
 
 ### Context Window
-Maximize what you can fit in your context window by using compact formats.
+使用紧凑格式，最大化 context window 中可容纳的内容。
 
 ---
 
-## 🎯 Best Practices
+## 🎯 最佳实践
 
-### 1. Use Compact Formats for Structured Data
-When passing data to LLMs, use efficient serialization:
-- ✅ TOON for tabular/structured data
-- ✅ CSV for simple datasets
-- ❌ Avoid verbose JSON with excessive whitespace
+### 1. 对结构化数据使用紧凑格式
+向 LLMs 传递数据时，使用高效序列化：
+- ✅ TOON 用于 tabular/structured data
+- ✅ CSV 用于简单 datasets
+- ❌ 避免带有过多空白的冗长 JSON
 
-### 2. Optimize Prompts
-- Be concise and clear
-- Remove unnecessary examples
-- Use structured formats
+### 2. 优化 Prompts
+- 保持简洁清晰
+- 移除不必要的 examples
+- 使用结构化格式
 
-### 3. Batch Processing
-- Group similar requests
-- Reuse context when possible
-- Cache frequent responses
+### 3. 批处理
+- 对相似 requests 分组
+- 尽可能复用 context
+- 缓存高频 responses
 
-### 4. Choose the Right Model
-- Use smaller models for simple tasks
-- Reserve GPT-4 for complex reasoning
-- Consider fine-tuned models
+### 4. 选择合适的 Model
+- 简单任务使用较小 models
+- 将 GPT-4 留给复杂推理
+- 考虑 fine-tuned models
 
 ---
 
-## 📊 Comparison Table
+## 📊 对比表
 
-| Format | Size | Tokens | Cost (per 1M calls) | Best For |
+| Format | Size | Tokens | Cost (per 1M calls) | 最适合 |
 |--------|------|--------|---------------------|----------|
-| **JSON (verbose)** | 247 B | 85 | $2,550 | Compatibility |
-| **JSON (compact)** | 189 B | 67 | $2,010 | Standard use |
-| **TOON** | 98 B | 39 | $1,170 | Structured data |
-| **CSV** | 112 B | 42 | $1,260 | Simple tables |
+| **JSON (verbose)** | 247 B | 85 | $2,550 | 兼容性 |
+| **JSON (compact)** | 189 B | 67 | $2,010 | 标准用途 |
+| **TOON** | 98 B | 39 | $1,170 | 结构化数据 |
+| **CSV** | 112 B | 42 | $1,260 | 简单表格 |
 
-*Based on GPT-4 pricing ($0.03/1K input tokens)*
+*基于 GPT-4 pricing（$0.03/1K input tokens）*
 
 ---
 
-## 🚀 Future Tools (Coming Soon)
+## 🚀 未来工具（即将推出）
 
-### Planned Additions:
+### 计划新增：
 
 #### 📦 Prompt Compression
-Automatically compress long prompts while preserving meaning.
+在保留含义的同时自动压缩长 prompts。
 
 #### 🗜️ Context Optimization
-Smart context window management for long conversations.
+面向长对话的智能 context window 管理。
 
 #### 📈 Token Analytics
-Track and analyze token usage across your applications.
+追踪并分析你的应用中的 token 使用情况。
 
 #### 💾 Response Caching
-Intelligent caching to avoid redundant API calls.
+智能缓存，避免冗余 API calls。
 
 ---
 
-## 🤝 Contributing
+## 🤝 贡献
 
-Have an optimization technique to share? We'd love to include it!
+有优化技巧想分享？我们很乐意收录！
 
-**How to contribute:**
-1. Fork the repository
-2. Create a new folder for your tool
-3. Include README, code, and examples
-4. Submit a pull request
+**如何贡献：**
+1. Fork 该 repository
+2. 为你的工具创建一个新文件夹
+3. 包含 README、代码和 examples
+4. 提交 pull request
 
-**Guidelines:**
-- Must significantly reduce costs or improve performance
-- Include benchmarks and comparisons
-- Provide clear documentation
-- Add usage examples
+**指南：**
+- 必须显著降低成本或提升性能
+- 包含 benchmarks 和 comparisons
+- 提供清晰文档
+- 添加 usage examples
 
 ---
 
-## 📖 Additional Resources
+## 📖 其他资源
 
-### Learning Resources
+### 学习资源
 - [LLM Token Basics](https://platform.openai.com/tokenizer)
 - [Cost Optimization Guide](https://openai.com/pricing)
 - [Best Practices for Production](https://platform.openai.com/docs/guides/production-best-practices)
 
-### Related Projects
+### 相关项目
 - [TOON Format Spec](https://github.com/toon-format/toon)
 - [Toonify Library](https://github.com/ScrapeGraphAI/toonify)
 
 ---
 
-## 💬 Support
+## 💬 支持
 
-- 📧 Questions? Open an issue on GitHub
-- 💡 Suggestions? We're always looking for new optimization techniques!
-- 🌟 Find this useful? Star the repository!
+- 📧 有问题？在 GitHub 上 open an issue
+- 💡 有建议？我们一直在寻找新的优化技术！
+- 🌟 觉得有用？给 repository 点 star！
 
 ---
 
 ## 📄 License
 
-Tools in this collection may have different licenses. Check each tool's folder for specific license information.
+此集合中的工具可能使用不同 license。请查看每个工具文件夹以了解具体 license 信息。
 
 ---
 
-**Save money, go faster, build better! 🚀💰**
-
+**省钱、更快、构建得更好！🚀💰**

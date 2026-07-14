@@ -109,7 +109,7 @@ const Podcasts = () => {
             setHasNext(data.has_next || false);
             setHasPrev(data.has_prev || false);
          } catch (err) {
-            setError(`Failed to fetch podcasts: ${err.message}`);
+            setError(`获取播客失败：${err.message}`);
             console.error('Error fetching podcasts:', err);
          } finally {
             setLoading(false);
@@ -211,7 +211,7 @@ const Podcasts = () => {
                      type="text"
                      value={searchQuery}
                      onChange={e => setSearchQuery(e.target.value)}
-                     placeholder="Search podcasts..."
+                     placeholder="搜索播客..."
                      className="w-full pl-10 pr-4 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 text-gray-300"
                   />
                   <div className="absolute left-3 top-2.5 text-gray-500">
@@ -235,7 +235,7 @@ const Podcasts = () => {
                   onClick={() => setIsFilterOpen(!isFilterOpen)}
                   className="flex items-center justify-center p-2 bg-gradient-to-r from-gray-800 to-gray-900 border border-gray-700 rounded-sm shadow-sm hover:border-gray-600 focus:outline-none focus:ring-1 focus:ring-emerald-500 transition-colors duration-200"
                   aria-expanded={isFilterOpen}
-                  aria-label="Toggle filters"
+                  aria-label="切换过滤器"
                >
                   <svg
                      xmlns="http://www.w3.org/2000/svg"
@@ -273,7 +273,7 @@ const Podcasts = () => {
                         onChange={e => setSelectedLanguage(e.target.value)}
                         className="w-full px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
                      >
-                        <option value="">All Languages</option>
+                        <option value="">所有语言</option>
                         {languages.map(lang => (
                            <option key={lang} value={lang}>
                               {getLanguageName(lang)}
@@ -286,7 +286,7 @@ const Podcasts = () => {
                         htmlFor="ttsEngine"
                         className="block text-sm font-medium text-gray-300 mb-1"
                      >
-                        TTS Engine
+                        TTS 引擎
                      </label>
                      <select
                         id="ttsEngine"
@@ -294,7 +294,7 @@ const Podcasts = () => {
                         onChange={e => setSelectedTtsEngine(e.target.value)}
                         className="w-full px-3 py-2 bg-gradient-to-r from-gray-900 to-gray-800 border border-gray-700 rounded-sm shadow-sm focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:border-emerald-400 sm:text-sm text-gray-300"
                      >
-                        <option value="">All TTS Engines</option>
+                        <option value="">所有 TTS 引擎</option>
                         {ttsEngines.map(engine => (
                            <option key={engine} value={engine}>
                               {formatTtsEngineName(engine)}
@@ -308,7 +308,7 @@ const Podcasts = () => {
                            htmlFor="dateFrom"
                            className="block text-sm font-medium text-gray-300 mb-1"
                         >
-                           From Date
+                           开始日期
                         </label>
                         <input
                            type="date"
@@ -323,7 +323,7 @@ const Podcasts = () => {
                            htmlFor="dateTo"
                            className="block text-sm font-medium text-gray-300 mb-1"
                         >
-                           To Date
+                           结束日期
                         </label>
                         <input
                            type="date"
@@ -341,7 +341,7 @@ const Podcasts = () => {
                               htmlFor="showOnlyActive"
                               className="ml-0 block text-sm text-gray-300"
                            >
-                              Has Audio
+                              有音频
                            </label>
                            <ToggleSwitch
                               isActive={hasAudio}
@@ -356,14 +356,14 @@ const Podcasts = () => {
                         type="submit"
                         className="flex-1 px-4 py-2 bg-gradient-to-r from-emerald-700 to-emerald-800 hover:from-emerald-600 hover:to-emerald-700 text-white rounded-sm hover:shadow-md hover:shadow-emerald-900/50 focus:outline-none focus:ring-1 focus:ring-emerald-500 focus:ring-offset-2 text-sm font-medium transition-all duration-300"
                      >
-                        Apply Filters
+                        应用筛选器
                      </button>
                      <button
                         type="button"
                         onClick={handleResetFilters}
                         className="flex-1 px-4 py-2 bg-gradient-to-r from-gray-700 to-gray-800 hover:from-gray-600 hover:to-gray-700 text-gray-300 rounded-sm hover:shadow-md focus:outline-none focus:ring-1 focus:ring-gray-500 focus:ring-offset-2 text-sm font-medium transition-all duration-300"
                      >
-                        Reset
+                        重置
                      </button>
                   </div>
                </form>
@@ -371,7 +371,7 @@ const Podcasts = () => {
          )}
          {(selectedLanguage || selectedTtsEngine || hasAudio !== null || dateFrom || dateTo) && (
             <div className="flex flex-wrap items-center gap-2 mb-4">
-               <span className="text-sm text-gray-400 font-medium">Active filters:</span>
+               <span className="text-sm text-gray-400 font-medium">活动筛选器:</span>
                {selectedLanguage && (
                   <span className="inline-flex items-center px-2 py-1 rounded-sm text-xs font-medium bg-gradient-to-r from-gray-900 to-gray-800 text-gray-300 border border-gray-700">
                      Language: {getLanguageName(selectedLanguage)}
@@ -420,11 +420,11 @@ const Podcasts = () => {
                )}
                {hasAudio === true && (
                   <span className="inline-flex items-center px-2 py-1 rounded-sm text-xs font-medium bg-gradient-to-r from-emerald-900 to-emerald-800 text-emerald-300 border border-emerald-700 relative group">
-                     Has Audio
+                     有音频
                      <button
                         onClick={() => setHasAudio(null)}
                         className="ml-1.5 text-emerald-500 hover:text-emerald-200 transition-colors duration-200"
-                        aria-label="Remove has audio filter"
+                        aria-label="移除包含音频过滤器"
                      >
                         <svg
                            xmlns="http://www.w3.org/2000/svg"
@@ -447,7 +447,7 @@ const Podcasts = () => {
                      <button
                         onClick={() => setDateFrom('')}
                         className="ml-1.5 text-gray-500 hover:text-emerald-300 transition-colors duration-200"
-                        aria-label="Remove date from filter"
+                        aria-label="从筛选器中移除日期"
                      >
                         <svg
                            xmlns="http://www.w3.org/2000/svg"
@@ -470,7 +470,7 @@ const Podcasts = () => {
                      <button
                         onClick={() => setDateTo('')}
                         className="ml-1.5 text-gray-500 hover:text-emerald-300 transition-colors duration-200"
-                        aria-label="Remove date to filter"
+                        aria-label="从筛选器中移除日期"
                      >
                         <svg
                            xmlns="http://www.w3.org/2000/svg"
@@ -509,12 +509,12 @@ const Podcasts = () => {
                      d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"
                   />
                </svg>
-               <h2 className="text-lg font-medium text-gray-300 mb-2">Error Loading Podcasts</h2>
+               <h2 className="text-lg font-medium text-gray-300 mb-2">加载播客错误</h2>
                <p className="text-gray-400 mb-4">
-                  We encountered an error while loading podcasts. Please try again later.
+                  我们在加载播客时遇到错误。请稍后重试。
                </p>
                <div className="text-sm text-gray-500 bg-gradient-to-r from-gray-900 to-gray-800 p-3 rounded-sm mx-auto max-w-md border border-gray-700">
-                  <p className="font-semibold mb-1 text-gray-400">Technical details:</p>
+                  <p className="font-semibold mb-1 text-gray-400">技术详情：</p>
                   <p className="font-mono text-xs break-all text-red-400">{error}</p>
                </div>
             </div>
@@ -535,8 +535,8 @@ const Podcasts = () => {
                   />
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1} d="M12 17V5" />
                </svg>
-               <p className="text-lg text-gray-300 font-medium">No podcasts found</p>
-               <p className="text-gray-400 mt-1">Try adjusting your filters or search query</p>
+               <p className="text-lg text-gray-300 font-medium">未找到播客</p>
+               <p className="text-gray-400 mt-1">尝试调整您的过滤器或搜索查询</p>
             </div>
          ) : (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
@@ -704,7 +704,7 @@ const Podcasts = () => {
             <div className="mt-6 flex items-center justify-between bg-gradient-to-r from-gray-800 to-gray-900 p-3 rounded-sm border-t border-gray-700">
                <div className="flex items-center text-xs text-gray-400">
                   Showing <span className="font-medium text-gray-300 px-1">{podcasts.length}</span>{' '}
-                  of <span className="font-medium text-gray-300 px-1">{totalItems}</span> results
+                  of <span className="font-medium text-gray-300 px-1">{totalItems}</span> 结果
                </div>
                <div className="hidden sm:flex sm:flex-1 sm:items-center sm:justify-end">
                   <nav
@@ -771,7 +771,7 @@ const Podcasts = () => {
                               : 'bg-gradient-to-b from-gray-800 to-gray-900 text-gray-600 border border-gray-700 cursor-not-allowed opacity-70'
                         } transition-colors duration-200`}
                      >
-                        <span className="sr-only">Next</span>
+                        <span className="sr-only">下一步</span>
                         <svg
                            className="h-5 w-5"
                            xmlns="http://www.w3.org/2000/svg"
@@ -837,7 +837,7 @@ const Podcasts = () => {
                            : 'bg-gradient-to-b from-gray-800 to-gray-900 text-gray-500 border border-gray-700 cursor-not-allowed'
                      } transition-colors duration-200`}
                   >
-                     Next
+                     下一步
                   </button>
                </div>
             </div>

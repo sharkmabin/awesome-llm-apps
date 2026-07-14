@@ -35,9 +35,9 @@ def kayak_flight_url_generator(
         cabin_class=cabin_class,
         sort=sort)
 
-    logger.info(f"Request: {request}")
+    logger.info(f"请求: {request}")
 
-    logger.info(f"Generating Kayak URL for {departure} to {destination} on {date}")
+    logger.info(f"正在为 {departure} 生成Kayak链接，日期为 {destination} 至 {date}")
     URL = f"https://www.kayak.com/flights/{departure}-{destination}/{date}"
     if return_date:
         URL += f"/{return_date}"

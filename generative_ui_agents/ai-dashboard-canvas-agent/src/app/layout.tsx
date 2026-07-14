@@ -13,8 +13,8 @@ const manrope = Manrope({
 });
 
 export const metadata: Metadata = {
-  title: "Gen Dashboard",
-  description: "AI-powered analytics dashboard",
+  title: "Gemini 仪表板",
+  description: "AI 驱动的分析仪表板",
 };
 
 export default function RootLayout({

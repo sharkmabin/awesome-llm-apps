@@ -81,7 +81,7 @@ def format_search_results_for_podcast(
                                         """.strip()
                 )
         except Exception as e:
-            print(f"Error processing search result: {e}")
+            print(f"处理搜索结果时出错: {e}")
     content_texts = "\n\n".join(structured_content)
     return content_texts, sources
 
@@ -106,7 +106,7 @@ def podcast_script_agent_run(
     session = SessionService.get_session(session_id)
     session_state = session["state"]
     
-    print("Podcast Script Agent Input:", query)
+    print("播客脚本智能体输入：", query)
     content_texts, sources = format_search_results_for_podcast(session_state.get("search_results", []))
     if not content_texts:
         return "No confirmed sources found to generate podcast script."

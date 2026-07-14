@@ -1,62 +1,62 @@
-# 📊 AI VC Due Diligence Agent Team
+# 📊 AI VC 尽职调查智能体团队
 
-A multi-agent AI pipeline for startup investment analysis, built with [Google ADK](https://google.github.io/adk-docs/), Gemini 3 Pro, Gemini 3 Flash and Nano Banana Pro.
+这是一个用于创业公司投资分析的多智能体 AI 流水线，使用 [Google ADK](https://google.github.io/adk-docs/)、Gemini 3 Pro、Gemini 3 Flash 和 Nano Banana Pro 构建。
 
-**Works with any startup** - from early-stage unknowns to well-funded companies. Just provide a company name, website URL, or both.
+**适用于任何创业公司** - 从早期未知公司到融资充足的公司均可。只需提供公司名称、网站 URL，或两者都提供。
 
-## Features
+## 功能
 
-- 🔍 **Live Research** - Real-time web search for company and market data
-- 🌐 **URL Support** - Analyze any startup by their website URL
-- 📈 **Revenue Charts** - Bear/Base/Bull projection charts with matplotlib
-- 🧠 **Deep Risk Analysis** - Comprehensive risk assessment across 5 categories
-- 📄 **Professional Reports** - McKinsey-style HTML investment reports
-- 🎨 **Visual TL;DR** - AI-generated infographic summary for quick review
+- 🔍 **实时研究** - 实时 Web 搜索公司和市场数据
+- 🌐 **URL 支持** - 通过网站 URL 分析任意创业公司
+- 📈 **收入图表** - 使用 matplotlib 生成 Bear/Base/Bull 预测图
+- 🧠 **深度风险分析** - 覆盖 5 个类别的综合风险评估
+- 📄 **专业报告** - McKinsey 风格 HTML 投资报告
+- 🎨 **可视化 TL;DR** - AI 生成的信息图摘要，便于快速审阅
 
-## What It Does
+## 它能做什么
 
-Given a startup name or URL, the pipeline automatically:
+给定创业公司名称或 URL 后，流水线会自动：
 
-1. **Researches the company** - Founders, funding, product, traction
-2. **Analyzes the market** - TAM/SAM, competitors, positioning
-3. **Builds financial models** - Revenue projections, unit economics
-4. **Assesses risks** - Market, execution, financial, regulatory, exit
-5. **Generates investor memo** - Structured investment thesis
-6. **Creates HTML report** - Professional due diligence document
-7. **Generates infographic** - Visual summary for quick review
+1. **研究公司** - 创始人、融资、产品、traction
+2. **分析市场** - TAM/SAM、竞争对手、定位
+3. **构建财务模型** - 收入预测、unit economics
+4. **评估风险** - 市场、执行、财务、监管、退出
+5. **生成投资人 memo** - 结构化投资 thesis
+6. **创建 HTML 报告** - 专业尽职调查文档
+7. **生成信息图** - 用于快速审阅的视觉摘要
 
-## Quick Start
+## 快速开始
 
-### 1. Clone & Navigate
+### 1. 克隆并进入目录
 ```bash
 git clone https://github.com/Shubhamsaboo/awesome-llm-apps.git
 cd awesome-llm-apps/advanced_ai_agents/multi_agent_apps/agent_teams/ai_vc_due_diligence_agent_team
 ```
 
-### 2. Set Environment
+### 2. 设置环境
 ```bash
 export GOOGLE_API_KEY=your_api_key
 # Or create .env file:
 echo "GOOGLE_API_KEY=your_api_key" > .env
 ```
 
-### 3. Install & Run
+### 3. 安装并运行
 ```bash
 pip install -r requirements.txt
 adk web
 ```
 
-### 4. Try It
-Works with company names, URLs, or both:
+### 4. 试一试
+支持公司名称、URL 或两者同时使用：
 
-Open `http://localhost:8000` and try:
+打开 `http://localhost:8000` 并尝试：
 - *"Analyze https://agno.com for Series A investment of $30-50M"*
 - *"Research Genspark AI for its next funding round"*
 - *"Analyze Lovable for Series C funding opportunities"*
 - *"Research emergent.sh for Series B funding in the $40-60M range"*
 
 
-## Pipeline Architecture
+## 流水线架构
 
 ```
 User Query: "Analyze https://agno.com for Series A"
@@ -92,181 +92,181 @@ Artifacts: revenue_chart.png, investment_report.html, infographic.png
 
 ---
 
-## Agent Details
+## 智能体详情
 
 ### Stage 1: Company Research Agent
 
-**Purpose:** Gathers comprehensive company information through web search.
+**用途：** 通过 Web 搜索收集全面公司信息。
 
-| Property | Value |
+| 属性 | 值 |
 |----------|-------|
 | Model | `gemini-3-flash-preview` |
 | Tools | `google_search` |
 | Output Key | `company_info` |
 
-**What it researches:**
-- **Company Basics** - What they do, founding date, HQ location, team size
-- **Founders & Team** - Key people, backgrounds, LinkedIn profiles
-- **Product/Technology** - Core offering, how it works, target customers
-- **Funding History** - Rounds raised, investors, amounts
-- **Traction** - Customers, partnerships, growth signals
-- **Recent News** - Press coverage, product launches, announcements
+**研究内容：**
+- **公司基础信息** - 业务内容、成立日期、总部位置、团队规模
+- **创始人和团队** - 关键人物、背景、LinkedIn profiles
+- **产品/技术** - 核心产品、工作方式、目标客户
+- **融资历史** - 融资轮次、投资人、金额
+- **Traction** - 客户、合作伙伴、增长信号
+- **近期新闻** - 媒体报道、产品发布、公告
 
-**For early-stage startups:** Checks website, LinkedIn, Crunchbase, AngelList, founder interviews, and notes when information is limited.
+**对于早期创业公司：** 检查网站、LinkedIn、Crunchbase、AngelList、创始人访谈，并在信息有限时注明。
 
 ---
 
 ### Stage 2: Market Analysis Agent
 
-**Purpose:** Analyzes market size, competition, and positioning.
+**用途：** 分析市场规模、竞争和定位。
 
-| Property | Value |
+| 属性 | 值 |
 |----------|-------|
 | Model | `gemini-3-flash-preview` |
 | Tools | `google_search` |
 | Input | `{company_info}` |
 | Output Key | `market_analysis` |
 
-**What it analyzes:**
-- **Market Size** - TAM, SAM, growth rate from industry reports
-- **Competitors** - Who else is in the space, their funding/traction
-- **Positioning** - How the company differentiates
-- **Trends** - Market drivers, emerging tech, regulatory changes
+**分析内容：**
+- **市场规模** - 来自行业报告的 TAM、SAM、增长率
+- **竞争对手** - 该领域还有谁、他们的融资/traction
+- **定位** - 公司如何差异化
+- **趋势** - 市场驱动因素、新兴技术、监管变化
 
-**For early-stage:** Focuses on broader market category, identifies well-funded competitors, looks for market validation signals.
+**对于早期阶段：** 聚焦更广泛的市场类别，识别融资充足的竞争对手，寻找市场验证信号。
 
 ---
 
 ### Stage 3: Financial Modeling Agent
 
-**Purpose:** Builds revenue projections and generates financial charts.
+**用途：** 构建收入预测并生成财务图表。
 
-| Property | Value |
+| 属性 | 值 |
 |----------|-------|
 | Model | `gemini-3-pro-preview` |
 | Tools | `generate_financial_chart` |
 | Input | `{company_info}`, `{market_analysis}` |
 | Output Key | `financial_model` |
 
-**What it calculates:**
-- **Current Metrics** - Estimated ARR, growth stage
-- **Growth Scenarios** (5-year projections):
-  - Bear Case: Conservative growth rates
-  - Base Case: Expected trajectory
-  - Bull Case: Optimistic scenario
-- **Return Analysis** - Exit valuations, MOIC, IRR estimates
+**计算内容：**
+- **当前指标** - 估算 ARR、增长阶段
+- **增长情景**（5 年预测）：
+  - Bear Case：保守增长率
+  - Base Case：预期轨迹
+  - Bull Case：乐观情景
+- **回报分析** - 退出估值、MOIC、IRR 估算
 
-**Stage benchmarks:**
-- Seed: $0.1-0.5M ARR, 3-5x growth
-- Series A: $1-3M ARR, 2-3x growth
-- Series B: $5-15M ARR, 1.5-2x growth
+**阶段基准：**
+- Seed：$0.1-0.5M ARR，3-5x growth
+- Series A：$1-3M ARR，2-3x growth
+- Series B：$5-15M ARR，1.5-2x growth
 
-**Artifact:** Saves `revenue_chart_TIMESTAMP.png` with Bear/Base/Bull projections.
+**Artifact：** 保存带 Bear/Base/Bull 预测的 `revenue_chart_TIMESTAMP.png`。
 
 ---
 
 ### Stage 4: Risk Assessment Agent
 
-**Purpose:** Conducts deep risk analysis across multiple categories.
+**用途：** 跨多个类别进行深度风险分析。
 
-| Property | Value |
+| 属性 | 值 |
 |----------|-------|
 | Model | `gemini-3-pro-preview` |
 | Tools | None (extended reasoning) |
 | Input | `{company_info}`, `{market_analysis}`, `{financial_model}` |
 | Output Key | `risk_assessment` |
 
-**Risk categories analyzed:**
-1. **Market Risk** - Competition, timing, adoption barriers
-2. **Execution Risk** - Team gaps, technology challenges, scaling
-3. **Financial Risk** - Burn rate, fundraising, unit economics
-4. **Regulatory Risk** - Compliance, legal, geopolitical
-5. **Exit Risk** - Acquirer landscape, IPO viability
+**分析的风险类别：**
+1. **市场风险** - 竞争、时机、采用障碍
+2. **执行风险** - 团队缺口、技术挑战、规模化
+3. **财务风险** - burn rate、融资、unit economics
+4. **监管风险** - 合规、法律、地缘政治
+5. **退出风险** - 收购方格局、IPO 可行性
 
-**For each risk provides:**
-- Severity (Low/Medium/High/Critical)
-- Description with evidence
-- Mitigation strategy
+**每项风险提供：**
+- 严重程度 (Low/Medium/High/Critical)
+- 带证据的描述
+- 缓解策略
 
-**Final output:**
+**最终输出：**
 - Overall Risk Score (1-10)
-- Top 3 risks that could kill the investment
-- Recommended protective terms
+- 可能扼杀投资的 Top 3 风险
+- 推荐保护性条款
 
 ---
 
 ### Stage 5: Investor Memo Agent
 
-**Purpose:** Synthesizes all findings into a structured investment memo.
+**用途：** 将所有发现综合成结构化投资 memo。
 
-| Property | Value |
+| 属性 | 值 |
 |----------|-------|
 | Model | `gemini-3-pro-preview` |
 | Tools | None |
 | Input | All previous stages |
 | Output Key | `investor_memo` |
 
-**Memo structure:**
-1. **Executive Summary** - Company one-liner, recommendation, key highlights
-2. **Company Overview** - What they do, team, product/technology
-3. **Funding & Valuation** - History, estimated valuation range
-4. **Market Opportunity** - Size, growth, competitors, differentiation
-5. **Financial Analysis** - Revenue, unit economics, runway
-6. **Risk Analysis** - Top risks with severity, overall score
-7. **Investment Thesis** - Why invest, concerns, return scenarios
-8. **Recommendation** - Final verdict, suggested next steps
+**Memo 结构：**
+1. **执行摘要** - 公司一句话介绍、建议、关键亮点
+2. **公司概览** - 业务内容、团队、产品/技术
+3. **融资和估值** - 历史、估算估值范围
+4. **市场机会** - 规模、增长、竞争对手、差异化
+5. **财务分析** - 收入、unit economics、runway
+6. **风险分析** - 最高风险及严重程度、整体评分
+7. **投资 thesis** - 为什么投资、担忧、回报情景
+8. **建议** - 最终判断、建议后续步骤
 
-**Recommendations:** Strong Buy / Buy / Hold / Pass
+**建议：** Strong Buy / Buy / Hold / Pass
 
 ---
 
 ### Stage 6: Report Generator Agent
 
-**Purpose:** Creates a professional HTML investment report.
+**用途：** 创建专业 HTML 投资报告。
 
-| Property | Value |
+| 属性 | 值 |
 |----------|-------|
 | Model | `gemini-3-flash-preview` |
 | Tools | `generate_html_report` |
 | Input | `{investor_memo}` |
 | Output Key | `html_report_result` |
 
-**Report features:**
-- McKinsey/Goldman Sachs styling
-- Dark blue (#1a365d) and gold (#d4af37) color scheme
-- Executive summary at top
-- Clear section headers with professional typography
-- Data tables for metrics
-- Print-friendly layout
+**报告特性：**
+- McKinsey/Goldman Sachs 风格
+- 深蓝 (#1a365d) 和金色 (#d4af37) 配色
+- 顶部执行摘要
+- 清晰章节标题和专业字体排版
+- 指标数据表
+- 打印友好布局
 
-**Artifact:** Saves `investment_report_TIMESTAMP.html` viewable in any browser.
+**Artifact：** 保存可在任意浏览器查看的 `investment_report_TIMESTAMP.html`。
 
 ---
 
 ### Stage 7: Infographic Generator Agent
 
-**Purpose:** Creates a visual summary infographic using AI image generation.
+**用途：** 使用 AI 图像生成创建视觉摘要信息图。
 
-| Property | Value |
+| 属性 | 值 |
 |----------|-------|
 | Model | `gemini-3-flash-preview` |
 | Tools | `generate_infographic` (uses `gemini-3-pro-image-preview`) |
 | Input | `{investor_memo}` |
 | Output Key | `infographic_result` |
 
-**Infographic includes:**
-- Company name prominently displayed
-- Key metrics in large, bold numbers
-- Market size visualization
-- Risk score indicator (1-10 scale)
-- Investment recommendation badge
-- Professional investment banking aesthetic
+**信息图包含：**
+- 突出显示公司名称
+- 用大号粗体数字展示关键指标
+- 市场规模可视化
+- 风险评分指示器（1-10 scale）
+- 投资建议徽章
+- 专业投行业视觉风格
 
-**Artifact:** Saves `infographic_TIMESTAMP.png` for quick visual review.
+**Artifact：** 保存 `infographic_TIMESTAMP.png`，用于快速视觉审阅。
 
 ---
 
-## Project Structure
+## 项目结构
 
 ```
 ai_due_diligence_agent/
@@ -278,9 +278,9 @@ ai_due_diligence_agent/
 └── README.md          # This file
 ```
 
-## Generated Artifacts
+## 生成的 Artifacts
 
-All artifacts are saved to the **Artifacts tab** in ADK web and the **`outputs/`** folder:
+所有 artifacts 都会保存到 ADK web 的 **Artifacts tab** 和 **`outputs/`** 文件夹：
 
 ```
 outputs/
@@ -289,42 +289,42 @@ outputs/
 └── infographic_20260104_143105.png         # Visual TL;DR
 ```
 
-| Artifact | Format | Description |
+| Artifact | Format | 描述 |
 |----------|--------|-------------|
-| Revenue Chart | PNG | Bear/Base/Bull 5-year projections |
-| Investment Report | HTML | Full due diligence document |
-| Infographic | PNG/JPG | Visual summary one-pager |
+| Revenue Chart | PNG | Bear/Base/Bull 5 年预测 |
+| Investment Report | HTML | 完整尽职调查文档 |
+| Infographic | PNG/JPG | 单页视觉摘要 |
 
 ---
 
-## ADK Features Demonstrated
+## 展示的 ADK 功能
 
-| Feature | Usage |
+| 功能 | 用法 |
 |---------|-------|
-| **SequentialAgent** | 7-stage pipeline orchestration |
-| **LlmAgent** | All specialized agents |
-| **google_search** | Real-time company/market research |
-| **Custom Tools** | Chart generation, HTML reports, infographics |
-| **Artifacts** | Saving and versioning generated files |
-| **State Management** | Passing data between pipeline stages via `output_key` |
-| **Multi-modal Output** | Text analysis + image generation |
+| **SequentialAgent** | 7 阶段流水线编排 |
+| **LlmAgent** | 所有专业智能体 |
+| **google_search** | 实时公司/市场研究 |
+| **Custom Tools** | 图表生成、HTML 报告、信息图 |
+| **Artifacts** | 保存并版本化生成文件 |
+| **State Management** | 通过 `output_key` 在流水线阶段之间传递数据 |
+| **Multi-modal Output** | 文本分析 + 图像生成 |
 
-## Models Used
+## 使用的模型
 
-| Agent | Model | Why |
+| Agent | Model | 原因 |
 |-------|-------|-----|
-| CompanyResearch | `gemini-3-flash-preview` | Fast web search |
-| MarketAnalysis | `gemini-3-flash-preview` | Fast web search |
-| FinancialModeling | `gemini-3-pro-preview` | Complex calculations |
-| RiskAssessment | `gemini-3-pro-preview` | Deep reasoning |
-| InvestorMemo | `gemini-3-pro-preview` | Synthesis quality |
-| ReportGenerator | `gemini-3-flash-preview` | Fast HTML generation |
-| InfographicGenerator | `gemini-3-flash-preview` | Orchestration |
-| Infographic Tool | `gemini-3-pro-image-preview` | Image generation |
+| CompanyResearch | `gemini-3-flash-preview` | 快速 Web 搜索 |
+| MarketAnalysis | `gemini-3-flash-preview` | 快速 Web 搜索 |
+| FinancialModeling | `gemini-3-pro-preview` | 复杂计算 |
+| RiskAssessment | `gemini-3-pro-preview` | 深度推理 |
+| InvestorMemo | `gemini-3-pro-preview` | 综合质量 |
+| ReportGenerator | `gemini-3-flash-preview` | 快速 HTML 生成 |
+| InfographicGenerator | `gemini-3-flash-preview` | 编排 |
+| Infographic Tool | `gemini-3-pro-image-preview` | 图像生成 |
 
 ---
 
-## Learn More
+## 了解更多
 
 - [Google ADK Documentation](https://google.github.io/adk-docs/)
 - [Multi Agent Patterns in ADK](https://developers.googleblog.com/developers-guide-to-multi-agent-patterns-in-adk/)

@@ -35,7 +35,7 @@ class TaskService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching tasks: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取任务列表时出错: {str(e)}")
 
     async def get_task(self, task_id: int) -> Dict[str, Any]:
         """Get a specific task by ID."""
@@ -48,13 +48,13 @@ class TaskService:
             """
             task = await tasks_db.execute_query(query, (task_id,), fetch=True, fetch_one=True)
             if not task:
-                raise HTTPException(status_code=404, detail="Task not found")
+                raise HTTPException(status_code=404, detail="未找到任务")
             task["enabled"] = bool(task.get("enabled", 0))
             return task
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching task: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取任务时出错: {str(e)}")
 
     async def check_task_exists(self, task_type: str) -> Optional[Dict[str, Any]]:
         """Check if a task with the given type already exists."""
@@ -70,7 +70,7 @@ class TaskService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error checking task existence: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"检查任务存在性时出错: {str(e)}")
 
     async def create_task(
         self,
@@ -87,11 +87,11 @@ class TaskService:
             if existing_task:
                 raise HTTPException(
                     status_code=409,
-                    detail=f"A task with type '{task_type}' already exists (Task: '{existing_task['name']}', ID: {existing_task['id']}). Please edit the existing task instead of creating a duplicate.",
+                    detail=f"类型为 '{task_type}' 的任务已存在（任务：'{existing_task['name']}'，ID：{existing_task['id']}）。请编辑现有任务，而不是创建重复任务。",
                 )
             if task_type not in TASK_TYPES:
                 raise HTTPException(
-                    status_code=400, detail=f"Invalid task type: '{task_type}'. Please select a valid task type from the available options."
+                    status_code=400, detail=f"任务类型无效：'{task_type}'。请选择可用选项中的有效任务类型。"
                 )
             command = TASK_TYPES[task_type]["command"]
             current_time = datetime.now().isoformat()
@@ -115,7 +115,7 @@ class TaskService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error creating task: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"创建任务时出错: {str(e)}")
 
     async def update_task(self, task_id: int, updates: Dict[str, Any]) -> Dict[str, Any]:
         """Update an existing task."""
@@ -126,7 +126,7 @@ class TaskService:
                 if existing_task and existing_task["id"] != task_id:
                     raise HTTPException(
                         status_code=409,
-                        detail=f"A task with type '{updates['task_type']}' already exists (Task: '{existing_task['name']}', ID: {existing_task['id']}). You cannot have duplicate task types in the system.",
+                        detail=f"类型为 '{updates['task_type']}' 的任务已存在（任务：'{existing_task['name']}'，ID：{existing_task['id']}）。系统中不能有重复的任务类型。",
                     )
                 if updates["task_type"] in TASK_TYPES:
                     updates["command"] = TASK_TYPES[updates["task_type"]]["command"]
@@ -160,7 +160,7 @@ class TaskService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error updating task: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"更新任务时出错: {str(e)}")
 
     async def delete_task(self, task_id: int) -> Dict[str, str]:
         """Delete a task."""
@@ -175,7 +175,7 @@ class TaskService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error deleting task: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"删除任务时出错: {str(e)}")
 
     async def toggle_task(self, task_id: int, enable: bool) -> Dict[str, Any]:
         """Enable or disable a task."""
@@ -190,7 +190,7 @@ class TaskService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error updating task: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"更新任务时出错: {str(e)}")
 
     async def get_task_executions(self, task_id: Optional[int] = None, page: int = 1, per_page: int = 10) -> Dict[str, Any]:
         """Get paginated task executions."""
@@ -249,7 +249,7 @@ class TaskService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching task executions: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取任务执行记录时出错: {str(e)}")
 
     async def get_pending_tasks(self) -> List[Dict[str, Any]]:
         """Get tasks that are due to run."""
@@ -277,7 +277,7 @@ class TaskService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching pending tasks: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取待处理任务时出错: {str(e)}")
 
     async def get_stats(self) -> Dict[str, Any]:
         """Get task statistics."""
@@ -309,7 +309,7 @@ class TaskService:
         except Exception as e:
             if isinstance(e, HTTPException):
                 raise e
-            raise HTTPException(status_code=500, detail=f"Error fetching task statistics: {str(e)}")
+            raise HTTPException(status_code=500, detail=f"获取任务统计信息时出错: {str(e)}")
 
 
 task_service = TaskService()
